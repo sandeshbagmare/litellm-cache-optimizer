@@ -89,14 +89,14 @@ SEO01 | GitHub Pages technical/content/schema/AI-search audit | /root | complete
 ## Deep dive program: open-source agent prompt caching (2026-11-29)
 
 DD00 | Program bootstrap, source inventory, and coordination | /root | in progress | Existing research and published site remain authoritative baseline | coordination/DEEP-DIVE-PLAN.md
-DD01 | Evidence-based repository selection and activity/licence matrix | /root/repo_selection | queued | DD00 | knowledge/deep-dive/repository-selection.md
-DD02 | Cline source/history/tests deep dive | /root/repo_cline | queued | DD00 | knowledge/deep-dive/cline.md
-DD03 | Codex CLI source/history/tests deep dive | /root/repo_codex_cli | queued | DD00 | knowledge/deep-dive/codex-cli.md
-DD04 | OpenCode source/history/tests deep dive | /root/repo_opencode | queued | DD00 | knowledge/deep-dive/opencode.md
-DD05 | Aider source/history/tests deep dive | /root/repo_aider | queued | DD00 | knowledge/deep-dive/aider.md
-DD06 | Continue source/history/tests deep dive | /root/repo_continue | queued | DD00 | knowledge/deep-dive/continue.md
-DD07 | Roo Code source/history/tests deep dive | /root/repo_roo | queued | DD00 | knowledge/deep-dive/roo-code.md
-DD08 | Kilo Code source/history/tests deep dive | /root/repo_kilo | queued | DD00 | knowledge/deep-dive/kilo.md
+DD01 | Evidence-based repository selection and activity/licence matrix | /root/repo_selection | in progress | DD00 | knowledge/deep-dive/repository-selection.md
+DD02 | Cline source/history/tests deep dive | /root/repo_cline | in progress | DD00 | knowledge/deep-dive/cline.md
+DD03 | Codex CLI source/history/tests deep dive | /root/repo_codex_cli | in progress | DD00 | knowledge/deep-dive/codex-cli.md
+DD04 | OpenCode source/history/tests deep dive | /root/repo_opencode | in progress | DD00 | knowledge/deep-dive/opencode.md
+DD05 | Aider source/history/tests deep dive | /root/repo_aider | in progress | DD00 | knowledge/deep-dive/aider.md
+DD06 | Continue source/history/tests deep dive | /root/repo_continue | in progress | DD00 | knowledge/deep-dive/continue.md
+DD07 | Roo Code source/history/tests deep dive | /root/repo_roo | in progress | DD00 | knowledge/deep-dive/roo-code.md
+DD08 | Kilo Code source/history/tests deep dive | /root/repo_kilo | in progress | DD00 | knowledge/deep-dive/kilo.md
 DD09 | Goose source/history/tests deep dive | /root/repo_goose | queued | DD00 | knowledge/deep-dive/goose.md
 DD10 | OpenHands source/history/tests deep dive | /root/repo_openhands | queued | DD00 | knowledge/deep-dive/openhands.md
 DD11 | Gemini CLI source/history/tests deep dive | /root/repo_gemini_cli | queued | DD00 | knowledge/deep-dive/gemini-cli.md
