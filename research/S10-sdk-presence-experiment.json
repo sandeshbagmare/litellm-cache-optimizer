@@ -1,0 +1,46 @@
+{
+  "kind": "local Pydantic behavior experiment; NOT OpenAI SDK or provider recording",
+  "executed_at": "2026-11-29",
+  "cases": [
+    {
+      "input": {},
+      "value": null,
+      "fields_set": [],
+      "default_dump": {
+        "cached_tokens": null
+      },
+      "exclude_unset_dump": {}
+    },
+    {
+      "input": {
+        "cached_tokens": null
+      },
+      "value": null,
+      "fields_set": [
+        "cached_tokens"
+      ],
+      "default_dump": {
+        "cached_tokens": null
+      },
+      "exclude_unset_dump": {
+        "cached_tokens": null
+      }
+    },
+    {
+      "input": {
+        "cached_tokens": 0
+      },
+      "value": 0,
+      "fields_set": [
+        "cached_tokens"
+      ],
+      "default_dump": {
+        "cached_tokens": 0
+      },
+      "exclude_unset_dump": {
+        "cached_tokens": 0
+      }
+    }
+  ],
+  "limitations": "Observed installed Pydantic BaseModel only; no SDK compatibility or provider usage claim. Run output was checked before recording."
+}

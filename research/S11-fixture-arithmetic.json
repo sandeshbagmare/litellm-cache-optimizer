@@ -1,0 +1,16 @@
+{
+  "origin": "offline_arithmetic",
+  "provider_calls": 0,
+  "assertions_passed": 3,
+  "calls_per_condition": 20,
+  "warm_repeats": 19,
+  "input_total": 204800,
+  "cache_read": 155648,
+  "cache_write": 8192,
+  "ordinary_input": 40960,
+  "eligible_hit_rate": "0.95",
+  "all_input_hit_rate": "0.76",
+  "illustrative_input_reduction": "0.674",
+  "baseline_assumption": "All 204800 baseline input symbols are ordinary; zero baseline cache writes. Not implied by misses.",
+  "notes": "Synthetic countable fixture symbols are not real-provider tokens; no latency or answer-quality measurement."
+}

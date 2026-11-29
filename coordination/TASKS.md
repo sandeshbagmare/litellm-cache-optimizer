@@ -34,3 +34,15 @@ R27 | Runtime evidence saturation | /root/runtime_verification | in progress | w
 B15 | Observability gateway callback dashboard | unassigned | queued | exploration | pending
 B16 | Prefix and quality regression suite | unassigned | queued | exploration | pending
 B17 | Existing-convention optimization guard tests | unassigned | queued | exploration | pending
+F01 | Fresh final independent sweep final_semantics | /root/final_semantics | in progress | wave2+sweeps | knowledge/notes/F01-*.md
+F02 | Fresh final independent sweep final_usage | /root/final_usage | in progress | wave2+sweeps | knowledge/notes/F02-*.md
+F03 | Fresh final independent sweep final_transport | /root/final_transport | in progress | wave2+sweeps | knowledge/notes/F03-*.md
+F04 | Fresh final independent sweep final_security | /root/final_security | in progress | wave2+sweeps | knowledge/notes/F04-*.md
+F05 | Fresh final independent sweep final_quality | /root/final_quality | in progress | wave2+sweeps | knowledge/notes/F05-*.md
+F06 | Fresh final independent sweep final_packaging | /root/final_packaging | in progress | wave2+sweeps | knowledge/notes/F06-*.md
+F07 | Fresh final independent sweep final_literature | /root/final_literature | in progress | wave2+sweeps | knowledge/notes/F07-*.md
+F08 | Fresh final independent sweep final_flows | /root/final_flows | in progress | wave2+sweeps | knowledge/notes/F08-*.md
+F09 | Fresh final independent sweep final_refresh | /root/final_refresh | in progress | wave2+sweeps | knowledge/notes/F09-*.md
+F10 | Fresh final independent sweep final_dash | /root/final_dash | in progress | wave2+sweeps | knowledge/notes/F10-*.md
+F11 | Fresh final independent sweep final_evidence | /root/final_evidence | in progress | wave2+sweeps | knowledge/notes/F11-*.md
+F12 | Fresh final independent sweep final_acceptance | /root/final_acceptance | in progress | wave2+sweeps | knowledge/notes/F12-*.md
