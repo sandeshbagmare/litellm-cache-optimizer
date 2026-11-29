@@ -14,3 +14,13 @@ Add observability gateway+callback, registry usage normalization, local dashboar
 
 ## 2026-11-29 Exploration gate
 Adopt DESIGN.md after F01-F12 independent final scoped sweeps. Scope and known acceptance gaps explicitly recorded in research/EXPLORATION.md. Use dependency-free standard PEP517 backend per R30 because no build backend installed/downloadable. Local gateway trusted development only; supported callback primary integration. Public remote and live provider results remain blocked, never simulated as real. Parallel module ownership follows explicit user instruction over serial skill preference.
+
+## 2026-11-29 Deep dive program scope
+
+Decision: continue from the published `0998331` baseline and treat the existing provider research as input, while adding a separately versioned open-source-agent deep dive. The work is split into evidence notes first, then package/docs adoption, then independent audit. No existing notes, generated pages, or benchmark evidence are discarded.
+
+Selection criteria for the repository wave: (1) public source under a recognized open-source license, (2) agentic coding or agent-workflow relevance, (3) observed prompt/cache handling in source, tests, history, or provider integration rather than README-only claims, (4) current activity/adoption evidence, and (5) reproducible commit-pinned references. Cline, Codex CLI, and OpenCode are mandatory hypotheses to verify; Aider, Continue, Roo Code, Kilo Code, Goose, OpenHands, Gemini CLI, Crush, LiteLLM, OpenAI Agents SDK, LangChain, and LlamaIndex begin as candidate hypotheses only. The final set may exceed 12 or replace candidates when source evidence supports that choice.
+
+Evidence boundary: source/history findings can be published with commit permalinks; request captures will use local mocks/recording proxies with redacted inputs; provider cache hits, cost, latency, and quality remain unmeasured unless credentials and controlled official endpoints are available. Simulations are labeled simulations. Every adopted rule must carry source URLs, retrieval date, analyzed commit, and a runtime re-verification step.
+
+Rejected alternatives: selecting repositories by popularity alone (would miss real cache implementation evidence), copying large upstream code excerpts (license and maintenance risk), and claiming completeness from a single saturation wave (the task requires reverse-source and red-team checks).
