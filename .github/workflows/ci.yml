@@ -30,9 +30,9 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install project and optional integration dependencies
-        run: python -m pip install '.[dev,litellm]'
-      - name: Confirm real optional integration is installed
-        run: python -c "from importlib.metadata import version; print('LiteLLM', version('litellm'))"
+        run: python -m pip install '.[dev,litellm,proxy-test]'
+      - name: Confirm real optional integration and proxy helper are installed
+        run: python -c "from importlib.metadata import version; import litellm.proxy.route_llm_request; print('LiteLLM', version('litellm'))"
       - name: Lint project code and tests
         run: python -m ruff check src tests maintainer _build_backend.py
       - name: Check strict types

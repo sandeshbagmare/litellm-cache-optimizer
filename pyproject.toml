@@ -16,6 +16,8 @@ dependencies = []
 [project.optional-dependencies]
 litellm = ["litellm"]
 dev = ["pytest", "pytest-cov", "ruff", "mypy", "build"]
+# The real LiteLLM proxy-routing security regression imports this optional API.
+proxy-test = ["fastapi>=0.136.3,<1.0"]
 
 [project.scripts]
 cacheopt = "cacheopt.cli:main"

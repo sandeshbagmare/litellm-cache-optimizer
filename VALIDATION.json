@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recorded_at": "2026-11-29T06:27:07.434252+00:00",
-  "phase": "public_source_pushed_ci_cross_platform_fix_pending",
+  "phase": "public_source_pushed_final_hosted_gate_pending",
   "python": "3.14.8",
   "litellm": "1.111.1",
   "tests": {
@@ -110,7 +110,7 @@
     "maintainer/issues.py": "680538c22673de65303e6cc3a78092ec7876dbc53e5765c44822cb5d25d42890",
     "maintainer/refresh.py": "418d001c6b8f4ca50347088d76433a6488ff1f927a90d18a73355a4e322a372e",
     "maintainer/staleness.py": "82a3fe5f03ffbb49bf086087399d281f9205f3dfc1c2f2a004b1a8d636cb311c",
-    "pyproject.toml": "3f8618bc6cbbf629323d09f2b8783e50b4472e0c735af1e6dcb5dad7e48978b5",
+    "pyproject.toml": "ef4f67699df74bb7b5a62afbac3284a5c4fc83cec30ad5fb4a4643e2e4819465",
     "src/cacheopt/__init__.py": "10a17bb2ecd3e72cf410e3bbdd43fb914a9959198510079e047650090a77a198",
     "src/cacheopt/__main__.py": "8b04eb2e46fd48503056c7ebd796beed8f0e7be477fc6cf510f2ac0fda6d297a",
     "src/cacheopt/benchmark.py": "550399386b1432586e05b4671299661a5c201d2a2c31f55469dbff8598a67841",
@@ -131,7 +131,7 @@
     "src/cacheopt/transform.py": "85aaed8d2f98d6b72c667068be2650f72190a0c5b8949dc8eed431a51d5f69e4",
     "src/cacheopt/usage.py": "0f5a8cb5a39d809999823d81469d95697d00791cd8f35df0697a792e1175920c"
   },
-  "source_manifest_sha256": "68a63e37fa67ff9d147ce32829c47acfb21fdeed9a8fd8a1528547cfdca8d31c",
+  "source_manifest_sha256": "3045fdf79f12ffd008c43156c5a7abfa8b4d326d9f251afa6821922596d383dc",
   "host_validation": {
     "claude_plugin_strict": "pass",
     "claude_local_marketplace_strict": "pass",
@@ -169,5 +169,16 @@
     "local_generation": "167files pass",
     "simulated_git_lf_checkout": "167files pass",
     "validator_bypassed": false
+  },
+  "remote_second_run": {
+    "ci_run": 46234283317,
+    "ci_each_job": {
+      "passed": 723,
+      "failed": 1,
+      "skipped": 6
+    },
+    "cause": "Real security regression imported FastAPI from optional proxy helper; CI base SDK lacked explicit test dependency. Added proxy-test extra, preserving runtime dependencies=[] and base litellm extra.",
+    "pages_run": 46234283343,
+    "pages_cause": "Uploaded artifact was REST-visible but immediate same-job internal discovery returned0. Official recommended separate build/deploy dependency applied; no sleep or validator bypass."
   }
 }

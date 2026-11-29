@@ -290,7 +290,7 @@ fixtures or successful live cache measurements are bundled as evidence.
 ## Development and evidence
 
 ```sh
-python -m pip install ".[dev]"
+python -m pip install ".[dev,litellm,proxy-test]"
 python -m pytest
 python -m ruff check .
 python -m mypy src/cacheopt
@@ -299,6 +299,8 @@ python maintainer/generate.py --check
 
 Tests default to offline deterministic cases. Live and optional LiteLLM coverage
 must be reported separately with attempted, passed, failed, and skipped counts.
+The `proxy-test` extra supplies FastAPI for the real proxy-routing security
+regression; it is not a core runtime dependency.
 The generated [docs](docs/index.html) and agent plugin use the same knowledge
 base; maintainer refresh procedures are separate from the installed runtime.
 See [the implementation plan](IMPLEMENTATION_PLAN.md),
