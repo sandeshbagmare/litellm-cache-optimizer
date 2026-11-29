@@ -6,8 +6,8 @@ runtime dependencies; the LiteLLM callback and live probe are optional.
 
 Start with the [local documentation](docs/index.html),
 [architecture](DESIGN.md), and [source registry](knowledge/claims.json).
-The planned public documentation address is
-<https://sandeshbagmare.github.io/litellm-cache-optimizer/>; publication is pending.
+Public documentation:
+<https://sandeshbagmare.github.io/litellm-cache-optimizer/>.
 
 ## Install and run
 
@@ -306,3 +306,5 @@ base; maintainer refresh procedures are separate from the installed runtime.
 See [the implementation plan](IMPLEMENTATION_PLAN.md),
 [research exploration](research/EXPLORATION.md), and
 [dated knowledge notes](knowledge/notes/) for provenance and unresolved limits.
+
+See [validation results and limitations](VALIDATION.md) and the [machine evidence](VALIDATION.json).

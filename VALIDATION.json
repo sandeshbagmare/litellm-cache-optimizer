@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recorded_at": "2026-11-29T06:27:07.434252+00:00",
-  "phase": "public_source_pushed_final_hosted_gate_pending",
+  "phase": "public_source_ci_and_pages_verified",
   "python": "3.14.8",
   "litellm": "1.111.1",
   "tests": {
@@ -95,8 +95,10 @@
         "exit_code": 0
       }
     ],
-    "wheel_sha256": "52d71897c0b0bca0e1ee1890308501dd337596afa882c26b0ec15d70fbd4a5d7",
-    "sdist_sha256": "8c648622abac80cd65bdd61a86c8b3995dc33f99adea45e408cc2d4853c2e544"
+    "wheel_sha256": "936ce72c66cc6448a43c9f03584055864d4664a9151240853dad1734e5219942",
+    "sdist_sha256": "e4f24a3bbfd7f4f84a051f32e6e25a92cca9c96c465ba14c8d2d7a982852fdbf",
+    "proxy_test_metadata_verified": true,
+    "core_runtime_dependencies": 0
   },
   "generated_files": 167,
   "claims": 58,
@@ -180,5 +182,47 @@
     "cause": "Real security regression imported FastAPI from optional proxy helper; CI base SDK lacked explicit test dependency. Added proxy-test extra, preserving runtime dependencies=[] and base litellm extra.",
     "pages_run": 46234283343,
     "pages_cause": "Uploaded artifact was REST-visible but immediate same-job internal discovery returned0. Official recommended separate build/deploy dependency applied; no sleep or validator bypass."
+  },
+  "verified_at": "2026-11-29T06:50:22.666623+00:00",
+  "verified_code_commit": "2983385e16cdd5952e8ab3256aba940554c818f0",
+  "hosted_ci": {
+    "run_id": 46234943748,
+    "url": "https://github.com/sandeshbagmare/litellm-cache-optimizer/actions/runs/46234943748",
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "checks (3.14)",
+        "conclusion": "success"
+      },
+      {
+        "name": "checks (3.11)",
+        "conclusion": "success"
+      }
+    ],
+    "summary_lines": [
+      "checks (3.14) 2026-11-29T06:46:23.3997947Z LiteLLM 1.111.1",
+      "checks (3.14) 2026-11-29T06:47:03.3463017Z TOTAL                                   5072    477    91%",
+      "checks (3.14) 2026-11-29T06:47:03.3463246Z ================= 724 passed, 6 skipped, 16 warnings in 19.82s =================",
+      "checks (3.11) 2026-11-29T06:46:25.0973943Z LiteLLM 1.111.1",
+      "checks (3.11) 2026-11-29T06:47:39.2058906Z TOTAL                                   5072    478    91%",
+      "checks (3.11) 2026-11-29T06:47:39.2059465Z ================= 724 passed, 6 skipped, 16 warnings in 49.17s ================="
+    ]
+  },
+  "pages": {
+    "run_id": 46234943751,
+    "conclusion": "success",
+    "public_url": "https://sandeshbagmare.github.io/litellm-cache-optimizer/",
+    "anonymous_checks": {
+      "index.html": {
+        "http_status": 200,
+        "bytes": 305615,
+        "sha256": "6e34e9587209b755ba2fff44aba59356e2a4e89124fa962daf9df946197f94f5"
+      },
+      "styles.css": {
+        "http_status": 200,
+        "bytes": 2186,
+        "sha256": "bd4baee88670d9b88f3777f946d7676bbc9f2e1f828b802d83d46254c4f03f45"
+      }
+    }
   }
 }

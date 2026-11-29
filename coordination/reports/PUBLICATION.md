@@ -1,3 +1,6 @@
+# Final publication
+Code2983385 verified2026-11-29. Public repository https://github.com/sandeshbagmare/litellm-cache-optimizer ; public docs https://sandeshbagmare.github.io/litellm-cache-optimizer/ . CI46234943748 passed Python3.11/3.14; Pages46234943751 passed and anonymous index/CSS byte-parity checks returned200. See root VALIDATION.md/json for actual counts, hashes, initialCI failures/fixes and remaining limits. No paid provider calls. Final documentation/evidence commit follows; preparation history below is historical.
+
 # Publication preflight
 
 Owner: `/root/publication`. Retrieved/observed: 2026-11-29 UTC. Scope: GitHub repository creation, local `origin`, Pages permissions and a publication runbook. The lead owns commits and the final release decision. No source, workflow or shared coordination files were edited by this task.
@@ -84,10 +87,10 @@ An API-accepted configuration alone supports only **configured, deployment pendi
 
 Retrieved 2026-11-29. Confidence: high for each documented feature; documentation is mutable and cannot prove this account's future deployment will succeed.
 
-- P1: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site — source folders, existing-branch requirement, admin/maintainer access and publishing options.
-- P2: https://docs.github.com/en/rest/pages/pages — create/get/build endpoints; creation needs repository administrator, maintainer or Pages-management permission; classic tokens require `repo`; fine-grained creation requires Pages write plus Administration write; `build_type` accepts `legacy` or `workflow`.
-- P3: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site — entry-file placement, project-site paths and `.nojekyll` for prebuilt output.
-- P4: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages — custom deployment artifact and job-permission requirements. Consult only if selecting the workflow alternative.
+- P1: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site â€” source folders, existing-branch requirement, admin/maintainer access and publishing options.
+- P2: https://docs.github.com/en/rest/pages/pages â€” create/get/build endpoints; creation needs repository administrator, maintainer or Pages-management permission; classic tokens require `repo`; fine-grained creation requires Pages write plus Administration write; `build_type` accepts `legacy` or `workflow`.
+- P3: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site â€” entry-file placement, project-site paths and `.nojekyll` for prebuilt output.
+- P4: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages â€” custom deployment artifact and job-permission requirements. Consult only if selecting the workflow alternative.
 
 ## Task boundary
 
