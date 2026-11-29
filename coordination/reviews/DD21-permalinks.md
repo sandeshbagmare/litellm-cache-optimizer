@@ -94,3 +94,7 @@ The three files use CRLF on disk; the supplied receipt new hashes describe their
 | `knowledge/deep-dive/invalidation.md` | `4830f87665cf1b18db5db1da9fef7feb04821ea767906c580914372a894118ef` |
 
 The two original own-repository raw 404s remain recorded. The coordinator reports that the cited baseline belongs to local commits not yet pushed; root post-publication public retrieval remains necessary to close that accessibility gate. All eight HTTP 429 limitations and mutable/pinned distinctions remain unchanged. This closure verifies corrected physical ranges, not semantic entailment or later note changes.
+
+## Lead post-publication access closure, 2026-11-29 UTC
+
+Publication commit `87d11f98b71a8d4919a930e9615f4c781ede2e36` made the two previously unpublished base-commit source files available: anonymous raw GETs returned HTTP 200 and exact pinned bytes. One bounded retry of only the eight initial HTTP 429 targets returned HTTP 200 for all eight. Those ten initial access failures are closed; the original first-pass records above and in JSON remain unchanged. See [DD22 publication receipt](DD22-publication.json) for URLs, byte hashes, timing and successful CI/Pages evidence. No completed corpus scan or experiment was repeated. Three mutable main references, rolling documentation, external HTML-fragment checks and bounded semantic sampling retain their original limitations.

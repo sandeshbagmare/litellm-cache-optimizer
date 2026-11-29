@@ -130,8 +130,8 @@
     },
     {
       "slug": "audit",
-      "sha256": "95319de2d05abef4b165e571f66ed3c3f99bcb6c5f01425004781a57994aaebc",
-      "reviewer": "/root/source_saturation_audit (consolidated report consistency); independent DD21/DD22 review scopes linked in report",
+      "sha256": "487143a9936dfa743ec58a99dfee9c195950783d25d2edd5f304c8dbaf4e84f0",
+      "reviewer": "/root/source_saturation_audit (local consistency and publication-facts addenda, observations bound to87d11f9)",
       "reviewed_at": "2026-11-29"
     }
   ]

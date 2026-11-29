@@ -110,5 +110,7 @@ DD18 | Parallelism, routing, gateways, MCP, self-hosted serving | /root/serving_
 DD19 | Security, privacy, quality, observability, diagnostics | /root/safety_research | complete (bounded scope) | DD00 | knowledge/deep-dive/safety-observability.md
 DD20 | Skills/plugins ecosystem inventory and review | /root/ecosystem_inventory | complete (bounded scope) | DD00 | knowledge/deep-dive/skills-ecosystem.md
 DD21 | Saturation/reverse-source audit and newcomer sufficiency | /root/source_saturation_audit | complete (bounded scope) | DD00 | knowledge/deep-dive/audit.md
-DD22 | Cross-cutting docs, matrix, catalogue, adoption plan | /root | publication in progress | DD01-DD21 | knowledge/deep-dive/cross-cutting.md
+DD22 | Cross-cutting docs, matrix, catalogue, adoption plan | /root | complete (bounded scope) | DD01-DD21 | knowledge/deep-dive/cross-cutting.md
 DD23 | Upstream draft issues and monthly maintainer refresh integration | /root/upstream_refresh_drafts | complete (bounded scope) | DD01-DD21 | upstream/, maintainer/
+
+Deep-dive publication closure: remote commit `87d11f9` confirmed. Project checks `46312259872` passed on Python 3.11 and 3.14; Pages `46312259876` succeeded. Anonymous GETs verified exact bytes for 28 changed served files, closed two source 404s and retrieved all eight targeted rate-limit retries with HTTP 200. DD00-DD23 are complete within their stated source, draft, diagnostic and publication boundaries. This editorial closure retains those receipts. No completed research or experiment was restarted; provider and native-host limitations remain explicit, and full monthly-refresh success stays null.
