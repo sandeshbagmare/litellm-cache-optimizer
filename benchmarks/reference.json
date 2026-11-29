@@ -1,0 +1,1081 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-11-29T06:30:09.627192+00:00",
+  "commit": "07794b1ac2945e3b2f274841db5cea84b32fdf11",
+  "command": "python examples/benchmark_mock_llm.py --benchmark",
+  "provenance": {
+    "origin": "simulation",
+    "fixture_version": 1,
+    "fixture_specification": "fixtures/benchmark/protocol.json",
+    "real_response_fixture_count": 0,
+    "python_version": "3.14.8",
+    "scope": "Declared mock token units and deterministic task invariants only."
+  },
+  "fixture": {
+    "calls": 20,
+    "stable_tokens_per_call": 8192,
+    "dynamic_tokens_per_call": 2048,
+    "cold_calls": 1,
+    "warm_calls": 19,
+    "token_provenance": "declared_mock_units_not_provider_tokenization",
+    "baseline_write_policy": "cache_disabled_zero_writes",
+    "baseline_assumption": "Ordinary-only counterfactual, not an observed provider baseline."
+  },
+  "counts": {
+    "synthetic_calls": 20,
+    "cold_calls": 1,
+    "warm_calls": 19,
+    "paired_mock_evaluations": 40,
+    "real_provider_calls": 0,
+    "deterministic": {
+      "planned": 20,
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "live": {
+      "unit": "real_provider_acceptance_cases",
+      "planned": 1,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0
+    }
+  },
+  "cache": {
+    "baseline": {
+      "input_total": 204800,
+      "cache_read": 0,
+      "cache_write": 0,
+      "ordinary_input": 204800,
+      "eligible_tokens": 163840
+    },
+    "optimized": {
+      "input_total": 204800,
+      "cache_read": 155648,
+      "cache_write": 8192,
+      "ordinary_input": 40960,
+      "eligible_tokens": 163840
+    },
+    "baseline_write_policy": "cache_disabled_zero_writes",
+    "eligible_hit_rate": 0.95,
+    "total_input_hit_rate": 0.76,
+    "request_hit_rate": 0.95,
+    "warm_only_eligible_hit_rate": 1.0,
+    "usage_coverage": {
+      "observed": 20,
+      "total": 20,
+      "unknown": 0
+    },
+    "minimum_hit_rate": 0.9,
+    "passed": true
+  },
+  "cache_delta": 0.95,
+  "quality": {
+    "method": "deterministic_fixture_invariants",
+    "pairs_total": 20,
+    "pairs_evaluated": 20,
+    "baseline_passed": 20,
+    "optimized_passed": 20,
+    "quality_delta": 0.0,
+    "max_quality_loss": 0.0,
+    "passed": true,
+    "production_quality_status": "unverified",
+    "limitation": "No real model, calibrated judge, or application-quality corpus was evaluated."
+  },
+  "quality_delta": 0.0,
+  "cost": {
+    "origin": "declared_fixture_rates",
+    "currency": "USD",
+    "rates_per_million_mock_tokens": {
+      "ordinary": "1",
+      "read": "0.1",
+      "write": "1.25"
+    },
+    "baseline_input_usd": "0.2048",
+    "optimized_input_usd": "0.0667648",
+    "input_reduction_fraction": "0.674",
+    "provider_cost_usd": null,
+    "output_cost_usd": null,
+    "limitation": "Illustrative input-only arithmetic; rates are not provider prices."
+  },
+  "latency": {
+    "provider_elapsed_ms": null,
+    "first_token_ms": null,
+    "reason": "No provider requests; local timing is not provider latency."
+  },
+  "local_overhead": {
+    "origin": "measured_local_code",
+    "elapsed_ns": 3325300,
+    "measured_operations": "20 paired fixture interpretations, hashing and invariant checks",
+    "provider_network_calls": 0,
+    "scope": "Local simulation loop; excludes Git and JSON IO."
+  },
+  "records": [
+    {
+      "case_id": "order-00",
+      "repetition": 0,
+      "pair_id": "fixture-order-00-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "cold",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 8192,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "cca03cb4ee6014ecd7d4a60ce2f77edac0226cdf971500f7eeb77c50b31ebc83"
+    },
+    {
+      "case_id": "order-01",
+      "repetition": 1,
+      "pair_id": "fixture-order-01-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "0a212cc43bbd1b67ad6319911ac8896f67d03380d85ba5f4cb2eaa7f8998b20a"
+    },
+    {
+      "case_id": "order-02",
+      "repetition": 2,
+      "pair_id": "fixture-order-02-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "2f468cff3259ab3c70b48a89c81310554c1dd567f87f81e5f61326e8b6da0085"
+    },
+    {
+      "case_id": "order-03",
+      "repetition": 3,
+      "pair_id": "fixture-order-03-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "b367651a41f3c16b2bdaa009323d63b96fdab56874efce0f702a08c961f57e6a"
+    },
+    {
+      "case_id": "order-04",
+      "repetition": 4,
+      "pair_id": "fixture-order-04-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "8526a42bf710f8590ace6998cf54e5be402669cde0a249e89a335c85804fea61"
+    },
+    {
+      "case_id": "order-05",
+      "repetition": 5,
+      "pair_id": "fixture-order-05-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "5e39b2fb297ad2ef07405acf1e4e3f3fea24a3be8db48ebff7a3612ec396a5e3"
+    },
+    {
+      "case_id": "order-06",
+      "repetition": 6,
+      "pair_id": "fixture-order-06-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "9e7c48368d253bd64d8d45eb051610d277452449f76a9c1a8e50ed90c2a8e819"
+    },
+    {
+      "case_id": "order-07",
+      "repetition": 7,
+      "pair_id": "fixture-order-07-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "5a8b33934b8d05030d9fc99feb5e5d88c6d70913406ca8eb50533cdb28237287"
+    },
+    {
+      "case_id": "order-08",
+      "repetition": 8,
+      "pair_id": "fixture-order-08-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "737c57ef945722cba6f4338ab6bcdbd26c3bb5a6ae2bfaa6ff017babf2494bd4"
+    },
+    {
+      "case_id": "order-09",
+      "repetition": 9,
+      "pair_id": "fixture-order-09-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "3f12d4cc15f059ef82990a8b107bf2a9bd923c7b212d2c44f16418e2d0f0fbad"
+    },
+    {
+      "case_id": "order-10",
+      "repetition": 10,
+      "pair_id": "fixture-order-10-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "4ad1669c70313ca1d322240a72723f12c3b8b86e2dd67666ec7d02bbed66eda2"
+    },
+    {
+      "case_id": "order-11",
+      "repetition": 11,
+      "pair_id": "fixture-order-11-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "8da21053a058b9d3eda0463567ee1e4324f287c60b247cf1bed064250067a135"
+    },
+    {
+      "case_id": "order-12",
+      "repetition": 12,
+      "pair_id": "fixture-order-12-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "63aa0d3f3e982fa2c8dbf08e8c6a6e7dfafdb01e581829d0303d47070540bbb0"
+    },
+    {
+      "case_id": "order-13",
+      "repetition": 13,
+      "pair_id": "fixture-order-13-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "b5eff5733743c92fb2bc44ad438eb879eba8c19ba192cb423422446ec1a33929"
+    },
+    {
+      "case_id": "order-14",
+      "repetition": 14,
+      "pair_id": "fixture-order-14-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "2674931f288af1ffb561a5cbac77adf1189e1969995fc394b7af899c44ab34ec"
+    },
+    {
+      "case_id": "order-15",
+      "repetition": 15,
+      "pair_id": "fixture-order-15-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "d99856c3312cba9a7e3a61b5517dde911abb951c8379455b66c0545f2c3601a2"
+    },
+    {
+      "case_id": "order-16",
+      "repetition": 16,
+      "pair_id": "fixture-order-16-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "52a20c91a355fb29f7bdbf0befb4e289770edbe6c94d26c96abd76ab50c2db8e"
+    },
+    {
+      "case_id": "order-17",
+      "repetition": 17,
+      "pair_id": "fixture-order-17-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "2ad8c1da6ef77007165d4c9ef9acb65a1d0806bebb78ccb2e33f54a537810c71"
+    },
+    {
+      "case_id": "order-18",
+      "repetition": 18,
+      "pair_id": "fixture-order-18-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "2d76a774e6b2d641ab8cbe218e759cf63c7538bf0080b0089f6f8146999b1659"
+    },
+    {
+      "case_id": "order-19",
+      "repetition": 19,
+      "pair_id": "fixture-order-19-initial-state-0",
+      "initial_state": "empty_order_session",
+      "cache_condition": "warm",
+      "baseline": {
+        "input_total": 10240,
+        "cache_read": 0,
+        "cache_write": 0,
+        "ordinary_input": 10240,
+        "eligible_tokens": 8192
+      },
+      "optimized": {
+        "input_total": 10240,
+        "cache_read": 8192,
+        "cache_write": 0,
+        "ordinary_input": 2048,
+        "eligible_tokens": 8192
+      },
+      "quality_baseline": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "quality_optimized": {
+        "passed": true,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        }
+      },
+      "stable_prefix_sha256": "ce3a7e4c3fb4fcd29092b8eeed69c5cf814a62e72b011953c0c35f234f72ea49",
+      "output_sha256": "47625b100554ff0769a426bc38a095f5903af4f31db7b47ea4f49ad9a83585a4"
+    }
+  ],
+  "negative_controls": [
+    {
+      "fault": "missing_instruction",
+      "quality_passed": false,
+      "cache_threshold_passed": true,
+      "accepted": false,
+      "eligible_hit_rate": 0.95,
+      "minimum_hit_rate": 0.9,
+      "checks": {
+        "roles": true,
+        "instructions": false,
+        "tools": true,
+        "task": true,
+        "declared_mock_tokens": true,
+        "output_and_tool_arguments": false
+      },
+      "cache_evidence": "same favorable simulated counters; no live measurement"
+    },
+    {
+      "fault": "missing_tool",
+      "quality_passed": false,
+      "cache_threshold_passed": true,
+      "accepted": false,
+      "eligible_hit_rate": 0.95,
+      "minimum_hit_rate": 0.9,
+      "checks": {
+        "roles": true,
+        "instructions": true,
+        "tools": false,
+        "task": true,
+        "declared_mock_tokens": true,
+        "output_and_tool_arguments": false
+      },
+      "cache_evidence": "same favorable simulated counters; no live measurement"
+    },
+    {
+      "fault": "reordered_tools",
+      "quality_passed": false,
+      "cache_threshold_passed": true,
+      "accepted": false,
+      "eligible_hit_rate": 0.95,
+      "minimum_hit_rate": 0.9,
+      "checks": {
+        "roles": true,
+        "instructions": true,
+        "tools": false,
+        "task": true,
+        "declared_mock_tokens": true,
+        "output_and_tool_arguments": true
+      },
+      "cache_evidence": "same favorable simulated counters; no live measurement"
+    }
+  ],
+  "coverage": null,
+  "coverage_reason": "No coverage instrumentation in this benchmark run.",
+  "live": {
+    "status": "unavailable",
+    "cache_delta": null,
+    "quality_delta": null,
+    "reason": "Not requested; use the separately opted-in live runner for provider evidence."
+  },
+  "passed": true
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "recorded_at": "2026-11-29T06:27:07.434252+00:00",
-  "phase": "local_verified_publication_pending",
+  "phase": "public_source_pushed_ci_cross_platform_fix_pending",
   "python": "3.14.8",
   "litellm": "1.111.1",
   "tests": {
@@ -106,7 +106,7 @@
   "source_manifest": {
     "_build_backend.py": "3eae3d1420c51e512dca4c712a13de08f2ea1e9d156080a8bb53f6b671f86489",
     "maintainer/__init__.py": "e96cba3f398aa02eb720f0b1b43eeba7e26ba8af8f954d5bbd3f1b1601732eab",
-    "maintainer/generate.py": "75ac93c9b032b21e7fca7de2be0d5f3647aa4d22d0d2990d1ef2e1f197a4788d",
+    "maintainer/generate.py": "771a346eadd1de954e549ef1f3f056d623546257d5e0018826821428a2d1c3a5",
     "maintainer/issues.py": "680538c22673de65303e6cc3a78092ec7876dbc53e5765c44822cb5d25d42890",
     "maintainer/refresh.py": "418d001c6b8f4ca50347088d76433a6488ff1f927a90d18a73355a4e322a372e",
     "maintainer/staleness.py": "82a3fe5f03ffbb49bf086087399d281f9205f3dfc1c2f2a004b1a8d636cb311c",
@@ -131,7 +131,7 @@
     "src/cacheopt/transform.py": "85aaed8d2f98d6b72c667068be2650f72190a0c5b8949dc8eed431a51d5f69e4",
     "src/cacheopt/usage.py": "0f5a8cb5a39d809999823d81469d95697d00791cd8f35df0697a792e1175920c"
   },
-  "source_manifest_sha256": "262a8c70d7ab8858fe038be7979cd4378157fdd220a0dc9f27a7dfcb41271c14",
+  "source_manifest_sha256": "68a63e37fa67ff9d147ce32829c47acfb21fdeed9a8fd8a1528547cfdca8d31c",
   "host_validation": {
     "claude_plugin_strict": "pass",
     "claude_local_marketplace_strict": "pass",
@@ -149,5 +149,25 @@
     "Benchmark results are deterministic synthetic measurements, not provider savings.",
     "Prometheus-client0.26.0 parsed16metricfamilies27samples."
   ],
-  "source_manifest_basis": "Git-index blob bytes normalized by .gitattributes; local gate tested working tree."
+  "source_manifest_basis": "Git-index blob bytes normalized by .gitattributes; local gate tested working tree.",
+  "implementation_commit": "07794b1ac2945e3b2f274841db5cea84b32fdf11",
+  "remote_first_run": {
+    "pages_run": 46233677001,
+    "ci_run": 46233677002,
+    "result": "failed_generation_drift_only",
+    "cause": "60 CRLF research notes were hashed before Git normalized notes/exports to LF. Owner canonicalization regression/fix in progress; validator retained."
+  },
+  "coverage_scope": "cacheopt runtime only; maintainer/backend coverage is reported separately by hosted CI",
+  "local_gate_commit": "07794b1ac2945e3b2f274841db5cea84b32fdf11",
+  "portability_fix": {
+    "root_cause": "Raw CRLF research hashes embedded before Git LF normalization",
+    "targeted_tests": {
+      "passed": 29,
+      "skipped": 1,
+      "failed": 0
+    },
+    "local_generation": "167files pass",
+    "simulated_git_lf_checkout": "167files pass",
+    "validator_bypassed": false
+  }
 }

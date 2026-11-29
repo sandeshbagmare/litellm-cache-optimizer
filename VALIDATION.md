@@ -3,7 +3,7 @@
 Recorded 2026-11-29T06:27:07.434252+00:00. Local implementation gate passed; remote CI and Pages pending publication.
 
 - 722 tests passed, 0 failed, 0 errors, 6 skipped.
-- Statement coverage 92.59% (3626/3916). No target-project coverage policy was introduced.
+- Runtime (`cacheopt`) statement coverage 92.59% (3626/3916). No target-project coverage policy was introduced.
 - Ruff repository check passes; historical AST experiments are excluded explicitly. Strict mypy passes across23 application/maintainer/backend files, with actual optional LiteLLM installed.
 - Deterministic generation parity:167 files;58 claims,28 techniques,10skills,8 role adapters. One canonical knowledge base; no independent provider-rule supplements.
 - Source and wheel built in isolated, offline PEP517 environments. Latest wheel/sdist each installed into separate clean validation environments;10 import/resource/entry-point/benchmark checks pass. RECORD and owner-tool isolation independently checked.
@@ -20,3 +20,7 @@ Paid provider calls:0. No credentials available. Live cache/quality/cost deltas 
 Deterministic mock benchmark targets reuse on its20-case corpus only; quality equality is a fixture check rather than real model equivalence. Human approval and a structural guard do not establish live savings or unchanged model behavior. Read the per-module reports and source evidence before changing another project.
 
 Machine commands, counts, artifact hashes and executable-source manifest are in VALIDATION.json. Raw local JUnit/coverage/test-run records are intentionally under ignored artifacts/ and .test-tmp/; they contain no invented provider captures.
+
+## Hosted portability gate
+
+Initial public commit07794b1 passed hosted lint/types but Windows CRLF note hashes caused the Linux generation gate to stop. Generator canonicalizes research export/render/hash toUTF8/LF;2new regressions observed failing then passing. Targetedgenerator29passed1OSskip;167-file parity also passes in a simulated Git-LF checkout. Validator is retained. Root local full gate above remains722passed6skipped on the pre-portability-fix implementation; hosted full-suite verification follows the fix. Runtime source and package behavior are unchanged by this documentation-generator correction.

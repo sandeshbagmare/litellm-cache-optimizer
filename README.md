@@ -28,6 +28,24 @@ python -m pip install ".[litellm]"
 The repository includes an in-tree PEP 517 build backend. No separate build
 backend package is needed for `pip install .`.
 
+## Use the agent plugin
+
+From the cloned repository root, register the local Claude Code catalog:
+
+```sh
+claude plugin marketplace add .
+claude plugin install litellm-cache-optimizer@litellm-cache-optimizer-local
+```
+
+For a transient Copilot CLI session:
+
+```sh
+copilot --plugin-dir ./plugin
+```
+
+See [installation and host limits](docs/installation.md). Native validation and
+skill discovery passed; full host model execution remains unverified.
+
 ## Run the local mock benchmark
 
 ```sh

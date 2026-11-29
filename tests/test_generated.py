@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib
 import json
 import re
@@ -60,7 +61,9 @@ def test_generate_builds_standalone_manifests_and_full_evidence(source: Path, tm
     for entry in coverage["techniques"].values():
         assert entry["skills"] and entry["docs"] and entry["verification_cases"]
     for note in (source / "knowledge/notes").glob("*.md"):
-        assert (output / "docs/research" / note.name).read_bytes() == note.read_bytes()
+        assert (output / "docs/research" / note.name).read_bytes() == note.read_text(
+            encoding="utf-8"
+        ).encode("utf-8")
 
 
 def test_check_detects_drift_without_repairing_it(source: Path, tmp_path: Path) -> None:
@@ -275,3 +278,33 @@ def test_checkout_marketplace_resolves_to_the_standalone_subtree(source: Path) -
     assert marketplace["plugins"][0]["source"] == "./plugin"
     assert marketplace["plugins"][0]["name"] == "litellm-cache-optimizer"
     assert "version" not in marketplace["plugins"][0]
+
+
+def test_research_line_endings_do_not_change_generated_bytes(source: Path, tmp_path: Path) -> None:
+    lf_root, crlf_root = tmp_path / "lf", tmp_path / "crlf"
+    for destination in (lf_root, crlf_root):
+        shutil.copytree(source, destination)
+    for note in (source / "knowledge/notes").glob("*.md"):
+        text = note.read_text(encoding="utf-8")
+        (lf_root / "knowledge/notes" / note.name).write_bytes(text.encode("utf-8"))
+        (crlf_root / "knowledge/notes" / note.name).write_bytes(
+            text.replace("\n", "\r\n").encode("utf-8")
+        )
+    lf_files = generator().generated_files(lf_root)
+    crlf_files = generator().generated_files(crlf_root)
+    drift = [path for path, payload in lf_files.items() if crlf_files.get(path) != payload]
+    assert not drift, f"{len(drift)} files depend on checkout line endings: {drift[:5]}"
+
+
+def test_research_hashes_match_canonical_exported_bytes(source: Path) -> None:
+    note = source / "knowledge/notes/F01-semantics.md"
+    note.write_bytes(b"# Complete example\r\n\r\nKeep all research content.\r\n")
+    files = generator().generated_files(source)
+    exported = files["docs/research/F01-semantics.md"]
+    assert exported == b"# Complete example\n\nKeep all research content.\n"
+    match = re.search(
+        r"\(research/F01-semantics\.md\).*SHA-256 ([0-9a-f]{64})",
+        files["docs/research.md"].decode("utf-8"),
+    )
+    assert match is not None
+    assert match.group(1) == hashlib.sha256(exported).hexdigest()

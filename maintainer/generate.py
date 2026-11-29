@@ -1101,12 +1101,14 @@ def generated_files(root: Path) -> dict[str, bytes]:
     notes = sorted((root / "knowledge/notes").glob("*.md"))
     if not notes:
         raise ValueError("Full research note corpus is missing")
-    research = ["# Complete research corpus\n\nVerbatim dated notes retain their primary URLs, "
-                "contradictions, limitations and provenance. Owner-only notes are site research, "
+    research = ["# Complete research corpus\n\nFull dated note text retains its primary URLs, "
+                "contradictions, limitations and provenance. Exports use UTF-8/LF; each SHA-256 "
+                "identifies the exported Markdown bytes. Owner-only notes are site research, "
                 "not installed end-user instructions.\n"]
     research_html: list[str] = ['<ul class="research-list">']
     for note in notes:
-        payload = note.read_bytes()
+        # Hash the canonical exported bytes, independent of checkout newline conversion.
+        payload = note.read_text(encoding="utf-8").encode("utf-8")
         text = payload.decode("utf-8-sig")
         title = next((line.lstrip("# ") for line in text.splitlines() if line.startswith("# ")), note.stem)
         put(f"docs/research/{note.name}", payload)

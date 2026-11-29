@@ -1,65 +1,65 @@
 # Complete research corpus
 
-Verbatim dated notes retain their primary URLs, contradictions, limitations and provenance. Owner-only notes are site research, not installed end-user instructions.
+Full dated note text retains its primary URLs, contradictions, limitations and provenance. Exports use UTF-8/LF; each SHA-256 identifies the exported Markdown bytes. Owner-only notes are site research, not installed end-user instructions.
 
-- [F01 Final bounded provider-semantics sweep](research/F01-semantics.md) — SHA-256 8255251ec23b5e28d6e6f34daa1f3b2e248ba3768383032e11d1d3433927cd03
-- [F02 Final usage-mapping sweep](research/F02-usage.md) — SHA-256 c131069537a9c56c6bb1a37314e44911d0e57b887b417be795c2020ee02a1408
-- [F03 ? Final callback, gateway and batch transport review](research/F03-transport.md) — SHA-256 53acaf8bfe7e87d1f5b8288533c0766936651b20577bed7be7ecbf3faa9e2c0e
-- [F04 ? Final independent safety review](research/F04-security.md) — SHA-256 db432eeca76ba13a86d288be7f1b4415a3810b782309a762626cbca6215d8ccb
-- [F05 ? Final bounded quality and measurement review](research/F05-quality.md) — SHA-256 44960e582eac85c8835a25954f99a55053aa41ec38c78482e095437df1f5ee74
-- [F06 Final packaging, skill parity and distribution sweep](research/F06-packaging.md) — SHA-256 96cf50b0fb938ba668b3a6cae18e4106c48590bc298659d2075fb9aa9c3bd2e4
-- [F07 ? ContextPilot source lead closed; final bounded literature disposition](research/F07-literature.md) — SHA-256 c175ff92a8507a54b67d06e96785d638c3fd788a05258a1cb862fca641699d87
-- [F08: final bounded flow, scanner and wrapper source review](research/F08-flows.md) — SHA-256 64e30cc5279be9fe6cf692fe66fd15edb3634c53a750255be74920a9af1b6983
-- [F09 Final fresh runtime and maintainer refresh review](research/F09-refresh.md) — SHA-256 069403ab08ff67482f27d70002646079f477a8be86b4833429722588eff7accd
-- [F10 Dashboard final fresh sweep](research/F10-dashboard.md) — SHA-256 cdba4b9aeefb1d6b12d211ac336838e0501ebe6f3df5f4fe2ba08f57865752a4
-- [F11 Machine-readable evidence audit](research/F11-evidence.md) — SHA-256 aa822013fbc0cf3377dd5c2a8c9e0833ff4e00925bb2bf5726d999ef59da8125
-- [F12 ? Final acceptance and threshold review](research/F12-acceptance.md) — SHA-256 2e2a2affbe00ec4731324f8fea197143a976dea12d9120dea43254a129e287f7
-- [R01 Anthropic prompt caching](research/R01-anthropic.md) — SHA-256 1d58f02639c833fe504d9fd713c9be63c91d2d1f8945e6e078e6467cafe29bb0
-- [R02 OpenAI prompt caching](research/R02-openai.md) — SHA-256 520b8e75176ac134c9ea27fec001c5c1e01f76ccef017ed61f5a3c699a8757bb
-- [R02V: independent OpenAI lookup-policy verification](research/R02V-openai-lookup.md) — SHA-256 d8c7c38a3a6e65484f2080509286a73e1fa36773744658828d51186a74c06cf9
-- [R03 — Google Gemini Developer API and Vertex context caching](research/R03-google.md) — SHA-256 384dd9dc1f5458dead787e404e3ccaa6bbd82ae532b7163c29f5a10d156489b7
-- [R04: AWS Bedrock and Azure OpenAI](research/R04-cloud.md) — SHA-256 6b8117b36205ba4523f258df22da68dc02aa9d3d417291c4510fe8b867a4d21f
-- [R04b Cloud SDK and schema corroboration](research/R04b-cloud-sdk.md) — SHA-256 319f0210b8355b33e8b2bb5ee05f6dedbb9718f767d09fe229d11598553c152c
-- [R05 — Other caching providers](research/R05-other-providers.md) — SHA-256 f6c6dedf367f888787d3f667ffc4d0626c87c0e9971356f202e39b966333692c
-- [R05 Qwen cache semantics](research/R05-qwen.md) — SHA-256 73ba61850839d9b4cc9fb6b79adb38979f3c2e7ec363020915c128439833532e
-- [R06 ? LiteLLM internals, configuration and integration pitfalls](research/R06-litellm.md) — SHA-256 2bc526d2ceb8df5e91b14d2f243f3575435901e59aabdb8a6a5682f75becf612
-- [R06a: Independent LiteLLM usage-basis and streaming check](research/R06a-usage-check.md) — SHA-256 155f3b75ae6d3e69f79dc0de4be5018e7859c672b12a4c05a80f42a16160c2c6
-- [R07 ? Packaging, agent customizations and skill survey](research/R07-packaging.md) — SHA-256 c4903d143d5e609af7b156de1a33bc99f5b01195af563c5beeed04b239732149
-- [R08 ? Measuring prompt caching without misleading the user](research/R08-measurement.md) — SHA-256 8b753dfa36818f96468b291275a22da87379d26692c1f2445afd4cf60fe7db30
-- [R09 Open-source coding-agent cache implementation survey](research/R09-oss-agents.md) — SHA-256 924dd972684f4f56c4938dc579dce0d0b6777b89e743090cee8e001dbfb49862
-- [R09a ? Cline source and tool-loop cache breakpoints](research/R09a-cline.md) — SHA-256 8f48ef7a6da91c22d4b70234abc9fbaa22df8e79e2ed3223b8510faa6a21b958
-- [R10 — Academic literature and inference-engine transfer boundaries](research/R10-papers.md) — SHA-256 cb7551e1f8e7a0907b524cfd0f9480ded054ef5bf63506d81be6334c23952c2b
+- [F01 Final bounded provider-semantics sweep](research/F01-semantics.md) — SHA-256 c91633509870a4531d11c2236954085a5d20fc3854382981776aa1aa68f4cc76
+- [F02 Final usage-mapping sweep](research/F02-usage.md) — SHA-256 518d567049f503000dee243e2873f43f4f2cafa1d24741947a4cf823e6bdc4e2
+- [F03 ? Final callback, gateway and batch transport review](research/F03-transport.md) — SHA-256 62758ac73aaf1ec45ddd014530b8ed6be4a7b548f9229e09536f0f1a8b1d578d
+- [F04 ? Final independent safety review](research/F04-security.md) — SHA-256 2b4ce472041902102f31d9164499ac62c1ccd0a28f3ce6748bfa07b27f74acd3
+- [F05 ? Final bounded quality and measurement review](research/F05-quality.md) — SHA-256 bf614bcf55d9f0ccf5c8cd7e176bee1e405ebe188c4389b250b0519aadb36f2e
+- [F06 Final packaging, skill parity and distribution sweep](research/F06-packaging.md) — SHA-256 c31f69bd9e19d85637f3a4229b7a50cecb9d01f544ca9c6118a4bb926f27b2f0
+- [F07 ? ContextPilot source lead closed; final bounded literature disposition](research/F07-literature.md) — SHA-256 f74314d89def28ea71614f134d24381dbc7677e563bbe728ed59279bc5a20735
+- [F08: final bounded flow, scanner and wrapper source review](research/F08-flows.md) — SHA-256 ec2e1fa7d1a33204a0058eec5507e0949fbce52914339e2ac075f7ab22273b38
+- [F09 Final fresh runtime and maintainer refresh review](research/F09-refresh.md) — SHA-256 87996d4ee90f3ef3729507b65c187615c58060841124b00ad0004b26f9294d17
+- [F10 Dashboard final fresh sweep](research/F10-dashboard.md) — SHA-256 4abe03551853d19a392194cab3758b87077ad49003399231a34d7df8e6ad0231
+- [F11 Machine-readable evidence audit](research/F11-evidence.md) — SHA-256 13d7846fc9f28390cff0af2658981f2802352c594f3487881742f60565ca71d7
+- [F12 ? Final acceptance and threshold review](research/F12-acceptance.md) — SHA-256 8cd31be95fc22576aadcb95081a316bdfdc36807c2c4e7d06d1ab24d506715eb
+- [R01 Anthropic prompt caching](research/R01-anthropic.md) — SHA-256 4e3d90bb0b49ba91f61d89eec2d8b3478c7c13ccdab332fb5d012f032a354d56
+- [R02 OpenAI prompt caching](research/R02-openai.md) — SHA-256 4d1ff50d49121824bb9ddbc4a86b07d3e8bd50c035b371206f6dcd03cd10d733
+- [R02V: independent OpenAI lookup-policy verification](research/R02V-openai-lookup.md) — SHA-256 fb3aa177d24988151d98d7eb1b18a9b204fbb4d39af3b285a02ff622383f9b3d
+- [R03 — Google Gemini Developer API and Vertex context caching](research/R03-google.md) — SHA-256 901e8f4449afa87881bc52d9e13997b4631d1263567efd7cb26e15a7d7442d75
+- [R04: AWS Bedrock and Azure OpenAI](research/R04-cloud.md) — SHA-256 493ecae14eefdb770b9c85686e03cf6206e9d6087d413557f04433d4e1aee8be
+- [R04b Cloud SDK and schema corroboration](research/R04b-cloud-sdk.md) — SHA-256 5101bd855888458f187c564c5c17295cc1e3ea55c5b493a8fbb74c40ae5220f9
+- [R05 — Other caching providers](research/R05-other-providers.md) — SHA-256 6445ed66ca9b527028f9de00c18f9172a5747c738d9e31fec40b5762ddb022cf
+- [R05 Qwen cache semantics](research/R05-qwen.md) — SHA-256 e00c2a23740a7e1d0948ae505cfadad5e9419f81b2cfd0ffc52618a74ef3984c
+- [R06 ? LiteLLM internals, configuration and integration pitfalls](research/R06-litellm.md) — SHA-256 885543a8be80135a89b6fd2beb7454d0b8ba5b0e5a222f7c2588b8ea5186cf3f
+- [R06a: Independent LiteLLM usage-basis and streaming check](research/R06a-usage-check.md) — SHA-256 773067514eac157bf1c544b969c51f8ba72aef6930d930feebfe9e1dbe2475b0
+- [R07 ? Packaging, agent customizations and skill survey](research/R07-packaging.md) — SHA-256 5a6fc5e5bedb0f5734f9b159d6b122f8d1d4bc70059eda5e3de3fffa2e9bff51
+- [R08 ? Measuring prompt caching without misleading the user](research/R08-measurement.md) — SHA-256 bb3c067cae25b9856db3ad38b60b5a070258b3d11686ef1d6960b1681a092f3a
+- [R09 Open-source coding-agent cache implementation survey](research/R09-oss-agents.md) — SHA-256 1640594e203e3b520b314c5e3d8ceff4acecd86c7720ffeb7b644429dd26eb9c
+- [R09a ? Cline source and tool-loop cache breakpoints](research/R09a-cline.md) — SHA-256 b7dd5464c9b689cff23d10af30f579c91fd05992c4e83238d50e7d6356aa9913
+- [R10 — Academic literature and inference-engine transfer boundaries](research/R10-papers.md) — SHA-256 78ae2e9985f5c916c6de8418cd7e3241a874ab30fb17dbafc8878e2eccd2feca
 - [R10b - Current SGLang source: prefix identity, namespaces and scheduling](research/R10b-sglang-source.md) — SHA-256 0a700f153325ca685f7e75c2bf63658b13b4204beb244b5240bcd29b8fa023aa
-- [R11 — Independent adversarial verification](research/R11-adversarial.md) — SHA-256 f9674722eabd4d3bdcdc523b1318048ce267c4777b8e591eaff49f482b83303c
-- [R12: Analysis, transformations, telemetry and adjacent caches](research/R12-architecture.md) — SHA-256 8a2dbd34b383fbcb4ebaf4f5dfe54003b92b9d48144791d36d863a1f6138a83a
-- [R12a — Incremental builds and query-plan caching: transferable principles](research/R12a-incremental.md) — SHA-256 64fa2dbe919da478681f31f70dbd068cb04cb016fa47b4926632d1536c15de25
-- [R13 Runtime verification: claim-level provenance and run evidence](research/R13-runtime-verification.md) — SHA-256 13c24b69fcdc2a68cc99da49718b4e1c7313bed018e6c4bb6cb89b1f3f43244f
-- [R14 ? Maintainer refresh and staleness automation](research/R14-maintainer.md) — SHA-256 0769e9c1dd4133b7adad655b0ee91ed7d4fa4572fd74517fafc115842c9e7f39
-- [R14a HTTP evidence for source staleness checks](research/R14a-http-evidence.md) — SHA-256 422b6bf25b9a82fb311438f80cc4eb38c5c228ba23bde9b7fb51845207a7a593
-- [R15: Anthropic integration lead closure](research/R15-anthropic-integration.md) — SHA-256 c8d1c18ed141a33965af05c26e20f7bf46a16bb6b16c79f6373e499cae43377e
-- [R16 ? Usage registry robustness: fresh edge-case exploration](research/R16-usage-registry.md) — SHA-256 527f9941a0bd31c865b5c031305646ca27ebe35997fa4a29ed042197353c99f8
-- [R17 ? Callback and transparent gateway transport contracts](research/R17-transport.md) — SHA-256 2893044083f19d794912de4e15ed7708ffa87556fdff78641c3074f6d475dd9c
-- [R18 ? Local dashboard, metric semantics and exports](research/R18-dashboard.md) — SHA-256 761efef720410f593895fed7eacaa7244ad4be2deaa4cb72f07d547d8ef96897
-- [R18a ? Current OpenTelemetry GenAI metrics and privacy boundaries](research/R18a-otel.md) — SHA-256 a3eb75820687b66182f68b6f78f9506cafe689ba1d0bea651c5f977cdd7a2fe1
-- [R19: Prefix and quality regression contracts](research/R19-regression.md) — SHA-256 cf13bb206316d024481883bd940cacedac9699e880a83beb6544fcf2ca16c244
-- [R20 — Quality regression methods for prompt-cache changes](research/R20-quality.md) — SHA-256 8becc814ea614f8bb823589572ac14a01d7e0afe05fb330912759e7e7ad7d97d
-- [R21 — Provider routing catalogue and protocol-safe integration](research/R21-routing.md) — SHA-256 e06bfbc43e7c02d7d141f8e7720acda363198cda0b4e7f20a3f07d36b1db8bfd
-- [R22 — Observability privacy and gateway threat model](research/R22-security.md) — SHA-256 e9670a1a1def7007aa2c5c5ddfe7d131ecd6c6d5bdabcce640bbb241840fb26f
-- [R23 — Independent cloud and secondary-provider fact check](research/R23-factcheck.md) — SHA-256 25a2d0bad7b77628b500f2615d7a6c567a750e9a2f3665f82d5c1489a2b9e080
-- [R24: independent high-stakes Anthropic/OpenAI fact check](research/R24-factcheck.md) — SHA-256 addbfed4b13e41e13e0b0d39dee3702943fd4670fd54d546987a11b9cf1fe455
-- [R25 Observability prior art and missing-technique sweep](research/R25-observability.md) — SHA-256 3973ca99c7069d1aa28bc0d106e94b83f77bde171257cd546eb913a3726dc9f9
-- [R26 ? Skill conformance, fresh-agent workflow and existing-suite regression tests](research/R26-skills-tests.md) — SHA-256 3b4f31a1f7fb372a23d45c3c9af8193516d6989ad34c42fa6bbb966e89977f83
-- [R27 Runtime evidence saturation: material gaps found](research/R27-saturation.md) — SHA-256 17757608a1ce5c58f750fab766229b43abb22d345ae394cab550fc338ed10a9d
-- [R30 ? Offline-build packaging decision](research/R30-build-backend.md) — SHA-256 d820be6e6b9b21cfbac069afb9c3896417658336fe584f9d3753ed44e55687d0
-- [S01 Fresh provider sweep](research/S01-provider-sweep.md) — SHA-256 720baceefcce940250bbfc19be7fd09278cf7fddace7f1b9573e4b1e305b1f60
-- [S02 Fresh usage and cost sweep](research/S02-usage-sweep.md) — SHA-256 f0002bb0c5ffebe58963b7489aa2c69e5141fc4afc93b1c6df45d541a4f8d62f
-- [S03 ? Fresh transport contract sweep](research/S03-transport-sweep.md) — SHA-256 7a10a5b46b57f38d1b3c3c5054d6c7fef36303948a20285eed0ad6d3f3bff312
-- [S04: Fresh privacy and transformation sweep](research/S04-privacy-sweep.md) — SHA-256 5aa20ee2df7f4d80e96fe64fc590b5ed382feb75d1b3bc8449c7b148ff4ccdba
-- [S05 ? Fresh regression and quality-gate sweep](research/S05-regression-sweep.md) — SHA-256 01e4ac18876ad4ab186a394f0a9fe34c71c5e67764d537370e0200a9b1fbf3f2
-- [S06 Packaging saturation sweep](research/S06-packaging-sweep.md) — SHA-256 c00df2c8ee13017fe55642ec4c63d710418abf3492a3350fdc6c6a250383e82b
-- [S07 ? Fresh literature sweep: prompt-layer candidates and experimental isolation](research/S07-literature-sweep.md) — SHA-256 a81f99e57274e76d80b8abd4671dcefa5a13039a7f01968b75801071d10fb508
-- [S08: fresh flow, wrapper and history sweep](research/S08-flow-sweep.md) — SHA-256 37927c116033b12a80e13039ac438587feb4d2fe0a278b0d904588279aaa9bd6
-- [S09 Fresh refresh/runtime verification sweep](research/S09-refresh-sweep.md) — SHA-256 bbcc9f8f34e86f97eac7df31a8107a0717aceaf4385a467bc1451173df151815
-- [S10 Evidence completeness sweep](research/S10-evidence-sweep.md) — SHA-256 d9a54e3d3c967186e7416c2efe6be836c5e6747e3d0ed853d69d7b04fe5bf706
-- [S11: Fixture acceptance and evidence sweep](research/S11-fixtures-sweep.md) — SHA-256 efddf6d84c6cfc7fe6182340cc3c83f0e3598d93d7929fd88a60f0c2172eb7c2
-- [S12: Transformation semantics final sweep](research/S12-transform-sweep.md) — SHA-256 d201d1e46f8e6e7cccf9879151e8163f6321d17fc4e4ad313a12670b6eef59d6
+- [R11 — Independent adversarial verification](research/R11-adversarial.md) — SHA-256 c24c3187f2dce1f3a1293d1a35cca6f618977ae377be69b6257b666b2118d85c
+- [R12: Analysis, transformations, telemetry and adjacent caches](research/R12-architecture.md) — SHA-256 955af26671ca0c7f924317c6200b9cc58a312bcad424724ff1ec8eca84a1b2bd
+- [R12a — Incremental builds and query-plan caching: transferable principles](research/R12a-incremental.md) — SHA-256 799b373a629705b26994aa7bbd4a0c2ebf0e29ad0ffbe3153f10edca1fdb6e51
+- [R13 Runtime verification: claim-level provenance and run evidence](research/R13-runtime-verification.md) — SHA-256 941807916b98f1661488ff192b889f605e56a84a644435760fd00ac8528ac37e
+- [R14 ? Maintainer refresh and staleness automation](research/R14-maintainer.md) — SHA-256 70a4740897fcad4bac0453cd5368d172774d2c9a5ba8110a34f7c53aedabb8a6
+- [R14a HTTP evidence for source staleness checks](research/R14a-http-evidence.md) — SHA-256 d5850057005357df573a5fe06d2de56d2e18d87413e563bf48689ac6c88d5158
+- [R15: Anthropic integration lead closure](research/R15-anthropic-integration.md) — SHA-256 a739ca1d7f5b00ff2a4c3e1ae1c371c1c1751543e81adb095eb187111dee4ed1
+- [R16 ? Usage registry robustness: fresh edge-case exploration](research/R16-usage-registry.md) — SHA-256 765837608db611be4db2ac2e581bb8e5e9cd89493c3ffa07263dafdcedd74253
+- [R17 ? Callback and transparent gateway transport contracts](research/R17-transport.md) — SHA-256 538770851ba37fe1b61d2dd141018375c51ee59eebe09ebf2905c686645da9ef
+- [R18 ? Local dashboard, metric semantics and exports](research/R18-dashboard.md) — SHA-256 7371181b507e45ec898063ac70ed6bed64523ad44ba235cfb462151f8df1ac89
+- [R18a ? Current OpenTelemetry GenAI metrics and privacy boundaries](research/R18a-otel.md) — SHA-256 cd2bd94ea5ce51edff0b21ad2b1c32cade1acbffaab2fa2d5509fd6f1e5561d2
+- [R19: Prefix and quality regression contracts](research/R19-regression.md) — SHA-256 c3bbd79be9ccee010911f6afcf9a8c9c397dc67a85a54d9121e7fa5bc86bde34
+- [R20 — Quality regression methods for prompt-cache changes](research/R20-quality.md) — SHA-256 66cbe34f1d8c861f6d68d40831e4dead56bad458521228b8d4426f3fe0ef1d70
+- [R21 — Provider routing catalogue and protocol-safe integration](research/R21-routing.md) — SHA-256 390fc27f6a90863de7b223774a5429fbf288b2dc450f8845b0c65f95b625d14d
+- [R22 — Observability privacy and gateway threat model](research/R22-security.md) — SHA-256 c4b53e955c25aa51ee0a5e664b1922b14beb5b430058e295f77f6964955e8255
+- [R23 — Independent cloud and secondary-provider fact check](research/R23-factcheck.md) — SHA-256 a13409412ecca7250f8301ba04677dc771e241b32e3518c81739d8f58f768571
+- [R24: independent high-stakes Anthropic/OpenAI fact check](research/R24-factcheck.md) — SHA-256 53f9540aade982504c6f98bcda6a579c03cf4b7a38e636fa80ccce0517a7cd75
+- [R25 Observability prior art and missing-technique sweep](research/R25-observability.md) — SHA-256 435fc08e37e43e754ef1b0c9175a53b9833154d67a7a19d668e9d5aa5a7c894d
+- [R26 ? Skill conformance, fresh-agent workflow and existing-suite regression tests](research/R26-skills-tests.md) — SHA-256 ae2f15f38622bb371e5d63c10142dd3d33261c1b6b46d7e109810afa8290cc1c
+- [R27 Runtime evidence saturation: material gaps found](research/R27-saturation.md) — SHA-256 6b6e8649b3881cd210fa814efaf7285e4eb63a6154e7211d2381a711cb596de5
+- [R30 ? Offline-build packaging decision](research/R30-build-backend.md) — SHA-256 d1a0484e91830bfc037fec97a99a9c3e5d3e94cf3ae633025fb20c547b38dd3b
+- [S01 Fresh provider sweep](research/S01-provider-sweep.md) — SHA-256 91f9e9405819bfaa974bffa65032aaf9ab3caeb2f99b5467a3a6c50660d766e1
+- [S02 Fresh usage and cost sweep](research/S02-usage-sweep.md) — SHA-256 da04e6058296d47eebd6c547028ae4637e3c7e69868c819cf4b15f70f100eb08
+- [S03 ? Fresh transport contract sweep](research/S03-transport-sweep.md) — SHA-256 3697d1eb5abd9b05724d68f1b3076ac57b5ccd3cda5a6191c381cc3680fb5fd7
+- [S04: Fresh privacy and transformation sweep](research/S04-privacy-sweep.md) — SHA-256 daf97efa612342b5cdeb36173c462b5946f79098fc4315662a31afe25051286a
+- [S05 ? Fresh regression and quality-gate sweep](research/S05-regression-sweep.md) — SHA-256 0e796162014a88d6be4114b013d2432cc21000ee94ea5dd26e26e307f3eae3c4
+- [S06 Packaging saturation sweep](research/S06-packaging-sweep.md) — SHA-256 82829dbfd4223920235fca5b83219b7455f7f84ce4f0ca0cff430a0ec8b0c41f
+- [S07 ? Fresh literature sweep: prompt-layer candidates and experimental isolation](research/S07-literature-sweep.md) — SHA-256 49d3c3c96edf27cbf1c73c78a78043ee16791814d981c721d4991f207ad22332
+- [S08: fresh flow, wrapper and history sweep](research/S08-flow-sweep.md) — SHA-256 1bee5e53c4d15f9b892623a7234e9f3812ed31328fd22fe8985c8b8693dadcda
+- [S09 Fresh refresh/runtime verification sweep](research/S09-refresh-sweep.md) — SHA-256 49ad41db5d3f008a2bd8d84063949ceffcf30d562dc18d333dc9f6cd0e94eee6
+- [S10 Evidence completeness sweep](research/S10-evidence-sweep.md) — SHA-256 f473d3f14cdba381575af8bb6e851f4680094ee85b46306e850b5acd7354a7dc
+- [S11: Fixture acceptance and evidence sweep](research/S11-fixtures-sweep.md) — SHA-256 3b384f189b60f2b87e0fb3973e558f1e01e58eae87bda323bc6ad97ec448ccba
+- [S12: Transformation semantics final sweep](research/S12-transform-sweep.md) — SHA-256 d40b04c9ec94340d5a1fe7e21747231fedf640850382c90d271210916cdc4f6f
