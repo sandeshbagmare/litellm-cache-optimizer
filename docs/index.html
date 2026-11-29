@@ -4,20 +4,24 @@
 <p>Identify the exact route, reverify current sources, audit the code, review each proposal, then apply only accepted supported changes. Measure cache and quality separately.</p>
 <pre><code>cacheopt optimize ./target --output-dir ./run</code></pre>
 <p>This creates audit/review artifacts and stops for decisions. No credentials are required for static analysis. No provider benefit is inferred from the audit.</p>
+<p><a href="research/V01-user-verification-2026-11-29.html">All 28 techniques: coverage and verification (2026-11-29)</a></p>
 <details><summary>Installation and host identity checks</summary><div><h2 id="installation-and-host-identity-checks-installation-and-host-validation">Installation and host validation</h2>
 <p>The Python CLI and instruction subtree are separate deliverables. Install the Python project in an explicitly selected environment; optional LiteLLM is only needed for that integration. The plugin is self-contained: copy/distribute the entire <code>plugin/</code> subtree, including references. Never install only a SKILL.md and discard its local references.</p>
 <h3 id="installation-and-host-identity-checks-sourced-host-layouts">Sourced host layouts</h3>
-<p>The portable root <code>plugin.json</code> uses Agent Plugins 1.0. Claude metadata is at <code>.claude-plugin/plugin.json</code>; skills share <code>skills/cacheopt-*/SKILL.md</code>. Claude role adapters live under <code>agents/</code>, and Copilot CLI adapters under <code>com.github.copilot/agents/</code>. These layouts follow the dated sources below, not an assertion that every host was tested.</p>
+<p>The portable root <code>plugin.json</code> uses Agent Plugins 1.0. Claude metadata is at <code>.claude-plugin/plugin.json</code>; skills share <code>skills/cacheopt-*/SKILL.md</code>. The package includes four Claude role adapters under <code>agents/</code> and four Copilot role adapters under <code>com.github.copilot/agents/</code>. These layouts follow the dated sources below, not an assertion that every host was tested.</p>
 <ul>
 <li><a href="https://agent-plugins.org/schemas/1.0.0/plugin.schema.json">Agent Plugins schema</a>: version 1.0 fields.</li>
 <li><a href="https://code.claude.com/docs/en/plugins/manifest-reference">Claude manifest reference</a>: manifest, default paths and strict validation.</li>
+<li><a href="https://code.claude.com/docs/en/skills">Claude skills reference</a>: Choose where skills load; How a skill gets its command name.</li>
 <li><a href="https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference">Copilot CLI plugin reference</a>: installation, components and loading precedence.</li>
+<li><a href="https://developers.openai.com/plugins/build/plugins">OpenAI plugin packaging</a>: Plugin structure; Create a plugin manually.</li>
+<li><a href="https://developers.openai.com/plugins/build/skills">OpenAI skills guide</a>: Create a skill; Define the workflow boundary.</li>
 <li><a href="https://agentskills.io/specification">Agent Skills specification</a>: frontmatter, names and bundled references.</li>
 </ul>
 <p>Stored source as-of: 2026-11-29. Recheck these exact sections before host configuration. For Claude, run <code>claude plugin validate ./plugin --strict</code>, then load the local plugin using the current client&#x27;s documented local-plugin option. For Copilot CLI, verify the documented local path install command before running <code>copilot plugin install ./plugin</code>, then inspect <code>copilot plugin list</code>. Record actual client versions, validation output and resolved paths.</p>
 <h3 id="installation-and-host-identity-checks-resolve-identity-not-just-installation">Resolve identity, not just installation</h3>
-<p>In a clean disposable profile invoke cacheopt-audit and inspect the loaded content digest/path where exposed. In a second disposable profile add a deliberately same-named project/personal component and check precedence. Product-prefixed names reduce collisions but do not prevent them. Do not overwrite real user configuration to force our component to win. If the host cannot show loaded identity, report installation present but execution identity unverified.</p>
-<p>Other Agent Skills hosts, including Codex, may consume exported skill directories through their documented mechanisms; this repository does not claim a Codex-specific plugin manifest or tested Codex loading. Follow the host&#x27;s current sources, preserve bundled references, and record actual host/version results. Generic YAML/JSON checks are not installed-host tests.</p>
+<p>In a clean disposable Claude profile invoke <code>/litellm-cache-optimizer:cacheopt-audit</code> and inspect the loaded content digest/path where exposed. In a second disposable profile add a deliberately same-named project/personal component and check precedence. Product-prefixed names reduce collisions but do not prevent them. Do not overwrite real user configuration to force our component to win. If the host cannot show loaded identity, report installation present but execution identity unverified.</p>
+<p>On supported OpenAI plugin surfaces, the existing root <code>plugin.json</code> is the portable entry point and the fixed skills/ directory identifies bundled skills. A separate <code>.codex-plugin/plugin.json</code> is an optional compatibility fallback for OpenAI-specific settings; the existing portable package needs no additional manifest for this documented route. Actual Codex loading and execution remain unverified here. Follow the host&#x27;s current sources, preserve bundled references and record actual host/version results. Generic YAML/JSON checks are not installed-host tests.</p>
 <h3 id="installation-and-host-identity-checks-portable-entry-points">Portable entry points</h3>
 <p>Use cacheopt-optimize for an end-to-end request, cacheopt-audit for a read-only audit, cacheopt-review for decisions, cacheopt-apply for accepted supported changes, cacheopt-provider-caching for native controls, cacheopt-wrappers for route passthrough, cacheopt-observe for callback/relay measurements, cacheopt-regression for exact prefixes, cacheopt-quality for behavior gates, and cacheopt-measure for paired trials. Every entry starts with its current-source assessment; never infer a successful fact check from installation, a valid URL, matching content digest or a successful page fetch.</p>
 <h3 id="installation-and-host-identity-checks-optional-local-claude-catalog-from-the-source-checkout">Optional local Claude catalog from the source checkout</h3>
@@ -124,11 +128,11 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 </ol>
 <h3 id="cacheopt-audit-audit-prompt-cache-opportunities-applicable-techniques">Applicable techniques</h3>
 <ul>
-<li><a href="./techniques.md#t_static_prefix">T_STATIC_PREFIX</a></li>
-<li><a href="./techniques.md#t_volatility_layers">T_VOLATILITY_LAYERS</a></li>
-<li><a href="./techniques.md#t_append_only">T_APPEND_ONLY</a></li>
-<li><a href="./techniques.md#t_serialization">T_SERIALIZATION</a></li>
-<li><a href="./techniques.md#t_runtime_refresh">T_RUNTIME_REFRESH</a></li>
+<li><a href="#t_static_prefix-preserve-a-stable-prefix">T_STATIC_PREFIX</a></li>
+<li><a href="#t_volatility_layers-order-volatility-layers-with-review">T_VOLATILITY_LAYERS</a></li>
+<li><a href="#t_append_only-preserve-append-only-history">T_APPEND_ONLY</a></li>
+<li><a href="#t_serialization-stabilize-construction-without-masking-drift">T_SERIALIZATION</a></li>
+<li><a href="#t_runtime_refresh-reverify-all-applicable-facts-at-runtime">T_RUNTIME_REFRESH</a></li>
 </ul>
 <h3 id="cacheopt-audit-audit-prompt-cache-opportunities-worked-example">Worked example</h3>
 <p>A timestamp precedes a shared policy in an existing unittest application. Locate its builder, mark the stable prefix symbolic, propose later same-priority placement for review, and require a paired behavior test. The audit writes only ./run artifacts; it reports cache delta and quality delta as unavailable without observations.</p>
@@ -169,7 +173,7 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 <tr><td>FIREWORKS_ISOLATION / 2026-11-29 / routing versus isolation</td><td><a href="https://docs.fireworks.ai/guides/prompt-caching">Primary source</a> — Cache isolation</td><td>Does &#x27;prompt_cache_isolation_key&#x27; at this locator still support the stored scoped assertion: Routing affinity and cache isolation are separate. Isolation uses x-prompt-cache-isolation-key or prompt_cache_isolation_key.?</td></tr>
 <tr><td>REGRESSION_HMAC / 2026-11-29 / HMAC API and construction</td><td><a href="https://docs.python.org/3.14/library/hmac.html">Primary source</a> — HMAC.update / compare_digest</td><td>Does &#x27;compare_digest&#x27; at this locator still support the stored scoped assertion: HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.?</td></tr>
 <tr><td>REGRESSION_HMAC / 2026-11-29 / HMAC API and construction</td><td><a href="https://www.rfc-editor.org/rfc/rfc2104.html">Primary source</a> — HMAC construction</td><td>Does &#x27;HMAC&#x27; at this locator still support the stored scoped assertion: HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.?</td></tr>
-<tr><td>REGRESSION_SNAPSHOTS / 2026-11-29 / documented Syrupy behavior</td><td><a href="https://github.com/syrupy-project/syrupy">Primary source</a> — Snapshot updates</td><td>Does &#x27;snapshot-update&#x27; at this locator still support the stored scoped assertion: Missing snapshots fail by default; updates require explicit snapshot-update behavior.?</td></tr>
+<tr><td>REGRESSION_SNAPSHOTS / 2026-11-29 / documented Syrupy behavior</td><td><a href="https://github.com/syrupy-project/syrupy">Primary source</a> — Usage &gt; Basic Usage; CLI Options</td><td>Does &#x27;snapshot-update&#x27; at this locator still support the stored scoped assertion: Missing snapshots fail by default; updates require explicit snapshot-update behavior.?</td></tr>
 <tr><td>REGRESSION_ASSERTIONS / 2026-11-29 / assert statement semantics</td><td><a href="https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement">Primary source</a> — The assert statement</td><td>Does &#x27;optimization&#x27; at this locator still support the stored scoped assertion: Python optimization may omit assert statements; required public guards must not rely only on assert.?</td></tr>
 <tr><td>TELEMETRY_EXCLUSIONS / 2026-11-29 / OWASP logging guidance</td><td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">Primary source</a> — Data to exclude / event collection</td><td>Does &#x27;Data to exclude&#x27; at this locator still support the stored scoped assertion: Logging guidance excludes or masks tokens, session IDs, sensitive personal data and keys, and sanitizes event data.?</td></tr>
 <tr><td>QUALITY_INDEPENDENCE / 2026-11-29 / agent evaluation methodology</td><td><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Primary source</a> — Design graders thoughtfully</td><td>Does &#x27;graders&#x27; at this locator still support the stored scoped assertion: Code-based outcome checks, model graders and human graders evaluate different evidence; model graders require calibration and can be nondeterministic.?</td></tr>
@@ -198,10 +202,10 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 </ol>
 <h3 id="cacheopt-review-review-and-decide-on-findings-applicable-techniques">Applicable techniques</h3>
 <ul>
-<li><a href="./techniques.md#t_safe_transformation">T_SAFE_TRANSFORMATION</a></li>
-<li><a href="./techniques.md#t_baselines">T_BASELINES</a></li>
-<li><a href="./techniques.md#t_tenant_privacy">T_TENANT_PRIVACY</a></li>
-<li><a href="./techniques.md#t_runtime_refresh">T_RUNTIME_REFRESH</a></li>
+<li><a href="#t_safe_transformation-constrain-accepted-syntax-aware-changes">T_SAFE_TRANSFORMATION</a></li>
+<li><a href="#t_baselines-separate-checking-from-approval">T_BASELINES</a></li>
+<li><a href="#t_tenant_privacy-respect-reuse-and-observation-trust-domains">T_TENANT_PRIVACY</a></li>
+<li><a href="#t_runtime_refresh-reverify-all-applicable-facts-at-runtime">T_RUNTIME_REFRESH</a></li>
 </ul>
 <h3 id="cacheopt-review-review-and-decide-on-findings-worked-example">Worked example</h3>
 <p>For findings A/B/C, choose A accept, B reject and C question with &#x27;Does this key cross tenant boundaries?&#x27;. Export all three choices without applying anything. If a claim supporting A changed, its old accepted patch must be regenerated and reviewed again.</p>
@@ -240,7 +244,7 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 <tr><td>REGRESSION_BOUNDARY / 2026-11-29 / canonical JSON versus original bytes</td><td><a href="https://www.rfc-editor.org/rfc/rfc8785.html">Primary source</a> — JSON Canonicalization Scheme</td><td>Does &#x27;serialization&#x27; at this locator still support the stored scoped assertion: RFC 8785 canonicalizes a JSON representation; this is not evidence of equality of original serialized HTTP bytes.?</td></tr>
 <tr><td>REGRESSION_HMAC / 2026-11-29 / HMAC API and construction</td><td><a href="https://docs.python.org/3.14/library/hmac.html">Primary source</a> — HMAC.update / compare_digest</td><td>Does &#x27;compare_digest&#x27; at this locator still support the stored scoped assertion: HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.?</td></tr>
 <tr><td>REGRESSION_HMAC / 2026-11-29 / HMAC API and construction</td><td><a href="https://www.rfc-editor.org/rfc/rfc2104.html">Primary source</a> — HMAC construction</td><td>Does &#x27;HMAC&#x27; at this locator still support the stored scoped assertion: HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.?</td></tr>
-<tr><td>REGRESSION_SNAPSHOTS / 2026-11-29 / documented Syrupy behavior</td><td><a href="https://github.com/syrupy-project/syrupy">Primary source</a> — Snapshot updates</td><td>Does &#x27;snapshot-update&#x27; at this locator still support the stored scoped assertion: Missing snapshots fail by default; updates require explicit snapshot-update behavior.?</td></tr>
+<tr><td>REGRESSION_SNAPSHOTS / 2026-11-29 / documented Syrupy behavior</td><td><a href="https://github.com/syrupy-project/syrupy">Primary source</a> — Usage &gt; Basic Usage; CLI Options</td><td>Does &#x27;snapshot-update&#x27; at this locator still support the stored scoped assertion: Missing snapshots fail by default; updates require explicit snapshot-update behavior.?</td></tr>
 <tr><td>REGRESSION_ASSERTIONS / 2026-11-29 / assert statement semantics</td><td><a href="https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement">Primary source</a> — The assert statement</td><td>Does &#x27;optimization&#x27; at this locator still support the stored scoped assertion: Python optimization may omit assert statements; required public guards must not rely only on assert.?</td></tr>
 <tr><td>TELEMETRY_EXCLUSIONS / 2026-11-29 / OWASP logging guidance</td><td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">Primary source</a> — Data to exclude / event collection</td><td>Does &#x27;Data to exclude&#x27; at this locator still support the stored scoped assertion: Logging guidance excludes or masks tokens, session IDs, sensitive personal data and keys, and sanitizes event data.?</td></tr>
 <tr><td>QUALITY_INDEPENDENCE / 2026-11-29 / agent evaluation methodology</td><td><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Primary source</a> — Design graders thoughtfully</td><td>Does &#x27;graders&#x27; at this locator still support the stored scoped assertion: Code-based outcome checks, model graders and human graders evaluate different evidence; model graders require calibration and can be nondeterministic.?</td></tr>
@@ -271,11 +275,11 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 </ol>
 <h3 id="cacheopt-apply-apply-accepted-changes-and-verify-reversal-applicable-techniques">Applicable techniques</h3>
 <ul>
-<li><a href="./techniques.md#t_safe_transformation">T_SAFE_TRANSFORMATION</a></li>
-<li><a href="./techniques.md#t_baselines">T_BASELINES</a></li>
-<li><a href="./techniques.md#t_prefix_regression">T_PREFIX_REGRESSION</a></li>
-<li><a href="./techniques.md#t_quality">T_QUALITY</a></li>
-<li><a href="./techniques.md#t_runtime_refresh">T_RUNTIME_REFRESH</a></li>
+<li><a href="#t_safe_transformation-constrain-accepted-syntax-aware-changes">T_SAFE_TRANSFORMATION</a></li>
+<li><a href="#t_baselines-separate-checking-from-approval">T_BASELINES</a></li>
+<li><a href="#t_prefix_regression-check-exact-declared-prefix">T_PREFIX_REGRESSION</a></li>
+<li><a href="#t_quality-evaluate-application-quality-separately">T_QUALITY</a></li>
+<li><a href="#t_runtime_refresh-reverify-all-applicable-facts-at-runtime">T_RUNTIME_REFRESH</a></li>
 </ul>
 <h3 id="cacheopt-apply-apply-accepted-changes-and-verify-reversal-worked-example">Worked example</h3>
 <p>Accept one resolvable json.dumps sort_keys proposal and its existing-style guard, reject timestamp pinning and leave key sharing questioned. Only accepted source/test scope may change. Compare original bytes after fixture rollback; a source hash mismatch or quality regression blocks verified-success reporting.</p>
@@ -311,7 +315,7 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 <h4 id="cacheopt-optimize-run-the-complete-optimization-workflow-applicable-source-checklist">Applicable source checklist</h4>
 <div class="table-scroll"><table>
 <tr><th>Claim / stored as-of / scope</th><th>Exact primary source and locator</th><th>Focused question</th></tr>
-<tr><td>REGRESSION_SNAPSHOTS / 2026-11-29 / documented Syrupy behavior</td><td><a href="https://github.com/syrupy-project/syrupy">Primary source</a> — Snapshot updates</td><td>Does &#x27;snapshot-update&#x27; at this locator still support the stored scoped assertion: Missing snapshots fail by default; updates require explicit snapshot-update behavior.?</td></tr>
+<tr><td>REGRESSION_SNAPSHOTS / 2026-11-29 / documented Syrupy behavior</td><td><a href="https://github.com/syrupy-project/syrupy">Primary source</a> — Usage &gt; Basic Usage; CLI Options</td><td>Does &#x27;snapshot-update&#x27; at this locator still support the stored scoped assertion: Missing snapshots fail by default; updates require explicit snapshot-update behavior.?</td></tr>
 <tr><td>REGRESSION_ASSERTIONS / 2026-11-29 / assert statement semantics</td><td><a href="https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement">Primary source</a> — The assert statement</td><td>Does &#x27;optimization&#x27; at this locator still support the stored scoped assertion: Python optimization may omit assert statements; required public guards must not rely only on assert.?</td></tr>
 <tr><td>QUALITY_INDEPENDENCE / 2026-11-29 / agent evaluation methodology</td><td><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Primary source</a> — Design graders thoughtfully</td><td>Does &#x27;graders&#x27; at this locator still support the stored scoped assertion: Code-based outcome checks, model graders and human graders evaluate different evidence; model graders require calibration and can be nondeterministic.?</td></tr>
 <tr><td>QUALITY_PAIRED / 2026-11-29 / paired measurement</td><td><a href="https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm">Primary source</a> — Paired observations</td><td>Does &#x27;paired&#x27; at this locator still support the stored scoped assertion: Paired before/after analysis compares corresponding objects; paired resampling preserves corresponding indices.?</td></tr>
@@ -341,10 +345,10 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 </ol>
 <h3 id="cacheopt-optimize-run-the-complete-optimization-workflow-applicable-techniques">Applicable techniques</h3>
 <ul>
-<li><a href="./techniques.md#t_runtime_refresh">T_RUNTIME_REFRESH</a></li>
-<li><a href="./techniques.md#t_baselines">T_BASELINES</a></li>
-<li><a href="./techniques.md#t_safe_transformation">T_SAFE_TRANSFORMATION</a></li>
-<li><a href="./techniques.md#t_quality">T_QUALITY</a></li>
+<li><a href="#t_runtime_refresh-reverify-all-applicable-facts-at-runtime">T_RUNTIME_REFRESH</a></li>
+<li><a href="#t_baselines-separate-checking-from-approval">T_BASELINES</a></li>
+<li><a href="#t_safe_transformation-constrain-accepted-syntax-aware-changes">T_SAFE_TRANSFORMATION</a></li>
+<li><a href="#t_quality-evaluate-application-quality-separately">T_QUALITY</a></li>
 </ul>
 <h3 id="cacheopt-optimize-run-the-complete-optimization-workflow-worked-example">Worked example</h3>
 <p>An audit finds nondeterministic serialization plus a changing tool list. Review may accept the narrow supported serialization change and reject tool deletion. If there are no credentials, report passing deterministic guards but provider cache gain unverified; a synthetic benchmark remains labeled synthetic.</p>
@@ -424,11 +428,11 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 </ol>
 <h3 id="cacheopt-provider-caching-choose-scoped-provider-cache-controls-applicable-techniques">Applicable techniques</h3>
 <ul>
-<li><a href="./techniques.md#t_explicit_boundaries">T_EXPLICIT_BOUNDARIES</a></li>
-<li><a href="./techniques.md#t_ttl_economics">T_TTL_ECONOMICS</a></li>
-<li><a href="./techniques.md#t_keys">T_KEYS</a></li>
-<li><a href="./techniques.md#t_object_caches">T_OBJECT_CACHES</a></li>
-<li><a href="./techniques.md#t_runtime_refresh">T_RUNTIME_REFRESH</a></li>
+<li><a href="#t_explicit_boundaries-place-supported-cache-endpoints">T_EXPLICIT_BOUNDARIES</a></li>
+<li><a href="#t_ttl_economics-cost-retention-and-warming">T_TTL_ECONOMICS</a></li>
+<li><a href="#t_keys-use-provider-specific-stable-keys">T_KEYS</a></li>
+<li><a href="#t_object_caches-manage-scoped-explicit-objects">T_OBJECT_CACHES</a></li>
+<li><a href="#t_runtime_refresh-reverify-all-applicable-facts-at-runtime">T_RUNTIME_REFRESH</a></li>
 </ul>
 <h3 id="cacheopt-provider-caching-choose-scoped-provider-cache-controls-worked-example">Worked example</h3>
 <p>A wrapper accepts a marker but the deployment drops unknown kwargs. Keep the opportunity advisory, propose existing terminal configuration first, and verify a captured request before claiming support. Reuse intervals alone do not prove a retention or warming plan is economical.</p>
@@ -468,9 +472,9 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 <tr><td>OPENAI_MARKERS / 2026-11-29 / GPT-5.6+ native Responses input_text schema</td><td><a href="https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_input_text_param.py">Primary source</a> — PromptCacheBreakpoint / ResponseInputTextParam</td><td>Does &#x27;prompt_cache_breakpoint&#x27; at this locator still support the stored scoped assertion: prompt_cache_breakpoint accepts mode explicit and optional TTL inherited from request options.?</td></tr>
 <tr><td>ANTHROPIC_MARKERS / 2026-11-29 / native Claude content schema</td><td><a href="https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_control_ephemeral_param.py">Primary source</a> — CacheControlEphemeralParam</td><td>Does &#x27;ephemeral&#x27; at this locator still support the stored scoped assertion: cache_control requires type ephemeral and optionally accepts ttl 5m or 1h on supported blocks.?</td></tr>
 <tr><td>ANTHROPIC_MARKERS / 2026-11-29 / native Claude content schema</td><td><a href="https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/text_block_param.py">Primary source</a> — TextBlockParam.cache_control</td><td>Does &#x27;cache_control&#x27; at this locator still support the stored scoped assertion: cache_control requires type ephemeral and optionally accepts ttl 5m or 1h on supported blocks.?</td></tr>
-<tr><td>AZURE_OPTIONS / 2026-11-29 / supported model/deployment combinations</td><td><a href="https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion">Primary source</a> — prompt_cache_options</td><td>Does &#x27;30m&#x27; at this locator still support the stored scoped assertion: New-model Chat supports implicit/explicit cache options with 30m TTL; Responses also exposes 12h. Older deployments can reject the new controls.?</td></tr>
-<tr><td>AZURE_OPTIONS / 2026-11-29 / supported model/deployment combinations</td><td><a href="https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response">Primary source</a> — prompt_cache_options</td><td>Does &#x27;12h&#x27; at this locator still support the stored scoped assertion: New-model Chat supports implicit/explicit cache options with 30m TTL; Responses also exposes 12h. Older deployments can reject the new controls.?</td></tr>
-<tr><td>AZURE_OPTIONS / 2026-11-29 / supported model/deployment combinations</td><td><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching">Primary source</a> — Supported models/deployments</td><td>Does &#x27;GPT-5.6&#x27; at this locator still support the stored scoped assertion: New-model Chat supports implicit/explicit cache options with 30m TTL; Responses also exposes 12h. Older deployments can reject the new controls.?</td></tr>
+<tr><td>AZURE_OPTIONS / 2026-11-29 / Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility</td><td><a href="https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion">Primary source</a> — prompt_cache_options</td><td>Does &#x27;30m&#x27; at this locator still support the stored scoped assertion: Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.?</td></tr>
+<tr><td>AZURE_OPTIONS / 2026-11-29 / Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility</td><td><a href="https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response">Primary source</a> — prompt_cache_options</td><td>Does &#x27;12h&#x27; at this locator still support the stored scoped assertion: Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.?</td></tr>
+<tr><td>AZURE_OPTIONS / 2026-11-29 / Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility</td><td><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching">Primary source</a> — Supported models/deployments</td><td>Does &#x27;GPT-5.6&#x27; at this locator still support the stored scoped assertion: Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.?</td></tr>
 <tr><td>LITELLM_INJECTION / 2026-11-29 / SDK/proxy configuration</td><td><a href="https://docs.litellm.ai/docs/tutorials/prompt_caching">Primary source</a> — Injection points</td><td>Does &#x27;cache_control_injection_points&#x27; at this locator still support the stored scoped assertion: cache_control_injection_points is documented in SDK calls and deployment litellm_params with message role/index targets.?</td></tr>
 <tr><td>LITELLM_RESPONSE_CACHE / 2026-11-29 / local/proxy response cache</td><td><a href="https://docs.litellm.ai/docs/proxy/caching">Primary source</a> — Caching overview</td><td>Does &#x27;cache&#x27; at this locator still support the stored scoped assertion: Response caching returns stored responses instead of calling the provider; it is distinct from provider prefix reuse.?</td></tr>
 <tr><td>LITELLM_CALLBACKS / 2026-11-29 / CustomLogger integration</td><td><a href="https://docs.litellm.ai/docs/observability/custom_callback">Primary source</a> — SDK and deployment hooks</td><td>Does &#x27;CustomLogger&#x27; at this locator still support the stored scoped assertion: CustomLogger instances register in litellm.callbacks. Request hooks differ from per-deployment-attempt hooks; documented proxy-only hooks are not SDK hooks.?</td></tr>
@@ -502,11 +506,11 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 </ol>
 <h3 id="cacheopt-wrappers-trace-wrappers-tool-stability-and-retries-applicable-techniques">Applicable techniques</h3>
 <ul>
-<li><a href="./techniques.md#t_wrappers">T_WRAPPERS</a></li>
-<li><a href="./techniques.md#t_stable_tools">T_STABLE_TOOLS</a></li>
-<li><a href="./techniques.md#t_retries_fallbacks">T_RETRIES_FALLBACKS</a></li>
-<li><a href="./techniques.md#t_append_only">T_APPEND_ONLY</a></li>
-<li><a href="./techniques.md#t_runtime_refresh">T_RUNTIME_REFRESH</a></li>
+<li><a href="#t_wrappers-verify-wrapper-passthrough">T_WRAPPERS</a></li>
+<li><a href="#t_stable_tools-keep-stable-tools-while-controlling-callable-subsets">T_STABLE_TOOLS</a></li>
+<li><a href="#t_retries_fallbacks-keep-retries-and-fallbacks-observable">T_RETRIES_FALLBACKS</a></li>
+<li><a href="#t_append_only-preserve-append-only-history">T_APPEND_ONLY</a></li>
+<li><a href="#t_runtime_refresh-reverify-all-applicable-facts-at-runtime">T_RUNTIME_REFRESH</a></li>
 </ul>
 <h3 id="cacheopt-wrappers-trace-wrappers-tool-stability-and-retries-worked-example">Worked example</h3>
 <p>A Router call resolves through fallback to another provider. Record two attempts with their actual route and usage coverage; do not group them into a guaranteed shared cache or infer that the original marker reached either provider.</p>
@@ -587,23 +591,24 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 <p><a href="./verification.md">Runnable assessment examples</a></p>
 <h3 id="cacheopt-observe-observe-usage-through-callback-or-local-relay-procedure">Procedure</h3>
 <ol>
+<li>Bundled adapter boundary: <code>create_callback</code> records final logical requests only through final success/failure hooks. Deployment-attempt hooks are no-ops; per-attempt usage is not collected, and it provides no batch-line accounting. Native batch-envelope normalization is a separate helper, not automatic SDK callback ingestion. Broader attempt and batch techniques remain advisory workflows requiring your own integration.</li>
 <li>Choose callback mode to preserve existing provider configuration; import <code>create_callback</code> from <code>cacheopt.integrations.litellm</code> only where LiteLLM is installed. Add its result to the application&#x27;s existing callback list after review, preserving other callbacks and all opt-outs.</li>
 <li>Create <code>Observer(Path(&#x27;local.sqlite&#x27;), workspace_key)</code>; the key must remain private. Callbacks capture allowlisted numeric/structural metadata only. Flush/close at shutdown, inspect stats for drops/errors, and distinguish callback initialization failures from missing traffic. Follow the callback example below.</li>
 <li>For supported loopback development, run <code>cacheopt gateway --upstream http://127.0.0.1:4000 --database ./run/usage.sqlite --key-file ./run/key.bin</code>. Set distinct <code>CACHEOPT_PROXY_TOKEN</code> and <code>CACHEOPT_UPSTREAM_TOKEN</code> privately in the relay environment; use the former as the client bearer credential. Point the client at the relay only with reviewed endpoint configuration. It normally forwards to an already configured local LiteLLM proxy; it is not a production gateway.</li>
 <li>Label raw-wire, provider-SDK, LiteLLM-normalized or unknown provenance. Preserve absent/null/observed-zero distinctions and SDK fieldsets before dumping. Parse streamed usage independently of chunks and replace cumulative snapshots instead of summing them. Keep EOF/errors separate from usage completeness.</li>
-<li>Ingest batch inference lines separately from submission/poll events and deduplicate repeated parts by explicit identity. Respect no-log/dynamic exclusions; unavailable traffic stays outside a known denominator.</li>
+<li>For a separately implemented batch-line observer, ingest inference lines separately from submission/poll events and deduplicate repeated parts by explicit identity. Respect no-log/dynamic exclusions; unavailable traffic stays outside a known denominator.</li>
 <li>Run <code>cacheopt dashboard ./run/usage.sqlite --output ./run/dashboard.html</code> or <code>cacheopt metrics ./run/usage.sqlite --output ./run/metrics.txt</code>. Inspect coverage/provenance before ratios; separate response-cache hits from provider read tokens and use bounded metric labels. Alert on actionable sustained symptoms and observation failures using operator-declared windows/thresholds.</li>
 </ol>
 <h3 id="cacheopt-observe-observe-usage-through-callback-or-local-relay-applicable-techniques">Applicable techniques</h3>
 <ul>
-<li><a href="./techniques.md#t_usage_normalization">T_USAGE_NORMALIZATION</a></li>
-<li><a href="./techniques.md#t_callback_observer">T_CALLBACK_OBSERVER</a></li>
-<li><a href="./techniques.md#t_stream_observation">T_STREAM_OBSERVATION</a></li>
-<li><a href="./techniques.md#t_response_separation">T_RESPONSE_SEPARATION</a></li>
-<li><a href="./techniques.md#t_native_presence">T_NATIVE_PRESENCE</a></li>
-<li><a href="./techniques.md#t_batch_coverage">T_BATCH_COVERAGE</a></li>
-<li><a href="./techniques.md#t_alerts">T_ALERTS</a></li>
-<li><a href="./techniques.md#t_runtime_refresh">T_RUNTIME_REFRESH</a></li>
+<li><a href="#t_usage_normalization-normalize-by-native-usage-schema">T_USAGE_NORMALIZATION</a></li>
+<li><a href="#t_callback_observer-observe-calls-and-attempts-safely">T_CALLBACK_OBSERVER</a></li>
+<li><a href="#t_stream_observation-preserve-streams-and-count-once">T_STREAM_OBSERVATION</a></li>
+<li><a href="#t_response_separation-separate-response-and-prefix-caches">T_RESPONSE_SEPARATION</a></li>
+<li><a href="#t_native_presence-preserve-native-and-normalized-evidence-boundaries">T_NATIVE_PRESENCE</a></li>
+<li><a href="#t_batch_coverage-collect-batch-lines-without-overriding-opt-outs">T_BATCH_COVERAGE</a></li>
+<li><a href="#t_alerts-alert-on-actionable-regressions-and-observer-health">T_ALERTS</a></li>
+<li><a href="#t_runtime_refresh-reverify-all-applicable-facts-at-runtime">T_RUNTIME_REFRESH</a></li>
 </ul>
 <h3 id="cacheopt-observe-observe-usage-through-callback-or-local-relay-worked-example">Worked example</h3>
 <p>Synthetic streamed cumulative output counts 2,5,5 yield final 5. If the stream ends without final usage, mark partial/unavailable; do not record zero. A locally served response-cache hit is a separate series and is excluded from provider-cache measurement. A full observer queue raises an observation-health signal.</p>
@@ -659,7 +664,7 @@ observer.close()</code></pre>
 <tr><td>REGRESSION_BOUNDARY / 2026-11-29 / canonical JSON versus original bytes</td><td><a href="https://www.rfc-editor.org/rfc/rfc8785.html">Primary source</a> — JSON Canonicalization Scheme</td><td>Does &#x27;serialization&#x27; at this locator still support the stored scoped assertion: RFC 8785 canonicalizes a JSON representation; this is not evidence of equality of original serialized HTTP bytes.?</td></tr>
 <tr><td>REGRESSION_HMAC / 2026-11-29 / HMAC API and construction</td><td><a href="https://docs.python.org/3.14/library/hmac.html">Primary source</a> — HMAC.update / compare_digest</td><td>Does &#x27;compare_digest&#x27; at this locator still support the stored scoped assertion: HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.?</td></tr>
 <tr><td>REGRESSION_HMAC / 2026-11-29 / HMAC API and construction</td><td><a href="https://www.rfc-editor.org/rfc/rfc2104.html">Primary source</a> — HMAC construction</td><td>Does &#x27;HMAC&#x27; at this locator still support the stored scoped assertion: HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.?</td></tr>
-<tr><td>REGRESSION_SNAPSHOTS / 2026-11-29 / documented Syrupy behavior</td><td><a href="https://github.com/syrupy-project/syrupy">Primary source</a> — Snapshot updates</td><td>Does &#x27;snapshot-update&#x27; at this locator still support the stored scoped assertion: Missing snapshots fail by default; updates require explicit snapshot-update behavior.?</td></tr>
+<tr><td>REGRESSION_SNAPSHOTS / 2026-11-29 / documented Syrupy behavior</td><td><a href="https://github.com/syrupy-project/syrupy">Primary source</a> — Usage &gt; Basic Usage; CLI Options</td><td>Does &#x27;snapshot-update&#x27; at this locator still support the stored scoped assertion: Missing snapshots fail by default; updates require explicit snapshot-update behavior.?</td></tr>
 <tr><td>REGRESSION_ASSERTIONS / 2026-11-29 / assert statement semantics</td><td><a href="https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement">Primary source</a> — The assert statement</td><td>Does &#x27;optimization&#x27; at this locator still support the stored scoped assertion: Python optimization may omit assert statements; required public guards must not rely only on assert.?</td></tr>
 <tr><td>TELEMETRY_EXCLUSIONS / 2026-11-29 / OWASP logging guidance</td><td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">Primary source</a> — Data to exclude / event collection</td><td>Does &#x27;Data to exclude&#x27; at this locator still support the stored scoped assertion: Logging guidance excludes or masks tokens, session IDs, sensitive personal data and keys, and sanitizes event data.?</td></tr>
 <tr><td>QUALITY_INDEPENDENCE / 2026-11-29 / agent evaluation methodology</td><td><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Primary source</a> — Design graders thoughtfully</td><td>Does &#x27;graders&#x27; at this locator still support the stored scoped assertion: Code-based outcome checks, model graders and human graders evaluate different evidence; model graders require calibration and can be nondeterministic.?</td></tr>
@@ -686,10 +691,10 @@ observer.close()</code></pre>
 </ol>
 <h3 id="cacheopt-regression-guard-exact-prefixes-and-approved-baselines-applicable-techniques">Applicable techniques</h3>
 <ul>
-<li><a href="./techniques.md#t_prefix_regression">T_PREFIX_REGRESSION</a></li>
-<li><a href="./techniques.md#t_baselines">T_BASELINES</a></li>
-<li><a href="./techniques.md#t_serialization">T_SERIALIZATION</a></li>
-<li><a href="./techniques.md#t_runtime_refresh">T_RUNTIME_REFRESH</a></li>
+<li><a href="#t_prefix_regression-check-exact-declared-prefix">T_PREFIX_REGRESSION</a></li>
+<li><a href="#t_baselines-separate-checking-from-approval">T_BASELINES</a></li>
+<li><a href="#t_serialization-stabilize-construction-without-masking-drift">T_SERIALIZATION</a></li>
+<li><a href="#t_runtime_refresh-reverify-all-applicable-facts-at-runtime">T_RUNTIME_REFRESH</a></li>
 </ul>
 <h3 id="cacheopt-regression-guard-exact-prefixes-and-approved-baselines-worked-example">Worked example</h3>
 <p>Declare <code>b&#x27;Policy: refund once.\n&#x27;</code> stable and the latest question excluded. A trailing space inserted before the newline fails; changing the excluded question passes. Neither result proves provider residency. A missing baseline fails without creating one.</p>
@@ -759,11 +764,11 @@ observer.close()</code></pre>
 </ol>
 <h3 id="cacheopt-quality-evaluate-independent-application-quality-applicable-techniques">Applicable techniques</h3>
 <ul>
-<li><a href="./techniques.md#t_quality">T_QUALITY</a></li>
-<li><a href="./techniques.md#t_compaction">T_COMPACTION</a></li>
-<li><a href="./techniques.md#t_rag_ordering_review">T_RAG_ORDERING_REVIEW</a></li>
-<li><a href="./techniques.md#t_stable_tools">T_STABLE_TOOLS</a></li>
-<li><a href="./techniques.md#t_runtime_refresh">T_RUNTIME_REFRESH</a></li>
+<li><a href="#t_quality-evaluate-application-quality-separately">T_QUALITY</a></li>
+<li><a href="#t_compaction-evaluate-compaction-as-a-cache-and-quality-tradeoff">T_COMPACTION</a></li>
+<li><a href="#t_rag_ordering_review-review-cache-aware-retrieved-evidence-ordering">T_RAG_ORDERING_REVIEW</a></li>
+<li><a href="#t_stable_tools-keep-stable-tools-while-controlling-callable-subsets">T_STABLE_TOOLS</a></li>
+<li><a href="#t_runtime_refresh-reverify-all-applicable-facts-at-runtime">T_RUNTIME_REFRESH</a></li>
 </ul>
 <h3 id="cacheopt-quality-evaluate-independent-application-quality-worked-example">Worked example</h3>
 <p>A refund tool must be called once, only for the authorized account. A candidate with higher synthetic cached usage but two refunds fails quality. For RAG, preserve the evidence set yet still test answer grounding because position changes can matter.</p>
@@ -838,11 +843,11 @@ observer.close()</code></pre>
 </ol>
 <h3 id="cacheopt-measure-measure-cache-impact-reproducibly-applicable-techniques">Applicable techniques</h3>
 <ul>
-<li><a href="./techniques.md#t_measurement">T_MEASUREMENT</a></li>
-<li><a href="./techniques.md#t_benchmark_isolation">T_BENCHMARK_ISOLATION</a></li>
-<li><a href="./techniques.md#t_ttl_economics">T_TTL_ECONOMICS</a></li>
-<li><a href="./techniques.md#t_response_separation">T_RESPONSE_SEPARATION</a></li>
-<li><a href="./techniques.md#t_runtime_refresh">T_RUNTIME_REFRESH</a></li>
+<li><a href="#t_measurement-measure-reproducibly-and-label-evidence">T_MEASUREMENT</a></li>
+<li><a href="#t_benchmark_isolation-prevent-cross-arm-cache-contamination">T_BENCHMARK_ISOLATION</a></li>
+<li><a href="#t_ttl_economics-cost-retention-and-warming">T_TTL_ECONOMICS</a></li>
+<li><a href="#t_response_separation-separate-response-and-prefix-caches">T_RESPONSE_SEPARATION</a></li>
+<li><a href="#t_runtime_refresh-reverify-all-applicable-facts-at-runtime">T_RUNTIME_REFRESH</a></li>
 </ul>
 <h3 id="cacheopt-measure-measure-cache-impact-reproducibly-worked-example">Worked example</h3>
 <p>Synthetic inclusive input=1000 and read=600 yields a 0.6 read-token fraction. Without tariffs or latency samples, dollar/latency savings are unavailable. The shipped 20-call fixture declares one cold and 19 warm calls: eligible reuse 95%, total-input hit fraction 76%; neither is a live-provider result.</p>
@@ -858,7 +863,7 @@ observer.close()</code></pre>
 <p><a href="./claims.md">Full scoped claims</a> · <a href="./bibliography.md">Bibliography</a></p></div></details>
 </section><section id="techniques"><h2>Technique playbook</h2>
 <details><summary>T_STATIC_PREFIX</summary><div><h4 id="t_static_prefix-preserve-a-stable-prefix">Preserve a stable prefix</h4>
-<p>Depends on: <a href="claims.md#openai_prefix">OPENAI_PREFIX</a>, <a href="claims.md#anthropic_order">ANTHROPIC_ORDER</a>, <a href="claims.md#regression_boundary">REGRESSION_BOUNDARY</a>, <a href="claims.md#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
+<p>Depends on: <a href="#openai_prefix">OPENAI_PREFIX</a>, <a href="#anthropic_order">ANTHROPIC_ORDER</a>, <a href="#regression_boundary">REGRESSION_BOUNDARY</a>, <a href="#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
 <ol>
 <li>Identify exact model/API/deployment and the application capture boundary.</li>
 <li>Inspect ordered tools, roles, examples, context and history without importing target code.</li>
@@ -873,7 +878,7 @@ observer.close()</code></pre>
 <li>Caller kwargs do not establish wire bytes.</li>
 </ul></div></details>
 <details><summary>T_EXPLICIT_BOUNDARIES</summary><div><h4 id="t_explicit_boundaries-place-supported-cache-endpoints">Place supported cache endpoints</h4>
-<p>Depends on: <a href="claims.md#openai_markers">OPENAI_MARKERS</a>, <a href="claims.md#openai_modes">OPENAI_MODES</a>, <a href="claims.md#anthropic_markers">ANTHROPIC_MARKERS</a>, <a href="claims.md#bedrock_marker">BEDROCK_MARKER</a>, <a href="claims.md#bedrock_cumulative_minimum">BEDROCK_CUMULATIVE_MINIMUM</a>.</p>
+<p>Depends on: <a href="#openai_markers">OPENAI_MARKERS</a>, <a href="#openai_modes">OPENAI_MODES</a>, <a href="#anthropic_markers">ANTHROPIC_MARKERS</a>, <a href="#bedrock_marker">BEDROCK_MARKER</a>, <a href="#bedrock_cumulative_minimum">BEDROCK_CUMULATIVE_MINIMUM</a>.</p>
 <ol>
 <li>Resolve marker dialect and model/API eligibility.</li>
 <li>Count tool, root and content markers.</li>
@@ -886,10 +891,10 @@ observer.close()</code></pre>
 <ul>
 <li>Shapes are not interchangeable.</li>
 <li>Below-floor prefixes may miss.</li>
-<li>Explicit mode without markers does not cache.</li>
+<li>Native OpenAI explicit mode without markers does not cache; verify other provider/API mode semantics separately.</li>
 </ul></div></details>
 <details><summary>T_TTL_ECONOMICS</summary><div><h4 id="t_ttl_economics-cost-retention-and-warming">Cost retention and warming</h4>
-<p>Depends on: <a href="claims.md#openai_ttl">OPENAI_TTL</a>, <a href="claims.md#openai_usage">OPENAI_USAGE</a>, <a href="claims.md#anthropic_ttl_order">ANTHROPIC_TTL_ORDER</a>, <a href="claims.md#gemini_generate_content">GEMINI_GENERATE_CONTENT</a>, <a href="claims.md#azure_usage">AZURE_USAGE</a>.</p>
+<p>Depends on: <a href="#openai_ttl">OPENAI_TTL</a>, <a href="#openai_usage">OPENAI_USAGE</a>, <a href="#anthropic_ttl_order">ANTHROPIC_TTL_ORDER</a>, <a href="#gemini_generate_content">GEMINI_GENERATE_CONTENT</a>, <a href="#azure_usage">AZURE_USAGE</a>.</p>
 <ol>
 <li>Check the exact API lifetime options.</li>
 <li>Estimate reuse intervals and include cold writes, creation and storage.</li>
@@ -904,7 +909,7 @@ observer.close()</code></pre>
 <li>TTL does not guarantee lower latency.</li>
 </ul></div></details>
 <details><summary>T_KEYS</summary><div><h4 id="t_keys-use-provider-specific-stable-keys">Use provider-specific stable keys</h4>
-<p>Depends on: <a href="claims.md#openai_key_scope">OPENAI_KEY_SCOPE</a>, <a href="claims.md#xai_keys">XAI_KEYS</a>, <a href="claims.md#mistral_key">MISTRAL_KEY</a>, <a href="claims.md#fireworks_isolation">FIREWORKS_ISOLATION</a>, <a href="claims.md#deepseek_controls">DEEPSEEK_CONTROLS</a>.</p>
+<p>Depends on: <a href="#openai_key_scope">OPENAI_KEY_SCOPE</a>, <a href="#xai_keys">XAI_KEYS</a>, <a href="#mistral_key">MISTRAL_KEY</a>, <a href="#fireworks_isolation">FIREWORKS_ISOLATION</a>, <a href="#deepseek_controls">DEEPSEEK_CONTROLS</a>.</p>
 <ol>
 <li>Classify keys as routing, accounting, isolation or unsupported.</li>
 <li>Choose stable permitted-reuse groups without sensitive identifiers.</li>
@@ -919,7 +924,7 @@ observer.close()</code></pre>
 <li>Ignored options cannot produce verified improvement.</li>
 </ul></div></details>
 <details><summary>T_OBJECT_CACHES</summary><div><h4 id="t_object_caches-manage-scoped-explicit-objects">Manage scoped explicit objects</h4>
-<p>Depends on: <a href="claims.md#gemini_generate_content">GEMINI_GENERATE_CONTENT</a>, <a href="claims.md#gemini_resource_scope">GEMINI_RESOURCE_SCOPE</a>, <a href="claims.md#gemini_interactions">GEMINI_INTERACTIONS</a>.</p>
+<p>Depends on: <a href="#gemini_generate_content">GEMINI_GENERATE_CONTENT</a>, <a href="#gemini_resource_scope">GEMINI_RESOURCE_SCOPE</a>, <a href="#gemini_interactions">GEMINI_INTERACTIONS</a>.</p>
 <ol>
 <li>Separate implicit-only APIs from explicit-object support.</li>
 <li>Bind references to creation model and authorized account/project/location.</li>
@@ -934,7 +939,7 @@ observer.close()</code></pre>
 <li>Cache IDs do not replace user permissions.</li>
 </ul></div></details>
 <details><summary>T_USAGE_NORMALIZATION</summary><div><h4 id="t_usage_normalization-normalize-by-native-usage-schema">Normalize by native usage schema</h4>
-<p>Depends on: <a href="claims.md#openai_usage">OPENAI_USAGE</a>, <a href="claims.md#anthropic_usage">ANTHROPIC_USAGE</a>, <a href="claims.md#gemini_usage">GEMINI_USAGE</a>, <a href="claims.md#bedrock_usage">BEDROCK_USAGE</a>, <a href="claims.md#deepseek_usage">DEEPSEEK_USAGE</a>, <a href="claims.md#xai_usage">XAI_USAGE</a>, <a href="claims.md#together_usage">TOGETHER_USAGE</a>.</p>
+<p>Depends on: <a href="#openai_usage">OPENAI_USAGE</a>, <a href="#anthropic_usage">ANTHROPIC_USAGE</a>, <a href="#gemini_usage">GEMINI_USAGE</a>, <a href="#bedrock_usage">BEDROCK_USAGE</a>, <a href="#deepseek_usage">DEEPSEEK_USAGE</a>, <a href="#xai_usage">XAI_USAGE</a>, <a href="#together_usage">TOGETHER_USAGE</a>.</p>
 <ol>
 <li>Record provider/API and native versus LiteLLM-normalized basis.</li>
 <li>Validate nonnegative integer fields without coercing missing values to zero.</li>
@@ -950,8 +955,9 @@ observer.close()</code></pre>
 <li>Thoughts/tool fees may require separate prices.</li>
 </ul></div></details>
 <details><summary>T_CALLBACK_OBSERVER</summary><div><h4 id="t_callback_observer-observe-calls-and-attempts-safely">Observe calls and attempts safely</h4>
-<p>Depends on: <a href="claims.md#litellm_callbacks">LITELLM_CALLBACKS</a>, <a href="claims.md#telemetry_exclusions">TELEMETRY_EXCLUSIONS</a>, <a href="claims.md#telemetry_failures">TELEMETRY_FAILURES</a>, <a href="claims.md#observation_cumulative">OBSERVATION_CUMULATIVE</a>.</p>
+<p>Depends on: <a href="#litellm_callbacks">LITELLM_CALLBACKS</a>, <a href="#telemetry_exclusions">TELEMETRY_EXCLUSIONS</a>, <a href="#telemetry_failures">TELEMETRY_FAILURES</a>, <a href="#observation_cumulative">OBSERVATION_CUMULATIVE</a>.</p>
 <ol>
+<li>Bundled adapter status: final logical requests only; deployment-attempt hooks are no-ops and batch-line collection is unsupported. The broader observation steps below require a separately tested integration.</li>
 <li>Verify installed callback signatures.</li>
 <li>Append an observer while preserving current callbacks.</li>
 <li>Track final numeric usage and logical request versus deployment attempts separately.</li>
@@ -967,7 +973,7 @@ observer.close()</code></pre>
 <li>Hidden telemetry drops bias reports.</li>
 </ul></div></details>
 <details><summary>T_STREAM_OBSERVATION</summary><div><h4 id="t_stream_observation-preserve-streams-and-count-once">Preserve streams and count once</h4>
-<p>Depends on: <a href="claims.md#sse_framing">SSE_FRAMING</a>, <a href="claims.md#observation_cumulative">OBSERVATION_CUMULATIVE</a>, <a href="claims.md#litellm_callbacks">LITELLM_CALLBACKS</a>, <a href="claims.md#telemetry_failures">TELEMETRY_FAILURES</a>.</p>
+<p>Depends on: <a href="#sse_framing">SSE_FRAMING</a>, <a href="#observation_cumulative">OBSERVATION_CUMULATIVE</a>, <a href="#litellm_callbacks">LITELLM_CALLBACKS</a>, <a href="#telemetry_failures">TELEMETRY_FAILURES</a>.</p>
 <ol>
 <li>Parse bounded UTF-8 events independently of network chunks.</li>
 <li>Extract only recognized numeric usage.</li>
@@ -982,7 +988,7 @@ observer.close()</code></pre>
 <li>Malformed EOF is not a zero-token success.</li>
 </ul></div></details>
 <details><summary>T_RESPONSE_SEPARATION</summary><div><h4 id="t_response_separation-separate-response-and-prefix-caches">Separate response and prefix caches</h4>
-<p>Depends on: <a href="claims.md#litellm_response_cache">LITELLM_RESPONSE_CACHE</a>, <a href="claims.md#openai_prefix">OPENAI_PREFIX</a>.</p>
+<p>Depends on: <a href="#litellm_response_cache">LITELLM_RESPONSE_CACHE</a>, <a href="#openai_prefix">OPENAI_PREFIX</a>.</p>
 <ol>
 <li>Label locally served responses independently.</li>
 <li>Disclose their count and exclude them from provider-cache measurement.</li>
@@ -996,7 +1002,7 @@ observer.close()</code></pre>
 <li>Semantic reuse can change correctness.</li>
 </ul></div></details>
 <details><summary>T_PREFIX_REGRESSION</summary><div><h4 id="t_prefix_regression-check-exact-declared-prefix">Check exact declared prefix</h4>
-<p>Depends on: <a href="claims.md#regression_boundary">REGRESSION_BOUNDARY</a>, <a href="claims.md#regression_hmac">REGRESSION_HMAC</a>, <a href="claims.md#regression_assertions">REGRESSION_ASSERTIONS</a>, <a href="claims.md#telemetry_exclusions">TELEMETRY_EXCLUSIONS</a>.</p>
+<p>Depends on: <a href="#regression_boundary">REGRESSION_BOUNDARY</a>, <a href="#regression_hmac">REGRESSION_HMAC</a>, <a href="#regression_assertions">REGRESSION_ASSERTIONS</a>, <a href="#telemetry_exclusions">TELEMETRY_EXCLUSIONS</a>.</p>
 <ol>
 <li>Declare rendered bytes, outgoing body or structured comparison.</li>
 <li>Bind fingerprints to version/boundary/scope/key ID.</li>
@@ -1012,7 +1018,7 @@ observer.close()</code></pre>
 <li>Fingerprint equality does not guarantee provider residency.</li>
 </ul></div></details>
 <details><summary>T_BASELINES</summary><div><h4 id="t_baselines-separate-checking-from-approval">Separate checking from approval</h4>
-<p>Depends on: <a href="claims.md#regression_snapshots">REGRESSION_SNAPSHOTS</a>, <a href="claims.md#regression_assertions">REGRESSION_ASSERTIONS</a>, <a href="claims.md#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
+<p>Depends on: <a href="#regression_snapshots">REGRESSION_SNAPSHOTS</a>, <a href="#regression_assertions">REGRESSION_ASSERTIONS</a>, <a href="#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
 <ol>
 <li>Adopt existing repository test/review conventions.</li>
 <li>Fail read-only checks for missing or mismatched baselines.</li>
@@ -1027,7 +1033,7 @@ observer.close()</code></pre>
 <li>Better cache counts cannot approve worse quality.</li>
 </ul></div></details>
 <details><summary>T_QUALITY</summary><div><h4 id="t_quality-evaluate-application-quality-separately">Evaluate application quality separately</h4>
-<p>Depends on: <a href="claims.md#quality_independence">QUALITY_INDEPENDENCE</a>, <a href="claims.md#quality_paired">QUALITY_PAIRED</a>, <a href="claims.md#regression_assertions">REGRESSION_ASSERTIONS</a>.</p>
+<p>Depends on: <a href="#quality_independence">QUALITY_INDEPENDENCE</a>, <a href="#quality_paired">QUALITY_PAIRED</a>, <a href="#regression_assertions">REGRESSION_ASSERTIONS</a>.</p>
 <ol>
 <li>Freeze representative cases and thresholds before changes.</li>
 <li>Check tool permissions, structured outcomes and side effects deterministically where possible.</li>
@@ -1043,7 +1049,7 @@ observer.close()</code></pre>
 <li>Missing graders are unevaluated.</li>
 </ul></div></details>
 <details><summary>T_MEASUREMENT</summary><div><h4 id="t_measurement-measure-reproducibly-and-label-evidence">Measure reproducibly and label evidence</h4>
-<p>Depends on: <a href="claims.md#quality_paired">QUALITY_PAIRED</a>, <a href="claims.md#openai_usage">OPENAI_USAGE</a>, <a href="claims.md#anthropic_usage">ANTHROPIC_USAGE</a>, <a href="claims.md#gemini_usage">GEMINI_USAGE</a>, <a href="claims.md#litellm_response_cache">LITELLM_RESPONSE_CACHE</a>.</p>
+<p>Depends on: <a href="#quality_paired">QUALITY_PAIRED</a>, <a href="#openai_usage">OPENAI_USAGE</a>, <a href="#anthropic_usage">ANTHROPIC_USAGE</a>, <a href="#gemini_usage">GEMINI_USAGE</a>, <a href="#litellm_response_cache">LITELLM_RESPONSE_CACHE</a>.</p>
 <ol>
 <li>Declare workload, sampling unit, API/model/tier and dated prices.</li>
 <li>Keep cold establishment and warm reads, including paid failed attempts.</li>
@@ -1059,7 +1065,7 @@ observer.close()</code></pre>
 <li>Correlated turns are not independent trials.</li>
 </ul></div></details>
 <details><summary>T_WRAPPERS</summary><div><h4 id="t_wrappers-verify-wrapper-passthrough">Verify wrapper passthrough</h4>
-<p>Depends on: <a href="claims.md#litellm_injection">LITELLM_INJECTION</a>, <a href="claims.md#litellm_callbacks">LITELLM_CALLBACKS</a>, <a href="claims.md#openai_markers">OPENAI_MARKERS</a>, <a href="claims.md#anthropic_markers">ANTHROPIC_MARKERS</a>, <a href="claims.md#azure_options">AZURE_OPTIONS</a>.</p>
+<p>Depends on: <a href="#litellm_injection">LITELLM_INJECTION</a>, <a href="#litellm_callbacks">LITELLM_CALLBACKS</a>, <a href="#openai_markers">OPENAI_MARKERS</a>, <a href="#anthropic_markers">ANTHROPIC_MARKERS</a>, <a href="#azure_options">AZURE_OPTIONS</a>.</p>
 <ol>
 <li>Trace direct/Router/proxy/wrapper paths and resolved deployment identity.</li>
 <li>Inspect signatures and allowlists without running target application code.</li>
@@ -1072,9 +1078,10 @@ observer.close()</code></pre>
 <ul>
 <li>API-shape compatibility is not cache compatibility.</li>
 <li>Wrappers can strip or ignore controls.</li>
+<li>A closed issue or merged upstream fix does not establish that the installed release preserves request order or controls.</li>
 </ul></div></details>
 <details><summary>T_APPEND_ONLY</summary><div><h4 id="t_append_only-preserve-append-only-history">Preserve append-only history</h4>
-<p>Depends on: <a href="claims.md#append_only_context">APPEND_ONLY_CONTEXT</a>, <a href="claims.md#regression_boundary">REGRESSION_BOUNDARY</a>, <a href="claims.md#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
+<p>Depends on: <a href="#append_only_context">APPEND_ONLY_CONTEXT</a>, <a href="#regression_boundary">REGRESSION_BOUNDARY</a>, <a href="#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
 <ol>
 <li>Locate every mutation, truncation, summarization and retry reconstruction of history.</li>
 <li>Capture ordered context at a declared safe boundary.</li>
@@ -1089,7 +1096,7 @@ observer.close()</code></pre>
 <li>Append-only policy cannot override context limits or application correctness.</li>
 </ul></div></details>
 <details><summary>T_VOLATILITY_LAYERS</summary><div><h4 id="t_volatility_layers-order-volatility-layers-with-review">Order volatility layers with review</h4>
-<p>Depends on: <a href="claims.md#openai_prefix">OPENAI_PREFIX</a>, <a href="claims.md#anthropic_order">ANTHROPIC_ORDER</a>, <a href="claims.md#append_only_context">APPEND_ONLY_CONTEXT</a>, <a href="claims.md#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
+<p>Depends on: <a href="#openai_prefix">OPENAI_PREFIX</a>, <a href="#anthropic_order">ANTHROPIC_ORDER</a>, <a href="#append_only_context">APPEND_ONLY_CONTEXT</a>, <a href="#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
 <ol>
 <li>Identify global, tenant, session and per-call material with actual change observations.</li>
 <li>Keep scope and role priority explicit.</li>
@@ -1103,7 +1110,7 @@ observer.close()</code></pre>
 <li>Semi-static user information cannot be shared outside its trust domain.</li>
 </ul></div></details>
 <details><summary>T_STABLE_TOOLS</summary><div><h4 id="t_stable_tools-keep-stable-tools-while-controlling-callable-subsets">Keep stable tools while controlling callable subsets</h4>
-<p>Depends on: <a href="claims.md#tool_stability">TOOL_STABILITY</a>, <a href="claims.md#litellm_callbacks">LITELLM_CALLBACKS</a>, <a href="claims.md#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
+<p>Depends on: <a href="#tool_stability">TOOL_STABILITY</a>, <a href="#litellm_callbacks">LITELLM_CALLBACKS</a>, <a href="#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
 <ol>
 <li>Capture tool names, order, schemas and permissions at the provider-bound boundary.</li>
 <li>Flag reorderings and per-turn deletions.</li>
@@ -1117,7 +1124,7 @@ observer.close()</code></pre>
 <li>Other providers can have different tool-choice cache effects.</li>
 </ul></div></details>
 <details><summary>T_SERIALIZATION</summary><div><h4 id="t_serialization-stabilize-construction-without-masking-drift">Stabilize construction without masking drift</h4>
-<p>Depends on: <a href="claims.md#regression_boundary">REGRESSION_BOUNDARY</a>, <a href="claims.md#regression_hmac">REGRESSION_HMAC</a>, <a href="claims.md#ast_byte_coordinates">AST_BYTE_COORDINATES</a>.</p>
+<p>Depends on: <a href="#regression_boundary">REGRESSION_BOUNDARY</a>, <a href="#regression_hmac">REGRESSION_HMAC</a>, <a href="#ast_byte_coordinates">AST_BYTE_COORDINATES</a>.</p>
 <ol>
 <li>Locate nondeterministic mapping/list construction, whitespace and encoding changes.</li>
 <li>Distinguish a proposed deterministic builder from exact-byte measurement.</li>
@@ -1131,7 +1138,7 @@ observer.close()</code></pre>
 <li>AST byte columns are not character indices.</li>
 </ul></div></details>
 <details><summary>T_COMPACTION</summary><div><h4 id="t_compaction-evaluate-compaction-as-a-cache-and-quality-tradeoff">Evaluate compaction as a cache and quality tradeoff</h4>
-<p>Depends on: <a href="claims.md#append_only_context">APPEND_ONLY_CONTEXT</a>, <a href="claims.md#quality_independence">QUALITY_INDEPENDENCE</a>, <a href="claims.md#openai_usage">OPENAI_USAGE</a>, <a href="claims.md#benchmark_cross_contamination">BENCHMARK_CROSS_CONTAMINATION</a>.</p>
+<p>Depends on: <a href="#append_only_context">APPEND_ONLY_CONTEXT</a>, <a href="#quality_independence">QUALITY_INDEPENDENCE</a>, <a href="#openai_usage">OPENAI_USAGE</a>, <a href="#benchmark_cross_contamination">BENCHMARK_CROSS_CONTAMINATION</a>.</p>
 <ol>
 <li>Record current context size, future reuse and actual read/write/output prices.</li>
 <li>Measure total future cost after the changed prefix, not hit ratio alone.</li>
@@ -1145,7 +1152,7 @@ observer.close()</code></pre>
 <li>Shorter text does not prove preserved evidence or reasoning.</li>
 </ul></div></details>
 <details><summary>T_RETRIES_FALLBACKS</summary><div><h4 id="t_retries_fallbacks-keep-retries-and-fallbacks-observable">Keep retries and fallbacks observable</h4>
-<p>Depends on: <a href="claims.md#litellm_callbacks">LITELLM_CALLBACKS</a>, <a href="claims.md#litellm_response_cache">LITELLM_RESPONSE_CACHE</a>, <a href="claims.md#litellm_callback_exclusions">LITELLM_CALLBACK_EXCLUSIONS</a>, <a href="claims.md#openai_prefix">OPENAI_PREFIX</a>.</p>
+<p>Depends on: <a href="#litellm_callbacks">LITELLM_CALLBACKS</a>, <a href="#litellm_response_cache">LITELLM_RESPONSE_CACHE</a>, <a href="#litellm_callback_exclusions">LITELLM_CALLBACK_EXCLUSIONS</a>, <a href="#openai_prefix">OPENAI_PREFIX</a>.</p>
 <ol>
 <li>Trace logical requests through retries, fallbacks, provider/model changes and wrappers.</li>
 <li>Preserve reusable content and stable request construction when permitted.</li>
@@ -1158,9 +1165,10 @@ observer.close()</code></pre>
 <ul>
 <li>Retries may duplicate external effects.</li>
 <li>Different models/providers do not share one guaranteed cache.</li>
+<li>The bundled request-level adapter does not establish per-attempt billed usage.</li>
 </ul></div></details>
 <details><summary>T_TENANT_PRIVACY</summary><div><h4 id="t_tenant_privacy-respect-reuse-and-observation-trust-domains">Respect reuse and observation trust domains</h4>
-<p>Depends on: <a href="claims.md#fireworks_isolation">FIREWORKS_ISOLATION</a>, <a href="claims.md#xai_keys">XAI_KEYS</a>, <a href="claims.md#regression_hmac">REGRESSION_HMAC</a>, <a href="claims.md#telemetry_exclusions">TELEMETRY_EXCLUSIONS</a>.</p>
+<p>Depends on: <a href="#fireworks_isolation">FIREWORKS_ISOLATION</a>, <a href="#xai_keys">XAI_KEYS</a>, <a href="#regression_hmac">REGRESSION_HMAC</a>, <a href="#telemetry_exclusions">TELEMETRY_EXCLUSIONS</a>.</p>
 <ol>
 <li>Define tenant authorization separately from provider affinity/accounting keys.</li>
 <li>Allow sharing only for intentionally shared material.</li>
@@ -1175,7 +1183,7 @@ observer.close()</code></pre>
 <li>Pseudonyms preserve correlation and are not anonymous.</li>
 </ul></div></details>
 <details><summary>T_ALERTS</summary><div><h4 id="t_alerts-alert-on-actionable-regressions-and-observer-health">Alert on actionable regressions and observer health</h4>
-<p>Depends on: <a href="claims.md#actionable_alerts">ACTIONABLE_ALERTS</a>, <a href="claims.md#telemetry_failures">TELEMETRY_FAILURES</a>, <a href="claims.md#quality_paired">QUALITY_PAIRED</a>, <a href="claims.md#normalized_counter_presence">NORMALIZED_COUNTER_PRESENCE</a>.</p>
+<p>Depends on: <a href="#actionable_alerts">ACTIONABLE_ALERTS</a>, <a href="#telemetry_failures">TELEMETRY_FAILURES</a>, <a href="#quality_paired">QUALITY_PAIRED</a>, <a href="#normalized_counter_presence">NORMALIZED_COUNTER_PRESENCE</a>.</p>
 <ol>
 <li>Show usage provenance and observer coverage before ratios.</li>
 <li>Use operator-declared sample/window/threshold policy.</li>
@@ -1189,7 +1197,7 @@ observer.close()</code></pre>
 <li>A normalized zero may not be native observed zero.</li>
 </ul></div></details>
 <details><summary>T_RUNTIME_REFRESH</summary><div><h4 id="t_runtime_refresh-reverify-all-applicable-facts-at-runtime">Reverify all applicable facts at runtime</h4>
-<p>Depends on: <a href="claims.md#source_origin_freshness">SOURCE_ORIGIN_FRESHNESS</a>, <a href="claims.md#evidence_dependency_coverage">EVIDENCE_DEPENDENCY_COVERAGE</a>, <a href="claims.md#evidence_anchors">EVIDENCE_ANCHORS</a>, <a href="claims.md#evidence_schema_limit">EVIDENCE_SCHEMA_LIMIT</a>, <a href="claims.md#conditional_refresh">CONDITIONAL_REFRESH</a>.</p>
+<p>Depends on: <a href="#source_origin_freshness">SOURCE_ORIGIN_FRESHNESS</a>, <a href="#evidence_dependency_coverage">EVIDENCE_DEPENDENCY_COVERAGE</a>, <a href="#evidence_anchors">EVIDENCE_ANCHORS</a>, <a href="#evidence_schema_limit">EVIDENCE_SCHEMA_LIMIT</a>, <a href="#conditional_refresh">CONDITIONAL_REFRESH</a>.</p>
 <ol>
 <li>Resolve direct and transitive applicable claim IDs before assessment.</li>
 <li>Record retrieval method, assessment time, source date/revision/digest and freshness when known.</li>
@@ -1204,7 +1212,7 @@ observer.close()</code></pre>
 <li>Dependency omissions can make a partial check appear complete.</li>
 </ul></div></details>
 <details><summary>T_NATIVE_PRESENCE</summary><div><h4 id="t_native_presence-preserve-native-and-normalized-evidence-boundaries">Preserve native and normalized evidence boundaries</h4>
-<p>Depends on: <a href="claims.md#normalized_counter_presence">NORMALIZED_COUNTER_PRESENCE</a>, <a href="claims.md#sdk_field_presence">SDK_FIELD_PRESENCE</a>, <a href="claims.md#anthropic_usage">ANTHROPIC_USAGE</a>, <a href="claims.md#bedrock_usage">BEDROCK_USAGE</a>.</p>
+<p>Depends on: <a href="#normalized_counter_presence">NORMALIZED_COUNTER_PRESENCE</a>, <a href="#sdk_field_presence">SDK_FIELD_PRESENCE</a>, <a href="#anthropic_usage">ANTHROPIC_USAGE</a>, <a href="#bedrock_usage">BEDROCK_USAGE</a>.</p>
 <ol>
 <li>Label raw-wire, provider-SDK, LiteLLM-normalized or unknown surface.</li>
 <li>For known SDKs use tested nested field-presence metadata.</li>
@@ -1219,8 +1227,9 @@ observer.close()</code></pre>
 <li>model_dump/exclude_none can erase distinctions.</li>
 </ul></div></details>
 <details><summary>T_BATCH_COVERAGE</summary><div><h4 id="t_batch_coverage-collect-batch-lines-without-overriding-opt-outs">Collect batch lines without overriding opt-outs</h4>
-<p>Depends on: <a href="claims.md#batch_usage_envelopes">BATCH_USAGE_ENVELOPES</a>, <a href="claims.md#litellm_batch_lines">LITELLM_BATCH_LINES</a>, <a href="claims.md#litellm_callback_exclusions">LITELLM_CALLBACK_EXCLUSIONS</a>.</p>
+<p>Depends on: <a href="#batch_usage_envelopes">BATCH_USAGE_ENVELOPES</a>, <a href="#litellm_batch_lines">LITELLM_BATCH_LINES</a>, <a href="#litellm_callback_exclusions">LITELLM_CALLBACK_EXCLUSIONS</a>.</p>
 <ol>
+<li>Bundled status: documented native batch envelopes can be normalized, but the supplied LiteLLM callback does not collect batch lines or bypass logging opt-outs.</li>
 <li>Separate submission/polling events from inference-line outcomes.</li>
 <li>Enable a tested per-line observation surface when supported.</li>
 <li>Join by explicit line identity and deduplicate repeated parts.</li>
@@ -1234,7 +1243,7 @@ observer.close()</code></pre>
 <li>Observer exclusions cannot be repaired by silently bypassing privacy settings.</li>
 </ul></div></details>
 <details><summary>T_BENCHMARK_ISOLATION</summary><div><h4 id="t_benchmark_isolation-prevent-cross-arm-cache-contamination">Prevent cross-arm cache contamination</h4>
-<p>Depends on: <a href="claims.md#benchmark_cross_contamination">BENCHMARK_CROSS_CONTAMINATION</a>, <a href="claims.md#quality_paired">QUALITY_PAIRED</a>, <a href="claims.md#openai_key_scope">OPENAI_KEY_SCOPE</a>, <a href="claims.md#fireworks_isolation">FIREWORKS_ISOLATION</a>.</p>
+<p>Depends on: <a href="#benchmark_cross_contamination">BENCHMARK_CROSS_CONTAMINATION</a>, <a href="#quality_paired">QUALITY_PAIRED</a>, <a href="#openai_key_scope">OPENAI_KEY_SCOPE</a>, <a href="#fireworks_isolation">FIREWORKS_ISOLATION</a>.</p>
 <ol>
 <li>Declare cache establishment and isolation before running conditions.</li>
 <li>Do not concurrently run shared-prefix arms unless interference is measured.</li>
@@ -1249,7 +1258,7 @@ observer.close()</code></pre>
 <li>Arm interference can masquerade as optimization.</li>
 </ul></div></details>
 <details><summary>T_RAG_ORDERING_REVIEW</summary><div><h4 id="t_rag_ordering_review-review-cache-aware-retrieved-evidence-ordering">Review cache-aware retrieved-evidence ordering</h4>
-<p>Depends on: <a href="claims.md#rag_trie_ordering">RAG_TRIE_ORDERING</a>, <a href="claims.md#benchmark_cross_contamination">BENCHMARK_CROSS_CONTAMINATION</a>, <a href="claims.md#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
+<p>Depends on: <a href="#rag_trie_ordering">RAG_TRIE_ORDERING</a>, <a href="#benchmark_cross_contamination">BENCHMARK_CROSS_CONTAMINATION</a>, <a href="#quality_independence">QUALITY_INDEPENDENCE</a>.</p>
 <ol>
 <li>Confirm document identities, revisions and allowed trust scope.</li>
 <li>Treat trie/recency residency as approximate, not provider state.</li>
@@ -1264,7 +1273,7 @@ observer.close()</code></pre>
 <li>Low adjacent reuse leaves little benefit.</li>
 </ul></div></details>
 <details><summary>T_SAFE_TRANSFORMATION</summary><div><h4 id="t_safe_transformation-constrain-accepted-syntax-aware-changes">Constrain accepted syntax-aware changes</h4>
-<p>Depends on: <a href="claims.md#ast_byte_coordinates">AST_BYTE_COORDINATES</a>, <a href="claims.md#call_argument_order">CALL_ARGUMENT_ORDER</a>, <a href="claims.md#atomic_replace_scope">ATOMIC_REPLACE_SCOPE</a>, <a href="claims.md#regression_assertions">REGRESSION_ASSERTIONS</a>.</p>
+<p>Depends on: <a href="#ast_byte_coordinates">AST_BYTE_COORDINATES</a>, <a href="#call_argument_order">CALL_ARGUMENT_ORDER</a>, <a href="#atomic_replace_scope">ATOMIC_REPLACE_SCOPE</a>, <a href="#regression_assertions">REGRESSION_ASSERTIONS</a>.</p>
 <ol>
 <li>Bind accepted proposal IDs to exact source digests and a narrow edit schema.</li>
 <li>Reject opaque unpacking, duplicate keywords, unresolved callees and unsafe paths.</li>
@@ -1280,7 +1289,7 @@ observer.close()</code></pre>
 <li>Atomic per-file replacement is not a transaction.</li>
 </ul></div></details>
 </section><section id="claims"><h2>Scoped claims and source evidence</h2>
-<details><summary>OPENAI_PREFIX</summary><div><p>Provider: openai. Scope: rendered prefix; eligible model/API. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>OPENAI_PREFIX</summary><div id="openai_prefix"><p>Provider: openai. Scope: rendered prefix; eligible model/API. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Reuse requires the rendered prefix to match at an eligible lookup boundary.</p>
 <ul>
 <li><a href="https://developers.openai.com/api/docs/guides/prompt-caching">Primary source</a> — What is the prompt cache? / How prefix matching works; check: rendered prefix</li>
@@ -1289,8 +1298,9 @@ observer.close()</code></pre>
 <ul>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Lookup-window counts conflict across primary sources and are excluded.</li>
+<li>On GPT-6.2+ Responses, top-level instructions follow input and are billed uncached; reusable instructions belong in an initial developer input message. This is model/API-specific and not permission to change roles without review.</li>
 </ul></div></details>
-<details><summary>OPENAI_MARKERS</summary><div><p>Provider: openai. Scope: GPT-5.6+ native Responses input_text schema. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>OPENAI_MARKERS</summary><div id="openai_markers"><p>Provider: openai. Scope: GPT-5.6+ native Responses input_text schema. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>prompt_cache_breakpoint accepts mode explicit and optional TTL inherited from request options.</p>
 <ul>
 <li><a href="https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_input_text_param.py">Primary source</a> — PromptCacheBreakpoint / ResponseInputTextParam; check: prompt_cache_breakpoint</li>
@@ -1300,7 +1310,7 @@ observer.close()</code></pre>
 <li>Moving upstream source; verify the installed dependency and final payload.</li>
 <li>This schema does not establish LiteLLM forwarding.</li>
 </ul></div></details>
-<details><summary>OPENAI_MODES</summary><div><p>Provider: openai. Scope: GPT-5.6+ native Responses. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>OPENAI_MODES</summary><div id="openai_modes"><p>Provider: openai. Scope: GPT-5.6+ native Responses. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>prompt_cache_options.mode selects implicit or explicit. Explicit mode without markers does not use prompt caching; requests write at most four breakpoints.</p>
 <ul>
 <li><a href="https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py">Primary source</a> — PromptCacheOptions.mode; check: explicit</li>
@@ -1310,7 +1320,7 @@ observer.close()</code></pre>
 <li>Moving upstream source; verify the installed dependency and final payload.</li>
 <li>No numerical lookup-window policy is asserted.</li>
 </ul></div></details>
-<details><summary>OPENAI_KEY_SCOPE</summary><div><p>Provider: openai. Scope: earlier models versus GPT-5.6+. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>OPENAI_KEY_SCOPE</summary><div id="openai_key_scope"><p>Provider: openai. Scope: earlier models versus GPT-5.6+. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Stable prompt_cache_key values aid routing before GPT-5.6; on GPT-5.6+ they are optional for separate accounting, not required for cache optimization.</p>
 <ul>
 <li><a href="https://developers.openai.com/api/docs/guides/prompt-caching">Primary source</a> — Prompt cache keys / Separate cache accounting; check: prompt_cache_key</li>
@@ -1320,7 +1330,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Do not generalize to unknown compatible endpoints.</li>
 </ul></div></details>
-<details><summary>OPENAI_USAGE</summary><div><p>Provider: openai. Scope: native Responses usage. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>OPENAI_USAGE</summary><div id="openai_usage"><p>Provider: openai. Scope: native Responses usage. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>input_tokens_details exposes cached_tokens, cache_write_tokens and optional TTL write details; input_tokens includes the read/write categories.</p>
 <ul>
 <li><a href="https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_usage.py">Primary source</a> — InputTokensDetails / ResponseUsage; check: cache_write_tokens</li>
@@ -1331,7 +1341,7 @@ observer.close()</code></pre>
 <li>Moving upstream source; verify the installed dependency and final payload.</li>
 <li>Missing write counters can make full costing unavailable.</li>
 </ul></div></details>
-<details><summary>OPENAI_TTL</summary><div><p>Provider: openai. Scope: native Responses versus Chat request options. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>OPENAI_TTL</summary><div id="openai_ttl"><p>Provider: openai. Scope: native Responses versus Chat request options. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Responses request TTL supports 30m and 12h; current Chat request-level options support only 30m.</p>
 <ul>
 <li><a href="https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py">Primary source</a> — PromptCacheOptions.ttl; check: 12h</li>
@@ -1342,7 +1352,7 @@ observer.close()</code></pre>
 <li>Moving upstream source; verify the installed dependency and final payload.</li>
 <li>Chat block schema also lists 12h; override support remains unresolved.</li>
 </ul></div></details>
-<details><summary>ANTHROPIC_MARKERS</summary><div><p>Provider: anthropic. Scope: native Claude content schema. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>ANTHROPIC_MARKERS</summary><div id="anthropic_markers"><p>Provider: anthropic. Scope: native Claude content schema. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>cache_control requires type ephemeral and optionally accepts ttl 5m or 1h on supported blocks.</p>
 <ul>
 <li><a href="https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_control_ephemeral_param.py">Primary source</a> — CacheControlEphemeralParam; check: ephemeral</li>
@@ -1353,7 +1363,7 @@ observer.close()</code></pre>
 <li>Moving upstream source; verify the installed dependency and final payload.</li>
 <li>Validate exact model, platform and block eligibility.</li>
 </ul></div></details>
-<details><summary>ANTHROPIC_ORDER</summary><div><p>Provider: anthropic. Scope: native Claude prefix hierarchy. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>ANTHROPIC_ORDER</summary><div id="anthropic_order"><p>Provider: anthropic. Scope: native Claude prefix hierarchy. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>The cached prefix covers tools, then system, then messages through the selected endpoint.</p>
 <ul>
 <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Primary source</a> — How prompt caching works; check: tools</li>
@@ -1363,7 +1373,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Moving content across roles or turns can change behavior.</li>
 </ul></div></details>
-<details><summary>ANTHROPIC_AUTOMATIC</summary><div><p>Provider: anthropic. Scope: native Claude request schema. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>ANTHROPIC_AUTOMATIC</summary><div id="anthropic_automatic"><p>Provider: anthropic. Scope: native Claude request schema. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Top-level cache_control automatically marks the last eligible block, separately from explicit content markers.</p>
 <ul>
 <li><a href="https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/message_create_params.py">Primary source</a> — MessageCreateParamsBase.cache_control; check: cache_control</li>
@@ -1373,7 +1383,7 @@ observer.close()</code></pre>
 <li>Moving upstream source; verify the installed dependency and final payload.</li>
 <li>Include tools, system, messages and automatic controls in marker counts.</li>
 </ul></div></details>
-<details><summary>ANTHROPIC_USAGE</summary><div><p>Provider: anthropic. Scope: native Claude usage; not normalized LiteLLM. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>ANTHROPIC_USAGE</summary><div id="anthropic_usage"><p>Provider: anthropic. Scope: native Claude usage; not normalized LiteLLM. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Native input_tokens is ordinary input; cache_read_input_tokens and cache_creation_input_tokens are disjoint cache buckets. Creation details split five-minute and one-hour writes.</p>
 <ul>
 <li><a href="https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/usage.py">Primary source</a> — Usage cache fields; check: cache_read_input_tokens</li>
@@ -1385,7 +1395,7 @@ observer.close()</code></pre>
 <li>Moving upstream source; verify the installed dependency and final payload.</li>
 <li>Do not add these again to already-inclusive LiteLLM prompt_tokens.</li>
 </ul></div></details>
-<details><summary>ANTHROPIC_TTL_ORDER</summary><div><p>Provider: anthropic. Scope: native Claude mixed-TTL prefix. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>ANTHROPIC_TTL_ORDER</summary><div id="anthropic_ttl_order"><p>Provider: anthropic. Scope: native Claude mixed-TTL prefix. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Longer-lived breakpoints precede shorter-lived ones; cache reads refresh lifetime under the documented model-specific rules.</p>
 <ul>
 <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Primary source</a> — Mixing TTLs / cache lifetime; check: ttl</li>
@@ -1395,7 +1405,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Do not assume one price multiplier across models.</li>
 </ul></div></details>
-<details><summary>GEMINI_GENERATE_CONTENT</summary><div><p>Provider: google. Scope: Developer GenerateContent explicit caches. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>GEMINI_GENERATE_CONTENT</summary><div id="gemini_generate_content"><p>Provider: google. Scope: Developer GenerateContent explicit caches. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Applicable models support cache creation and cached_content references; the documented default TTL is one hour and storage duration affects cost.</p>
 <ul>
 <li><a href="https://aistudio.google.com/docs/caching?generate-content=true">Primary source</a> — Explicit caching / Python examples; check: cached_content</li>
@@ -1405,7 +1415,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Retrieved guide excludes Gemini 4 explicit objects.</li>
 </ul></div></details>
-<details><summary>GEMINI_RESOURCE_SCOPE</summary><div><p>Provider: google. Scope: Developer cachedContents API. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>GEMINI_RESOURCE_SCOPE</summary><div id="gemini_resource_scope"><p>Provider: google. Scope: Developer cachedContents API. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>CachedContent is model-bound; model, contents, tools and systemInstruction are immutable while expiration can be updated.</p>
 <ul>
 <li><a href="https://aistudio.google.com/api-reference/caching">Primary source</a> — CachedContent resource; check: systemInstruction</li>
@@ -1415,7 +1425,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Cache references must also respect application authorization.</li>
 </ul></div></details>
-<details><summary>GEMINI_USAGE</summary><div><p>Provider: google. Scope: native GenerateContent usageMetadata. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>GEMINI_USAGE</summary><div id="gemini_usage"><p>Provider: google. Scope: native GenerateContent usageMetadata. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>promptTokenCount includes cached content; cachedContentTokenCount is the cached part. Candidates, thoughts and tool-use prompt counts are separate fields.</p>
 <ul>
 <li><a href="https://aistudio.google.com/api-reference/generate-content">Primary source</a> — UsageMetadata; check: cachedContentTokenCount</li>
@@ -1425,7 +1435,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Interactions uses a different usage schema.</li>
 </ul></div></details>
-<details><summary>GEMINI_INTERACTIONS</summary><div><p>Provider: google. Scope: Developer Interactions. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>GEMINI_INTERACTIONS</summary><div id="gemini_interactions"><p>Provider: google. Scope: Developer Interactions. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Interactions supports implicit caching and usage.total_cached_tokens; explicit cache objects are not supported by this API.</p>
 <ul>
 <li><a href="https://aistudio.google.com/docs/caching">Primary source</a> — Implicit caching / usage; check: total_cached_tokens</li>
@@ -1434,8 +1444,9 @@ observer.close()</code></pre>
 <ul>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Exact-model minima differ across APIs and deployments.</li>
+<li>For Gemini 4 multi-turn reuse, the Developer guide requires at least 2,050 added tokens to reuse the full previous request; otherwise its last 2,050 tokens are reprocessed normally. Output, thoughts and function results count. Do not add padding automatically or apply this rule to other APIs.</li>
 </ul></div></details>
-<details><summary>BEDROCK_MARKER</summary><div><p>Provider: bedrock. Scope: Converse CachePointBlock. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>BEDROCK_MARKER</summary><div id="bedrock_marker"><p>Provider: bedrock. Scope: Converse CachePointBlock. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>cachePoint requires type default; optional ttl schema values are 5m and 1h, but each model may support only its default TTL.</p>
 <ul>
 <li><a href="https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CachePointBlock.html">Primary source</a> — CachePointBlock; check: default</li>
@@ -1446,7 +1457,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Invoke and Responses have different marker dialects.</li>
 </ul></div></details>
-<details><summary>BEDROCK_USAGE</summary><div><p>Provider: bedrock. Scope: native Converse, excluding native Responses. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>BEDROCK_USAGE</summary><div id="bedrock_usage"><p>Provider: bedrock. Scope: native Converse, excluding native Responses. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Effective Converse input is inputTokens plus cacheReadInputTokens plus cacheWriteInputTokens; cacheDetails can describe TTL-specific writes.</p>
 <ul>
 <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">Primary source</a> — Usage and billing; check: cacheReadInputTokens</li>
@@ -1457,7 +1468,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Native Responses input_tokens is inclusive.</li>
 </ul></div></details>
-<details><summary>BEDROCK_CUMULATIVE_MINIMUM</summary><div><p>Provider: bedrock. Scope: explicit checkpoint eligibility. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>BEDROCK_CUMULATIVE_MINIMUM</summary><div id="bedrock_cumulative_minimum"><p>Provider: bedrock. Scope: explicit checkpoint eligibility. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Minimums apply to cumulative preceding prompt content, not the gap after a prior checkpoint. Below-minimum requests may execute without caching.</p>
 <ul>
 <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">Primary source</a> — Minimum checkpoint size; check: minimum</li>
@@ -1467,8 +1478,8 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Threshold values require exact model/API evidence.</li>
 </ul></div></details>
-<details><summary>AZURE_OPTIONS</summary><div><p>Provider: azure. Scope: supported model/deployment combinations. Stored as-of: 2026-11-29. Confidence: high.</p>
-<p>New-model Chat supports implicit/explicit cache options with 30m TTL; Responses also exposes 12h. Older deployments can reject the new controls.</p>
+<details><summary>AZURE_OPTIONS</summary><div id="azure_options"><p>Provider: azure. Scope: Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility. Stored as-of: 2026-11-29. Confidence: high.</p>
+<p>Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.</p>
 <ul>
 <li><a href="https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion">Primary source</a> — prompt_cache_options; check: 30m</li>
 <li><a href="https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response">Primary source</a> — prompt_cache_options; check: 12h</li>
@@ -1479,7 +1490,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Lookup-window descriptions conflict and are excluded.</li>
 </ul></div></details>
-<details><summary>AZURE_USAGE</summary><div><p>Provider: azure. Scope: new-model Chat usage. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>AZURE_USAGE</summary><div id="azure_usage"><p>Provider: azure. Scope: new-model Chat usage. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>New models may report cache_write_tokens alongside prompt_tokens_details.cached_tokens; write charges must be considered separately from reads.</p>
 <ul>
 <li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching">Primary source</a> — Usage monitoring; check: cache_write_tokens</li>
@@ -1488,8 +1499,9 @@ observer.close()</code></pre>
 <ul>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Use actual deployment and tier prices.</li>
+<li>The guide&#x27;s read/write billing examples describe Standard PAYG GPT-5.6+; do not infer PTU-M monetary pricing from them.</li>
 </ul></div></details>
-<details><summary>DEEPSEEK_CONTROLS</summary><div><p>Provider: deepseek. Scope: native Responses compatibility. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>DEEPSEEK_CONTROLS</summary><div id="deepseek_controls"><p>Provider: deepseek. Scope: native Responses compatibility. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>DeepSeek Responses ignores unsupported prompt_cache_key and prompt_cache_retention controls.</p>
 <ul>
 <li><a href="https://api-docs.deepseek.com/guides/responses_api/">Primary source</a> — Unsupported parameters; check: prompt_cache_retention</li>
@@ -1499,7 +1511,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>An ignored option must not be reported as successful optimization.</li>
 </ul></div></details>
-<details><summary>DEEPSEEK_USAGE</summary><div><p>Provider: deepseek. Scope: native Chat versus Responses. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>DEEPSEEK_USAGE</summary><div id="deepseek_usage"><p>Provider: deepseek. Scope: native Chat versus Responses. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Chat reports prompt_cache_hit_tokens and prompt_cache_miss_tokens; Responses uses input_tokens_details.cached_tokens.</p>
 <ul>
 <li><a href="https://api-docs.deepseek.com/guides/kv_cache/">Primary source</a> — Checking hits; check: prompt_cache_hit_tokens</li>
@@ -1510,7 +1522,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>No current numeric cache minimum is established here.</li>
 </ul></div></details>
-<details><summary>XAI_KEYS</summary><div><p>Provider: xai. Scope: native Chat/Responses affinity. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>XAI_KEYS</summary><div id="xai_keys"><p>Provider: xai. Scope: native Chat/Responses affinity. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>prompt_cache_key or x-grok-conv-id provides affinity, with body-key precedence; changing affinity does not reliably force a miss.</p>
 <ul>
 <li><a href="https://docs.x.ai/developers/advanced-api-usage/prompt-caching/maximizing-cache-hits">Primary source</a> — Affinity precedence; check: x-grok-conv-id</li>
@@ -1521,7 +1533,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Affinity is not authorization; adapter forwarding remains version-dependent.</li>
 </ul></div></details>
-<details><summary>XAI_USAGE</summary><div><p>Provider: xai. Scope: native endpoint usage. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>XAI_USAGE</summary><div id="xai_usage"><p>Provider: xai. Scope: native endpoint usage. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Chat uses prompt_tokens_details.cached_tokens; Responses uses input_tokens_details.cached_tokens.</p>
 <ul>
 <li><a href="https://docs.x.ai/developers/advanced-api-usage/prompt-caching/usage-and-pricing">Primary source</a> — Usage by endpoint; check: cached_tokens</li>
@@ -1531,7 +1543,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>gRPC has another usage schema.</li>
 </ul></div></details>
-<details><summary>MISTRAL_KEY</summary><div><p>Provider: mistral. Scope: documented cache key and usage. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>MISTRAL_KEY</summary><div id="mistral_key"><p>Provider: mistral. Scope: documented cache key and usage. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Stable prompt_cache_key plus stable prefixes improve reuse likelihood; prompt_tokens_details.cached_tokens reports cached input.</p>
 <ul>
 <li><a href="https://docs.mistral.ai/inference/conversations/advanced/prompt-caching">Primary source</a> — Keys / usage; check: prompt_cache_key</li>
@@ -1542,7 +1554,7 @@ observer.close()</code></pre>
 <li>Granularity examples conflict; no arithmetic threshold is asserted.</li>
 <li>Exclude sensitive data from keys.</li>
 </ul></div></details>
-<details><summary>FIREWORKS_ISOLATION</summary><div><p>Provider: fireworks. Scope: routing versus isolation. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>FIREWORKS_ISOLATION</summary><div id="fireworks_isolation"><p>Provider: fireworks. Scope: routing versus isolation. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Routing affinity and cache isolation are separate. Isolation uses x-prompt-cache-isolation-key or prompt_cache_isolation_key.</p>
 <ul>
 <li><a href="https://docs.fireworks.ai/guides/prompt-caching">Primary source</a> — Cache isolation; check: prompt_cache_isolation_key</li>
@@ -1552,7 +1564,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Do not use affinity as tenant access control.</li>
 </ul></div></details>
-<details><summary>TOGETHER_USAGE</summary><div><p>Provider: together. Scope: model-specific response shape. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>TOGETHER_USAGE</summary><div id="together_usage"><p>Provider: together. Scope: model-specific response shape. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Cached counts can be prompt_tokens_details.cached_tokens or top-level cached_tokens depending on model.</p>
 <ul>
 <li><a href="https://docs.together.ai/docs/inference/chat/prompt-caching.md">Primary source</a> — Monitoring usage; check: cached_tokens</li>
@@ -1562,7 +1574,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Resolve schema before handling absent fields.</li>
 </ul></div></details>
-<details><summary>LITELLM_INJECTION</summary><div><p>Provider: litellm. Scope: SDK/proxy configuration. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>LITELLM_INJECTION</summary><div id="litellm_injection"><p>Provider: litellm. Scope: SDK/proxy configuration. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>cache_control_injection_points is documented in SDK calls and deployment litellm_params with message role/index targets.</p>
 <ul>
 <li><a href="https://docs.litellm.ai/docs/tutorials/prompt_caching">Primary source</a> — Injection points; check: cache_control_injection_points</li>
@@ -1572,7 +1584,7 @@ observer.close()</code></pre>
 <li>Moving upstream source; verify the installed dependency and final payload.</li>
 <li>Verify provider capability and final transmitted payload.</li>
 </ul></div></details>
-<details><summary>LITELLM_RESPONSE_CACHE</summary><div><p>Provider: litellm. Scope: local/proxy response cache. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>LITELLM_RESPONSE_CACHE</summary><div id="litellm_response_cache"><p>Provider: litellm. Scope: local/proxy response cache. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Response caching returns stored responses instead of calling the provider; it is distinct from provider prefix reuse.</p>
 <ul>
 <li><a href="https://docs.litellm.ai/docs/proxy/caching">Primary source</a> — Caching overview; check: cache</li>
@@ -1582,7 +1594,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Local hits cannot prove provider prefix-cache improvement.</li>
 </ul></div></details>
-<details><summary>LITELLM_CALLBACKS</summary><div><p>Provider: litellm. Scope: CustomLogger integration. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>LITELLM_CALLBACKS</summary><div id="litellm_callbacks"><p>Provider: litellm. Scope: CustomLogger integration. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>CustomLogger instances register in litellm.callbacks. Request hooks differ from per-deployment-attempt hooks; documented proxy-only hooks are not SDK hooks.</p>
 <ul>
 <li><a href="https://docs.litellm.ai/docs/observability/custom_callback">Primary source</a> — SDK and deployment hooks; check: CustomLogger</li>
@@ -1593,7 +1605,7 @@ observer.close()</code></pre>
 <li>Moving upstream source; verify the installed dependency and final payload.</li>
 <li>Actual sync/async/stream dispatch requires a pinned-dependency integration test.</li>
 </ul></div></details>
-<details><summary>OBSERVATION_CUMULATIVE</summary><div><p>Provider: anthropic. Scope: native Claude streaming usage. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>OBSERVATION_CUMULATIVE</summary><div id="observation_cumulative"><p>Provider: anthropic. Scope: native Claude streaming usage. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>message_delta usage counters are cumulative snapshots and must not be summed as independent requests.</p>
 <ul>
 <li><a href="https://platform.claude.com/docs/en/build-with-claude/streaming">Primary source</a> — Streaming event types; check: message_delta</li>
@@ -1603,7 +1615,7 @@ observer.close()</code></pre>
 <li>Documentary evidence, not an observed live-provider experiment.</li>
 <li>Keep usage completeness separate from answer completion.</li>
 </ul></div></details>
-<details><summary>REGRESSION_BOUNDARY</summary><div><p>Provider: generic. Scope: canonical JSON versus original bytes. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>REGRESSION_BOUNDARY</summary><div id="regression_boundary"><p>Provider: generic. Scope: canonical JSON versus original bytes. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>RFC 8785 canonicalizes a JSON representation; this is not evidence of equality of original serialized HTTP bytes.</p>
 <ul>
 <li><a href="https://www.rfc-editor.org/rfc/rfc8785.html">Primary source</a> — JSON Canonicalization Scheme; check: serialization</li>
@@ -1612,7 +1624,7 @@ observer.close()</code></pre>
 <ul>
 <li>Capture-boundary policy is a design inference; provider-token equality remains unobserved.</li>
 </ul></div></details>
-<details><summary>REGRESSION_HMAC</summary><div><p>Provider: generic. Scope: HMAC API and construction. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>REGRESSION_HMAC</summary><div id="regression_hmac"><p>Provider: generic. Scope: HMAC API and construction. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.</p>
 <ul>
 <li><a href="https://docs.python.org/3.14/library/hmac.html">Primary source</a> — HMAC.update / compare_digest; check: compare_digest</li>
@@ -1622,16 +1634,16 @@ observer.close()</code></pre>
 <ul>
 <li>Framing and scope are project choices; HMAC is not encryption or authorization.</li>
 </ul></div></details>
-<details><summary>REGRESSION_SNAPSHOTS</summary><div><p>Provider: generic. Scope: documented Syrupy behavior. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>REGRESSION_SNAPSHOTS</summary><div id="regression_snapshots"><p>Provider: generic. Scope: documented Syrupy behavior. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Missing snapshots fail by default; updates require explicit snapshot-update behavior.</p>
 <ul>
-<li><a href="https://github.com/syrupy-project/syrupy">Primary source</a> — Snapshot updates; check: snapshot-update</li>
+<li><a href="https://github.com/syrupy-project/syrupy">Primary source</a> — Usage &gt; Basic Usage; CLI Options; check: snapshot-update</li>
 </ul>
 <p>Limitations / unresolved evidence:</p>
 <ul>
 <li>Baseline governance is project policy; acknowledgement flags cannot authenticate humans.</li>
 </ul></div></details>
-<details><summary>REGRESSION_ASSERTIONS</summary><div><p>Provider: python. Scope: assert statement semantics. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>REGRESSION_ASSERTIONS</summary><div id="regression_assertions"><p>Provider: python. Scope: assert statement semantics. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Python optimization may omit assert statements; required public guards must not rely only on assert.</p>
 <ul>
 <li><a href="https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement">Primary source</a> — The assert statement; check: optimization</li>
@@ -1640,7 +1652,7 @@ observer.close()</code></pre>
 <ul>
 <li>Explicit exceptions are the derived implementation recommendation.</li>
 </ul></div></details>
-<details><summary>TELEMETRY_EXCLUSIONS</summary><div><p>Provider: generic. Scope: OWASP logging guidance. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>TELEMETRY_EXCLUSIONS</summary><div id="telemetry_exclusions"><p>Provider: generic. Scope: OWASP logging guidance. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Logging guidance excludes or masks tokens, session IDs, sensitive personal data and keys, and sanitizes event data.</p>
 <ul>
 <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">Primary source</a> — Data to exclude / event collection; check: Data to exclude</li>
@@ -1649,7 +1661,7 @@ observer.close()</code></pre>
 <ul>
 <li>Allowlisted numeric telemetry is a design safeguard, not proof arbitrary objects are harmless.</li>
 </ul></div></details>
-<details><summary>TELEMETRY_FAILURES</summary><div><p>Provider: generic. Scope: OpenTelemetry runtime principles. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>TELEMETRY_FAILURES</summary><div id="telemetry_failures"><p>Provider: generic. Scope: OpenTelemetry runtime principles. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Telemetry runtime failures should not become unhandled application exceptions; initialization may fail fast and self-diagnostics should expose failures.</p>
 <ul>
 <li><a href="https://opentelemetry.io/docs/specs/otel/error-handling/">Primary source</a> — Runtime principles / self-diagnostics; check: Runtime</li>
@@ -1658,7 +1670,7 @@ observer.close()</code></pre>
 <ul>
 <li>Reference guidance does not establish this package as OTel compliant.</li>
 </ul></div></details>
-<details><summary>QUALITY_INDEPENDENCE</summary><div><p>Provider: generic. Scope: agent evaluation methodology. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>QUALITY_INDEPENDENCE</summary><div id="quality_independence"><p>Provider: generic. Scope: agent evaluation methodology. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Code-based outcome checks, model graders and human graders evaluate different evidence; model graders require calibration and can be nondeterministic.</p>
 <ul>
 <li><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">Primary source</a> — Design graders thoughtfully; check: graders</li>
@@ -1667,7 +1679,7 @@ observer.close()</code></pre>
 <ul>
 <li>A cache metric or AST equivalence cannot prove preserved application quality.</li>
 </ul></div></details>
-<details><summary>QUALITY_PAIRED</summary><div><p>Provider: generic. Scope: paired measurement. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>QUALITY_PAIRED</summary><div id="quality_paired"><p>Provider: generic. Scope: paired measurement. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Paired before/after analysis compares corresponding objects; paired resampling preserves corresponding indices.</p>
 <ul>
 <li><a href="https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm">Primary source</a> — Paired observations; check: paired</li>
@@ -1677,7 +1689,7 @@ observer.close()</code></pre>
 <ul>
 <li>Define sampling units; correlated turns are not automatically independent trials.</li>
 </ul></div></details>
-<details><summary>SSE_FRAMING</summary><div><p>Provider: generic. Scope: Server-Sent Events. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>SSE_FRAMING</summary><div id="sse_framing"><p>Provider: generic. Scope: Server-Sent Events. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>SSE is UTF-8 with blank-line event dispatch; data fields join with newlines. Transport chunks are not event boundaries.</p>
 <ul>
 <li><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html">Primary source</a> — Parsing an event stream; check: data</li>
@@ -1686,7 +1698,7 @@ observer.close()</code></pre>
 <ul>
 <li>Provider DONE sentinels and usage semantics require provider-specific evidence.</li>
 </ul></div></details>
-<details><summary>NORMALIZED_COUNTER_PRESENCE</summary><div><p>Provider: litellm. Scope: Anthropic/Converse usage normalization observed in upstream source. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>NORMALIZED_COUNTER_PRESENCE</summary><div id="normalized_counter_presence"><p>Provider: litellm. Scope: Anthropic/Converse usage normalization observed in upstream source. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Provider transformations can supply normalized zero cache counters when native fields were absent or null. Presence in normalized output alone does not prove native reported zero.</p>
 <ul>
 <li><a href="https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/anthropic/chat/transformation.py">Primary source</a> — AnthropicConfig.calculate_usage; check: cache_read_input_tokens</li>
@@ -1697,7 +1709,7 @@ observer.close()</code></pre>
 <li>Inspected mutable upstream source, not proof of installed-version or live-provider behavior.</li>
 <li>Report the observation surface and normalized-only/native-presence-unknown state.</li>
 </ul></div></details>
-<details><summary>SDK_FIELD_PRESENCE</summary><div><p>Provider: openai. Scope: OpenAI Python optional SDK fields. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>SDK_FIELD_PRESENCE</summary><div id="sdk_field_presence"><p>Provider: openai. Scope: OpenAI Python optional SDK fields. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Missing and explicit JSON-null fields can both have Python None values; model_fields_set distinguishes explicitly set instance fields. Serializers with different unset/null policies can collapse this distinction.</p>
 <ul>
 <li><a href="https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing">Primary source</a> — How to tell whether None means null or missing; check: model_fields_set</li>
@@ -1708,7 +1720,7 @@ observer.close()</code></pre>
 <li>Inspected mutable upstream source, not proof of installed-version or live-provider behavior.</li>
 <li>Reconstructed instance presence is not authenticated wire provenance; preserve nested presence.</li>
 </ul></div></details>
-<details><summary>BATCH_USAGE_ENVELOPES</summary><div><p>Provider: generic. Scope: native OpenAI and Anthropic batch results. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>BATCH_USAGE_ENVELOPES</summary><div id="batch_usage_envelopes"><p>Provider: generic. Scope: native OpenAI and Anthropic batch results. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>OpenAI batch successes place response data under response.body and identify lines by custom_id. Anthropic successes use result.message.usage; errored/canceled/expired outcomes are documented as unbilled.</p>
 <ul>
 <li><a href="https://developers.openai.com/api/docs/guides/batch">Primary source</a> — Retrieving results; check: custom_id</li>
@@ -1717,8 +1729,9 @@ observer.close()</code></pre>
 <p>Limitations / unresolved evidence:</p>
 <ul>
 <li>No universal free-error rule follows; distinguish batch wall time from per-call latency.</li>
+<li>Native Anthropic Message Batches reject zero-output prewarming; concurrent/out-of-order batch processing makes cache reuse best-effort. Verify batch eligibility separately from synchronous prewarming.</li>
 </ul></div></details>
-<details><summary>LITELLM_BATCH_LINES</summary><div><p>Provider: litellm. Scope: opt-in managed-batch callback declaration. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>LITELLM_BATCH_LINES</summary><div id="litellm_batch_lines"><p>Provider: litellm. Scope: opt-in managed-batch callback declaration. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>CustomLogger declares async_log_batch_line_items for completed batch parts when batch_line_item_callbacks is enabled; submission or polling hooks do not by themselves establish per-line usage.</p>
 <ul>
 <li><a href="https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/integrations/custom_logger.py">Primary source</a> — async_log_batch_line_items; check: batch_line_item_callbacks</li>
@@ -1729,7 +1742,7 @@ observer.close()</code></pre>
 <li>Inspected mutable upstream source, not proof of installed-version or live-provider behavior.</li>
 <li>Actual registration, dispatch, payload identity and deduplication need integration tests.</li>
 </ul></div></details>
-<details><summary>LITELLM_CALLBACK_EXCLUSIONS</summary><div><p>Provider: litellm. Scope: current Logging.should_run_callback source. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>LITELLM_CALLBACK_EXCLUSIONS</summary><div id="litellm_callback_exclusions"><p>Provider: litellm. Scope: current Logging.should_run_callback source. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Callback selection can exclude ordinary custom loggers for no-log requests and honor dynamically disabled callbacks.</p>
 <ul>
 <li><a href="https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/litellm_core_utils/litellm_logging.py">Primary source</a> — Logging.should_run_callback; check: no-log</li>
@@ -1739,7 +1752,7 @@ observer.close()</code></pre>
 <li>Inspected mutable upstream source, not proof of installed-version or live-provider behavior.</li>
 <li>A callback cannot count requests for which it is never invoked; preserve opt-out policy.</li>
 </ul></div></details>
-<details><summary>SOURCE_ORIGIN_FRESHNESS</summary><div><p>Provider: generic. Scope: HTTP cache semantics. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>SOURCE_ORIGIN_FRESHNESS</summary><div id="source_origin_freshness"><p>Provider: generic. Scope: HTTP cache semantics. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Age estimates time since generation or origin validation; absence of Age does not prove contact with origin. Request cache directives are advisory.</p>
 <ul>
 <li><a href="https://www.rfc-editor.org/rfc/rfc9111.html#section-5.1">Primary source</a> — Age; check: Age</li>
@@ -1749,7 +1762,7 @@ observer.close()</code></pre>
 <ul>
 <li>checked_at now does not prove source content was origin-fresh now.</li>
 </ul></div></details>
-<details><summary>EVIDENCE_DEPENDENCY_COVERAGE</summary><div><p>Provider: generic. Scope: project verification/report policy derived from provenance standards. Stored as-of: 2026-11-29. Confidence: flagged.</p>
+<details><summary>EVIDENCE_DEPENDENCY_COVERAGE</summary><div id="evidence_dependency_coverage"><p>Provider: generic. Scope: project verification/report policy derived from provenance standards. Stored as-of: 2026-11-29. Confidence: flagged.</p>
 <p>Determine applicable claims through referenced techniques, usage formulas, prices and recipes; assign every applicable claim a final confirmed/changed/unverified outcome, including unattempted facts.</p>
 <ul>
 <li><a href="https://www.w3.org/TR/prov-dm/#term-Derivation">Primary source</a> — Derivation and used entities; check: Derivation</li>
@@ -1760,7 +1773,7 @@ observer.close()</code></pre>
 <li>This dependency-closure algorithm is project policy, not prescribed by either cited standard.</li>
 <li>Structural completeness does not certify factual truth.</li>
 </ul></div></details>
-<details><summary>EVIDENCE_ANCHORS</summary><div><p>Provider: generic. Scope: Web Annotation evidence selectors. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>EVIDENCE_ANCHORS</summary><div id="evidence_anchors"><p>Provider: generic. Scope: Web Annotation evidence selectors. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Exact text with surrounding context can disambiguate evidence anchors; position-only selectors are brittle under content changes and source time/version matters.</p>
 <ul>
 <li><a href="https://www.w3.org/TR/annotation-model/#text-quote-selector">Primary source</a> — Text Quote Selector; check: TextQuoteSelector</li>
@@ -1770,7 +1783,7 @@ observer.close()</code></pre>
 <ul>
 <li>An anchor match is evidence location, not an automatic semantic assessment.</li>
 </ul></div></details>
-<details><summary>EVIDENCE_SCHEMA_LIMIT</summary><div><p>Provider: generic. Scope: JSON Schema 2020-12 semantics. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>EVIDENCE_SCHEMA_LIMIT</summary><div id="evidence_schema_limit"><p>Provider: generic. Scope: JSON Schema 2020-12 semantics. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Format annotation and assertion are separate; URI/date syntax validation does not verify URL existence or the truth of the linked assertion.</p>
 <ul>
 <li><a href="https://json-schema.org/draft/2020-12/json-schema-validation#section-7.2.1">Primary source</a> — Format-Annotation and Format-Assertion; check: format</li>
@@ -1779,7 +1792,7 @@ observer.close()</code></pre>
 <ul>
 <li>The chosen validator must explicitly validate the required date and URI policy.</li>
 </ul></div></details>
-<details><summary>BENCHMARK_CROSS_CONTAMINATION</summary><div><p>Provider: generic. Scope: reported prompt-cache experimental methodology. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>BENCHMARK_CROSS_CONTAMINATION</summary><div id="benchmark_cross_contamination"><p>Provider: generic. Scope: reported prompt-cache experimental methodology. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Concurrent experimental conditions sharing prompt prefixes can warm one another; the cited study distinguishes own-run reuse accounting from cross-condition cache effects.</p>
 <ul>
 <li><a href="https://arxiv.org/html/2611.22238v1">Primary source</a> — Own-cache accounting / Concurrent conditions share caches; check: Concurrent</li>
@@ -1789,7 +1802,7 @@ observer.close()</code></pre>
 <li>Paper methodology was inspected, not reproduced here.</li>
 <li>Routing hints are not proof of isolated residency; counterfactual overlap is not returned usage.</li>
 </ul></div></details>
-<details><summary>RAG_TRIE_ORDERING</summary><div><p>Provider: generic. Scope: CacheWeaver reported prompt-layer method. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>RAG_TRIE_ORDERING</summary><div id="rag_trie_ordering"><p>Provider: generic. Scope: CacheWeaver reported prompt-layer method. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>CacheWeaver retains recent document sequences in a trie and orders retrieved evidence along an approximated reusable path before appending remaining documents in rank order.</p>
 <ul>
 <li><a href="https://arxiv.org/html/2606.19667v1">Primary source</a> — Sections 3.2-3.4 / Answer-Quality Invariance Checks / Limitations; check: CacheWeaver</li>
@@ -1799,7 +1812,7 @@ observer.close()</code></pre>
 <li>Research candidate only, not a verified product speedup or semantic-invariance guarantee.</li>
 <li>Position effects, reranker meaning, approximate residency and low temporal locality require review.</li>
 </ul></div></details>
-<details><summary>AST_BYTE_COORDINATES</summary><div><p>Provider: python. Scope: Python AST/tokenize source positions. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>AST_BYTE_COORDINATES</summary><div id="ast_byte_coordinates"><p>Provider: python. Scope: Python AST/tokenize source positions. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>AST columns are UTF-8 byte offsets while tokenize positions count Unicode code points; unparse/untokenize do not guarantee original formatting preservation.</p>
 <ul>
 <li><a href="https://docs.python.org/3.14/library/ast.html">Primary source</a> — AST column offsets / unparse; check: col_offset</li>
@@ -1809,7 +1822,7 @@ observer.close()</code></pre>
 <ul>
 <li>Use detected source encoding and explicit coordinate conversion or refuse unsupported encodings.</li>
 </ul></div></details>
-<details><summary>CALL_ARGUMENT_ORDER</summary><div><p>Provider: python. Scope: Python call expressions. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>CALL_ARGUMENT_ORDER</summary><div id="call_argument_order"><p>Provider: python. Scope: Python call expressions. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Arguments evaluate before a call; unpacked mappings can supply keywords and duplicate filled keywords raise TypeError.</p>
 <ul>
 <li><a href="https://docs.python.org/3.14/reference/expressions.html#calls">Primary source</a> — Calls; check: keyword</li>
@@ -1818,7 +1831,7 @@ observer.close()</code></pre>
 <ul>
 <li>Conservative transformer policy rejects opaque unpacking and unresolved/shadowed callees.</li>
 </ul></div></details>
-<details><summary>ATOMIC_REPLACE_SCOPE</summary><div><p>Provider: python. Scope: os.replace filesystem operation. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>ATOMIC_REPLACE_SCOPE</summary><div id="atomic_replace_scope"><p>Provider: python. Scope: os.replace filesystem operation. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>os.replace can fail across filesystems; documented atomic rename behavior describes an individual filesystem operation, not a multi-file transaction.</p>
 <ul>
 <li><a href="https://docs.python.org/3.14/library/os.html#os.replace">Primary source</a> — os.replace; check: atomic</li>
@@ -1827,7 +1840,7 @@ observer.close()</code></pre>
 <ul>
 <li>Preflight, backups and per-file restoration need tests; do not promise race-proof multi-file rollback.</li>
 </ul></div></details>
-<details><summary>APPEND_ONLY_CONTEXT</summary><div><p>Provider: openai. Scope: documented multi-turn prefix preservation. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>APPEND_ONLY_CONTEXT</summary><div id="append_only_context"><p>Provider: openai. Scope: documented multi-turn prefix preservation. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Appending new messages and tool results preserves earlier context; editing earlier history can reduce reuse and newer models may discard following reasoning items.</p>
 <ul>
 <li><a href="https://developers.openai.com/api/docs/guides/keep-prefix-unchanged">Primary source</a> — What is a prefix change / integration updates; check: prefix</li>
@@ -1837,7 +1850,7 @@ observer.close()</code></pre>
 <ul>
 <li>Exact model/API compatibility applies; application quality still needs independent checks.</li>
 </ul></div></details>
-<details><summary>TOOL_STABILITY</summary><div><p>Provider: openai. Scope: supported native tool selection. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>TOOL_STABILITY</summary><div id="tool_stability"><p>Provider: openai. Scope: supported native tool selection. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Stable tool definitions can be retained while tool_choice none disables calls or allowed_tools restricts a subset, instead of deleting definitions between requests.</p>
 <ul>
 <li><a href="https://developers.openai.com/api/docs/guides/function-calling">Primary source</a> — Tool choice / allowed_tools; check: allowed_tools</li>
@@ -1846,7 +1859,7 @@ observer.close()</code></pre>
 <ul>
 <li>Do not change the actual permitted tool set without explicit review and permission tests.</li>
 </ul></div></details>
-<details><summary>ACTIONABLE_ALERTS</summary><div><p>Provider: generic. Scope: Prometheus operational guidance. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>ACTIONABLE_ALERTS</summary><div id="actionable_alerts"><p>Provider: generic. Scope: Prometheus operational guidance. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>Alerting guidance favors actionable user-visible symptoms, tolerance of brief fluctuations and monitoring the monitoring system itself.</p>
 <ul>
 <li><a href="https://prometheus.io/docs/practices/alerting/">Primary source</a> — Alerting / metamonitoring; check: symptoms</li>
@@ -1855,7 +1868,7 @@ observer.close()</code></pre>
 <ul>
 <li>Thresholds, minimum sample counts and alert actions are operator policy, not universal provider values.</li>
 </ul></div></details>
-<details><summary>CONDITIONAL_REFRESH</summary><div><p>Provider: generic. Scope: HTTP/GitHub conditional request behavior. Stored as-of: 2026-11-29. Confidence: high.</p>
+<details><summary>CONDITIONAL_REFRESH</summary><div id="conditional_refresh"><p>Provider: generic. Scope: HTTP/GitHub conditional request behavior. Stored as-of: 2026-11-29. Confidence: high.</p>
 <p>ETag or Last-Modified conditional requests can return 304 for an unchanged representation; this does not perform semantic reassessment of provider claims.</p>
 <ul>
 <li><a href="https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#use-conditional-requests">Primary source</a> — Use conditional requests; check: 304</li>
@@ -2025,7 +2038,7 @@ observer.close()</code></pre>
 <ul>
 <li><a href="https://github.com/syrupy-project/syrupy">https://github.com/syrupy-project/syrupy</a></li>
 </ul>
-<p>  - REGRESSION_SNAPSHOTS (2026-11-29; Snapshot updates)</p>
+<p>  - REGRESSION_SNAPSHOTS (2026-11-29; Usage &gt; Basic Usage; CLI Options)</p>
 <ul>
 <li><a href="https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement">https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement</a></li>
 </ul>
@@ -2226,5 +2239,6 @@ observer.close()</code></pre>
 <li><a href="research/S10-evidence-sweep.html">S10 Evidence completeness sweep</a></li>
 <li><a href="research/S11-fixtures-sweep.html">S11: Fixture acceptance and evidence sweep</a></li>
 <li><a href="research/S12-transform-sweep.html">S12: Transformation semantics final sweep</a></li>
+<li><a href="research/V01-user-verification-2026-11-29.html">All 28 techniques: coverage, verification and remaining work</a></li>
 </ul>
 </section></main><footer>Stored knowledge as-of 2026-11-29. Reverify applicable primary sources for each run. Synthetic evidence is not a provider measurement.</footer></body></html>

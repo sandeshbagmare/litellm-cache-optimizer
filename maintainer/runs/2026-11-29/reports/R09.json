@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "run_id": "8a74c112c8c3464789be763a519c6ed1",
+  "task_id": "R09",
+  "agent_id": "/root/verify_agents_python",
+  "started_at": "2026-11-29T07:15:57.089552+00:00",
+  "status": "complete_with_explicit_scope_limits",
+  "assigned_claim_ids": [
+    "AST_BYTE_COORDINATES",
+    "CALL_ARGUMENT_ORDER",
+    "ATOMIC_REPLACE_SCOPE",
+    "REGRESSION_ASSERTIONS",
+    "REGRESSION_SNAPSHOTS"
+  ],
+  "host_source_captures": [
+    {
+      "url": "https://code.claude.com/docs/en/plugins/manifest-reference",
+      "retrieved_at": "2026-11-29T07:21:51.258843+00:00",
+      "retrieval_method": "anonymous HTTPS GET via Python urllib; separate from semantic web-page assessment",
+      "source_freshness": "unknown",
+      "status": 200,
+      "final_url": "https://code.claude.com/docs/en/plugins/manifest-reference",
+      "content_digest": "26ecf4495298698f42e4a6336cf6346fa2e37b80c72adb3941a764e9f25767d1",
+      "digest_algorithm": "sha256",
+      "body_bytes": 552367,
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:21:58 GMT",
+        "Age": "21232",
+        "Last-Modified": "Sun, 29 Nov 2026 02:36:26 GMT",
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+      },
+      "completed_at": "2026-11-29T07:21:56.328378+00:00"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/plugins/marketplace-reference",
+      "retrieved_at": "2026-11-29T07:21:51.259698+00:00",
+      "retrieval_method": "anonymous HTTPS GET via Python urllib; separate from semantic web-page assessment",
+      "source_freshness": "unknown",
+      "status": 200,
+      "final_url": "https://code.claude.com/docs/en/plugins/marketplace-reference",
+      "content_digest": "227f89a23c802d32df5534041a8d0fe275dbf260d9763f67a179bfa48e088aaa",
+      "digest_algorithm": "sha256",
+      "body_bytes": 502871,
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:21:59 GMT",
+        "Age": "21230",
+        "Last-Modified": "Sun, 29 Nov 2026 07:21:59 GMT",
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+      },
+      "completed_at": "2026-11-29T07:21:58.093838+00:00"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/plugins/create-marketplace",
+      "retrieved_at": "2026-11-29T07:21:51.260308+00:00",
+      "retrieval_method": "anonymous HTTPS GET via Python urllib; separate from semantic web-page assessment",
+      "source_freshness": "unknown",
+      "status": 200,
+      "final_url": "https://code.claude.com/docs/en/plugins/create-marketplace",
+      "content_digest": "fac4275f4cde9fb19b74845a89e33256b76b97c990c626bad3eb94ff1c3a1240",
+      "digest_algorithm": "sha256",
+      "body_bytes": 319360,
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:21:59 GMT",
+        "Age": "21231",
+        "Last-Modified": "Sun, 29 Nov 2026 02:36:26 GMT",
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+      },
+      "completed_at": "2026-11-29T07:21:58.038252+00:00"
+    },
+    {
+      "url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference",
+      "retrieved_at": "2026-11-29T07:21:51.260841+00:00",
+      "retrieval_method": "anonymous HTTPS GET via Python urllib; separate from semantic web-page assessment",
+      "source_freshness": "unknown",
+      "status": 200,
+      "final_url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference",
+      "content_digest": "970c1be36ee9c38884f4c3a5cba0b23b0331ed12a981cff2f5e315ccc808a75f",
+      "digest_algorithm": "sha256",
+      "body_bytes": 898717,
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:22:00 GMT",
+        "Age": "0",
+        "Cache-Control": "public, max-age=60"
+      },
+      "completed_at": "2026-11-29T07:21:58.758773+00:00"
+    },
+    {
+      "url": "https://developers.openai.com/plugins/build/plugins",
+      "retrieved_at": "2026-11-29T07:21:51.261407+00:00",
+      "retrieval_method": "anonymous HTTPS GET via Python urllib; separate from semantic web-page assessment",
+      "source_freshness": "unknown",
+      "status": 200,
+      "final_url": "https://developers.openai.com/plugins/build/plugins",
+      "content_digest": "9ea0e58aaa02ea01f83c68ac84fc4ab0ecbac31b1e210d02f8313da82302def0",
+      "digest_algorithm": "sha256",
+      "body_bytes": 547934,
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:21:59 GMT",
+        "Age": "133864",
+        "ETag": "\"86a87a3d4150d3a6beb254a491d8d96a\"",
+        "Last-Modified": "Fri, 27 Nov 2026 18:10:55 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      },
+      "completed_at": "2026-11-29T07:21:57.897144+00:00"
+    },
+    {
+      "url": "https://developers.openai.com/plugins/build/skills",
+      "retrieved_at": "2026-11-29T07:21:51.262552+00:00",
+      "retrieval_method": "anonymous HTTPS GET via Python urllib; separate from semantic web-page assessment",
+      "source_freshness": "unknown",
+      "status": 200,
+      "final_url": "https://developers.openai.com/plugins/build/skills",
+      "content_digest": "28af793e8b5f181bbd60aa92f465bfd9aab67ecad2c2702d6426115e994d6ff9",
+      "digest_algorithm": "sha256",
+      "body_bytes": 412298,
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:21:59 GMT",
+        "Age": "132529",
+        "ETag": "\"eb96fe5b5b50e5f210364314a414bdec\"",
+        "Last-Modified": "Fri, 27 Nov 2026 18:33:10 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      },
+      "completed_at": "2026-11-29T07:21:56.894434+00:00"
+    },
+    {
+      "url": "https://agentskills.io/specification",
+      "retrieved_at": "2026-11-29T07:21:56.328595+00:00",
+      "retrieval_method": "anonymous HTTPS GET via Python urllib; separate from semantic web-page assessment",
+      "source_freshness": "unknown",
+      "status": 200,
+      "final_url": "https://agentskills.io/specification",
+      "content_digest": "a6df78f1bb6222bd10ae5f45735bf5a8334b8d40efd4a5dff187449d41cc03de",
+      "digest_algorithm": "sha256",
+      "body_bytes": 247594,
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:21:59 GMT",
+        "Age": "41821",
+        "Last-Modified": "Sat, 28 Nov 2026 20:18:40 GMT",
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+      },
+      "completed_at": "2026-11-29T07:21:57.939781+00:00"
+    },
+    {
+      "url": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "retrieved_at": "2026-11-29T07:21:56.894524+00:00",
+      "retrieval_method": "anonymous HTTPS GET via Python urllib; separate from semantic web-page assessment",
+      "source_freshness": "unknown",
+      "status": 200,
+      "final_url": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "content_digest": "0a4aad95ce337878ad38802ebf0daa3fde76abe3f65400c86bcbb1ec0b3ab883",
+      "digest_algorithm": "sha256",
+      "body_bytes": 1805,
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:22:00 GMT",
+        "Age": "366131",
+        "ETag": "\"0cdf13561b86acbee6ab0c9c44cbef96\"",
+        "Last-Modified": "Wed, 25 Nov 2026 01:39:49 GMT",
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
+      "completed_at": "2026-11-29T07:21:58.113257+00:00"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/skills",
+      "retrieved_at": "2026-11-29T07:27:59.082646+00:00",
+      "retrieval_method": "anonymous HTTPS GET via Python urllib; full body",
+      "source_freshness": "unknown",
+      "status": 200,
+      "final_url": "https://code.claude.com/docs/en/skills",
+      "content_digest": "8243e7b2715f7cad72abec25ee9958950eaf40fdbea2f8d22650aa95f54e12a4",
+      "digest_algorithm": "sha256",
+      "body_bytes": 910147
+    }
+  ],
+  "local_inventory": {
+    "portable_manifest": {
+      "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+      "name": "litellm-cache-optimizer",
+      "version": "0.1.0",
+      "description": "Evidence-driven prompt-cache audit, review, observation and regression workflows"
+    },
+    "skill_directories": [
+      "cacheopt-apply",
+      "cacheopt-audit",
+      "cacheopt-measure",
+      "cacheopt-observe",
+      "cacheopt-optimize",
+      "cacheopt-provider-caching",
+      "cacheopt-quality",
+      "cacheopt-regression",
+      "cacheopt-review",
+      "cacheopt-wrappers"
+    ],
+    "claude_role_adapters": [
+      "cacheopt-auditor.md",
+      "cacheopt-implementer.md",
+      "cacheopt-planner.md",
+      "cacheopt-verifier.md"
+    ],
+    "copilot_role_adapters": [
+      "cacheopt-auditor.agent.md",
+      "cacheopt-implementer.agent.md",
+      "cacheopt-planner.agent.md",
+      "cacheopt-verifier.agent.md"
+    ]
+  },
+  "provider_calls": 0,
+  "host_installs_or_configuration_mutations": 0,
+  "local_experiments": {
+    "performed_at": "2026-11-29T07:27:59.082625+00:00",
+    "interpreter": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+    "command": "python - (self-contained standard-library fixtures; no target code imported)",
+    "assertions_passed": 6,
+    "ast_utf8_column": 14,
+    "tokenize_unicode_column": 12,
+    "unparse_preserves_original_bytes": false,
+    "token_pair_untokenize_preserves_original_layout": false,
+    "token_pair_untokenize_preserves_ast": true,
+    "optimized_assert_exit": 0,
+    "optimized_explicit_guard_exit": 1,
+    "duplicate_keyword_evaluation_events": [
+      "named",
+      "unpacked"
+    ],
+    "filesystem_atomicity_or_snapshot_execution": "not tested; documentary scope only"
+  },
+  "claim_assessments": [
+    {
+      "claim_id": "AST_BYTE_COORDINATES",
+      "old_assertion": "AST columns are UTF-8 byte offsets while tokenize positions count Unicode code points; unparse/untokenize do not guarantee original formatting preservation.",
+      "assertion": "AST columns are UTF-8 byte offsets while tokenize positions count Unicode code points; unparse/untokenize do not guarantee original formatting preservation.",
+      "proposed_assertion": "AST columns are UTF-8 byte offsets while tokenize positions count Unicode code points; unparse/untokenize do not guarantee original formatting preservation.",
+      "scope": "Python AST/tokenize source positions",
+      "outcome": "confirmed",
+      "confidence": "high",
+      "checked_at": "2026-11-29T07:39:19.832139+00:00",
+      "assessed_by": "/root/verify_agents_python/python_claim_sources",
+      "independently_reviewed_by": "/root/verify_agents_python",
+      "review_method": "Separate agent reopened all Python primary pages and immutable Syrupy README through web; focused semantic review and local standard-library fixtures for applicable behavior.",
+      "limitations": [
+        "Use detected source encoding and explicit coordinate conversion or refuse unsupported encodings.",
+        "Documentary confirmation is not a live provider experiment.",
+        "Python documentation was3.14.10; local fixtures ran3.14.8 on Windows."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.python.org/3.14/library/ast.html",
+          "retrieved_at": "2026-11-29T07:17:55.311517+00:00",
+          "content_digest": "9b838f6f4c77ca4516d58d52ac6643d3dfb7a5eed9c71bb20979d94662a51149",
+          "digest_algorithm": "sha256",
+          "body_bytes": 361648,
+          "locator": "AST col_offset/end_col_offset; ast.unparse",
+          "evidence": "AST offsets use UTF-8 bytes; unparse can change original layout.",
+          "retrieval_method": "native urllib HTTPS GET; full body, plus focused web source reading",
+          "source_status": "fetched",
+          "http_status": 200,
+          "source_freshness": "unknown",
+          "captured_by": "/root/verify_agents_python/python_claim_sources"
+        },
+        {
+          "url": "https://docs.python.org/3.14/library/tokenize.html",
+          "retrieved_at": "2026-11-29T07:17:54.880786+00:00",
+          "content_digest": "f5f7db648b8cb6f39a68e70bccaf83af6759c42d89bf48a5dfa1cd1cbe1d47b9",
+          "digest_algorithm": "sha256",
+          "body_bytes": 53674,
+          "locator": "TokenInfo.start; untokenize",
+          "evidence": "Token columns count Unicode code points; round-trip guarantees concern token types and strings, not original spacing.",
+          "retrieval_method": "native urllib HTTPS GET; full body, plus focused web source reading",
+          "source_status": "fetched",
+          "http_status": 200,
+          "source_freshness": "unknown",
+          "captured_by": "/root/verify_agents_python/python_claim_sources"
+        }
+      ]
+    },
+    {
+      "claim_id": "CALL_ARGUMENT_ORDER",
+      "old_assertion": "Arguments evaluate before a call; unpacked mappings can supply keywords and duplicate filled keywords raise TypeError.",
+      "assertion": "Arguments evaluate before a call; unpacked mappings can supply keywords and duplicate filled keywords raise TypeError.",
+      "proposed_assertion": "Arguments evaluate before a call; unpacked mappings can supply keywords and duplicate filled keywords raise TypeError.",
+      "scope": "Python call expressions",
+      "outcome": "confirmed",
+      "confidence": "high",
+      "checked_at": "2026-11-29T07:39:19.832139+00:00",
+      "assessed_by": "/root/verify_agents_python/python_claim_sources",
+      "independently_reviewed_by": "/root/verify_agents_python",
+      "review_method": "Separate agent reopened all Python primary pages and immutable Syrupy README through web; focused semantic review and local standard-library fixtures for applicable behavior.",
+      "limitations": [
+        "Conservative transformer policy rejects opaque unpacking and unresolved/shadowed callees.",
+        "Documentary confirmation is not a live provider experiment.",
+        "Python documentation was3.14.10; local fixtures ran3.14.8 on Windows."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.python.org/3.14/reference/expressions.html#calls",
+          "retrieved_at": "2026-11-29T07:17:54.981057+00:00",
+          "content_digest": "3fbda25c7170578154ce4a1c3252c1d62e89ea0db24eff7f570934dabe2fb9c9",
+          "digest_algorithm": "sha256",
+          "body_bytes": 258601,
+          "locator": "6.3.3 Calls; 6.16 Evaluation order",
+          "evidence": "Argument expressions run before invocation; an already-filled keyword slot raises TypeError, including unpacked arguments.",
+          "retrieval_method": "native urllib HTTPS GET; full body, plus focused web source reading",
+          "source_status": "fetched",
+          "http_status": 200,
+          "source_freshness": "unknown",
+          "captured_by": "/root/verify_agents_python/python_claim_sources"
+        }
+      ]
+    },
+    {
+      "claim_id": "ATOMIC_REPLACE_SCOPE",
+      "old_assertion": "os.replace can fail across filesystems; documented atomic rename behavior describes an individual filesystem operation, not a multi-file transaction.",
+      "assertion": "os.replace can fail across filesystems; documented atomic rename behavior describes an individual filesystem operation, not a multi-file transaction.",
+      "proposed_assertion": "os.replace can fail across filesystems; documented atomic rename behavior describes an individual filesystem operation, not a multi-file transaction.",
+      "scope": "os.replace filesystem operation",
+      "outcome": "confirmed",
+      "confidence": "high",
+      "checked_at": "2026-11-29T07:39:19.832139+00:00",
+      "assessed_by": "/root/verify_agents_python/python_claim_sources",
+      "independently_reviewed_by": "/root/verify_agents_python",
+      "review_method": "Separate agent reopened all Python primary pages and immutable Syrupy README through web; focused semantic review and local standard-library fixtures for applicable behavior.",
+      "limitations": [
+        "Preflight, backups and per-file restoration need tests; do not promise race-proof multi-file rollback.",
+        "Documentary confirmation is not a live provider experiment.",
+        "Python documentation was3.14.10; local fixtures ran3.14.8 on Windows."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.python.org/3.14/library/os.html#os.replace",
+          "retrieved_at": "2026-11-29T07:17:56.286116+00:00",
+          "content_digest": "fe8f6cebda6b8c8760e745e64775848631fe25d8140ca939eebf38028ba8f6e2",
+          "digest_algorithm": "sha256",
+          "body_bytes": 738910,
+          "locator": "os.replace",
+          "evidence": "A cross-filesystem replace can fail; successful atomic renaming is a POSIX requirement for one source/destination operation.",
+          "retrieval_method": "native urllib HTTPS GET; full body, plus focused web source reading",
+          "source_status": "fetched",
+          "http_status": 200,
+          "source_freshness": "unknown",
+          "captured_by": "/root/verify_agents_python/python_claim_sources"
+        }
+      ]
+    },
+    {
+      "claim_id": "REGRESSION_ASSERTIONS",
+      "old_assertion": "Python optimization may omit assert statements; required public guards must not rely only on assert.",
+      "assertion": "Python optimization may omit assert statements; required public guards must not rely only on assert.",
+      "proposed_assertion": "Python optimization may omit assert statements; required public guards must not rely only on assert.",
+      "scope": "assert statement semantics",
+      "outcome": "confirmed",
+      "confidence": "high",
+      "checked_at": "2026-11-29T07:39:19.832139+00:00",
+      "assessed_by": "/root/verify_agents_python/python_claim_sources",
+      "independently_reviewed_by": "/root/verify_agents_python",
+      "review_method": "Separate agent reopened all Python primary pages and immutable Syrupy README through web; focused semantic review and local standard-library fixtures for applicable behavior.",
+      "limitations": [
+        "Explicit exceptions are the derived implementation recommendation.",
+        "Documentary confirmation is not a live provider experiment.",
+        "Python documentation was3.14.10; local fixtures ran3.14.8 on Windows."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement",
+          "retrieved_at": "2026-11-29T07:17:54.928369+00:00",
+          "content_digest": "ae8cbb452946a6dba1ddee4593068eed70f6fb9e3da166a32c53b150a5b4d451",
+          "digest_algorithm": "sha256",
+          "body_bytes": 117005,
+          "locator": "7.3 The assert statement",
+          "evidence": "Optimized compilation may emit no assertion code; mandatory guards therefore need explicit runtime checks.",
+          "retrieval_method": "native urllib HTTPS GET; full body, plus focused web source reading",
+          "source_status": "fetched",
+          "http_status": 200,
+          "source_freshness": "unknown",
+          "captured_by": "/root/verify_agents_python/python_claim_sources"
+        }
+      ]
+    },
+    {
+      "claim_id": "REGRESSION_SNAPSHOTS",
+      "old_assertion": "Missing snapshots fail by default; updates require explicit snapshot-update behavior.",
+      "assertion": "Missing snapshots fail by default; updates require explicit snapshot-update behavior.",
+      "proposed_assertion": "Missing snapshots fail by default; updates require explicit snapshot-update behavior.",
+      "scope": "documented Syrupy behavior",
+      "outcome": "confirmed",
+      "confidence": "high",
+      "checked_at": "2026-11-29T07:39:19.832139+00:00",
+      "assessed_by": "/root/verify_agents_python/python_claim_sources",
+      "independently_reviewed_by": "/root/verify_agents_python",
+      "review_method": "Separate agent reopened all Python primary pages and immutable Syrupy README through web; focused semantic review and local standard-library fixtures for applicable behavior.",
+      "limitations": [
+        "Baseline governance is project policy; acknowledgement flags cannot authenticate humans.",
+        "Documentary confirmation is not a live provider experiment.",
+        "Python documentation was3.14.10; local fixtures ran3.14.8 on Windows."
+      ],
+      "sources": [
+        {
+          "url": "https://github.com/syrupy-project/syrupy",
+          "retrieved_at": "2026-11-29T07:17:55.079176+00:00",
+          "content_digest": "951947437205fcbf91fafb9df1a6a54f12af1c91726d26cdf0f245d16eb1a62a",
+          "digest_algorithm": "sha256",
+          "body_bytes": 569248,
+          "locator": "Usage > Basic Usage; CLI Options",
+          "evidence": "Missing snapshots fail; updating is disabled unless explicitly requested.",
+          "retrieval_method": "native urllib HTTPS GET; full body, plus focused web source reading",
+          "source_status": "fetched",
+          "http_status": 200,
+          "source_freshness": "unknown",
+          "captured_by": "/root/verify_agents_python/python_claim_sources"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/syrupy-project/syrupy/0cd53413726f93dba0cdff24f418c79b84df9277/README.md",
+          "source_revision": "0cd53413726f93dba0cdff24f418c79b84df9277",
+          "retrieved_at": "2026-11-29T07:22:49.960590+00:00",
+          "content_digest": "8a9236acceabd552fc25b779b77f1e4d0e6c40d224b29d3f7f31d27de3d8cd3a",
+          "body_bytes": 50968,
+          "locator": "Usage > Basic Usage; CLI Options",
+          "evidence": "Explicit snapshot-update controls are off by default; the README separates creation of new candidates from changing existing expectations.",
+          "retrieval_method": "native urllib HTTPS GET; full body, plus focused web source reading",
+          "source_freshness": "unknown",
+          "source_status": "fetched",
+          "http_status": 200
+        }
+      ]
+    }
+  ],
+  "coverage": {
+    "applicable": 5,
+    "confirmed": 5,
+    "changed": 0,
+    "unverified": 0,
+    "canonical_source_urls": 6,
+    "canonical_source_urls_fetched": 6
+  },
+  "agents": [
+    {
+      "agent_id": "/root/verify_agents_python/python_claim_sources",
+      "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+      "task_id": "R09-python-source-subreview",
+      "started_at": "2026-11-29T07:16:29.779505+00:00",
+      "ended_at": "2026-11-29T07:22:49.960940+00:00",
+      "report": "maintainer/runs/2026-11-29/reports/R09.md"
+    },
+    {
+      "agent_id": "/root/verify_agents_python/codex_cache_code",
+      "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+      "task_id": "R09-codex-source-subreview",
+      "started_at": "2026-11-29T07:23:06.516199+00:00",
+      "ended_at": "2026-11-29T07:30:55.840117+00:00",
+      "report": "maintainer/runs/2026-11-29/reports/R09.md"
+    }
+  ],
+  "host_findings": [
+    {
+      "id": "R09-H1",
+      "outcome": "confirmed",
+      "assertion": "Existing portable root plugin.json discovers skills/ on supported OpenAI surfaces; a Codex compatibility manifest is optional.",
+      "source_url": "https://developers.openai.com/plugins/build/plugins",
+      "locator": "Package and distribute plugins > Plugin structure; Create a plugin manually",
+      "confidence": "high",
+      "limitation": "No Codex host installation, selected-version loading, identity or execution test was performed."
+    },
+    {
+      "id": "R09-H2",
+      "outcome": "confirmed",
+      "assertion": "The Claude metadata, skills and agent paths match documented defaults; strict validation treats warnings as failures.",
+      "source_url": "https://code.claude.com/docs/en/plugins/manifest-reference",
+      "locator": "Validate the manifest; Standard layout",
+      "confidence": "high",
+      "limitation": "Documentary layout confirmation does not rerun prior actual Claude host checks."
+    },
+    {
+      "id": "R09-H3",
+      "outcome": "confirmed",
+      "assertion": "Copilot accepts the declared portable schema and reads host-specific agents from com.github.copilot/agents; same-name skills use first-found precedence.",
+      "source_url": "https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference",
+      "locator": "plugin.json > Components; Loading order and precedence",
+      "confidence": "high",
+      "limitation": "Eight role adapters are four Claude plus four Copilot files, not eight portable or Codex agent registrations."
+    },
+    {
+      "id": "R09-H4",
+      "outcome": "confirmed",
+      "assertion": "Skill folders need matching named frontmatter and descriptions; bundled references use paths relative to their skill.",
+      "source_url": "https://agentskills.io/specification",
+      "locator": "Frontmatter; File references",
+      "confidence": "high",
+      "limitation": "No new cross-host activation or output-quality evaluation was performed."
+    },
+    {
+      "id": "R09-H5",
+      "outcome": "confirmed",
+      "assertion": "The unambiguous Claude invocation is /litellm-cache-optimizer:cacheopt-audit; current clients may also resolve a bare alias.",
+      "source_url": "https://code.claude.com/docs/en/skills",
+      "locator": "Choose where skills load; How a skill gets its command name",
+      "confidence": "high",
+      "limitation": "Use selected-client identity evidence; generic naming checks do not prove which instructions executed."
+    }
+  ],
+  "codex_code_review": {
+    "assessor": "/root/verify_agents_python/codex_cache_code",
+    "source_revision": "8b2a4a40a9fd10b7371ceaaf4d9b3d2cdcdef4df",
+    "retrieval_interval_utc": [
+      "2026-11-29T07:26:01+00:00",
+      "2026-11-29T07:26:08+00:00"
+    ],
+    "source_freshness": "unknown",
+    "method": "Anonymous HTTPS official-source retrieval by subreviewer; exactly four files. Exact per-file timestamps were not separately returned.",
+    "files": [
+      {
+        "path": "codex-rs/core/src/client.rs",
+        "body_bytes": 151713,
+        "content_digest": "cc62a16922f09369bf458db09da0b63508a9006d41d505569ba70dd13f65c570",
+        "source_url": "https://github.com/openai/codex/blob/8b2a4a40a9fd10b7371ceaaf4d9b3d2cdcdef4df/codex-rs/core/src/client.rs"
+      },
+      {
+        "path": "codex-rs/core/src/client_common.rs",
+        "body_bytes": 8647,
+        "content_digest": "231f7400ca36cfe024405bc8416f5ca1349dd9df0f3c46f400338b15777fb366",
+        "source_url": "https://github.com/openai/codex/blob/8b2a4a40a9fd10b7371ceaaf4d9b3d2cdcdef4df/codex-rs/core/src/client_common.rs"
+      },
+      {
+        "path": "codex-rs/core/src/client_tool_metadata.rs",
+        "body_bytes": 1746,
+        "content_digest": "cc2d7ee18d91f81649f2945cefb1d42ab8791e663f339077a0d14b73f8375493",
+        "source_url": "https://github.com/openai/codex/blob/8b2a4a40a9fd10b7371ceaaf4d9b3d2cdcdef4df/codex-rs/core/src/client_tool_metadata.rs"
+      },
+      {
+        "path": "codex-rs/core/src/context_manager/history.rs",
+        "body_bytes": 75252,
+        "content_digest": "1098b52a4dce833f532c20f50c8e106f57d73355b7260f9a6e7a87d57bf3d917",
+        "source_url": "https://github.com/openai/codex/blob/8b2a4a40a9fd10b7371ceaaf4d9b3d2cdcdef4df/codex-rs/core/src/context_manager/history.rs"
+      }
+    ],
+    "findings": [
+      {
+        "evidence": "Incremental reuse checks request properties including tool snapshots; no inference that tools are sorted.",
+        "locator": "client.rs494-566;1763-1771",
+        "technique_ids": [
+          "T_STABLE_TOOLS",
+          "T_WRAPPERS",
+          "T_PREFIX_REGRESSION"
+        ]
+      },
+      {
+        "evidence": "WebSocket continuation uses previous_response_id. generate=false warmup establishes a connection and is not an inference attempt or proof of prefix residency, billing or savings.",
+        "locator": "client.rs2545-2633",
+        "technique_ids": [
+          "T_WRAPPERS",
+          "T_TTL_ECONOMICS",
+          "T_MEASUREMENT"
+        ]
+      },
+      {
+        "evidence": "Outgoing request projection handles supported configuration updates while retaining saved history; wire equality must still be checked at a declared boundary.",
+        "locator": "client.rs1251-1278",
+        "technique_ids": [
+          "T_APPEND_ONLY",
+          "T_WRAPPERS",
+          "T_COMPACTION"
+        ]
+      }
+    ],
+    "limits": [
+      "No current Codex deployment or host runtime executed.",
+      "The January23,2026 engineering article is historical design rationale, not evidence of November transport details.",
+      "Repository search found no stateless Codex assertion requiring a correction."
+    ]
+  },
+  "proposed_changes": [
+    {
+      "kind": "source_locator_only",
+      "claim_id": "REGRESSION_SNAPSHOTS",
+      "old_locator": "Snapshot updates",
+      "proposed_locator": "Usage > Basic Usage; CLI Options",
+      "assertion_change": false
+    },
+    {
+      "kind": "installation_documentation_clarification",
+      "target": "canonical installation guide input used by maintainer.generate",
+      "proposal": "Explain existing portable OpenAI plugin support, fixed skills directory discovery and optional compatibility overlay; retain Codex execution-unverified. No manifest addition needed.",
+      "source_url": "https://developers.openai.com/plugins/build/plugins"
+    },
+    {
+      "kind": "documentation_clarification",
+      "target": "host invocation examples",
+      "proposal": "Show namespaced Claude invocation and identify eight adapters as four Claude/four Copilot."
+    }
+  ],
+  "new_leads": [
+    {
+      "title": "Provider-scoped configuration updates, deferred tools and native prefix diagnostics",
+      "disposition": "Optional recipes under existing append-only/stable-tool/runtime-verification categories, not a demonstrated new generic technique. Provider semantics should be independently checked by R02.",
+      "technique_ids": [
+        "T_APPEND_ONLY",
+        "T_STABLE_TOOLS",
+        "T_RUNTIME_REFRESH"
+      ]
+    },
+    {
+      "title": "Syrupy candidate-only update and snapshot-test marker",
+      "disposition": "Optional framework-specific baseline recipe; do not introduce a new framework into target projects.",
+      "technique_ids": [
+        "T_BASELINES"
+      ],
+      "source_url": "https://raw.githubusercontent.com/syrupy-project/syrupy/0cd53413726f93dba0cdff24f418c79b84df9277/README.md"
+    },
+    {
+      "title": "OpenAI portable plugin and local marketplace authoring",
+      "disposition": "Existing package already conforms structurally. Installed-host identity, activation and outcome checks remain separate work.",
+      "source_url": "https://developers.openai.com/plugins/build/plugins"
+    }
+  ],
+  "dismissed_leads": [
+    {
+      "lead": "Add .codex-plugin metadata merely because that directory is absent",
+      "reason": "Current official guide supports the existing portable root format; redundant compatibility metadata adds no demonstrated requirement."
+    },
+    {
+      "lead": "Count WebSocket generate=false prewarm as a provider cache hit or paid inference",
+      "reason": "Pinned code explicitly distinguishes connection setup from inference; no native usage or billing experiment exists."
+    },
+    {
+      "lead": "Treat a historical stateless Codex article as current implementation",
+      "reason": "Current immutable source uses continuation IDs; the date and version boundary must remain explicit."
+    }
+  ],
+  "experiment_requirements": [
+    "Actual selected-version host loading, resolved skill identity and representative activation/output checks if certifying Codex or all ten workflows.",
+    "Provider-native cold/warm and paired quality trials remain separately opt-in; none were run.",
+    "Filesystem/crash-durability and actual Syrupy execution were not part of this read-only source review."
+  ],
+  "research_completed_at": "2026-11-29T07:39:19.832139+00:00",
+  "ended_at": "2026-11-29T07:39:19.834476+00:00"
+}

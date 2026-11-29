@@ -69,3 +69,6 @@ B15 | standard-library in-tree PEP517 backend | lead-assigned owner | in progres
 Historical tables above are superseded by IMPLEMENTATION_PLAN.md IDs. Research R/S/F reviews complete; B01-B15 implementation and independent scope reviews complete. Root local gate722passed0failed6skipped; see VALIDATION.md/json. Public push, remoteCI and Pages are pending root publication.
 
 Public closure: hosted code2983385 fullCI run46234943748 passes bothPythonversions; Pages46234943751 succeeds; anonymousHTTP200/byteparity rootverified. B16 security/hostreviews recorded in REVIEW-SECURITY.md and REVIEW-HOST-DOCS.md. No implementation tasks pending; deliberate unverified live/hostscope remains in VALIDATION.
+
+## User-requested verification and research follow-up (2026-11-29)
+Lead /root claims full claim review, live Pages/link/coverage verification, public all-technique report, canonical factual corrections if supported, and publication. Refresh board maintainer/runs/2026-11-29; twelve actual independent research workers plus focused site verification. Preserve previous evidence; advance no successful-refresh marker unless its full gate passes.

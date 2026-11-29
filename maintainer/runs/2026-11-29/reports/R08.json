@@ -1,0 +1,548 @@
+{
+  "schema_version": 1,
+  "run_id": "8a74c112c8c3464789be763a519c6ed1",
+  "task_id": "R08",
+  "actor": "/root/verify_issues_http_batch",
+  "started_at": "2026-11-29T07:15:53.641170+00:00",
+  "ended_at": "2026-11-29T07:44:32.489335+00:00",
+  "status": "research_complete_pending_lead_integration",
+  "coverage": {
+    "applicable_claims": 3,
+    "confirmed": 3,
+    "changed": 0,
+    "unverified": 0,
+    "independently_reviewed": 3,
+    "canonical_source_references": 6,
+    "unique_primary_documents": 4,
+    "paid_provider_calls": 0
+  },
+  "agents": [
+    {
+      "agent_id": "/root/verify_issues_http_batch",
+      "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+      "task_id": "R08",
+      "started_at": "2026-11-29T07:15:53.641170+00:00",
+      "ended_at": "2026-11-29T07:44:32.489335+00:00"
+    },
+    {
+      "agent_id": "/root/verify_issues_http_batch/litellm_issue_scan",
+      "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+      "task_id": "R08",
+      "started_at": "2026-11-29T07:16:08.766012+00:00",
+      "ended_at": "2026-11-29T07:30:41.479800+00:00"
+    },
+    {
+      "agent_id": "/root/verify_issues_http_batch/http_batch_independent",
+      "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+      "task_id": "R08",
+      "started_at": "2026-11-29T07:29:27.910442+00:00",
+      "ended_at": "2026-11-29T07:32:23.431815+00:00"
+    }
+  ],
+  "retrieval_notes": "Assessor timestamps record actual request start UTC. Full primary-page web review was supplemented by direct public HTTPS GETs, without credentials or redirects, bounded to8MiB. Digests cover raw fetched response bodies. A current timestamp, zero/missing Age, MISS or BYPASS does not establish current origin contact.",
+  "claim_assessments": [
+    {
+      "claim_id": "BATCH_USAGE_ENVELOPES",
+      "old_assertion": "OpenAI batch successes place response data under response.body and identify lines by custom_id. Anthropic successes use result.message.usage; errored/canceled/expired outcomes are documented as unbilled.",
+      "assertion": "OpenAI batch successes place response data under response.body and identify lines by custom_id. Anthropic successes use result.message.usage; errored/canceled/expired outcomes are documented as unbilled.",
+      "scope": "native OpenAI and Anthropic batch results",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:44:32.489335+00:00",
+      "assessed_by": "/root/verify_issues_http_batch",
+      "independently_reviewed_by": "/root/verify_issues_http_batch/http_batch_independent",
+      "confidence": "high for documentary support, not live billing observation",
+      "limitations": [
+        "The unbilled exception is specific to documented Anthropic request outcomes, not all providers or every request inside a canceled batch."
+      ],
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/batch",
+          "locator": "Retrieving results: custom_id mapping; response.body.output",
+          "evidence": "Output lines are mapped by custom_id independently of their order; endpoint output is nested in response.body.",
+          "retrieved_at": "2026-11-29T07:23:08.247508+00:00",
+          "retrieval_method": "page_fetch",
+          "source_status": "fetched",
+          "source_freshness": "cache_age_known",
+          "http_status": 200,
+          "bytes": 602164,
+          "observed_age": "128054",
+          "last_modified": "Fri, 27 Nov 2026 19:48:58 GMT",
+          "content_digest": "3647e47c983bac75b85dda62218d11d4f8372d67cb1221e9a698ebb1877499aa"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+          "locator": "Retrieving batch results: result-type table and successful JSONL examples",
+          "evidence": "Successful lines contain result.message.usage. The documented Anthropic errored, canceled and expired request outcomes are unbilled.",
+          "retrieved_at": "2026-11-29T07:23:10.833681+00:00",
+          "retrieval_method": "page_fetch",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "http_status": 200,
+          "bytes": 1393679,
+          "observed_age": null,
+          "content_digest": "2aded6a7e2c0715dd9d553028ac5a2471d557ea8e3b4ba67e3644d45d1b0eeaf"
+        }
+      ]
+    },
+    {
+      "claim_id": "SOURCE_ORIGIN_FRESHNESS",
+      "old_assertion": "Age estimates time since generation or origin validation; absence of Age does not prove contact with origin. Request cache directives are advisory.",
+      "assertion": "Age estimates time since generation or origin validation; absence of Age does not prove contact with origin. Request cache directives are advisory.",
+      "scope": "HTTP cache semantics",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:44:32.489335+00:00",
+      "assessed_by": "/root/verify_issues_http_batch",
+      "independently_reviewed_by": "/root/verify_issues_http_batch/http_batch_independent",
+      "confidence": "high documentary support",
+      "limitations": [
+        "HTTP rules do not attest a retrieval tool's internal caching behavior or source truth."
+      ],
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9111.html#section-5.1",
+          "retrieval_url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+          "locator": "Section5.1 Age, final paragraph; section4.2.3",
+          "evidence": "Age estimates elapsed generation/validation time; missing Age does not establish origin contact.",
+          "retrieved_at": "2026-11-29T07:23:15.797127+00:00",
+          "retrieval_method": "page_fetch",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "http_status": 200,
+          "bytes": 232630,
+          "content_digest": "ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.1",
+          "retrieval_url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+          "locator": "Section5.2.1 Request Directives",
+          "evidence": "Request directives are advisory; caches need not implement them.",
+          "retrieved_at": "2026-11-29T07:23:15.797127+00:00",
+          "retrieval_method": "page_fetch",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "http_status": 200,
+          "bytes": 232630,
+          "content_digest": "ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7"
+        }
+      ]
+    },
+    {
+      "claim_id": "CONDITIONAL_REFRESH",
+      "old_assertion": "ETag or Last-Modified conditional requests can return 304 for an unchanged representation; this does not perform semantic reassessment of provider claims.",
+      "assertion": "ETag or Last-Modified conditional requests can return 304 for an unchanged representation; this does not perform semantic reassessment of provider claims.",
+      "scope": "HTTP/GitHub conditional request behavior",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:44:32.489335+00:00",
+      "assessed_by": "/root/verify_issues_http_batch",
+      "independently_reviewed_by": "/root/verify_issues_http_batch/http_batch_independent",
+      "confidence": "high documentary support; semantic-assessment separation is project inference",
+      "limitations": [
+        "304 or a matching validator is not a semantic fact review or a guarantee of identical bytes under weak validators."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#use-conditional-requests",
+          "retrieval_url": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api",
+          "locator": "Use conditional requests; Make requests that can be cached",
+          "evidence": "ETag and Last-Modified support conditional GETs and304 for unchanged representations.",
+          "retrieved_at": "2026-11-29T07:23:18.436534+00:00",
+          "retrieval_method": "page_fetch",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "http_status": 200,
+          "bytes": 334358,
+          "observed_age": "0",
+          "content_digest": "13c25a4382aae930641e60e84026bdda39b9e1f0bbb8f8787e99c9733415c773"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+          "locator": "Section4.3 Validation, especially4.3.1-4.3.4",
+          "evidence": "Validation updates or reuses a stored representation. It does not assess provider assertions within it; that separation is project inference.",
+          "retrieved_at": "2026-11-29T07:23:15.797127+00:00",
+          "retrieval_method": "page_fetch",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "http_status": 200,
+          "bytes": 232630,
+          "content_digest": "ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7"
+        }
+      ]
+    }
+  ],
+  "independent_review": {
+    "actor": "/root/verify_issues_http_batch/http_batch_independent",
+    "conclusion": "All3 confirmed, no semantic correction. Optional clarity edit: repeat Anthropic before the unbilled clause.",
+    "source_freshness": "unknown origin contact",
+    "sources": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/batch",
+        "retrieved_at": "2026-11-29T07:32:04.018314+00:00",
+        "http_status": 200,
+        "content_digest": "3647e47c983bac75b85dda62218d11d4f8372d67cb1221e9a698ebb1877499aa"
+      },
+      {
+        "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+        "retrieved_at": "2026-11-29T07:32:10.979607+00:00",
+        "http_status": 200,
+        "content_digest": "21ccd8d196a4c25d5f3c45770bd245898476e908e0d864d9c33546eadde145c8"
+      },
+      {
+        "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+        "retrieved_at": "2026-11-29T07:32:16.445610+00:00",
+        "http_status": 200,
+        "content_digest": "ce91ee9848d2b9ac46386b0f0cbd4bfd9c0cd1948ebc363834cadc7e0997f3d7"
+      },
+      {
+        "url": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#use-conditional-requests",
+        "retrieved_at": "2026-11-29T07:32:23.382577+00:00",
+        "http_status": 200,
+        "content_digest": "13c25a4382aae930641e60e84026bdda39b9e1f0bbb8f8787e99c9733415c773"
+      }
+    ]
+  },
+  "proposed_canonical_changes": [],
+  "guidance_additions": [
+    {
+      "techniques": [
+        "T_BATCH_COVERAGE",
+        "T_MEASUREMENT",
+        "T_TTL_ECONOMICS"
+      ],
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "locator": "Using prompt caching with Message Batches; Batch limitations",
+      "proposal": "Batch/cache discounts can stack, but concurrent/out-of-order processing makes reuse best-effort. Batch max_tokens:0 prewarming is rejected.",
+      "category": "specific guidance within existing techniques, not a new top-level category"
+    }
+  ],
+  "issue_review": {
+    "actor": "/root/verify_issues_http_batch/litellm_issue_scan",
+    "coverage": {
+      "search_rows": 55,
+      "unique_issue_candidates": 45,
+      "full_issue_bodies_reviewed": 9,
+      "pull_request_metadata_reviewed": 8,
+      "immutable_source_modules_reviewed": 5,
+      "local_helper_scenarios": 2
+    },
+    "latest_release": {
+      "version": "v1.111.1",
+      "published_at": "2026-11-29T00:04:20Z",
+      "url": "https://github.com/BerriAI/litellm/releases/tag/v1.111.1",
+      "retrieved_at": "2026-11-29T07:16:26.821334+00:00",
+      "content_digest": "81362790fcc8d9c30b17c89446fbd1c23c5b9bcf8b7f375d976830e2027b056c",
+      "source_revision": "5da7b2353e560e137bfff716fa7247692fed7883"
+    },
+    "issues": [
+      {
+        "number": 54172,
+        "url": "https://github.com/BerriAI/litellm/issues/54172",
+        "status_observed": "open",
+        "content_digest": "532954842e866eb181a9fd3db4171df45c56df7b80d918bfd001520924646718",
+        "evidence": "Released Bedrock helper and observed output preserve process-global tool-name reverse mapping. PR54310 and54249 remain open/unmerged.",
+        "disposition": "Add cross-request tool-name regression under T_TENANT_PRIVACY,T_STABLE_TOOLS,T_WRAPPERS."
+      },
+      {
+        "number": 47046,
+        "url": "https://github.com/BerriAI/litellm/issues/47046",
+        "status_observed": "closed/completed",
+        "content_digest": "62055cc655777f0fc79c144f248e9f1cc793301f715bb659c1708b13bf5f1fc3",
+        "evidence": "Merged PR54434 is not in current release ancestry; installed released helper retains a non-prefix split.",
+        "disposition": "Close prior R03 versioning lead for current release only; require pinned-release wire-order regression."
+      },
+      {
+        "number": 46499,
+        "url": "https://github.com/BerriAI/litellm/issues/46499",
+        "status_observed": "open",
+        "content_digest": "ae21c11f83d867b7ebef03a571df98c0a2e926082e404c00e08db7575660a3b3",
+        "evidence": "Reported interrupted-stream terminal usage/cost loss; PR49715 remains open/unmerged. Not locally reproduced.",
+        "disposition": "Add incomplete billing/reconciliation example; do not auto-drain canceled generation merely to obtain cost."
+      },
+      {
+        "number": 37474,
+        "url": "https://github.com/BerriAI/litellm/issues/37474",
+        "status_observed": "closed/not_planned",
+        "content_digest": "355bf244713064d78171f1b1bceef8bd9d6c54b38b09e1edc5e7f26b5d490f8a",
+        "evidence": "Current REST status differs from old web snapshot. Released marker stripping coexists with model-dependent native conversion.",
+        "disposition": "Closure is not a fix; retain endpoint/model/protocol-specific transport verification."
+      },
+      {
+        "number": 38718,
+        "url": "https://github.com/BerriAI/litellm/issues/38718",
+        "status_observed": "open",
+        "content_digest": "53355e3d9eb0aa6348b6c151c84b0eeeb95cefffb8f91f554e0e82d66e0e03ac",
+        "evidence": "Historicalv1.96.0 injection report cannot override current automatic Anthropic top-level interface.",
+        "disposition": "Keep negative-index/tool-result transport regression lead only."
+      },
+      {
+        "number": 29998,
+        "url": "https://github.com/BerriAI/litellm/issues/29998",
+        "status_observed": "closed/not_planned",
+        "content_digest": "7aa49a54e569c7e7754110f41bbdc1049e8a7037f34cffb47467c961694eb303",
+        "evidence": "PR34860 merged and is in release ancestry; released Anthropic source preserves TTL details.",
+        "disposition": "Dismiss universal current-loss allegation; test exact stream surfaces."
+      },
+      {
+        "number": 54245,
+        "url": "https://github.com/BerriAI/litellm/issues/54245",
+        "status_observed": "open",
+        "content_digest": "07b63f2c4b38c48bffd10325dff58b2858ff71bdba6f26e1c470a8059622502b",
+        "evidence": "PR54247 open/unmerged at032375a5b4ed980e9b23406e4c7d7e1196dbd2dc; not locally reproduced.",
+        "disposition": "Response-cache idempotent-finalization lead, not provider prefix-cache proof."
+      },
+      {
+        "number": 54452,
+        "url": "https://github.com/BerriAI/litellm/issues/54452",
+        "status_observed": "open",
+        "content_digest": "42a96b980930b7e948505085fb4de27ba6e9e787a86f343044ae7c2b28249515",
+        "evidence": "UI feature request, not measured product behavior.",
+        "disposition": "Provider/response-cache distinction is already in declared dashboard design; anecdotal numbers are not this project's measurements."
+      },
+      {
+        "number": 46470,
+        "url": "https://github.com/BerriAI/litellm/issues/46470",
+        "status_observed": "open",
+        "content_digest": "885731724981d534f01161b120e14b7186b1d5c0a3947a09f78646f9dad7ec12",
+        "evidence": "Model/capability API-error report remains a lead, not provider documentation.",
+        "disposition": "Refer R03/R07; a model-map flag does not establish explicit object support."
+      }
+    ],
+    "issue_retrieval_time_bounds": [
+      "2026-11-29T07:16:08.766012+00:00",
+      "2026-11-29T07:30:41.479800+00:00"
+    ],
+    "source_origin_freshness": "unknown",
+    "source_ledger": [
+      {
+        "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/llms/bedrock/common_utils.py",
+        "retrieved_at": "2026-11-29T07:19:35.581071+00:00",
+        "content_digest": "851cb9c333977968b2507becd683a386e42342111bf9433385357d4359cb81f7"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/litellm_core_utils/prompt_templates/factory.py",
+        "retrieved_at": "2026-11-29T07:19:36.044557+00:00",
+        "content_digest": "3b5d242bef02459a26eb49cfc4d7a3bf904de9ed73bb1d4ac66847a644ef01e7"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/llms/vertex_ai/context_caching/transformation.py",
+        "retrieved_at": "2026-11-29T07:19:36.017194+00:00",
+        "content_digest": "80f3aa55c9da72b7aac76fc6c041d506ad8207194fac98894686cd3f57d430ba"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/llms/openai/responses/transformation.py",
+        "retrieved_at": "2026-11-29T07:19:35.978356+00:00",
+        "content_digest": "2876d4b171f327f4cf33706c4ef88317eeb317d785a78aff25dcdec915f390ee"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/llms/anthropic/chat/transformation.py",
+        "retrieved_at": "2026-11-29T07:19:36.120018+00:00",
+        "content_digest": "55ac41695a3a7c114f8403f38e3a0c45f95f9b79383360cfd6b5a8e6d8080af8"
+      }
+    ],
+    "release_compare": {
+      "url": "https://api.github.com/repos/BerriAI/litellm/compare/bf723ef71189c21d04b648ca8b9632d50795dab0...5da7b2353e560e137bfff716fa7247692fed7883",
+      "retrieved_at": "2026-11-29T07:20:54.147277+00:00",
+      "content_digest": "1919df16af23ba89aba2012bafa9eae2f01eed87c28dc96cc34a3e36d9943f97",
+      "status": "diverged",
+      "ahead_by": 96,
+      "behind_by": 1168
+    },
+    "helper_probe": {
+      "installed_version": "1.111.1",
+      "exit_code": 0,
+      "time_bounds": [
+        "2026-11-29T07:20:59.147094+00:00",
+        "2026-11-29T07:25:03.000973+00:00"
+      ],
+      "network_policy": "Socket connections blocked during helper phase.",
+      "scope": "Observed helper outputs only; not separately asserted tests, full proxy dispatch or provider behavior.",
+      "bedrock": {
+        "original": "mcp__fixture::get-items",
+        "sanitized": "mcp__fixture__get-items",
+        "subsequent_reverse_lookup": "mcp__fixture::get-items"
+      },
+      "vertex": {
+        "original": [
+          "S",
+          "Q1",
+          "A1",
+          "Q2(marked)"
+        ],
+        "cached": [
+          "S",
+          "Q2"
+        ],
+        "remaining": [
+          "Q1",
+          "A1"
+        ],
+        "cache_plus_remaining": [
+          "S",
+          "Q2",
+          "Q1",
+          "A1"
+        ]
+      },
+      "source_parity": "All3 helper modules and ASTs match immutable release source after newline normalization.",
+      "warning": "Socket block interfered with unused Windows ProactorEventLoop self-pipe cleanup; nonfatal __del__ AttributeError concerning _ssock followed observations."
+    }
+  },
+  "limitations": [
+    "Documentary support is not live-provider billing proof.",
+    "No paid calls or canonical/source/generated edits.",
+    "No new top-level technique category established; additions are scoped provider constraints and pinned-version regression examples.",
+    "Merged PR/closed issue does not establish a shipped fix.",
+    "Live provider cost/cache/quality and full proxy reproduction remain unverified."
+  ],
+  "independent_review_performed": [
+    {
+      "reviewed_task_id": "R11",
+      "actor": "/root/verify_issues_http_batch",
+      "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+      "started_at": "2026-11-29T08:16:40.094733+00:00",
+      "ended_at": "2026-11-29T08:19:29.924447+00:00",
+      "scope": "Only four pending generic canonical claims; no broad search or repeated R08 assessment.",
+      "coverage": {
+        "applicable": 4,
+        "confirmed": 4,
+        "changed": 0,
+        "unverified": 0,
+        "canonical_source_references": 4
+      },
+      "claim_assessments": [
+        {
+          "claim_id": "ACTIONABLE_ALERTS",
+          "assertion": "Alerting guidance favors actionable user-visible symptoms, tolerance of brief fluctuations and monitoring the monitoring system itself.",
+          "scope": "Prometheus operational guidance",
+          "outcome": "confirmed",
+          "assessed_by": "/root/verify_practices_telemetry",
+          "independently_reviewed_by": "/root/verify_issues_http_batch",
+          "checked_at": "2026-11-29T08:19:29.924447+00:00",
+          "confidence": "high for scoped documentary support",
+          "sources": [
+            {
+              "url": "https://prometheus.io/docs/practices/alerting/",
+              "locator": "What to alert on; Online serving systems; Metamonitoring",
+              "evidence": "The guide favors actionable user-impact symptoms, tolerance for brief blips, useful diagnostics and end-to-end monitoring of alert delivery.",
+              "retrieved_at": "2026-11-29T08:18:08.458957+00:00",
+              "retrieval_method": "page_fetch",
+              "retrieval_details": "Independent direct public HTTPS GET; complete body parsed as HTML; no credentials/redirects;8MiB bound. Distinct source review, not a digest-only comparison.",
+              "source_status": "fetched",
+              "source_freshness": "unknown",
+              "http_status": 200,
+              "bytes": 160342,
+              "content_digest": "9d8b86e451e1449b8c272eee42e124ba6a0192a73b504a64ef38075ee300310d",
+              "observed_age": "64"
+            }
+          ],
+          "limits": [
+            "Thresholds and specific paging actions remain operator policy.",
+            "Observed Age or response date does not establish fresh origin contact."
+          ]
+        },
+        {
+          "claim_id": "TELEMETRY_EXCLUSIONS",
+          "assertion": "Logging guidance excludes or masks tokens, session IDs, sensitive personal data and keys, and sanitizes event data.",
+          "scope": "OWASP logging guidance",
+          "outcome": "confirmed",
+          "assessed_by": "/root/verify_practices_telemetry",
+          "independently_reviewed_by": "/root/verify_issues_http_batch",
+          "checked_at": "2026-11-29T08:19:29.924447+00:00",
+          "confidence": "high for scoped documentary support",
+          "sources": [
+            {
+              "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+              "locator": "Data to exclude; Event collection",
+              "evidence": "Sensitive identifiers, access tokens and primary secrets require removal/protection; event data needs validation, safe encoding and injection-resistant sanitization.",
+              "retrieved_at": "2026-11-29T08:18:08.410684+00:00",
+              "retrieval_method": "page_fetch",
+              "retrieval_details": "Independent direct public HTTPS GET; complete body parsed as HTML; no credentials/redirects;8MiB bound. Distinct source review, not a digest-only comparison.",
+              "source_status": "fetched",
+              "source_freshness": "unknown",
+              "http_status": 200,
+              "bytes": 110309,
+              "content_digest": "7c8fbe6a11f41d182104db738571fad7705c274772c1aecb0b19dec72972ed29",
+              "observed_age": "0"
+            }
+          ],
+          "limits": [
+            "Guidance is not proof of package privacy, legal compliance or harmlessness of arbitrary numeric values.",
+            "Observed Age or response date does not establish fresh origin contact."
+          ]
+        },
+        {
+          "claim_id": "TELEMETRY_FAILURES",
+          "assertion": "Telemetry runtime failures should not become unhandled application exceptions; initialization may fail fast and self-diagnostics should expose failures.",
+          "scope": "OpenTelemetry runtime principles",
+          "outcome": "confirmed",
+          "assessed_by": "/root/verify_practices_telemetry",
+          "independently_reviewed_by": "/root/verify_issues_http_batch",
+          "checked_at": "2026-11-29T08:19:29.924447+00:00",
+          "confidence": "high for scoped documentary support",
+          "sources": [
+            {
+              "url": "https://opentelemetry.io/docs/specs/otel/error-handling/",
+              "locator": "Basic error handling principles; Guidance; Self-diagnostics; Configuring Error Handlers",
+              "evidence": "Default runtime/exporter errors must not escape unhandled; initialization can fail, and diagnostics should expose suppressed failures. Custom handlers are the explicit exception.",
+              "retrieved_at": "2026-11-29T08:18:08.204418+00:00",
+              "retrieval_method": "page_fetch",
+              "retrieval_details": "Independent direct public HTTPS GET; complete body parsed as HTML; no credentials/redirects;8MiB bound. Distinct source review, not a digest-only comparison.",
+              "source_status": "fetched",
+              "source_freshness": "unknown",
+              "http_status": 200,
+              "bytes": 84199,
+              "content_digest": "04dcd8ee22fe893a03db01cacc6a3bccd0f93e283206478f2818be1e9e36247e",
+              "observed_age": "3424"
+            }
+          ],
+          "limits": [
+            "Documentary principles are not package OTel-conformance certification; explicit custom error handling can change default behavior.",
+            "Observed Age or response date does not establish fresh origin contact."
+          ]
+        },
+        {
+          "claim_id": "SSE_FRAMING",
+          "assertion": "SSE is UTF-8 with blank-line event dispatch; data fields join with newlines. Transport chunks are not event boundaries.",
+          "scope": "Server-Sent Events",
+          "outcome": "confirmed",
+          "assessed_by": "/root/verify_practices_telemetry",
+          "independently_reviewed_by": "/root/verify_issues_http_batch",
+          "checked_at": "2026-11-29T08:19:29.924447+00:00",
+          "confidence": "high for scoped documentary support",
+          "sources": [
+            {
+              "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+              "locator": "9.2.5 Parsing an event stream;9.2.6 Interpreting an event stream",
+              "evidence": "UTF-8 line parsing dispatches on blank lines, joins data fields withLF, and discards incomplete EOF events; transport segmentation does not define events.",
+              "retrieved_at": "2026-11-29T08:18:09.707379+00:00",
+              "retrieval_method": "page_fetch",
+              "retrieval_details": "Independent direct public HTTPS GET; complete body parsed as HTML; no credentials/redirects;8MiB bound. Distinct source review, not a digest-only comparison.",
+              "source_status": "fetched",
+              "source_freshness": "unknown",
+              "http_status": 200,
+              "bytes": 76663,
+              "content_digest": "c7380579c8a81870bdb0fb9c2d2c1e007fd246d02c10fba396d8672f9c059a3d",
+              "observed_age": null
+            }
+          ],
+          "limits": [
+            "Provider usage counters and DONE sentinels require separate provider evidence; no parser/runtime test or application certification performed.",
+            "Observed Age or response date does not establish fresh origin contact."
+          ]
+        }
+      ],
+      "web_tool_attempt": {
+        "method": "tools.web__run open4 primary URLs",
+        "result": "gateway_concurrency_limit429; not a primary-source failure; no repeated browser retry"
+      },
+      "source_freshness": "unknown for all origin contact; raw response bytes and Age are separately recorded",
+      "provider_calls": 0,
+      "paid_provider_calls": 0,
+      "code_or_canonical_changes": 0,
+      "limits": [
+        "Documentary assertion review only, not implementation, conformance, parser-runtime or production measurement.",
+        "No review of the additional R11 practitioner leads requested or claimed.",
+        "Original R08 completed stage and its historical activity interval are preserved; this is a separate reactivated review interval."
+      ]
+    }
+  ]
+}

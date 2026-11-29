@@ -19,7 +19,8 @@
       ],
       "limitations": [
         "Documentary evidence, not an observed live-provider experiment.",
-        "Lookup-window counts conflict across primary sources and are excluded."
+        "Lookup-window counts conflict across primary sources and are excluded.",
+        "On GPT-6.2+ Responses, top-level instructions follow input and are billed uncached; reusable instructions belong in an initial developer input message. This is model/API-specific and not permission to change roles without review."
       ]
     },
     {
@@ -310,7 +311,8 @@
       ],
       "limitations": [
         "Documentary evidence, not an observed live-provider experiment.",
-        "Exact-model minima differ across APIs and deployments."
+        "Exact-model minima differ across APIs and deployments.",
+        "For Gemini 4 multi-turn reuse, the Developer guide requires at least 2,050 added tokens to reuse the full previous request; otherwise its last 2,050 tokens are reprocessed normally. Output, thoughts and function results count. Do not add padding automatically or apply this rule to other APIs."
       ]
     },
     {
@@ -383,8 +385,8 @@
     {
       "id": "AZURE_OPTIONS",
       "provider": "azure",
-      "scope": "supported model/deployment combinations",
-      "assertion": "New-model Chat supports implicit/explicit cache options with 30m TTL; Responses also exposes 12h. Older deployments can reject the new controls.",
+      "scope": "Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility",
+      "assertion": "Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.",
       "as_of": "2026-11-29",
       "confidence": "high",
       "sources": [
@@ -425,7 +427,8 @@
       ],
       "limitations": [
         "Documentary evidence, not an observed live-provider experiment.",
-        "Use actual deployment and tier prices."
+        "Use actual deployment and tier prices.",
+        "The guide's read/write billing examples describe Standard PAYG GPT-5.6+; do not infer PTU-M monetary pricing from them."
       ]
     },
     {
@@ -704,7 +707,7 @@
       "sources": [
         {
           "url": "https://github.com/syrupy-project/syrupy",
-          "locator": "Snapshot updates",
+          "locator": "Usage > Basic Usage; CLI Options",
           "check": "snapshot-update"
         }
       ],
@@ -893,7 +896,8 @@
         }
       ],
       "limitations": [
-        "No universal free-error rule follows; distinguish batch wall time from per-call latency."
+        "No universal free-error rule follows; distinguish batch wall time from per-call latency.",
+        "Native Anthropic Message Batches reject zero-output prewarming; concurrent/out-of-order batch processing makes cache reuse best-effort. Verify batch eligibility separately from synchronous prewarming."
       ]
     },
     {
@@ -1251,7 +1255,7 @@
       "failure_modes": [
         "Shapes are not interchangeable.",
         "Below-floor prefixes may miss.",
-        "Explicit mode without markers does not cache."
+        "Native OpenAI explicit mode without markers does not cache; verify other provider/API mode semantics separately."
       ]
     },
     {
@@ -1357,6 +1361,7 @@
         "OBSERVATION_CUMULATIVE"
       ],
       "procedure": [
+        "Bundled adapter status: final logical requests only; deployment-attempt hooks are no-ops and batch-line collection is unsupported. The broader observation steps below require a separately tested integration.",
         "Verify installed callback signatures.",
         "Append an observer while preserving current callbacks.",
         "Track final numeric usage and logical request versus deployment attempts separately.",
@@ -1522,7 +1527,8 @@
       "example": "Accepting cache_control_injection_points at a caller is not proof the provider receives a supported marker.",
       "failure_modes": [
         "API-shape compatibility is not cache compatibility.",
-        "Wrappers can strip or ignore controls."
+        "Wrappers can strip or ignore controls.",
+        "A closed issue or merged upstream fix does not establish that the installed release preserves request order or controls."
       ]
     },
     {
@@ -1647,7 +1653,8 @@
       "example": "One final successful answer can include multiple billable attempts and different cache domains.",
       "failure_modes": [
         "Retries may duplicate external effects.",
-        "Different models/providers do not share one guaranteed cache."
+        "Different models/providers do not share one guaranteed cache.",
+        "The bundled request-level adapter does not establish per-attempt billed usage."
       ]
     },
     {
@@ -1747,6 +1754,7 @@
         "LITELLM_CALLBACK_EXCLUSIONS"
       ],
       "procedure": [
+        "Bundled status: documented native batch envelopes can be normalized, but the supplied LiteLLM callback does not collect batch lines or bypass logging opt-outs.",
         "Separate submission/polling events from inference-line outcomes.",
         "Enable a tested per-line observation surface when supported.",
         "Join by explicit line identity and deduplicate repeated parts.",

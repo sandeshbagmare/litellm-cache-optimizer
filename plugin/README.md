@@ -8,13 +8,17 @@ Never install only a SKILL.md and discard its local references.
 ## Sourced host layouts
 
 The portable root `plugin.json` uses Agent Plugins 1.0. Claude metadata is at
-`.claude-plugin/plugin.json`; skills share `skills/cacheopt-*/SKILL.md`. Claude role adapters
-live under `agents/`, and Copilot CLI adapters under `com.github.copilot/agents/`.
+`.claude-plugin/plugin.json`; skills share `skills/cacheopt-*/SKILL.md`. The package includes
+four Claude role adapters under `agents/` and four Copilot role adapters under
+`com.github.copilot/agents/`.
 These layouts follow the dated sources below, not an assertion that every host was tested.
 
 - [Agent Plugins schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json): version 1.0 fields.
 - [Claude manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference): manifest, default paths and strict validation.
+- [Claude skills reference](https://code.claude.com/docs/en/skills): Choose where skills load; How a skill gets its command name.
 - [Copilot CLI plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference): installation, components and loading precedence.
+- [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins): Plugin structure; Create a plugin manually.
+- [OpenAI skills guide](https://developers.openai.com/plugins/build/skills): Create a skill; Define the workflow boundary.
 - [Agent Skills specification](https://agentskills.io/specification): frontmatter, names and bundled references.
 
 Stored source as-of: 2026-11-29. Recheck these exact sections before host configuration.
@@ -25,16 +29,20 @@ local path install command before running `copilot plugin install ./plugin`, the
 
 ## Resolve identity, not just installation
 
-In a clean disposable profile invoke cacheopt-audit and inspect the loaded content digest/path
+In a clean disposable Claude profile invoke `/litellm-cache-optimizer:cacheopt-audit`
+and inspect the loaded content digest/path
 where exposed. In a second disposable profile add a deliberately same-named project/personal
 component and check precedence. Product-prefixed names reduce collisions but do not prevent them.
 Do not overwrite real user configuration to force our component to win. If the host cannot
 show loaded identity, report installation present but execution identity unverified.
 
-Other Agent Skills hosts, including Codex, may consume exported skill directories through
-their documented mechanisms; this repository does not claim a Codex-specific plugin manifest
-or tested Codex loading. Follow the host's current sources, preserve bundled references,
-and record actual host/version results. Generic YAML/JSON checks are not installed-host tests.
+On supported OpenAI plugin surfaces, the existing root `plugin.json` is the portable entry
+point and the fixed skills/ directory identifies bundled skills. A separate
+`.codex-plugin/plugin.json` is an optional compatibility fallback for OpenAI-specific settings;
+the existing portable package needs no additional manifest for this documented route.
+Actual Codex loading and execution remain unverified here. Follow the host's current sources,
+preserve bundled references and record actual host/version results. Generic YAML/JSON checks
+are not installed-host tests.
 
 ## Portable entry points
 

@@ -63,3 +63,4 @@ Full dated note text retains its primary URLs, contradictions, limitations and p
 - [S10 Evidence completeness sweep](research/S10-evidence-sweep.md) — SHA-256 f473d3f14cdba381575af8bb6e851f4680094ee85b46306e850b5acd7354a7dc
 - [S11: Fixture acceptance and evidence sweep](research/S11-fixtures-sweep.md) — SHA-256 3b384f189b60f2b87e0fb3973e558f1e01e58eae87bda323bc6ad97ec448ccba
 - [S12: Transformation semantics final sweep](research/S12-transform-sweep.md) — SHA-256 d40b04c9ec94340d5a1fe7e21747231fedf640850382c90d271210916cdc4f6f
+- [All 28 techniques: coverage, verification and remaining work](research/V01-user-verification-2026-11-29.md) — SHA-256 b69ffb7e723fdfc17a1f4c9325d06f6ffaa5f6b8b5934ef2ddd0d61500514d07

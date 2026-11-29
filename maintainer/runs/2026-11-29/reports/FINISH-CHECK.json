@@ -1,0 +1,23 @@
+{
+  "attempts": [
+    {
+      "attempted_at": "2026-11-29T08:44:58.706728+00:00",
+      "accepted": false,
+      "error": "Source assessment requires a digest or revision",
+      "state_unchanged": true,
+      "interpretation": "Full-refresh completion was not accepted; no success timestamp advanced."
+    },
+    {
+      "attempted_at": "2026-11-29T08:47:39.126182+00:00",
+      "accepted": false,
+      "error": "Unverified or disputed claims prevent a complete refresh",
+      "state_unchanged": true
+    }
+  ],
+  "latest": {
+    "attempted_at": "2026-11-29T08:47:39.126182+00:00",
+    "accepted": false,
+    "error": "Unverified or disputed claims prevent a complete refresh",
+    "state_unchanged": true
+  }
+}

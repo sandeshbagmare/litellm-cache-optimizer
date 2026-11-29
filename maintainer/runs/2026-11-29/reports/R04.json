@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "run_id": "8a74c112c8c3464789be763a519c6ed1",
+  "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+  "task_id": "R04",
+  "agent_id": "/root/verify_bedrock",
+  "started_at": "2026-11-29T07:13:04.392159+00:00",
+  "assessment_completed_at": "2026-11-29T07:22:27.281833+00:00",
+  "ended_at": "2026-11-29T08:12:54.564558+00:00",
+  "status": "complete within assigned documentary and reciprocal-review scope",
+  "applicable_claim_ids": [
+    "BEDROCK_MARKER",
+    "BEDROCK_USAGE",
+    "BEDROCK_CUMULATIVE_MINIMUM"
+  ],
+  "coverage": {
+    "applicable": 3,
+    "confirmed": 3,
+    "changed": 0,
+    "unverified": 0,
+    "canonical_claim_source_pairs": 5,
+    "canonical_source_pairs_fetched": 5,
+    "unique_canonical_urls": 3,
+    "paid_provider_calls": 0,
+    "registered_primary_representations": 8,
+    "auxiliary_revision_metadata_requests": 1
+  },
+  "claim_assessments": [
+    {
+      "claim_id": "BEDROCK_MARKER",
+      "old_assertion": "cachePoint requires type default; optional ttl schema values are 5m and 1h, but each model may support only its default TTL.",
+      "assertion": "cachePoint requires type default; optional ttl schema values are 5m and 1h, but each model may support only its default TTL.",
+      "proposed_assertion": "cachePoint requires type default; optional ttl schema values are 5m and 1h, but each model may support only its default TTL.",
+      "scope": "Converse CachePointBlock",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:22:27.281833+00:00",
+      "assessed_by": "/root/verify_bedrock",
+      "independently_reviewed_by": "/root/verify_google",
+      "confidence": "high documentary support; no live-provider verification",
+      "sources": [
+        {
+          "source_id": "S2",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CachePointBlock.html",
+          "retrieved_at": "2026-11-29T07:14:04.623447+00:00",
+          "retrieval_completed_at": "2026-11-29T07:14:08.313410+00:00",
+          "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+          "http_status": 200,
+          "source_status": "fetched",
+          "content_digest": {
+            "algorithm": "sha256",
+            "value": "ee7170a176b340b47cf523b8db002a082465b3d74d21723cd4448f9916dd86e1"
+          },
+          "body_bytes": 13904,
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "last_modified_header": "Fri, 27 Nov 2026 11:11:58 GMT",
+          "age_header": null,
+          "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior.",
+          "locator": "Contents / type / ttl",
+          "evidence": "The required selector is default; optional TTL is enumerated as 5m or 1h."
+        },
+        {
+          "source_id": "S1",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "retrieved_at": "2026-11-29T07:14:04.611175+00:00",
+          "retrieval_completed_at": "2026-11-29T07:14:08.409009+00:00",
+          "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+          "http_status": 200,
+          "source_status": "fetched",
+          "content_digest": {
+            "algorithm": "sha256",
+            "value": "6eb26064b6c15127a4015541dbb715cb7a9cfa3aa6b571fb0a8ee8b155d3b9c1"
+          },
+          "body_bytes": 80631,
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "last_modified_header": "Sat, 28 Nov 2026 00:03:13 GMT",
+          "age_header": null,
+          "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior.",
+          "locator": "Supported models / TTL guidance, paragraphs following model table",
+          "evidence": "Five-minute-only models require omission of ttl; model support remains a separate check."
+        },
+        {
+          "source_id": "S8",
+          "url": "https://raw.githubusercontent.com/boto/botocore/88fcb9a3de1761cbf4e48be21d60cd776741baf9/botocore/data/bedrock-runtime/2023-09-30/service-2.json",
+          "retrieved_at": "2026-11-29T07:16:29.506805+00:00",
+          "retrieval_completed_at": "2026-11-29T07:16:31.118173+00:00",
+          "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+          "http_status": 200,
+          "source_status": "fetched",
+          "content_digest": {
+            "algorithm": "sha256",
+            "value": "e1ba19360248bf7f114fd60989b9482f4da1085f7ef2c1c548e90e26ca17e273"
+          },
+          "body_bytes": 224319,
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "last_modified_header": null,
+          "age_header": null,
+          "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior.",
+          "source_revision": "88fcb9a3de1761cbf4e48be21d60cd776741baf9",
+          "revision_committed_at": "2026-11-20T19:56:02Z",
+          "locator": "shapes.CachePointBlock, CachePointType, CacheTTL",
+          "evidence": "Immutable service-model shapes independently match the documented required selector and TTL enums."
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Invoke and Responses have different marker dialects.",
+        "Source-origin revalidation was not established."
+      ],
+      "independent_reviewed_at": "2026-11-29T07:32:39.567069+00:00",
+      "independent_review_evidence": "maintainer/runs/2026-11-29/reports/R03.json#independent_review_performed"
+    },
+    {
+      "claim_id": "BEDROCK_USAGE",
+      "old_assertion": "Effective Converse input is inputTokens plus cacheReadInputTokens plus cacheWriteInputTokens; cacheDetails can describe TTL-specific writes.",
+      "assertion": "Effective Converse input is inputTokens plus cacheReadInputTokens plus cacheWriteInputTokens; cacheDetails can describe TTL-specific writes.",
+      "proposed_assertion": "Effective Converse input is inputTokens plus cacheReadInputTokens plus cacheWriteInputTokens; cacheDetails can describe TTL-specific writes.",
+      "scope": "native Converse, excluding native Responses",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:22:27.281833+00:00",
+      "assessed_by": "/root/verify_bedrock",
+      "independently_reviewed_by": "/root/verify_google",
+      "confidence": "high documentary support; no live-provider verification",
+      "sources": [
+        {
+          "source_id": "S1",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "retrieved_at": "2026-11-29T07:14:04.611175+00:00",
+          "retrieval_completed_at": "2026-11-29T07:14:08.409009+00:00",
+          "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+          "http_status": 200,
+          "source_status": "fetched",
+          "content_digest": {
+            "algorithm": "sha256",
+            "value": "6eb26064b6c15127a4015541dbb715cb7a9cfa3aa6b571fb0a8ee8b155d3b9c1"
+          },
+          "body_bytes": 80631,
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "last_modified_header": "Sat, 28 Nov 2026 00:03:13 GMT",
+          "age_header": null,
+          "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior.",
+          "locator": "Getting started / Converse response explanation and Important accounting note",
+          "evidence": "Converse ordinary input excludes cache reads and writes; effective input adds all three buckets."
+        },
+        {
+          "source_id": "S3",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_TokenUsage.html",
+          "retrieved_at": "2026-11-29T07:14:04.624497+00:00",
+          "retrieval_completed_at": "2026-11-29T07:14:08.327514+00:00",
+          "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+          "http_status": 200,
+          "source_status": "fetched",
+          "content_digest": {
+            "algorithm": "sha256",
+            "value": "99c8db6357c883d5b41bb3ec3bf24e18ae5a481bf441af55f432b5276340b1b8"
+          },
+          "body_bytes": 15308,
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "last_modified_header": "Fri, 27 Nov 2026 11:12:35 GMT",
+          "age_header": null,
+          "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior.",
+          "locator": "Contents / cacheDetails / cacheReadInputTokens / cacheWriteInputTokens",
+          "evidence": "Optional cache counters remain separate; per-TTL details describe writes, with longer TTL first."
+        },
+        {
+          "source_id": "S4",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CacheDetail.html",
+          "retrieved_at": "2026-11-29T07:14:04.624935+00:00",
+          "retrieval_completed_at": "2026-11-29T07:14:08.266465+00:00",
+          "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+          "http_status": 200,
+          "source_status": "fetched",
+          "content_digest": {
+            "algorithm": "sha256",
+            "value": "488d72384d8564a37ac7fd65ef4bc4ff3034da3bce73be7b7f6a6459a5138763"
+          },
+          "body_bytes": 13543,
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "last_modified_header": "Fri, 27 Nov 2026 11:12:49 GMT",
+          "age_header": null,
+          "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior.",
+          "locator": "Contents / inputTokens / ttl",
+          "evidence": "Each detail stores creation-token count and its TTL."
+        },
+        {
+          "source_id": "S8",
+          "url": "https://raw.githubusercontent.com/boto/botocore/88fcb9a3de1761cbf4e48be21d60cd776741baf9/botocore/data/bedrock-runtime/2023-09-30/service-2.json",
+          "retrieved_at": "2026-11-29T07:16:29.506805+00:00",
+          "retrieval_completed_at": "2026-11-29T07:16:31.118173+00:00",
+          "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+          "http_status": 200,
+          "source_status": "fetched",
+          "content_digest": {
+            "algorithm": "sha256",
+            "value": "e1ba19360248bf7f114fd60989b9482f4da1085f7ef2c1c548e90e26ca17e273"
+          },
+          "body_bytes": 224319,
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "last_modified_header": null,
+          "age_header": null,
+          "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior.",
+          "source_revision": "88fcb9a3de1761cbf4e48be21d60cd776741baf9",
+          "revision_committed_at": "2026-11-20T19:56:02Z",
+          "locator": "shapes.TokenUsage and shapes.CacheDetail",
+          "evidence": "The service model preserves separate read/write counters and optional TTL-specific creation details."
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Native Responses input_tokens is inclusive.",
+        "Source-origin revalidation was not established."
+      ],
+      "independent_reviewed_at": "2026-11-29T07:32:39.567069+00:00",
+      "independent_review_evidence": "maintainer/runs/2026-11-29/reports/R03.json#independent_review_performed"
+    },
+    {
+      "claim_id": "BEDROCK_CUMULATIVE_MINIMUM",
+      "old_assertion": "Minimums apply to cumulative preceding prompt content, not the gap after a prior checkpoint. Below-minimum requests may execute without caching.",
+      "assertion": "Minimums apply to cumulative preceding prompt content, not the gap after a prior checkpoint. Below-minimum requests may execute without caching.",
+      "proposed_assertion": "Minimums apply to cumulative preceding prompt content, not the gap after a prior checkpoint. Below-minimum requests may execute without caching.",
+      "scope": "explicit checkpoint eligibility",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:22:27.281833+00:00",
+      "assessed_by": "/root/verify_bedrock",
+      "independently_reviewed_by": "/root/verify_google",
+      "confidence": "high documentary support; no live-provider verification",
+      "sources": [
+        {
+          "source_id": "S1",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "retrieved_at": "2026-11-29T07:14:04.611175+00:00",
+          "retrieval_completed_at": "2026-11-29T07:14:08.409009+00:00",
+          "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+          "http_status": 200,
+          "source_status": "fetched",
+          "content_digest": {
+            "algorithm": "sha256",
+            "value": "6eb26064b6c15127a4015541dbb715cb7a9cfa3aa6b571fb0a8ee8b155d3b9c1"
+          },
+          "body_bytes": 80631,
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "last_modified_header": "Sat, 28 Nov 2026 00:03:13 GMT",
+          "age_header": null,
+          "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior.",
+          "locator": "Types of prompt caching / Explicit Prompt Caching, minimum-size paragraphs",
+          "evidence": "The threshold applies to the complete preceding prefix, not the distance between checkpoints; below-floor requests can run uncached."
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Threshold values require exact model/API evidence.",
+        "Source-origin revalidation was not established."
+      ],
+      "independent_reviewed_at": "2026-11-29T07:32:39.567069+00:00",
+      "independent_review_evidence": "maintainer/runs/2026-11-29/reports/R03.json#independent_review_performed"
+    }
+  ],
+  "source_register": [
+    {
+      "source_id": "S1",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+      "retrieved_at": "2026-11-29T07:14:04.611175+00:00",
+      "retrieval_completed_at": "2026-11-29T07:14:08.409009+00:00",
+      "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+      "http_status": 200,
+      "source_status": "fetched",
+      "content_digest": {
+        "algorithm": "sha256",
+        "value": "6eb26064b6c15127a4015541dbb715cb7a9cfa3aa6b571fb0a8ee8b155d3b9c1"
+      },
+      "body_bytes": 80631,
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "last_modified_header": "Sat, 28 Nov 2026 00:03:13 GMT",
+      "age_header": null,
+      "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior."
+    },
+    {
+      "source_id": "S2",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CachePointBlock.html",
+      "retrieved_at": "2026-11-29T07:14:04.623447+00:00",
+      "retrieval_completed_at": "2026-11-29T07:14:08.313410+00:00",
+      "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+      "http_status": 200,
+      "source_status": "fetched",
+      "content_digest": {
+        "algorithm": "sha256",
+        "value": "ee7170a176b340b47cf523b8db002a082465b3d74d21723cd4448f9916dd86e1"
+      },
+      "body_bytes": 13904,
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "last_modified_header": "Fri, 27 Nov 2026 11:11:58 GMT",
+      "age_header": null,
+      "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior."
+    },
+    {
+      "source_id": "S3",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_TokenUsage.html",
+      "retrieved_at": "2026-11-29T07:14:04.624497+00:00",
+      "retrieval_completed_at": "2026-11-29T07:14:08.327514+00:00",
+      "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+      "http_status": 200,
+      "source_status": "fetched",
+      "content_digest": {
+        "algorithm": "sha256",
+        "value": "99c8db6357c883d5b41bb3ec3bf24e18ae5a481bf441af55f432b5276340b1b8"
+      },
+      "body_bytes": 15308,
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "last_modified_header": "Fri, 27 Nov 2026 11:12:35 GMT",
+      "age_header": null,
+      "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior."
+    },
+    {
+      "source_id": "S4",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CacheDetail.html",
+      "retrieved_at": "2026-11-29T07:14:04.624935+00:00",
+      "retrieval_completed_at": "2026-11-29T07:14:08.266465+00:00",
+      "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+      "http_status": 200,
+      "source_status": "fetched",
+      "content_digest": {
+        "algorithm": "sha256",
+        "value": "488d72384d8564a37ac7fd65ef4bc4ff3034da3bce73be7b7f6a6459a5138763"
+      },
+      "body_bytes": 13543,
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "last_modified_header": "Fri, 27 Nov 2026 11:12:49 GMT",
+      "age_header": null,
+      "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior."
+    },
+    {
+      "source_id": "S5",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/quotas-token-burndown.html",
+      "retrieved_at": "2026-11-29T07:14:04.625482+00:00",
+      "retrieval_completed_at": "2026-11-29T07:14:08.290146+00:00",
+      "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+      "http_status": 200,
+      "source_status": "fetched",
+      "content_digest": {
+        "algorithm": "sha256",
+        "value": "125eb7c1603e0674905f31100b75f64811a674d899ab379b711ad818bb269d82"
+      },
+      "body_bytes": 26635,
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "last_modified_header": "Sat, 28 Nov 2026 00:03:18 GMT",
+      "age_header": null,
+      "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior."
+    },
+    {
+      "source_id": "S6",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-micro.html",
+      "retrieved_at": "2026-11-29T07:14:04.626089+00:00",
+      "retrieval_completed_at": "2026-11-29T07:14:08.262556+00:00",
+      "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+      "http_status": 200,
+      "source_status": "fetched",
+      "content_digest": {
+        "algorithm": "sha256",
+        "value": "8e7d32ae0de740eb20b9616f775f79bdd8f2a8140e09f1af50efd20ca33253cb"
+      },
+      "body_bytes": 45171,
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "last_modified_header": "Sat, 28 Nov 2026 00:03:24 GMT",
+      "age_header": "186",
+      "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior."
+    },
+    {
+      "source_id": "S7",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-6.html",
+      "retrieved_at": "2026-11-29T07:14:04.626945+00:00",
+      "retrieval_completed_at": "2026-11-29T07:14:08.364106+00:00",
+      "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+      "http_status": 200,
+      "source_status": "fetched",
+      "content_digest": {
+        "algorithm": "sha256",
+        "value": "f8b032de319722498e29d5bcafa47d96b7dc5aeeff646953709b25e4228d2307"
+      },
+      "body_bytes": 70732,
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "last_modified_header": "Sat, 28 Nov 2026 00:03:09 GMT",
+      "age_header": "204",
+      "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior."
+    },
+    {
+      "source_id": "S8",
+      "url": "https://raw.githubusercontent.com/boto/botocore/88fcb9a3de1761cbf4e48be21d60cd776741baf9/botocore/data/bedrock-runtime/2023-09-30/service-2.json",
+      "retrieved_at": "2026-11-29T07:16:29.506805+00:00",
+      "retrieval_completed_at": "2026-11-29T07:16:31.118173+00:00",
+      "retrieval_method": "Python urllib HTTPS GET, full body read; UTF-8 HTML parsed or JSON decoded",
+      "http_status": 200,
+      "source_status": "fetched",
+      "content_digest": {
+        "algorithm": "sha256",
+        "value": "e1ba19360248bf7f114fd60989b9482f4da1085f7ef2c1c548e90e26ca17e273"
+      },
+      "body_bytes": 224319,
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "last_modified_header": null,
+      "age_header": null,
+      "limitation": "Successful fetch and timestamp do not establish origin revalidation or runtime model behavior.",
+      "source_revision": "88fcb9a3de1761cbf4e48be21d60cd776741baf9",
+      "revision_committed_at": "2026-11-20T19:56:02Z"
+    }
+  ],
+  "new_techniques": [],
+  "new_providers": [],
+  "new_models": [],
+  "proposed_documentation_clarifications": [
+    {
+      "id": "R04-D1",
+      "technique_ids": [
+        "T_EXPLICIT_BOUNDARIES",
+        "T_TTL_ECONOMICS"
+      ],
+      "kind": "documentation precision",
+      "proposal": "Prominently tell five-minute-only model users to leave ttl absent, rather than sending the schema-valid value 5m.",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "new_technique": false
+    },
+    {
+      "id": "R04-D2",
+      "technique_ids": [
+        "T_NATIVE_PRESENCE",
+        "T_USAGE_NORMALIZATION",
+        "T_MEASUREMENT"
+      ],
+      "kind": "measurement boundary",
+      "proposal": "Explain that Nova implicit reuse is unreported; explicit-cache counters cannot measure every backend reuse.",
+      "source_ids": [
+        "S1",
+        "S6"
+      ],
+      "new_technique": false
+    },
+    {
+      "id": "R04-D3",
+      "technique_ids": [
+        "T_KEYS",
+        "T_MEASUREMENT",
+        "T_RETRIES_FALLBACKS"
+      ],
+      "kind": "operational example",
+      "proposal": "Include region/server locality as a source of additional writes when comparing routing cohorts.",
+      "source_ids": [
+        "S1"
+      ],
+      "new_technique": false
+    },
+    {
+      "id": "R04-D4",
+      "technique_ids": [
+        "T_TTL_ECONOMICS",
+        "T_MEASUREMENT",
+        "T_ALERTS"
+      ],
+      "kind": "operational accounting example",
+      "proposal": "Keep quota consumption separate from billable token cost; cache reads do not contribute to the documented input quota calculation.",
+      "source_ids": [
+        "S5"
+      ],
+      "new_technique": false
+    },
+    {
+      "id": "R04-D5",
+      "technique_ids": [
+        "T_WRAPPERS",
+        "T_EXPLICIT_BOUNDARIES"
+      ],
+      "kind": "candidate scoped provider recipe",
+      "proposal": "For supported Bedrock Claude models, show automatic explicit control under Converse additionalModelRequestFields; one automatic checkpoint consumes one slot. Verify exact model support and passthrough first.",
+      "source_ids": [
+        "S1"
+      ],
+      "new_technique": false,
+      "canonical_change_status": "candidate for independent review; not added to registry"
+    }
+  ],
+  "conflicts": [
+    {
+      "topic": "Generic inputTokens prose versus cache-enabled accounting",
+      "resolution": "Use the guide's explicit effective-input formula; preserve provider totals independently rather than assuming they have the same meaning.",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S8"
+      ]
+    },
+    {
+      "topic": "TTL schema breadth versus model eligibility",
+      "resolution": "Model-specific acceptance constrains the general schema.",
+      "source_ids": [
+        "S1",
+        "S2",
+        "S6",
+        "S7"
+      ]
+    }
+  ],
+  "new_leads": [
+    {
+      "topic": "Exact Nova 1K boundary interpretation",
+      "state": "unresolved prior lead",
+      "reason": "The current model card still uses 1K and 20K notation; no paid boundary experiment ran.",
+      "source_ids": [
+        "S6"
+      ]
+    },
+    {
+      "topic": "Current per-model capability table",
+      "state": "confirmed scope warning",
+      "reason": "Sonnet4.6 lists1024 with5m/1h; NovaMicro lists1K with5m and20K maximum. Provider-wide numeric defaults remain unsafe.",
+      "source_ids": [
+        "S6",
+        "S7"
+      ]
+    }
+  ],
+  "dismissed_leads": [
+    {
+      "topic": "Headline cache savings",
+      "reason": "No workload-independent benefit is demonstrated by documentation; no product savings inferred."
+    },
+    {
+      "topic": "Automatically extend every request TTL",
+      "reason": "Schema membership alone is not model support and writes/storage can change economics."
+    }
+  ],
+  "checks": [
+    {
+      "name": "Bedrock deterministic normalizer alignment",
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_usage.py::test_native_bedrock_disjoint_input_and_unordered_ttl_details tests/test_usage.py::test_bedrock_stream_preserves_ttl_enums_without_retaining_arbitrary_text -q -p no:cacheprovider",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.46,
+      "evidence_kind": "offline synthetic unit tests; not provider capture"
+    }
+  ],
+  "unavailable_sources": [
+    {
+      "kind": "secondary discovery search",
+      "method": "client tools.web__run search_query; three official-domain queries",
+      "result": "HTTP429 gateway_concurrency_limit",
+      "effect": "No result fabricated; optional discovery limited. Canonical primary URLs were fetched directly and assessed."
+    }
+  ],
+  "experiments_required": [
+    "Authorized Bedrock cold/write/read calls per selected model/API/deployment.",
+    "Raw Converse and LiteLLM transformed-usage comparison.",
+    "Exact Nova boundary experiment using CountTokens plus explicitly authorized inference.",
+    "Cross-region routing comparisons with locality and write-cost accounting."
+  ],
+  "updated_files": [
+    "maintainer/runs/2026-11-29/reports/R04.json",
+    "maintainer/runs/2026-11-29/reports/R04.md"
+  ],
+  "canonical_changes_made": false,
+  "limitations": [
+    "Documentary confirmation is not a production acceptance result.",
+    "Actual source-origin freshness remains unknown despite received cache metadata.",
+    "No numeric model floor or price was generalized across providers/models."
+  ],
+  "independent_peer_review": {
+    "reviewer_id": "/root/verify_google",
+    "assessor_id": "/root/verify_bedrock",
+    "reviewed_task_id": "R04",
+    "assessed_at": "2026-11-29T07:32:39.567069+00:00",
+    "scope": [
+      "BEDROCK_MARKER",
+      "BEDROCK_USAGE",
+      "BEDROCK_CUMULATIVE_MINIMUM",
+      "R04-D5 automatic Converse recipe"
+    ],
+    "outcomes": {
+      "BEDROCK_MARKER": "confirmed",
+      "BEDROCK_USAGE": "confirmed",
+      "BEDROCK_CUMULATIVE_MINIMUM": "confirmed",
+      "R04-D5": "documentary recipe confirmed, exact model and SDK passthrough still require verification"
+    },
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "retrieved_at": "2026-11-29T07:31:30.043374+00:00",
+        "retrieval_method": "Independent urllib HTTPS GET full-body read with HTML parsing; current web.open corroboration for first3 URLs",
+        "http_status": 200,
+        "content_digest": "6eb26064b6c15127a4015541dbb715cb7a9cfa3aa6b571fb0a8ee8b155d3b9c1",
+        "representation_bytes": 80631,
+        "source_freshness": "unknown",
+        "locator": "Explicit Prompt Caching; Automatic caching; Getting started > Important input accounting",
+        "evidence": "Cumulative prefix minimum and uncached execution below it are explicit. Converse automatic control is nested under additionalModelRequestFields and consumes one checkpoint slot. Effective input adds ordinary, read and write counters."
+      },
+      {
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CachePointBlock.html",
+        "retrieved_at": "2026-11-29T07:31:30.044107+00:00",
+        "retrieval_method": "Independent urllib HTTPS GET full-body read with HTML parsing; current web.open corroboration for first3 URLs",
+        "http_status": 200,
+        "content_digest": "ee7170a176b340b47cf523b8db002a082465b3d74d21723cd4448f9916dd86e1",
+        "representation_bytes": 13904,
+        "source_freshness": "unknown",
+        "locator": "Contents > type and ttl",
+        "evidence": "Required type default and optional5m/1h enum match the claim; model acceptance is additionally constrained by the guide."
+      },
+      {
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_TokenUsage.html",
+        "retrieved_at": "2026-11-29T07:31:30.044794+00:00",
+        "retrieval_method": "Independent urllib HTTPS GET full-body read with HTML parsing; current web.open corroboration for first3 URLs",
+        "http_status": 200,
+        "content_digest": "99c8db6357c883d5b41bb3ec3bf24e18ae5a481bf441af55f432b5276340b1b8",
+        "representation_bytes": 15308,
+        "source_freshness": "unknown",
+        "locator": "cacheReadInputTokens; cacheWriteInputTokens; cacheDetails",
+        "evidence": "Read/write fields are distinct optional counters. cacheDetails describes creation by TTL."
+      },
+      {
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CacheDetail.html",
+        "retrieved_at": "2026-11-29T07:31:30.045326+00:00",
+        "retrieval_method": "Independent urllib HTTPS GET full-body read with HTML parsing; current web.open corroboration for first3 URLs",
+        "http_status": 200,
+        "content_digest": "488d72384d8564a37ac7fd65ef4bc4ff3034da3bce73be7b7f6a6459a5138763",
+        "representation_bytes": 13543,
+        "source_freshness": "unknown",
+        "locator": "Contents > inputTokens and ttl",
+        "evidence": "Each TTL detail pairs a creation count with a required5m/1h TTL."
+      }
+    ],
+    "disagreements": [],
+    "limitations": [
+      "No Bedrock provider calls.",
+      "Web follow-up find call returned429; independent full native HTTPS GETs succeeded for all canonical sources.",
+      "Do not transplant Converse controls into another API dialect."
+    ]
+  },
+  "independent_review_performed": {
+    "reviewer_id": "/root/verify_bedrock",
+    "assessor_id": "/root/verify_google",
+    "reviewed_task_id": "R03",
+    "started_at": "2026-11-29T07:26:16.366814+00:00",
+    "completed_at": "2026-11-29T08:12:54.564558+00:00",
+    "scope": [
+      "GEMINI_GENERATE_CONTENT",
+      "GEMINI_RESOURCE_SCOPE",
+      "GEMINI_USAGE",
+      "GEMINI_INTERACTIONS",
+      "R03-D1 Gemini4 incremental-token caveat"
+    ],
+    "claim_reviews": [
+      {
+        "claim_id": "GEMINI_GENERATE_CONTENT",
+        "assertion": "Applicable models support cache creation and cached_content references; the documented default TTL is one hour and storage duration affects cost.",
+        "outcome": "confirmed",
+        "reviewer_id": "/root/verify_bedrock",
+        "assessor_id": "/root/verify_google",
+        "checked_at": "2026-11-29T08:12:54.564558+00:00",
+        "sources": [
+          {
+            "url": "https://aistudio.google.com/docs/caching?generate-content=true",
+            "retrieved_at": "2026-11-29T07:28:03.988182+00:00",
+            "retrieval_completed_at": "2026-11-29T07:28:05.916073+00:00",
+            "retrieval_method": "Independent web.open full official page and native urllib GET with Accept:text/markdown; full body read and semantic comparison",
+            "source_status": "fetched",
+            "http_status": 200,
+            "content_digest": "22ee7592ec789e30645038614664917b8f19458eedd8037e6039a5500daa005c",
+            "representation_bytes": 21734,
+            "representation": "text/markdown; charset=utf-8",
+            "source_freshness": "unknown",
+            "locator": "Explicit caching; Python GenerateContent examples",
+            "evidence": "The supported explicit API creates an object, refers to cached_content, defaults retention to one hour, and prices storage duration."
+          }
+        ],
+        "limitations": [
+          "Documentary source review only; no provider call.",
+          "Unknown source-origin freshness retained."
+        ]
+      },
+      {
+        "claim_id": "GEMINI_RESOURCE_SCOPE",
+        "assertion": "CachedContent is model-bound; model, contents, tools and systemInstruction are immutable while expiration can be updated.",
+        "outcome": "confirmed",
+        "reviewer_id": "/root/verify_bedrock",
+        "assessor_id": "/root/verify_google",
+        "checked_at": "2026-11-29T08:12:54.564558+00:00",
+        "sources": [
+          {
+            "url": "https://aistudio.google.com/api-reference/caching",
+            "retrieved_at": "2026-11-29T07:28:03.988989+00:00",
+            "retrieval_completed_at": "2026-11-29T07:28:05.948774+00:00",
+            "retrieval_method": "Independent web.open full official page and native urllib GET with Accept:text/markdown; full body read and semantic comparison",
+            "source_status": "fetched",
+            "http_status": 200,
+            "content_digest": "fb4a80e4f5ed13dbd572bfc55f569743f4194f30ef73044a6d77a55a841dee98",
+            "representation_bytes": 69277,
+            "representation": "text/markdown; charset=utf-8",
+            "source_freshness": "unknown",
+            "locator": "Methods; CachedContent model/systemInstruction/contents/tools",
+            "evidence": "A cache is bound to its creation model. The named content fields are immutable; expiration can be updated."
+          }
+        ],
+        "limitations": [
+          "Documentary source review only; no provider call.",
+          "Unknown source-origin freshness retained."
+        ]
+      },
+      {
+        "claim_id": "GEMINI_USAGE",
+        "assertion": "promptTokenCount includes cached content; cachedContentTokenCount is the cached part. Candidates, thoughts and tool-use prompt counts are separate fields.",
+        "outcome": "confirmed",
+        "reviewer_id": "/root/verify_bedrock",
+        "assessor_id": "/root/verify_google",
+        "checked_at": "2026-11-29T08:12:54.564558+00:00",
+        "sources": [
+          {
+            "url": "https://aistudio.google.com/api-reference/generate-content",
+            "retrieved_at": "2026-11-29T07:28:03.989582+00:00",
+            "retrieval_completed_at": "2026-11-29T07:28:06.111042+00:00",
+            "retrieval_method": "Independent web.open full official page and native urllib GET with Accept:text/markdown; full body read and semantic comparison",
+            "source_status": "fetched",
+            "http_status": 200,
+            "content_digest": "829dabb8cb4b90bcbff71c53197ba8d834fc5dfb136294eaa9a1364a1b39a215",
+            "representation_bytes": 103146,
+            "representation": "text/markdown; charset=utf-8",
+            "source_freshness": "unknown",
+            "locator": "GenerateContentResponse / usageMetadata",
+            "evidence": "Prompt totals include cached content; cachedContentTokenCount is a subset, while candidate, thought and tool-use counters remain separate."
+          }
+        ],
+        "limitations": [
+          "Documentary source review only; no provider call.",
+          "Unknown source-origin freshness retained."
+        ]
+      },
+      {
+        "claim_id": "GEMINI_INTERACTIONS",
+        "assertion": "Interactions supports implicit caching and usage.total_cached_tokens; explicit cache objects are not supported by this API.",
+        "outcome": "confirmed",
+        "reviewer_id": "/root/verify_bedrock",
+        "assessor_id": "/root/verify_google",
+        "checked_at": "2026-11-29T08:12:54.564558+00:00",
+        "sources": [
+          {
+            "url": "https://aistudio.google.com/docs/caching",
+            "retrieved_at": "2026-11-29T07:28:03.990170+00:00",
+            "retrieval_completed_at": "2026-11-29T07:28:04.585209+00:00",
+            "retrieval_method": "Independent web.open full official page and native urllib GET with Accept:text/markdown; full body read and semantic comparison",
+            "source_status": "fetched",
+            "http_status": 200,
+            "content_digest": "cc7e029be025d6feef3f2383f9f147d209d98d50375648dbe1f63ce3e2e106d9",
+            "representation_bytes": 2396,
+            "representation": "text/markdown; charset=utf-8",
+            "source_freshness": "unknown",
+            "locator": "Context caching callout; Implicit caching; response usage",
+            "evidence": "Interactions provides implicit reuse and total_cached_tokens, not explicit cache objects. The Gemini4 caveat applies a separate incremental-token condition."
+          }
+        ],
+        "limitations": [
+          "Documentary source review only; no provider call.",
+          "Unknown source-origin freshness retained."
+        ]
+      }
+    ],
+    "outcomes": {
+      "GEMINI_GENERATE_CONTENT": "confirmed",
+      "GEMINI_RESOURCE_SCOPE": "confirmed",
+      "GEMINI_USAGE": "confirmed",
+      "GEMINI_INTERACTIONS": "confirmed",
+      "R03-D1": "scoped documentary enrichment confirmed; not a measured runtime outcome"
+    },
+    "candidate_review": {
+      "lead_id": "R03-D1",
+      "outcome": "supported with exact Gemini4/API scope",
+      "source_url": "https://aistudio.google.com/docs/caching",
+      "locator": "Implicit caching / Multi-turn and agent loops on Gemini4",
+      "evidence": "Full previous-request reuse requires at least2,050 added tokens; otherwise the documented tail is reprocessed. Generated, thought and function-result tokens count toward additions.",
+      "guidance": "Retain model scope; never add padding automatically or claim guaranteed cache gains."
+    },
+    "disagreements": [],
+    "excluded_scope": [
+      "Cloud deployment and future January12,2027 changes in R03-D2?D4 were not independently assessed in this reciprocal review."
+    ],
+    "source_identity_note": "Equal body digests corroborate representation identity; the confirmations above result from independent semantic reading, not hash matching.",
+    "paid_provider_calls": 0
+  },
+  "last_activity_at": "2026-11-29T08:12:54.564558+00:00",
+  "remaining_runtime_scope": [
+    "Authorized Bedrock model/API experiments and raw-versus-LiteLLM capture comparison remain unverified.",
+    "No production cache, quality, cost, or latency claim is established."
+  ]
+}

@@ -14,6 +14,7 @@ Limitations / unresolved evidence:
 
 - Documentary evidence, not an observed live-provider experiment.
 - Lookup-window counts conflict across primary sources and are excluded.
+- On GPT-6.2+ Responses, top-level instructions follow input and are billed uncached; reusable instructions belong in an initial developer input message. This is model/API-specific and not permission to change roles without review.
 
 ## OPENAI_MARKERS
 
@@ -201,6 +202,7 @@ Limitations / unresolved evidence:
 
 - Documentary evidence, not an observed live-provider experiment.
 - Exact-model minima differ across APIs and deployments.
+- For Gemini 4 multi-turn reuse, the Developer guide requires at least 2,050 added tokens to reuse the full previous request; otherwise its last 2,050 tokens are reprocessed normally. Output, thoughts and function results count. Do not add padding automatically or apply this rule to other APIs.
 
 ## BEDROCK_MARKER
 
@@ -245,9 +247,9 @@ Limitations / unresolved evidence:
 
 ## AZURE_OPTIONS
 
-Provider: azure. Scope: supported model/deployment combinations. Stored as-of: 2026-11-29. Confidence: high.
+Provider: azure. Scope: Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility. Stored as-of: 2026-11-29. Confidence: high.
 
-New-model Chat supports implicit/explicit cache options with 30m TTL; Responses also exposes 12h. Older deployments can reject the new controls.
+Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.
 
 - [Primary source](https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion) — prompt_cache_options; check: 30m
 - [Primary source](https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response) — prompt_cache_options; check: 12h
@@ -270,6 +272,7 @@ Limitations / unresolved evidence:
 
 - Documentary evidence, not an observed live-provider experiment.
 - Use actual deployment and tier prices.
+- The guide's read/write billing examples describe Standard PAYG GPT-5.6+; do not infer PTU-M monetary pricing from them.
 
 ## DEEPSEEK_CONTROLS
 
@@ -449,7 +452,7 @@ Provider: generic. Scope: documented Syrupy behavior. Stored as-of: 2026-11-29. 
 
 Missing snapshots fail by default; updates require explicit snapshot-update behavior.
 
-- [Primary source](https://github.com/syrupy-project/syrupy) — Snapshot updates; check: snapshot-update
+- [Primary source](https://github.com/syrupy-project/syrupy) — Usage > Basic Usage; CLI Options; check: snapshot-update
 
 Limitations / unresolved evidence:
 
@@ -568,6 +571,7 @@ OpenAI batch successes place response data under response.body and identify line
 Limitations / unresolved evidence:
 
 - No universal free-error rule follows; distinguish batch wall time from per-call latency.
+- Native Anthropic Message Batches reject zero-output prewarming; concurrent/out-of-order batch processing makes cache reuse best-effort. Verify batch eligibility separately from synchronous prewarming.
 
 ## LITELLM_BATCH_LINES
 

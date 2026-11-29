@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "run_id": "8a74c112c8c3464789be763a519c6ed1",
+  "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+  "task_id": "R05",
+  "agent_id": "/root/verify_azure",
+  "started_at": "2026-11-29T07:14:22.842212+00:00",
+  "status": "research_complete_for_lead_review",
+  "sources": [
+    {
+      "id": "AZ_CHAT",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion",
+      "retrieved_at": "2026-11-29T07:17:25.603444+00:00",
+      "source_status": "fetched",
+      "http_status": 200,
+      "content_digest": "c4f0bce8ad08a1f7da94b71994c3a64004e74ee5f22ffc402609cd8927ac7044",
+      "digest_scope": "full HTTP response body",
+      "bytes": 249055,
+      "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Last-Modified": "Tue, 17 Nov 2026 23:05:00 GMT",
+        "ETag": "\"c1ixd0YNo1StsWqNq6kyi2aLPDE=\"",
+        "Age": null
+      }
+    },
+    {
+      "id": "AZ_RESP",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response",
+      "retrieved_at": "2026-11-29T07:19:47.521405+00:00",
+      "source_status": "fetched",
+      "http_status": 200,
+      "final_url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response",
+      "content_digest": "a0aff81ce29ae30a39ad9bde23bb3e35b5a90b723528f1fe99e00861329ff70d",
+      "digest_scope": "full HTTP response body",
+      "bytes": 2580661,
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:19:49 GMT",
+        "Last-Modified": "Tue, 17 Nov 2026 23:05:00 GMT",
+        "ETag": "\"V21Py6fd164p1HJH+KrZbbOqmHg=\"",
+        "Age": null,
+        "Cache-Control": "public, max-age=463"
+      },
+      "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+      "source_freshness": "unknown"
+    },
+    {
+      "id": "AZ_GUIDE",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+      "retrieved_at": "2026-11-29T07:19:49.175850+00:00",
+      "source_status": "fetched",
+      "http_status": 200,
+      "final_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+      "content_digest": "6a52e2c345f54f82723e7c0f7e7674110bddd6847de113255b2d4b4a7c2bc03f",
+      "digest_scope": "full HTTP response body",
+      "bytes": 66544,
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:19:51 GMT",
+        "Last-Modified": "Thu, 19 Nov 2026 06:02:51 GMT",
+        "ETag": "\"52k4eH7pp+Oxr4J6keMeWUviX8s=\"",
+        "Age": null,
+        "Cache-Control": "public, max-age=600"
+      },
+      "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+      "source_freshness": "unknown"
+    },
+    {
+      "id": "OA_GUIDE_MD",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+      "retrieved_at": "2026-11-29T07:23:06.290119+00:00",
+      "source_status": "fetched",
+      "http_status": 200,
+      "content_digest": "41fd5ad72dc74045ffb0fbe33e8213a879cc018a473b1e022b7be8fa04057625",
+      "digest_scope": "full HTTP response body",
+      "bytes": 58157,
+      "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+      "source_freshness": "unknown"
+    },
+    {
+      "id": "OA_MARKER",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_input_text_param.py",
+      "retrieved_at": "2026-11-29T07:23:07.592826+00:00",
+      "source_status": "fetched",
+      "http_status": 200,
+      "content_digest": "e9619446166e7312ddbe46246dc054d781486a40cbef804bf4103ff2bb2a030c",
+      "digest_scope": "full HTTP response body",
+      "bytes": 1231,
+      "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+      "source_freshness": "unknown",
+      "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+      "revision_method": "Independent reviewer fetched immutable revision; full body digest matches this agent main-URL GET."
+    },
+    {
+      "id": "OA_RESPONSE",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+      "retrieved_at": "2026-11-29T07:23:09.747851+00:00",
+      "source_status": "fetched",
+      "http_status": 200,
+      "content_digest": "245f990686bf3260231f7847ad9b30b73e6221bde152314be329caa4b98d75cf",
+      "digest_scope": "full HTTP response body",
+      "bytes": 22942,
+      "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+      "source_freshness": "unknown",
+      "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+      "revision_method": "Independent reviewer fetched immutable revision; full body digest matches this agent main-URL GET."
+    },
+    {
+      "id": "OA_CHAT",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py",
+      "retrieved_at": "2026-11-29T07:23:12.760438+00:00",
+      "source_status": "fetched",
+      "http_status": 200,
+      "content_digest": "803adfabf6964aff4fe80c816b83ee3aa3946ada8647ed826c8a7fa970f5b957",
+      "digest_scope": "full HTTP response body",
+      "bytes": 27599,
+      "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+      "source_freshness": "unknown",
+      "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+      "revision_method": "Independent reviewer fetched immutable revision; full body digest matches this agent main-URL GET."
+    }
+  ],
+  "claim_assessments": [
+    {
+      "claim_id": "AZURE_OPTIONS",
+      "old_assertion": "New-model Chat supports implicit/explicit cache options with 30m TTL; Responses also exposes 12h. Older deployments can reject the new controls.",
+      "assertion": "On Standard PAYG, GPT-5.6+ supports implicit/explicit cache controls. PTU-M breakpoint support starts at GPT-6. Chat request TTL is 30m; supported Responses/Decisions deployments also accept 12h. Earlier models reject the new controls.",
+      "proposed_assertion": "On Standard PAYG, GPT-5.6+ supports implicit/explicit cache controls. PTU-M breakpoint support starts at GPT-6. Chat request TTL is 30m; supported Responses/Decisions deployments also accept 12h. Earlier models reject the new controls.",
+      "scope": "Azure OpenAI deployment-qualified cache controls; request-level TTL only",
+      "outcome": "changed",
+      "checked_at": "2026-11-29T07:32:57.753104+00:00",
+      "assessed_by": "/root/verify_azure",
+      "independently_reviewed_by": "/root/verify_azure/openai_independent",
+      "confidence": "high for documented interfaces; unverified for deployed behavior",
+      "change_reason": "Make the omitted PAYG/PTU-M distinction explicit. This is a safety clarification rather than evidence that every previous deployment combination behaved incorrectly.",
+      "sources": [
+        {
+          "id": "AZ_CHAT",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion",
+          "retrieved_at": "2026-11-29T07:17:25.603444+00:00",
+          "source_status": "fetched",
+          "http_status": 200,
+          "content_digest": "c4f0bce8ad08a1f7da94b71994c3a64004e74ee5f22ffc402609cd8927ac7044",
+          "digest_scope": "full HTTP response body",
+          "bytes": 249055,
+          "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Last-Modified": "Tue, 17 Nov 2026 23:05:00 GMT",
+            "ETag": "\"c1ixd0YNo1StsWqNq6kyi2aLPDE=\"",
+            "Age": null
+          },
+          "locator": "Request Body / prompt_cache_options",
+          "evidence": "v1 Chat options enumerate implicit/explicit mode and request TTL30m."
+        },
+        {
+          "id": "AZ_RESP",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response",
+          "retrieved_at": "2026-11-29T07:19:47.521405+00:00",
+          "source_status": "fetched",
+          "http_status": 200,
+          "final_url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response",
+          "content_digest": "a0aff81ce29ae30a39ad9bde23bb3e35b5a90b723528f1fe99e00861329ff70d",
+          "digest_scope": "full HTTP response body",
+          "bytes": 2580661,
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:19:49 GMT",
+            "Last-Modified": "Tue, 17 Nov 2026 23:05:00 GMT",
+            "ETag": "\"V21Py6fd164p1HJH+KrZbbOqmHg=\"",
+            "Age": null,
+            "Cache-Control": "public, max-age=463"
+          },
+          "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+          "source_freshness": "unknown",
+          "locator": "Request Body / OpenAI.ResponsePromptCacheOptionsParam",
+          "evidence": "v1 Responses options enumerate both30m and12h; the duration is a minimum lifetime."
+        },
+        {
+          "id": "AZ_GUIDE",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+          "retrieved_at": "2026-11-29T07:19:49.175850+00:00",
+          "source_status": "fetched",
+          "http_status": 200,
+          "final_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+          "content_digest": "6a52e2c345f54f82723e7c0f7e7674110bddd6847de113255b2d4b4a7c2bc03f",
+          "digest_scope": "full HTTP response body",
+          "bytes": 66544,
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:19:51 GMT",
+            "Last-Modified": "Thu, 19 Nov 2026 06:02:51 GMT",
+            "ETag": "\"52k4eH7pp+Oxr4J6keMeWUviX8s=\"",
+            "Age": null,
+            "Cache-Control": "public, max-age=600"
+          },
+          "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+          "source_freshness": "unknown",
+          "locator": "Configure prompt cache breakpoints; PTU-M FAQ",
+          "evidence": "PAYG supports5.6+ breakpoints; PTU-M requires6+. Older models reject these controls. Decisions is additionally documented."
+        }
+      ],
+      "limitations": [
+        "Lookup policy is disputed: guide latest50 versus REST latest80; neither count is adopted.",
+        "Typed content-marker TTL alternatives do not prove Chat12h overrides work.",
+        "A schema is not installed LiteLLM forwarding or live provider evidence."
+      ]
+    },
+    {
+      "claim_id": "AZURE_USAGE",
+      "old_assertion": "New models may report cache_write_tokens alongside prompt_tokens_details.cached_tokens; write charges must be considered separately from reads.",
+      "assertion": "New models may report cache_write_tokens alongside prompt_tokens_details.cached_tokens; write charges must be considered separately from reads.",
+      "proposed_assertion": "New models may report cache_write_tokens alongside prompt_tokens_details.cached_tokens; write charges must be considered separately from reads.",
+      "scope": "Documented Standard PAYG GPT-5.6+ Chat usage",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:32:57.753104+00:00",
+      "assessed_by": "/root/verify_azure",
+      "independently_reviewed_by": "/root/verify_azure/openai_independent",
+      "confidence": "high for documented fields; unverified for live accounting",
+      "sources": [
+        {
+          "id": "AZ_GUIDE",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+          "retrieved_at": "2026-11-29T07:19:49.175850+00:00",
+          "source_status": "fetched",
+          "http_status": 200,
+          "final_url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+          "content_digest": "6a52e2c345f54f82723e7c0f7e7674110bddd6847de113255b2d4b4a7c2bc03f",
+          "digest_scope": "full HTTP response body",
+          "bytes": 66544,
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:19:51 GMT",
+            "Last-Modified": "Thu, 19 Nov 2026 06:02:51 GMT",
+            "ETag": "\"52k4eH7pp+Oxr4J6keMeWUviX8s=\"",
+            "Age": null,
+            "Cache-Control": "public, max-age=600"
+          },
+          "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+          "source_freshness": "unknown",
+          "locator": "Cache-usage example and cache-write billing FAQ",
+          "evidence": "PAYG5.6+ reports distinct read/write fields inside prompt_tokens_details."
+        },
+        {
+          "id": "AZ_CHAT",
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion",
+          "retrieved_at": "2026-11-29T07:17:25.603444+00:00",
+          "source_status": "fetched",
+          "http_status": 200,
+          "content_digest": "c4f0bce8ad08a1f7da94b71994c3a64004e74ee5f22ffc402609cd8927ac7044",
+          "digest_scope": "full HTTP response body",
+          "bytes": 249055,
+          "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Last-Modified": "Tue, 17 Nov 2026 23:05:00 GMT",
+            "ETag": "\"c1ixd0YNo1StsWqNq6kyi2aLPDE=\"",
+            "Age": null
+          },
+          "locator": "OpenAI.CompletionUsagePromptTokensDetails",
+          "evidence": "cached_tokens and cache_write_tokens are separate integer fields."
+        }
+      ],
+      "limitations": [
+        "Do not transfer PAYG rates to PTU capacity accounting.",
+        "Preserve missing-versus-zero provenance and require actual dated deployment prices."
+      ]
+    }
+  ],
+  "independent_reviews": [
+    {
+      "claim_id": "OPENAI_MARKERS",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:32:57.753104+00:00",
+      "assessed_by": "/root/verify_azure",
+      "additional_reviewer": "/root/verify_azure/openai_independent",
+      "scope": "Independent documentary/schema review of R02; no service execution",
+      "sources": [
+        {
+          "id": "OA_MARKER",
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_input_text_param.py",
+          "retrieved_at": "2026-11-29T07:23:07.592826+00:00",
+          "source_status": "fetched",
+          "http_status": 200,
+          "content_digest": "e9619446166e7312ddbe46246dc054d781486a40cbef804bf4103ff2bb2a030c",
+          "digest_scope": "full HTTP response body",
+          "bytes": 1231,
+          "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+          "source_freshness": "unknown",
+          "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+          "revision_method": "Independent reviewer fetched immutable revision; full body digest matches this agent main-URL GET.",
+          "locator": "ResponseInputTextParam / PromptCacheBreakpoint",
+          "evidence": "An explicit-mode marker accepts a TTL override; omission inherits request policy."
+        }
+      ],
+      "limitations": [
+        "Mutable documentation or SDK surface does not guarantee deployed behavior."
+      ]
+    },
+    {
+      "claim_id": "OPENAI_MODES",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:32:57.753104+00:00",
+      "assessed_by": "/root/verify_azure",
+      "additional_reviewer": "/root/verify_azure/openai_independent",
+      "scope": "Independent documentary/schema review of R02; no service execution",
+      "sources": [
+        {
+          "id": "OA_RESPONSE",
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+          "retrieved_at": "2026-11-29T07:23:09.747851+00:00",
+          "source_status": "fetched",
+          "http_status": 200,
+          "content_digest": "245f990686bf3260231f7847ad9b30b73e6221bde152314be329caa4b98d75cf",
+          "digest_scope": "full HTTP response body",
+          "bytes": 22942,
+          "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+          "source_freshness": "unknown",
+          "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+          "revision_method": "Independent reviewer fetched immutable revision; full body digest matches this agent main-URL GET.",
+          "locator": "PromptCacheOptions.mode",
+          "evidence": "GPT5.6+ mode controls implicit placement; explicit without markers does not cache; request writes are capped at four."
+        }
+      ],
+      "limitations": [
+        "Mutable documentation or SDK surface does not guarantee deployed behavior."
+      ]
+    },
+    {
+      "claim_id": "OPENAI_TTL",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:32:57.753104+00:00",
+      "assessed_by": "/root/verify_azure",
+      "additional_reviewer": "/root/verify_azure/openai_independent",
+      "scope": "Independent documentary/schema review of R02; no service execution",
+      "sources": [
+        {
+          "id": "OA_RESPONSE",
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+          "retrieved_at": "2026-11-29T07:23:09.747851+00:00",
+          "source_status": "fetched",
+          "http_status": 200,
+          "content_digest": "245f990686bf3260231f7847ad9b30b73e6221bde152314be329caa4b98d75cf",
+          "digest_scope": "full HTTP response body",
+          "bytes": 22942,
+          "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+          "source_freshness": "unknown",
+          "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+          "revision_method": "Independent reviewer fetched immutable revision; full body digest matches this agent main-URL GET.",
+          "locator": "PromptCacheOptions.ttl",
+          "evidence": "Request-level Responses supports30m/12h while Chat lists30m. Chat content-marker12h typing does not resolve backend acceptance."
+        },
+        {
+          "id": "OA_CHAT",
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py",
+          "retrieved_at": "2026-11-29T07:23:12.760438+00:00",
+          "source_status": "fetched",
+          "http_status": 200,
+          "content_digest": "803adfabf6964aff4fe80c816b83ee3aa3946ada8647ed826c8a7fa970f5b957",
+          "digest_scope": "full HTTP response body",
+          "bytes": 27599,
+          "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+          "source_freshness": "unknown",
+          "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+          "revision_method": "Independent reviewer fetched immutable revision; full body digest matches this agent main-URL GET.",
+          "locator": "PromptCacheOptions.ttl",
+          "evidence": "Request-level Responses supports30m/12h while Chat lists30m. Chat content-marker12h typing does not resolve backend acceptance."
+        }
+      ],
+      "limitations": [
+        "Mutable documentation or SDK surface does not guarantee deployed behavior."
+      ]
+    },
+    {
+      "claim_id": "OPENAI_KEY_SCOPE",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:32:57.753104+00:00",
+      "assessed_by": "/root/verify_azure",
+      "additional_reviewer": "/root/verify_azure/openai_independent",
+      "scope": "Independent documentary/schema review of R02; no service execution",
+      "sources": [
+        {
+          "id": "OA_GUIDE_MD",
+          "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+          "retrieved_at": "2026-11-29T07:23:06.290119+00:00",
+          "source_status": "fetched",
+          "http_status": 200,
+          "content_digest": "41fd5ad72dc74045ffb0fbe33e8213a879cc018a473b1e022b7be8fa04057625",
+          "digest_scope": "full HTTP response body",
+          "bytes": 58157,
+          "retrieval_method": "Python urllib HTTPS GET; full body; no credentials",
+          "source_freshness": "unknown",
+          "locator": "Prompt cache keys / Separate cache accounting with keys",
+          "evidence": "Earlier-model keys aid routing;5.6+ keys optionally separate accounting rather than being required for routing."
+        }
+      ],
+      "limitations": [
+        "Mutable documentation or SDK surface does not guarantee deployed behavior."
+      ]
+    }
+  ],
+  "limitations": [
+    "Documentation/schema review only; no provider calls or installed LiteLLM forwarding experiments.",
+    "Source-origin freshness remains unknown; HTTP200, Date, Last-Modified and absent Age do not prove origin contact.",
+    "Exact Azure/OpenAI lookup policy and Chat content-level12h acceptance remain unresolved and are not needed to confirm the narrower assertions.",
+    "No distinct29th generic optimization was established in this bounded Azure review; new findings qualify existing technique families.",
+    "A complete refresh marker requires the lead whole-run gate; these research outcomes alone cannot advance it."
+  ],
+  "new_leads": [
+    {
+      "id": "AZ_DEPLOYMENT_SCOPE",
+      "status": "confirmed scope clarification",
+      "technique_ids": [
+        "T_EXPLICIT_BOUNDARIES",
+        "T_WRAPPERS"
+      ],
+      "evidence_source_ids": [
+        "AZ_GUIDE",
+        "AZ_CHAT",
+        "AZ_RESP"
+      ],
+      "action": "Adopt the proposed AZURE_OPTIONS qualification before suggesting controls."
+    },
+    {
+      "id": "AZ_DECISIONS_API",
+      "status": "documented surface; integration untested",
+      "technique_ids": [
+        "T_EXPLICIT_BOUNDARIES",
+        "T_WRAPPERS"
+      ],
+      "evidence_source_ids": [
+        "AZ_GUIDE"
+      ],
+      "action": "Require Decisions transport/usage tests before advertising compatible integration."
+    },
+    {
+      "id": "AZ_BILLING_SCOPE",
+      "status": "documented caveat; no rate recommendation",
+      "technique_ids": [
+        "T_TTL_ECONOMICS",
+        "T_MEASUREMENT"
+      ],
+      "evidence_source_ids": [
+        "AZ_GUIDE"
+      ],
+      "action": "12h write charging starts November1,2026; PTU6+ capacity uses normalized read/write weights. Fetch actual rates separately."
+    },
+    {
+      "id": "OA_INSTRUCTION_PLACEMENT",
+      "status": "confirmed documentary guidance; requires model-specific quality review",
+      "technique_ids": [
+        "T_STATIC_PREFIX",
+        "T_VOLATILITY_LAYERS",
+        "T_APPEND_ONLY"
+      ],
+      "evidence_source_ids": [
+        "OA_GUIDE_MD"
+      ],
+      "action": "For GPT6.2+ Responses, top-level instructions follow input and are uncached; reusable instructions belong in an initial developer input message. Do not move roles automatically."
+    },
+    {
+      "id": "OA_CONFIGURATION_UPDATES",
+      "status": "documented restricted surface; integration untested",
+      "technique_ids": [
+        "T_APPEND_ONLY",
+        "T_COMPACTION",
+        "T_STABLE_TOOLS"
+      ],
+      "source_url": "https://developers.openai.com/api/docs/guides/reasoning#change-reasoning-mid-conversation",
+      "action": "Review append-only effort/format updates on supported GPT6+ standard single-agent flows. Automatic truncation and standalone compact histories are restricted; preserve update position and settings.",
+      "additional_reviewer": "/root/verify_azure/openai_independent"
+    },
+    {
+      "id": "LOOKUP_WINDOW_CONFLICT",
+      "status": "unresolved; retained",
+      "evidence_source_ids": [
+        "AZ_GUIDE",
+        "AZ_CHAT",
+        "AZ_RESP",
+        "OA_GUIDE_MD",
+        "OA_RESPONSE"
+      ],
+      "action": "Do not encode first/latest50 or latest80 as a guaranteed lookup policy. Four writes is a different constraint."
+    }
+  ],
+  "source_failures": [
+    {
+      "method": "web tool batch find/open",
+      "status": "HTTP429 shared gateway_concurrency_limit",
+      "effect": "That batch produced no assessment evidence. Subsequent full direct HTTPS retrievals succeeded; no source semantic result inferred from the error."
+    }
+  ],
+  "experiments": [
+    {
+      "name": "Direct primary-source retrieval",
+      "result": "7 full HTTPS200 bodies hashed; no provider endpoints or credentials used."
+    },
+    {
+      "name": "Independent Azure source assessment",
+      "reviewer": "/root/verify_azure/openai_independent",
+      "result": "Both Azure outcomes explicitly corroborated; all3 Azure body hashes match independent HTTP200 fetches."
+    },
+    {
+      "name": "OpenAI revision corroboration",
+      "result": "Three fetched main-source digests equal independently fetched immutable SDK revision f2b2399c8615bcc667660b5a014b8f34792e37c5."
+    }
+  ],
+  "coverage": {
+    "canonical_claims_applicable": 2,
+    "canonical_claims_assessed": 2,
+    "confirmed": 1,
+    "changed": 1,
+    "unverified": 0,
+    "independent_openai_reviews": 4,
+    "independent_openai_confirmed": 4,
+    "direct_full_primary_sources": 7,
+    "paid_provider_calls": 0,
+    "live_provider_experiments": 0
+  },
+  "subreview": {
+    "agent_id": "/root/verify_azure/openai_independent",
+    "started_at": "2026-11-29T07:15:01.495694+00:00",
+    "ended_at": "2026-11-29T07:29:37.371632+00:00",
+    "reporting_method": "Actual collaboration.spawn_agent and final research response; no files written by child",
+    "azure_guide_retrieved_at": "2026-11-29T07:29:35.726738+00:00",
+    "azure_chat_retrieved_at": "2026-11-29T07:29:37.370758+00:00",
+    "azure_responses_retrieved_at": "2026-11-29T07:23:33.517213+00:00",
+    "additional_sources": [
+      {
+        "url": "https://developers.openai.com/api/docs/guides/reasoning.md",
+        "retrieved_at": "2026-11-29T07:27:47.464633+00:00",
+        "source_status": "fetched",
+        "http_status": 200,
+        "content_digest": "f0c480788b035a289f34aef88a58cb48abead8abd82194ae8f68b110d5971bfa",
+        "source_freshness": "unknown",
+        "retrieval_method": "Independent child full HTTPS GET",
+        "locator": "Change reasoning mid-conversation; compatibility limits",
+        "evidence": "Updates are supported only on qualified GPT6+ standard single-agent flows, with truncation/compaction restrictions."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_configuration_update_item_param_param.py",
+        "retrieved_at": "2026-11-29T07:25:24.967377+00:00",
+        "source_status": "fetched",
+        "http_status": 200,
+        "content_digest": "d7e43648f155a90a35d2f57d31e8f8481c463ada28805dd810d17db00304ce23",
+        "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+        "source_freshness": "unknown",
+        "retrieval_method": "Independent child immutable full HTTPS GET",
+        "locator": "ResponseConfigurationUpdateItemParamParam",
+        "evidence": "The SDK types an input configuration_update carrying effort and text-format settings."
+      }
+    ]
+  },
+  "ended_at": "2026-11-29T07:32:57.753104+00:00"
+}

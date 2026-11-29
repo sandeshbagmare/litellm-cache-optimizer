@@ -1,0 +1,527 @@
+{
+  "schema_version": 1,
+  "task_id": "R11",
+  "actor": "/root/verify_practices_telemetry",
+  "run_id": "8a74c112c8c3464789be763a519c6ed1",
+  "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+  "started_at": "2026-11-29T07:16:59.769768+00:00",
+  "ended_at": "2026-11-29T08:14:26.521Z",
+  "completed_at": "2026-11-29T08:14:26.521Z",
+  "status": "scoped_source_review_complete_independent_claim_review_pending",
+  "claim_ids": [
+    "ACTIONABLE_ALERTS",
+    "TELEMETRY_EXCLUSIONS",
+    "TELEMETRY_FAILURES",
+    "SSE_FRAMING"
+  ],
+  "applicable_claim_ids": [
+    "ACTIONABLE_ALERTS",
+    "TELEMETRY_EXCLUSIONS",
+    "TELEMETRY_FAILURES",
+    "SSE_FRAMING"
+  ],
+  "coverage": {
+    "applicable": 4,
+    "confirmed": 4,
+    "changed": 0,
+    "unverified": 0
+  },
+  "claim_assessments": [
+    {
+      "claim_id": "ACTIONABLE_ALERTS",
+      "old_assertion": "Alerting guidance favors actionable user-visible symptoms, tolerance of brief fluctuations and monitoring the monitoring system itself.",
+      "assertion": "Alerting guidance favors actionable user-visible symptoms, tolerance of brief fluctuations and monitoring the monitoring system itself.",
+      "proposed_assertion": "Alerting guidance favors actionable user-visible symptoms, tolerance of brief fluctuations and monitoring the monitoring system itself.",
+      "scope": "Prometheus operational guidance",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T08:14:26.521Z",
+      "assessed_by": "/root/verify_practices_telemetry",
+      "independently_reviewed_by": null,
+      "independent_review_status": "Pending lead assignment; gap-check child did not certify these canonical claims",
+      "confidence": "high for the scoped documentary assertion",
+      "sources": [
+        {
+          "url": "https://prometheus.io/docs/practices/alerting/",
+          "final_url": "https://prometheus.io/docs/practices/alerting/",
+          "fetch_started_at": "2026-11-29T07:21:05.391813+00:00",
+          "retrieved_at": "2026-11-29T07:21:09.022975+00:00",
+          "retrieval_method": "Direct Python urllib.request HTTPS GET; complete response bytes parsed as HTML",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "http_status": 200,
+          "content_digest": "9d8b86e451e1449b8c272eee42e124ba6a0192a73b504a64ef38075ee300310d",
+          "bytes": 160342,
+          "headers": {
+            "Date": "Sun, 29 Nov 2026 07:21:11 GMT",
+            "Age": "64",
+            "Cache-Control": "public, max-age=14400, must-revalidate"
+          },
+          "claim_id": "ACTIONABLE_ALERTS",
+          "locator": "What to alert on; Online serving systems; Metamonitoring",
+          "evidence": "The guide favors a small set of user-impact alerts, room for brief blips, diagnostic consoles and checks that alerting infrastructure works. It recommends end-to-end external monitoring when feasible. Numerical thresholds remain operator policy.",
+          "freshness_limit": "HTTP dates, Age and validators do not establish source-origin freshness."
+        }
+      ],
+      "limitations": [
+        "Thresholds, minimum sample counts and alert actions are operator policy, not universal provider values.",
+        "No provider experiment or production/package-conformance validation performed by R11."
+      ],
+      "proposed_code_document_change": "No canonical assertion change required."
+    },
+    {
+      "claim_id": "TELEMETRY_EXCLUSIONS",
+      "old_assertion": "Logging guidance excludes or masks tokens, session IDs, sensitive personal data and keys, and sanitizes event data.",
+      "assertion": "Logging guidance excludes or masks tokens, session IDs, sensitive personal data and keys, and sanitizes event data.",
+      "proposed_assertion": "Logging guidance excludes or masks tokens, session IDs, sensitive personal data and keys, and sanitizes event data.",
+      "scope": "OWASP logging guidance",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T08:14:26.521Z",
+      "assessed_by": "/root/verify_practices_telemetry",
+      "independently_reviewed_by": null,
+      "independent_review_status": "Pending lead assignment; gap-check child did not certify these canonical claims",
+      "confidence": "high for the scoped documentary assertion",
+      "sources": [
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+          "final_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+          "fetch_started_at": "2026-11-29T07:21:00.869382+00:00",
+          "retrieved_at": "2026-11-29T07:21:05.086083+00:00",
+          "retrieval_method": "Direct Python urllib.request HTTPS GET; complete response bytes parsed as HTML",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "http_status": 200,
+          "content_digest": "7c8fbe6a11f41d182104db738571fad7705c274772c1aecb0b19dec72972ed29",
+          "bytes": 110309,
+          "headers": {
+            "Date": "Sun, 29 Nov 2026 07:21:07 GMT",
+            "last-modified": "Sun, 29 Nov 2026 00:04:20 GMT",
+            "Cache-Control": "max-age=600",
+            "Age": "214"
+          },
+          "claim_id": "TELEMETRY_EXCLUSIONS",
+          "locator": "Data to exclude; Event collection; Verification",
+          "evidence": "The exclusion list covers session identifiers, access tokens, credentials, encryption keys, sensitive personal information and opted-out data. It describes masking or removal and calls for event-data validation, sanitization and safe encoding. A numeric allowlist does not establish privacy or legal compliance.",
+          "freshness_limit": "HTTP dates, Age and validators do not establish source-origin freshness."
+        }
+      ],
+      "limitations": [
+        "Allowlisted numeric telemetry is a design safeguard, not proof arbitrary objects are harmless.",
+        "No provider experiment or production/package-conformance validation performed by R11."
+      ],
+      "proposed_code_document_change": "No canonical assertion change required."
+    },
+    {
+      "claim_id": "TELEMETRY_FAILURES",
+      "old_assertion": "Telemetry runtime failures should not become unhandled application exceptions; initialization may fail fast and self-diagnostics should expose failures.",
+      "assertion": "Telemetry runtime failures should not become unhandled application exceptions; initialization may fail fast and self-diagnostics should expose failures.",
+      "proposed_assertion": "Telemetry runtime failures should not become unhandled application exceptions; initialization may fail fast and self-diagnostics should expose failures.",
+      "scope": "OpenTelemetry runtime principles",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T08:14:26.521Z",
+      "assessed_by": "/root/verify_practices_telemetry",
+      "independently_reviewed_by": null,
+      "independent_review_status": "Pending lead assignment; gap-check child did not certify these canonical claims",
+      "confidence": "high for the scoped documentary assertion",
+      "sources": [
+        {
+          "url": "https://opentelemetry.io/docs/specs/otel/error-handling/",
+          "final_url": "https://opentelemetry.io/docs/specs/otel/error-handling/",
+          "fetch_started_at": "2026-11-29T07:21:00.870235+00:00",
+          "retrieved_at": "2026-11-29T07:21:05.380501+00:00",
+          "retrieval_method": "Direct Python urllib.request HTTPS GET; complete response bytes parsed as HTML",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "http_status": 200,
+          "content_digest": "04dcd8ee22fe893a03db01cacc6a3bccd0f93e283206478f2818be1e9e36247e",
+          "bytes": 84199,
+          "headers": {
+            "Age": "1",
+            "Cache-Control": "public,max-age=0,must-revalidate",
+            "Date": "Sun, 29 Nov 2026 07:21:08 GMT",
+            "Etag": "\"7e05df4be3eb26e9489f522539c4df9c-ssl\""
+          },
+          "claim_id": "TELEMETRY_FAILURES",
+          "locator": "Basic error handling principles; Guidance; Self-diagnostics; Configuring Error Handlers",
+          "evidence": "The specification allows startup failure for invalid configuration but requires ordinary runtime and exporter errors not to escape as unhandled failures by default. It encourages self-observation and language-appropriate diagnostics for suppressed errors. Users may explicitly configure stricter handling. This is guidance, not package-conformance certification.",
+          "freshness_limit": "HTTP dates, Age and validators do not establish source-origin freshness."
+        }
+      ],
+      "limitations": [
+        "Reference guidance does not establish this package as OTel compliant.",
+        "No provider experiment or production/package-conformance validation performed by R11."
+      ],
+      "proposed_code_document_change": "No canonical assertion change required."
+    },
+    {
+      "claim_id": "SSE_FRAMING",
+      "old_assertion": "SSE is UTF-8 with blank-line event dispatch; data fields join with newlines. Transport chunks are not event boundaries.",
+      "assertion": "SSE is UTF-8 with blank-line event dispatch; data fields join with newlines. Transport chunks are not event boundaries.",
+      "proposed_assertion": "SSE is UTF-8 with blank-line event dispatch; data fields join with newlines. Transport chunks are not event boundaries.",
+      "scope": "Server-Sent Events",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T08:14:26.521Z",
+      "assessed_by": "/root/verify_practices_telemetry",
+      "independently_reviewed_by": null,
+      "independent_review_status": "Pending lead assignment; gap-check child did not certify these canonical claims",
+      "confidence": "high for the scoped documentary assertion",
+      "sources": [
+        {
+          "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+          "final_url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+          "fetch_started_at": "2026-11-29T07:21:05.103366+00:00",
+          "retrieved_at": "2026-11-29T07:21:10.207900+00:00",
+          "retrieval_method": "Direct Python urllib.request HTTPS GET; complete response bytes parsed as HTML",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "http_status": 200,
+          "content_digest": "c7380579c8a81870bdb0fb9c2d2c1e007fd246d02c10fba396d8672f9c059a3d",
+          "bytes": 76663,
+          "headers": {
+            "Date": "Sun, 29 Nov 2026 07:21:12 GMT",
+            "Last-Modified": "Fri, 27 Nov 2026 11:01:12 GMT",
+            "ETag": "\"6b0962f8-12b77\""
+          },
+          "claim_id": "SSE_FRAMING",
+          "locator": "9.2.5 Parsing an event stream; 9.2.6 Interpreting an event stream",
+          "evidence": "The algorithm decodes UTF-8, processes CR/LF-delimited lines, dispatches on a blank line, appends a newline per data field and removes the final buffer newline on dispatch. Pending incomplete data is discarded at EOF. Provider usage counters and DONE sentinels require separate evidence.",
+          "freshness_limit": "HTTP dates, Age and validators do not establish source-origin freshness."
+        }
+      ],
+      "limitations": [
+        "Provider DONE sentinels and usage semantics require provider-specific evidence.",
+        "No provider experiment or production/package-conformance validation performed by R11."
+      ],
+      "proposed_code_document_change": "No canonical assertion change required."
+    }
+  ],
+  "source_fetches": [
+    {
+      "url": "https://prometheus.io/docs/practices/alerting/",
+      "final_url": "https://prometheus.io/docs/practices/alerting/",
+      "fetch_started_at": "2026-11-29T07:21:05.391813+00:00",
+      "retrieved_at": "2026-11-29T07:21:09.022975+00:00",
+      "retrieval_method": "Direct Python urllib.request HTTPS GET; complete response bytes parsed as HTML",
+      "source_status": "fetched",
+      "source_freshness": "unknown",
+      "http_status": 200,
+      "content_digest": "9d8b86e451e1449b8c272eee42e124ba6a0192a73b504a64ef38075ee300310d",
+      "bytes": 160342,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 07:21:11 GMT",
+        "Age": "64",
+        "Cache-Control": "public, max-age=14400, must-revalidate"
+      },
+      "claim_id": "ACTIONABLE_ALERTS",
+      "locator": "What to alert on; Online serving systems; Metamonitoring",
+      "evidence": "The guide favors a small set of user-impact alerts, room for brief blips, diagnostic consoles and checks that alerting infrastructure works. It recommends end-to-end external monitoring when feasible. Numerical thresholds remain operator policy.",
+      "freshness_limit": "HTTP dates, Age and validators do not establish source-origin freshness."
+    },
+    {
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "final_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "fetch_started_at": "2026-11-29T07:21:00.869382+00:00",
+      "retrieved_at": "2026-11-29T07:21:05.086083+00:00",
+      "retrieval_method": "Direct Python urllib.request HTTPS GET; complete response bytes parsed as HTML",
+      "source_status": "fetched",
+      "source_freshness": "unknown",
+      "http_status": 200,
+      "content_digest": "7c8fbe6a11f41d182104db738571fad7705c274772c1aecb0b19dec72972ed29",
+      "bytes": 110309,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 07:21:07 GMT",
+        "last-modified": "Sun, 29 Nov 2026 00:04:20 GMT",
+        "Cache-Control": "max-age=600",
+        "Age": "214"
+      },
+      "claim_id": "TELEMETRY_EXCLUSIONS",
+      "locator": "Data to exclude; Event collection; Verification",
+      "evidence": "The exclusion list covers session identifiers, access tokens, credentials, encryption keys, sensitive personal information and opted-out data. It describes masking or removal and calls for event-data validation, sanitization and safe encoding. A numeric allowlist does not establish privacy or legal compliance.",
+      "freshness_limit": "HTTP dates, Age and validators do not establish source-origin freshness."
+    },
+    {
+      "url": "https://opentelemetry.io/docs/specs/otel/error-handling/",
+      "final_url": "https://opentelemetry.io/docs/specs/otel/error-handling/",
+      "fetch_started_at": "2026-11-29T07:21:00.870235+00:00",
+      "retrieved_at": "2026-11-29T07:21:05.380501+00:00",
+      "retrieval_method": "Direct Python urllib.request HTTPS GET; complete response bytes parsed as HTML",
+      "source_status": "fetched",
+      "source_freshness": "unknown",
+      "http_status": 200,
+      "content_digest": "04dcd8ee22fe893a03db01cacc6a3bccd0f93e283206478f2818be1e9e36247e",
+      "bytes": 84199,
+      "headers": {
+        "Age": "1",
+        "Cache-Control": "public,max-age=0,must-revalidate",
+        "Date": "Sun, 29 Nov 2026 07:21:08 GMT",
+        "Etag": "\"7e05df4be3eb26e9489f522539c4df9c-ssl\""
+      },
+      "claim_id": "TELEMETRY_FAILURES",
+      "locator": "Basic error handling principles; Guidance; Self-diagnostics; Configuring Error Handlers",
+      "evidence": "The specification allows startup failure for invalid configuration but requires ordinary runtime and exporter errors not to escape as unhandled failures by default. It encourages self-observation and language-appropriate diagnostics for suppressed errors. Users may explicitly configure stricter handling. This is guidance, not package-conformance certification.",
+      "freshness_limit": "HTTP dates, Age and validators do not establish source-origin freshness."
+    },
+    {
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "final_url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "fetch_started_at": "2026-11-29T07:21:05.103366+00:00",
+      "retrieved_at": "2026-11-29T07:21:10.207900+00:00",
+      "retrieval_method": "Direct Python urllib.request HTTPS GET; complete response bytes parsed as HTML",
+      "source_status": "fetched",
+      "source_freshness": "unknown",
+      "http_status": 200,
+      "content_digest": "c7380579c8a81870bdb0fb9c2d2c1e007fd246d02c10fba396d8672f9c059a3d",
+      "bytes": 76663,
+      "headers": {
+        "Date": "Sun, 29 Nov 2026 07:21:12 GMT",
+        "Last-Modified": "Fri, 27 Nov 2026 11:01:12 GMT",
+        "ETag": "\"6b0962f8-12b77\""
+      },
+      "claim_id": "SSE_FRAMING",
+      "locator": "9.2.5 Parsing an event stream; 9.2.6 Interpreting an event stream",
+      "evidence": "The algorithm decodes UTF-8, processes CR/LF-delimited lines, dispatches on a blank line, appends a newline per data field and removes the final buffer newline on dispatch. Pending incomplete data is discarded at EOF. Provider usage counters and DONE sentinels require separate evidence.",
+      "freshness_limit": "HTTP dates, Age and validators do not establish source-origin freshness."
+    }
+  ],
+  "new_leads": [
+    {
+      "id": "R11-L01",
+      "title": "Explicit Kubernetes pod-affinity recipe",
+      "status": "Operational refinement of existing techniques, not a new fundamental technique or automatic edit",
+      "technique_ids": [
+        "T_KEYS",
+        "T_WRAPPERS",
+        "T_RETRIES_FALLBACKS"
+      ],
+      "evidence": "The current LiteLLM guide documents kubernetes_pod_discovery and session-based rendezvous selection/retry ranking after deployment selection. This provides affinity rather than reading cache residency or guaranteeing hits. Prior R05 notes left this URL as a deferred lead.",
+      "recommendation": "Add an advisory recipe with compatible-release, headless-service and inference-server prefix-cache prerequisites; preserve failover policy and measure the workload.",
+      "sources": [
+        {
+          "url": "https://docs.litellm.ai/docs/proxy/cache_aware_routing",
+          "retrieved_at": "2026-11-29T07:21:41.044101+00:00",
+          "content_digest": "c876ea8d56ee2837875a8e5e5c35003d783c23827e13edd171cc9a5f2b22b831",
+          "locator": "Pod discovery, session selection and retry ranking",
+          "source_status": "fetched",
+          "http_status": 200,
+          "retrieval_method": "Independent child direct full HTTPS GET and semantic primary-source review",
+          "source_freshness": "unknown",
+          "assessed_by": "/root/verify_practices_telemetry/practitioner_gap_check",
+          "limitations": [
+            "Mutable documentation/main source; installed-release behavior and live effect untested."
+          ]
+        }
+      ],
+      "limitations": [
+        "Not tested on Kubernetes or the installed LiteLLM release; no automatic production configuration change justified."
+      ]
+    },
+    {
+      "id": "R11-L02",
+      "title": "Distinguish model, deployment and pod affinity",
+      "status": "Documentation refinement to existing key/wrapper guidance",
+      "technique_ids": [
+        "T_KEYS",
+        "T_WRAPPERS",
+        "T_MEASUREMENT"
+      ],
+      "evidence": "Current Auto Router and Router guidance distinguish retaining a selected model from deployment or pod affinity. Session continuity can preserve reuse while retaining a more expensive model for simpler follow-up work. Support depends on the exact route and call path.",
+      "recommendation": "Document the pinned layer, installed-release/call-path support, failover availability and paired total-cost/quality measurement.",
+      "sources": [
+        {
+          "url": "https://docs.litellm.ai/docs/autorouter_sdk/routing",
+          "retrieved_at": "2026-11-29T07:21:43.483486+00:00",
+          "content_digest": "1c0518106a5fc76c79554edf595c1b2efe9495a3f2eb649190b31919aa3fe513",
+          "locator": "Session model affinity and cost tradeoffs",
+          "source_status": "fetched",
+          "http_status": 200,
+          "retrieval_method": "Independent child direct full HTTPS GET and semantic primary-source review",
+          "source_freshness": "unknown",
+          "assessed_by": "/root/verify_practices_telemetry/practitioner_gap_check",
+          "limitations": [
+            "Mutable documentation/main source; installed-release behavior and live effect untested."
+          ]
+        },
+        {
+          "url": "https://docs.litellm.ai/docs/routing",
+          "retrieved_at": "2026-11-29T07:27:30.672138+00:00",
+          "content_digest": "e31dcba1b316cd6286a9a1a0f7db87e64e781b64940ce2ad350ba800c6fdd6b6",
+          "locator": "Deployment affinity and call-path scope",
+          "source_status": "fetched",
+          "http_status": 200,
+          "retrieval_method": "Independent child direct full HTTPS GET and semantic primary-source review",
+          "source_freshness": "unknown",
+          "assessed_by": "/root/verify_practices_telemetry/practitioner_gap_check",
+          "limitations": [
+            "Mutable documentation/main source; installed-release behavior and live effect untested."
+          ]
+        }
+      ],
+      "limitations": [
+        "No universal sticky-session recommendation, guaranteed cache hit or measured cost saving."
+      ]
+    },
+    {
+      "id": "R11-L03",
+      "title": "First-byte latency is not decoded first-output latency",
+      "status": "Explicit present measurement limitation; optional future instrumentation enhancement",
+      "technique_ids": [
+        "T_STREAM_OBSERVATION",
+        "T_MEASUREMENT"
+      ],
+      "evidence": "Development-status GenAI conventions define qualifying decoded non-empty output events and inter-event timing; role-only, usage-only and heartbeat events do not establish generated output. Independent child source inspection reported that built-in gateway/callback capture records first byte or duration, while dashboard acceptance of first_content_seconds does not make those capture paths populate it.",
+      "recommendation": "Keep existing first-byte labels precise. Only claim TTFT/inter-chunk latency after protocol-aware capture and fixtures are added and tested.",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/client-inference.md",
+          "retrieved_at": "2026-11-29T07:21:46.678273+00:00",
+          "content_digest": "18c410f8385889a01cbb3ba791b37bed1117af1b850f5e5d76b906fe477e7fd4",
+          "locator": "Development-status first-output/inter-chunk timing",
+          "source_status": "fetched",
+          "http_status": 200,
+          "retrieval_method": "Independent child direct full HTTPS GET and semantic primary-source review",
+          "source_freshness": "unknown",
+          "assessed_by": "/root/verify_practices_telemetry/practitioner_gap_check",
+          "limitations": [
+            "Mutable documentation/main source; installed-release behavior and live effect untested."
+          ]
+        }
+      ],
+      "limitations": [
+        "Child inspected source but ran no timing experiment. Lead must verify current capture code before publishing an implementation-specific assertion. Convention is Development-status."
+      ]
+    }
+  ],
+  "dismissed_or_already_covered": [
+    "Bounded nonblocking observation with visible drops and sink failures",
+    "Low-cardinality metric labels and scoped pseudonymous drill-down",
+    "Native-versus-normalized presence and unknown/missing counters",
+    "Streaming/nonstream usage parity and cumulative-snapshot deduplication",
+    "Cache subsets, duplicate observation layers and GenAI naming migration"
+  ],
+  "child_agents": [
+    {
+      "agent_id": "/root/verify_practices_telemetry/practitioner_gap_check",
+      "task": "Read-only practitioner gap challenge, no canonical claim ownership or file writes",
+      "started_at": "2026-11-29T07:18:31.781321+00:00",
+      "ended_at": "2026-11-29T07:27:30.673488+00:00",
+      "sources": [
+        {
+          "url": "https://docs.litellm.ai/docs/proxy/cache_aware_routing",
+          "retrieved_at": "2026-11-29T07:21:41.044101+00:00",
+          "content_digest": "c876ea8d56ee2837875a8e5e5c35003d783c23827e13edd171cc9a5f2b22b831",
+          "locator": "Pod discovery, session selection and retry ranking",
+          "source_status": "fetched",
+          "http_status": 200,
+          "retrieval_method": "Independent child direct full HTTPS GET and semantic primary-source review",
+          "source_freshness": "unknown",
+          "assessed_by": "/root/verify_practices_telemetry/practitioner_gap_check",
+          "limitations": [
+            "Mutable documentation/main source; installed-release behavior and live effect untested."
+          ]
+        },
+        {
+          "url": "https://docs.litellm.ai/docs/autorouter_sdk/routing",
+          "retrieved_at": "2026-11-29T07:21:43.483486+00:00",
+          "content_digest": "1c0518106a5fc76c79554edf595c1b2efe9495a3f2eb649190b31919aa3fe513",
+          "locator": "Session model affinity and cost tradeoffs",
+          "source_status": "fetched",
+          "http_status": 200,
+          "retrieval_method": "Independent child direct full HTTPS GET and semantic primary-source review",
+          "source_freshness": "unknown",
+          "assessed_by": "/root/verify_practices_telemetry/practitioner_gap_check",
+          "limitations": [
+            "Mutable documentation/main source; installed-release behavior and live effect untested."
+          ]
+        },
+        {
+          "url": "https://docs.litellm.ai/docs/routing",
+          "retrieved_at": "2026-11-29T07:27:30.672138+00:00",
+          "content_digest": "e31dcba1b316cd6286a9a1a0f7db87e64e781b64940ce2ad350ba800c6fdd6b6",
+          "locator": "Deployment affinity and call-path scope",
+          "source_status": "fetched",
+          "http_status": 200,
+          "retrieval_method": "Independent child direct full HTTPS GET and semantic primary-source review",
+          "source_freshness": "unknown",
+          "assessed_by": "/root/verify_practices_telemetry/practitioner_gap_check",
+          "limitations": [
+            "Mutable documentation/main source; installed-release behavior and live effect untested."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/client-inference.md",
+          "retrieved_at": "2026-11-29T07:21:46.678273+00:00",
+          "content_digest": "18c410f8385889a01cbb3ba791b37bed1117af1b850f5e5d76b906fe477e7fd4",
+          "locator": "Development-status first-output/inter-chunk timing",
+          "source_status": "fetched",
+          "http_status": 200,
+          "retrieval_method": "Independent child direct full HTTPS GET and semantic primary-source review",
+          "source_freshness": "unknown",
+          "assessed_by": "/root/verify_practices_telemetry/practitioner_gap_check",
+          "limitations": [
+            "Mutable documentation/main source; installed-release behavior and live effect untested."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/open-telemetry/semantic-conventions-genai/main/docs/gen-ai/gen-ai-token-metrics.md",
+          "retrieved_at": "2026-11-29T07:21:50.073251+00:00",
+          "content_digest": "46abcfd0de94e4bbcd27c747f2d8a4639cd4c1614264c899ab8f304b01892b96",
+          "locator": "Token metrics, duplicate observation layers and cache subsets",
+          "source_status": "fetched",
+          "http_status": 200,
+          "retrieval_method": "Independent child direct full HTTPS GET and semantic primary-source review",
+          "source_freshness": "unknown",
+          "assessed_by": "/root/verify_practices_telemetry/practitioner_gap_check",
+          "limitations": [
+            "Mutable documentation/main source; installed-release behavior and live effect untested."
+          ]
+        }
+      ],
+      "limits": "Child-reported activity/captures, not independent certification of the four R11 canonical claims."
+    }
+  ],
+  "web_tool_attempts": [
+    {
+      "method": "tools.web__run open4 canonical pages",
+      "result": "gateway_concurrency_limit429"
+    },
+    {
+      "method": "tools.web__run retry open3 canonical pages",
+      "result": "gateway_concurrency_limit429"
+    }
+  ],
+  "interruption": {
+    "description": "Orchestration interrupted work after source capture and focused review; root requested closure at08:10UTC. Exact pause start unknown. Finalization reused existing evidence without downloads. Wall-clock interval does not imply uninterrupted research.",
+    "pause_start": "unknown",
+    "closure_recorded_at": "2026-11-29T08:14:26.521Z"
+  },
+  "method_notes": [
+    "Direct full canonical HTTPS captures all succeeded; web gateway429 was not a primary-source HTTP failure.",
+    "Focused official raw OTel guidance and Prometheus metamonitoring corroborated startup/runtime/self-diagnostic and end-to-end monitoring distinctions. A later console encoding failure prevented saving supplemental metadata; no missing timestamp/digest was invented.",
+    "Interim long source-context windows were removed; final evidence uses scoped paraphrases and capture metadata."
+  ],
+  "experiments": {
+    "provider_calls": 0,
+    "paid_provider_calls": 0,
+    "code_changes": 0,
+    "runtime_measurements": 0
+  },
+  "proposed_changes": {
+    "canonical_assertions": [],
+    "documentation_refinements": [
+      "R11-L01",
+      "R11-L02",
+      "R11-L03"
+    ]
+  },
+  "checks": {
+    "claim_denominator_complete": true,
+    "all_canonical_urls_captured": true,
+    "source_origin_freshness": "unknown for all sources",
+    "independent_claim_review": "pending distinct reviewer"
+  },
+  "remaining_limits": [
+    "No global research-saturation claim",
+    "No production/native-provider validation or measured cache/latency/cost improvement",
+    "No package or OTel-conformance certification",
+    "No canonical/shared/generated files edited"
+  ]
+}

@@ -9,6 +9,8 @@ Start with the [local documentation](docs/index.html),
 Public documentation:
 <https://sandeshbagmare.github.io/litellm-cache-optimizer/>.
 
+[All 28 techniques, implementation status and the latest verification report](https://sandeshbagmare.github.io/litellm-cache-optimizer/research/V01-user-verification-2026-11-29.html).
+
 ## Install and run
 
 Python 3.11 or later is required. From this repository:

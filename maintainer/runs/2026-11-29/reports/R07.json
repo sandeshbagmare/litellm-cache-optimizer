@@ -1,0 +1,1557 @@
+{
+  "schema_version": 1,
+  "run_id": "8a74c112c8c3464789be763a519c6ed1",
+  "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+  "task_id": "R07",
+  "agent_id": "/root/verify_litellm",
+  "started_at": "2026-11-29T07:15:16.706938+00:00",
+  "ended_at": "2026-11-29T07:46:11.800Z",
+  "status": "research_complete_with_disclosed_limits",
+  "coverage": {
+    "applicable": 6,
+    "confirmed": 6,
+    "changed": 0,
+    "unverified": 0,
+    "distinct_canonical_urls": 8
+  },
+  "claim_assessments": [
+    {
+      "claim_id": "LITELLM_INJECTION",
+      "old_assertion": "cache_control_injection_points is documented in SDK calls and deployment litellm_params with message role/index targets.",
+      "assertion": "cache_control_injection_points is documented in SDK calls and deployment litellm_params with message role/index targets.",
+      "proposed_assertion": "cache_control_injection_points is documented in SDK calls and deployment litellm_params with message role/index targets.",
+      "scope": "SDK/proxy configuration",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:44:47.372Z",
+      "assessed_by": "/root/verify_litellm",
+      "independently_reviewed_by": "/root/verify_litellm/check_installed_sdk",
+      "independent_review_scope": "Fresh official documentation and installed/release1.111.1 source; reviewer did not independently fetch moving main. Current-main inspection and byte pinning were performed by assessor.",
+      "confidence": "high for the stated documentary/source scope",
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Verify provider capability and final transmitted payload.",
+        "No live-provider experiment or new callback-dispatch experiment was performed.",
+        "Source-origin freshness remains unknown; retrieval and representation equality are not origin attestation."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.litellm.ai/docs/tutorials/prompt_caching",
+          "locator": "Configuration; Proxy configuration; SDK examples with message role/index",
+          "evidence": "The tutorial places cache_control_injection_points in SDK calls and deployment litellm_params; examples target a message by role or index. This interface claim does not certify provider-specific marker validity.",
+          "retrieved_at": "2026-11-29T07:19:06.993Z",
+          "retrieval_timestamp_basis": "Recorded UTC start of the successful full-body HTTPS request",
+          "retrieval_method": "page_fetch",
+          "retrieval_implementation": "Node fetch, full HTTPS response body; no provider credentials",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "content_digest": "15186513ad136205238e601c43418f9ec47998e89f0af6bb87d34c1ac518b607",
+          "source_revision": null,
+          "http_status": 200,
+          "response_bytes": 165036,
+          "headers": {
+            "date": "Sun, 29 Nov 2026 07:19:11 GMT",
+            "age": "0",
+            "etag": "W/\"f4bfc32e6860a71ea1fdf5f191a9af18\"",
+            "last-modified": "Sun, 29 Nov 2026 07:19:11 GMT",
+            "cache-control": "public, max-age=0, must-revalidate",
+            "x-cache": null,
+            "cf-cache-status": null
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "LITELLM_RESPONSE_CACHE",
+      "old_assertion": "Response caching returns stored responses instead of calling the provider; it is distinct from provider prefix reuse.",
+      "assertion": "Response caching returns stored responses instead of calling the provider; it is distinct from provider prefix reuse.",
+      "proposed_assertion": "Response caching returns stored responses instead of calling the provider; it is distinct from provider prefix reuse.",
+      "scope": "local/proxy response cache",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:44:47.372Z",
+      "assessed_by": "/root/verify_litellm",
+      "independently_reviewed_by": "/root/verify_litellm/check_installed_sdk",
+      "independent_review_scope": "Fresh official documentation and installed/release1.111.1 source; reviewer did not independently fetch moving main. Current-main inspection and byte pinning were performed by assessor.",
+      "confidence": "high for the stated documentary/source scope",
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Local hits cannot prove provider prefix-cache improvement.",
+        "No live-provider experiment or new callback-dispatch experiment was performed.",
+        "Source-origin freshness remains unknown; retrieval and representation equality are not origin attestation."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.litellm.ai/docs/proxy/caching",
+          "locator": "Caching overview and supported caches",
+          "evidence": "The overview describes reusing an existing response instead of making a new model API request, and separately links provider prompt caching. Local response hits therefore cannot establish provider prefix reuse.",
+          "retrieved_at": "2026-11-29T07:19:08.911Z",
+          "retrieval_timestamp_basis": "Recorded UTC start of the successful full-body HTTPS request",
+          "retrieval_method": "page_fetch",
+          "retrieval_implementation": "Node fetch, full HTTPS response body; no provider credentials",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "content_digest": "e640019a2ecbf3320e15e1d8c41f9cd07211ea700766e67b2ebbbef6fddb1b17",
+          "source_revision": null,
+          "http_status": 200,
+          "response_bytes": 78187,
+          "headers": {
+            "date": "Sun, 29 Nov 2026 07:19:12 GMT",
+            "age": "132",
+            "etag": "W/\"fef02c8c431134f23f65f12f47d530bb\"",
+            "last-modified": "Sun, 29 Nov 2026 07:17:00 GMT",
+            "cache-control": "public, max-age=0, must-revalidate",
+            "x-cache": null,
+            "cf-cache-status": null
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "LITELLM_CALLBACKS",
+      "old_assertion": "CustomLogger instances register in litellm.callbacks. Request hooks differ from per-deployment-attempt hooks; documented proxy-only hooks are not SDK hooks.",
+      "assertion": "CustomLogger instances register in litellm.callbacks. Request hooks differ from per-deployment-attempt hooks; documented proxy-only hooks are not SDK hooks.",
+      "proposed_assertion": "CustomLogger instances register in litellm.callbacks. Request hooks differ from per-deployment-attempt hooks; documented proxy-only hooks are not SDK hooks.",
+      "scope": "CustomLogger integration",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:44:47.372Z",
+      "assessed_by": "/root/verify_litellm",
+      "independently_reviewed_by": "/root/verify_litellm/check_installed_sdk",
+      "independent_review_scope": "Fresh official documentation and installed/release1.111.1 source; reviewer did not independently fetch moving main. Current-main inspection and byte pinning were performed by assessor.",
+      "confidence": "high for the stated documentary/source scope",
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Actual sync/async/stream dispatch requires a pinned-dependency integration test.",
+        "No live-provider experiment or new callback-dispatch experiment was performed.",
+        "Source-origin freshness remains unknown; retrieval and representation equality are not origin attestation."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.litellm.ai/docs/observability/custom_callback",
+          "locator": "Callback Class; Common Hooks; Proxy-only hooks; Per-Attempt Deployment Hooks",
+          "evidence": "The page registers CustomLogger objects in litellm.callbacks, distinguishes per-attempt deployment callbacks from logical request callbacks, and identifies proxy-only methods.",
+          "retrieved_at": "2026-11-29T07:19:09.705Z",
+          "retrieval_timestamp_basis": "Recorded UTC start of the successful full-body HTTPS request",
+          "retrieval_method": "page_fetch",
+          "retrieval_implementation": "Node fetch, full HTTPS response body; no provider credentials",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "content_digest": "de2b7fbffd0acc38590e048a30c4535a918ad5918f1c3d05552ecac21667e414",
+          "source_revision": null,
+          "http_status": 200,
+          "response_bytes": 133435,
+          "headers": {
+            "date": "Sun, 29 Nov 2026 07:19:13 GMT",
+            "age": "0",
+            "etag": "W/\"f634b3c41bb1a5ae666b1fcb8c7150c3\"",
+            "last-modified": "Sun, 29 Nov 2026 07:19:13 GMT",
+            "cache-control": "public, max-age=0, must-revalidate",
+            "x-cache": null,
+            "cf-cache-status": null
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/integrations/custom_logger.py",
+          "locator": "CustomLogger: async_pre_call_deployment_hook and async_post_call_success/failure_deployment_hook; pinned main lines321-396",
+          "evidence": "The class declares separate deployment lifecycle methods, with failure-hook documentation distinguishing each attempted deployment from deduplicated request-level failure logging.",
+          "retrieved_at": "2026-11-29T07:19:11.064Z",
+          "retrieval_timestamp_basis": "Recorded UTC start of the successful full-body HTTPS request",
+          "retrieval_method": "page_fetch",
+          "retrieval_implementation": "Node fetch, full HTTPS response body; no provider credentials",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "content_digest": "8ec11e9d26d895f04dd859efef16111669d8e118b3195dbf89d214679d418150",
+          "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+          "http_status": 200,
+          "response_bytes": 49328,
+          "headers": {
+            "date": "Sun, 29 Nov 2026 07:19:17 GMT",
+            "age": null,
+            "etag": "W/\"ef31a1a2bff73916f58afa9851ac64e59386b7e7ed00a53ef06c216c8aefbc1c\"",
+            "last-modified": null,
+            "cache-control": "max-age=300",
+            "x-cache": "MISS",
+            "cf-cache-status": null
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "NORMALIZED_COUNTER_PRESENCE",
+      "old_assertion": "Provider transformations can supply normalized zero cache counters when native fields were absent or null. Presence in normalized output alone does not prove native reported zero.",
+      "assertion": "Provider transformations can supply normalized zero cache counters when native fields were absent or null. Presence in normalized output alone does not prove native reported zero.",
+      "proposed_assertion": "Provider transformations can supply normalized zero cache counters when native fields were absent or null. Presence in normalized output alone does not prove native reported zero.",
+      "scope": "Anthropic/Converse usage normalization observed in upstream source",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:44:47.372Z",
+      "assessed_by": "/root/verify_litellm",
+      "independently_reviewed_by": "/root/verify_litellm/check_installed_sdk",
+      "independent_review_scope": "Fresh official documentation and installed/release1.111.1 source; reviewer did not independently fetch moving main. Current-main inspection and byte pinning were performed by assessor.",
+      "confidence": "high for the stated documentary/source scope",
+      "limitations": [
+        "Inspected mutable upstream source, not proof of installed-version or live-provider behavior.",
+        "Report the observation surface and normalized-only/native-presence-unknown state.",
+        "No live-provider experiment or new callback-dispatch experiment was performed.",
+        "Source-origin freshness remains unknown; retrieval and representation equality are not origin attestation."
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/anthropic/chat/transformation.py",
+          "locator": "AnthropicConfig.calculate_usage; pinned main3334-3378; release3075 onward",
+          "evidence": "The transform initializes both cache buckets to zero, conditionally replaces non-null native values, and constructs normalized usage. Native absence or null can consequently become a normalized zero.",
+          "retrieved_at": "2026-11-29T07:19:15.163Z",
+          "retrieval_timestamp_basis": "Recorded UTC start of the successful full-body HTTPS request",
+          "retrieval_method": "page_fetch",
+          "retrieval_implementation": "Node fetch, full HTTPS response body; no provider credentials",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "content_digest": "31dffd8c6eae08b7ea17204393452e661a54371801c815a0c47d5187938fc445",
+          "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+          "http_status": 200,
+          "response_bytes": 173588,
+          "headers": {
+            "date": "Sun, 29 Nov 2026 07:19:18 GMT",
+            "age": null,
+            "etag": "W/\"68f7b30845de735d6875367a0593c1b1a9a25678ddee415e35fc719d8a8f919c\"",
+            "last-modified": null,
+            "cache-control": "max-age=300",
+            "x-cache": "MISS",
+            "cf-cache-status": null
+          }
+        },
+        {
+          "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/bedrock/chat/converse_transformation.py",
+          "locator": "AmazonConverseConfig._usage_count and transform_usage; pinned main3052-3057,3091-3108",
+          "evidence": "The extraction helper returns zero when no recognized numeric alias exists; the usage transform emits normalized cache counters and includes cache input in prompt_tokens. Normalized field presence alone cannot recover native presence.",
+          "retrieved_at": "2026-11-29T07:19:15.831Z",
+          "retrieval_timestamp_basis": "Recorded UTC start of the successful full-body HTTPS request",
+          "retrieval_method": "page_fetch",
+          "retrieval_implementation": "Node fetch, full HTTPS response body; no provider credentials",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "content_digest": "5967dce2ec4b8e741cad5f196906488e1e7a1ddd7b34124d6efbe4992843d0a3",
+          "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+          "http_status": 200,
+          "response_bytes": 165975,
+          "headers": {
+            "date": "Sun, 29 Nov 2026 07:19:19 GMT",
+            "age": null,
+            "etag": "W/\"312d6e24cb6d473cf6cc9eb634983c6bf4aae80e7f5a958bd666381411fd0125\"",
+            "last-modified": null,
+            "cache-control": "max-age=300",
+            "x-cache": "MISS",
+            "cf-cache-status": null
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "LITELLM_BATCH_LINES",
+      "old_assertion": "CustomLogger declares async_log_batch_line_items for completed batch parts when batch_line_item_callbacks is enabled; submission or polling hooks do not by themselves establish per-line usage.",
+      "assertion": "CustomLogger declares async_log_batch_line_items for completed batch parts when batch_line_item_callbacks is enabled; submission or polling hooks do not by themselves establish per-line usage.",
+      "proposed_assertion": "CustomLogger declares async_log_batch_line_items for completed batch parts when batch_line_item_callbacks is enabled; submission or polling hooks do not by themselves establish per-line usage.",
+      "scope": "opt-in managed-batch callback declaration",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:44:47.372Z",
+      "assessed_by": "/root/verify_litellm",
+      "independently_reviewed_by": "/root/verify_litellm/check_installed_sdk",
+      "independent_review_scope": "Fresh official documentation and installed/release1.111.1 source; reviewer did not independently fetch moving main. Current-main inspection and byte pinning were performed by assessor.",
+      "confidence": "high for the stated documentary/source scope",
+      "limitations": [
+        "Inspected mutable upstream source, not proof of installed-version or live-provider behavior.",
+        "Actual registration, dispatch, payload identity and deduplication need integration tests.",
+        "No live-provider experiment or new callback-dispatch experiment was performed.",
+        "Source-origin freshness remains unknown; retrieval and representation equality are not origin attestation."
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/integrations/custom_logger.py",
+          "locator": "CustomLogger.async_log_batch_line_items; pinned main237-238",
+          "evidence": "A dedicated async_log_batch_line_items method accepts a batch-line payload; its contract scopes invocation to completed-batch parts and registration in the separate batch_line_item_callbacks collection.",
+          "retrieved_at": "2026-11-29T07:19:11.064Z",
+          "retrieval_timestamp_basis": "Recorded UTC start of the successful full-body HTTPS request",
+          "retrieval_method": "page_fetch",
+          "retrieval_implementation": "Node fetch, full HTTPS response body; no provider credentials",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "content_digest": "8ec11e9d26d895f04dd859efef16111669d8e118b3195dbf89d214679d418150",
+          "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+          "http_status": 200,
+          "response_bytes": 49328,
+          "headers": {
+            "date": "Sun, 29 Nov 2026 07:19:17 GMT",
+            "age": null,
+            "etag": "W/\"ef31a1a2bff73916f58afa9851ac64e59386b7e7ed00a53ef06c216c8aefbc1c\"",
+            "last-modified": null,
+            "cache-control": "max-age=300",
+            "x-cache": "MISS",
+            "cf-cache-status": null
+          }
+        },
+        {
+          "url": "https://docs.litellm.ai/release_notes/v1.108.0/v1-108-0",
+          "locator": "Batches and files / PR41691",
+          "evidence": "The release note introduces opt-in per-line batch callbacks after managed-batch billing and describes bucket exports containing request, response, token, cost and creator fields. This is not ordinary completion-hook coverage.",
+          "retrieved_at": "2026-11-29T07:19:16.362Z",
+          "retrieval_timestamp_basis": "Recorded UTC start of the successful full-body HTTPS request",
+          "retrieval_method": "page_fetch",
+          "retrieval_implementation": "Node fetch, full HTTPS response body; no provider credentials",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "content_digest": "ddb8488037a297943d589da60a728638ee975cc39b00c17bf6e6e7a248189f8d",
+          "source_revision": null,
+          "http_status": 200,
+          "response_bytes": 342507,
+          "headers": {
+            "date": "Sun, 29 Nov 2026 07:19:19 GMT",
+            "age": "0",
+            "etag": "W/\"caa00fa636693e29afeb20375c1833bd\"",
+            "last-modified": "Sun, 29 Nov 2026 07:19:19 GMT",
+            "cache-control": "public, max-age=0, must-revalidate",
+            "x-cache": null,
+            "cf-cache-status": null
+          }
+        }
+      ]
+    },
+    {
+      "claim_id": "LITELLM_CALLBACK_EXCLUSIONS",
+      "old_assertion": "Callback selection can exclude ordinary custom loggers for no-log requests and honor dynamically disabled callbacks.",
+      "assertion": "Callback selection can exclude ordinary custom loggers for no-log requests and honor dynamically disabled callbacks.",
+      "proposed_assertion": "Callback selection can exclude ordinary custom loggers for no-log requests and honor dynamically disabled callbacks.",
+      "scope": "current Logging.should_run_callback source",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:44:47.372Z",
+      "assessed_by": "/root/verify_litellm",
+      "independently_reviewed_by": "/root/verify_litellm/check_installed_sdk",
+      "independent_review_scope": "Fresh official documentation and installed/release1.111.1 source; reviewer did not independently fetch moving main. Current-main inspection and byte pinning were performed by assessor.",
+      "confidence": "high for the stated documentary/source scope",
+      "limitations": [
+        "Inspected mutable upstream source, not proof of installed-version or live-provider behavior.",
+        "A callback cannot count requests for which it is never invoked; preserve opt-out policy.",
+        "No live-provider experiment or new callback-dispatch experiment was performed.",
+        "Source-origin freshness remains unknown; retrieval and representation equality are not origin attestation."
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/litellm_core_utils/litellm_logging.py",
+          "locator": "Logging.should_run_callback; pinned main3834-3860; release3340-3363",
+          "evidence": "The selector can reject ordinary loggers on no-log requests and reject dynamically disabled callbacks. A global override exits before these checks, while eligible proxy/accounting loggers receive exceptions. The claim is conditional, not a universal privacy guarantee.",
+          "retrieved_at": "2026-11-29T07:19:16.851Z",
+          "retrieval_timestamp_basis": "Recorded UTC start of the successful full-body HTTPS request",
+          "retrieval_method": "page_fetch",
+          "retrieval_implementation": "Node fetch, full HTTPS response body; no provider credentials",
+          "source_status": "fetched",
+          "source_freshness": "unknown",
+          "content_digest": "b5172a8a24a65d3b3f8413a3b07be9b7295049fdd405f9036f2b7beac4207e0f",
+          "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+          "http_status": 200,
+          "response_bytes": 455359,
+          "headers": {
+            "date": "Sun, 29 Nov 2026 07:19:20 GMT",
+            "age": null,
+            "etag": "W/\"e8c570f8b309ace9f1138b34f9b46515dc7735833a02ec4747a32878df5022dc\"",
+            "last-modified": null,
+            "cache-control": "max-age=300",
+            "x-cache": "MISS",
+            "cf-cache-status": null
+          }
+        }
+      ]
+    }
+  ],
+  "release": {
+    "github_latest_tag": "v1.111.1",
+    "github_published_at": "2026-11-29T00:04:20Z",
+    "github_latest_url": "https://github.com/BerriAI/litellm/releases/tag/v1.111.1",
+    "github_api_command": "gh api repos/BerriAI/litellm/releases/latest",
+    "tag_commit": "5da7b2353e560e137bfff716fa7247692fed7883",
+    "pypi_latest_version": "1.111.1",
+    "pypi_retrieved_at": "2026-11-29T07:35:16.327Z",
+    "pypi_sha256": "a8e3406f54999ff077bbb920e35374369e5fb504ab02339f725b4884c054cb54",
+    "inspected_main_commit": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+    "main_commit_date": "2026-11-29T06:21:17Z",
+    "release_main_distinction": "Current main differs from released1.111.1; four canonical raw main snapshots were matched byte-for-byte to main commit, separately from release-tag inspection."
+  },
+  "immutable_source_comparison": [
+    {
+      "path": "litellm/integrations/custom_logger.py",
+      "main_commit": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "main_sha256": "8ec11e9d26d895f04dd859efef16111669d8e118b3195dbf89d214679d418150",
+      "release_commit": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "release_sha256": "e358845cb96f475e206f4bffd544744863dbe4db1e089c86a54ebeb835b4a669",
+      "canonical_main_alias_byte_match": true
+    },
+    {
+      "path": "litellm/llms/anthropic/chat/transformation.py",
+      "main_commit": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "main_sha256": "31dffd8c6eae08b7ea17204393452e661a54371801c815a0c47d5187938fc445",
+      "release_commit": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "release_sha256": "55ac41695a3a7c114f8403f38e3a0c45f95f9b79383360cfd6b5a8e6d8080af8",
+      "canonical_main_alias_byte_match": true
+    },
+    {
+      "path": "litellm/llms/bedrock/chat/converse_transformation.py",
+      "main_commit": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "main_sha256": "5967dce2ec4b8e741cad5f196906488e1e7a1ddd7b34124d6efbe4992843d0a3",
+      "release_commit": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "release_sha256": "fdb7d2838acb6ea287da5859a7c53003807778c821a292de279393fe8e90f7e0",
+      "canonical_main_alias_byte_match": true
+    },
+    {
+      "path": "litellm/litellm_core_utils/litellm_logging.py",
+      "main_commit": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "main_sha256": "b5172a8a24a65d3b3f8413a3b07be9b7295049fdd405f9036f2b7beac4207e0f",
+      "release_commit": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "release_sha256": "8a9f79f47079af95342faa9b37cfd68fbb93807f7c8ff16484b1613b5b49a06f",
+      "canonical_main_alias_byte_match": true
+    },
+    {
+      "path": "litellm/integrations/anthropic_cache_control_hook.py",
+      "main_commit": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "main_sha256": "582142175f676364f9ae1eb6b3df384d14266bff4be1093a8311a7f5f025c5e7",
+      "release_commit": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "release_sha256": "2537f3ab8f177734ed2369f1a4d141033c6ce133631fe83ed4d244c17d742bdc",
+      "canonical_main_alias_byte_match": null
+    },
+    {
+      "path": "litellm/types/integrations/anthropic_cache_control_hook.py",
+      "main_commit": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "main_sha256": "8edbbec770ca24b78122186167dad0ed876bab1b923ce2790deb6fe07352d13c",
+      "release_commit": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "release_sha256": "8edbbec770ca24b78122186167dad0ed876bab1b923ce2790deb6fe07352d13c",
+      "canonical_main_alias_byte_match": null
+    },
+    {
+      "path": "litellm/proxy/common_utils/cache_aware_routing.py",
+      "main_commit": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "main_sha256": "c5ddc33423c6b2d273e8bd336d67cec1649bb9abd3a189b8d317c9627615f58e",
+      "release_commit": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "release_sha256": "c5cfb6ec2cb54721b60f3b8eae30cf60ce8041777d3ecdcbaacadf229e8809f4",
+      "canonical_main_alias_byte_match": null
+    }
+  ],
+  "independent_review": {
+    "agent_id": "/root/verify_litellm/check_installed_sdk",
+    "all_six_verdicts": "confirmed for documentation and installed release scope",
+    "reported_retrieval_interval": [
+      "2026-11-29T07:26:43Z",
+      "2026-11-29T07:26:53Z"
+    ],
+    "reported_alignment_interval": [
+      "2026-11-29T07:36:59Z",
+      "2026-11-29T07:37:02Z"
+    ],
+    "final_clock": "2026-11-29T07:42:40Z",
+    "method": "Independent official documentation HTTPS reads plus installed SDK source examination; callback documentation also successfully browsed through web tool.",
+    "installed_version": "1.111.1",
+    "installed_sources": {
+      "integrations/custom_logger.py": {
+        "raw_sha256": "35c44c3c676c0b4784d2ffc3ad4f282aa6f5fe5fa29385221b971e67538c05d9",
+        "lf_sha256": "e358845cb96f475e206f4bffd544744863dbe4db1e089c86a54ebeb835b4a669",
+        "crlf_count": 1136
+      },
+      "litellm_core_utils/litellm_logging.py": {
+        "raw_sha256": "69bb6919af3306496f196f727e3d40b49ba9259c3732d683c0c202d41aec9bf8",
+        "lf_sha256": "8a9f79f47079af95342faa9b37cfd68fbb93807f7c8ff16484b1613b5b49a06f",
+        "crlf_count": 9148
+      },
+      "llms/anthropic/chat/transformation.py": {
+        "raw_sha256": "9f8f107f87bd8eb94be9fc742081ce102e13826dd77b8c62f539876ac3eeb6cf",
+        "lf_sha256": "55ac41695a3a7c114f8403f38e3a0c45f95f9b79383360cfd6b5a8e6d8080af8",
+        "crlf_count": 3580
+      },
+      "llms/bedrock/chat/converse_transformation.py": {
+        "raw_sha256": "66e2713b61e31555d6c735ed728348c082f17fe8b70bd859aa917205d6c0ee0f",
+        "lf_sha256": "fdb7d2838acb6ea287da5859a7c53003807778c821a292de279393fe8e90f7e0",
+        "crlf_count": 3210
+      }
+    },
+    "alignment": "Raw installed bytes differ due to CRLF; CRLF-to-LF normalized contents exactly match release tag for all4 files.",
+    "limits": [
+      "No moving-main retrieval by reviewer",
+      "No new dispatch or provider experiment",
+      "No files changed or tests rerun by reviewer"
+    ]
+  },
+  "new_leads": [
+    {
+      "id": "R07-L1",
+      "title": "Prefix-aware deployment affinity",
+      "disposition": "Document as an advisory technique candidate; no automatic runtime routing change",
+      "existing_coverage": "T_KEYS discusses provider-specific keys, but current28 techniques do not name prefix-aware deployment selection explicitly.",
+      "sources": [
+        "https://docs.litellm.ai/docs/proxy/auto_routing",
+        "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/router_utils/pre_call_checks/prompt_caching_deployment_check.py"
+      ],
+      "evidence": "The official auto-routing page documents optional_pre_call_checks prompt_caching. The pinned selector can prefer a previously successful healthy deployment for an eligible matching cacheable prefix and otherwise retains the healthy list.",
+      "proposed_scope": "Supported LiteLLM version/API/model and existing authorized deployment policy only; affinity is a hint, not proof of provider cache residency.",
+      "procedure": [
+        "Inventory resolved model/provider/account/region/deployment cache domains and existing health/capacity/authorization policy.",
+        "Review existing stable-prefix deployment affinity before adding a new routing layer.",
+        "Use only a source-verified supported interface; retain healthy fallback behavior.",
+        "Measure cold/warm cache accounting and full cost separately; preserve application quality gates."
+      ],
+      "limitations": [
+        "No new router behavior implemented or empirically benchmarked",
+        "Changing the actual model is a separate quality-sensitive intervention"
+      ]
+    },
+    {
+      "id": "R07-L2",
+      "title": "Gemini injection can change the cache mechanism and storage cost",
+      "disposition": "Prominent concrete warning under existing T_OBJECT_CACHES and T_WRAPPERS, not a new universal optimization",
+      "sources": [
+        "https://docs.litellm.ai/docs/tutorials/prompt_caching"
+      ],
+      "evidence": "The tutorial distinguishes automatic Gemini prefix caching from marked content moved into explicit cachedContents with storage charges.",
+      "limitations": [
+        "Google agent must independently establish provider/model/API economics",
+        "No numeric saving or live behavior claimed"
+      ]
+    },
+    {
+      "id": "R07-L3",
+      "title": "Built-in batch exports can include content",
+      "disposition": "Strengthen T_BATCH_COVERAGE privacy warning",
+      "sources": [
+        "https://docs.litellm.ai/release_notes/v1.108.0/v1-108-0"
+      ],
+      "evidence": "The release entry describes request/response-bearing bucket exports; the independent SDK reviewer found per-logger/redaction controls on the separate dispatcher.",
+      "limitations": [
+        "Cacheopt currently does not implement batch-line collection",
+        "Do not enable bucket callbacks as if they were inherently content-free metrics"
+      ]
+    },
+    {
+      "id": "R07-L4",
+      "title": "Cross-model warm-cost routing",
+      "disposition": "Research lead only; do not publish as implemented or universal drop-in optimization",
+      "sources": [
+        "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/proxy/common_utils/cache_aware_routing.py"
+      ],
+      "evidence": "Pinned main select_cached_model compares authorized healthy warm alternatives and estimated cost under eligibility/output constraints.",
+      "limitations": [
+        "Current main differs from tested release",
+        "Model changes require separate paired-quality acceptance",
+        "No live cost/residency evidence"
+      ]
+    }
+  ],
+  "proposed_canonical_corrections": [],
+  "proposed_limitations": [
+    "For LITELLM_CALLBACK_EXCLUSIONS note global SDK override and special logger exceptions; cacheopt independently skips no-log.",
+    "Keep all callback, cache-residency and batch implementation limits explicit."
+  ],
+  "delegated_unclosed_leads": [
+    {
+      "source": "knowledge/notes/R06-litellm.md",
+      "issue_or_pr_numbers": [
+        42683,
+        42751,
+        36089
+      ],
+      "owner": "R08 issue reviewer via lead",
+      "status": "Delegated for fresh merge/release/test-path checking; not assessed by R07"
+    }
+  ],
+  "transport_notes": [
+    "Two web open batches failed with gateway_concurrency_limit429; this was a tool gateway limit, not an origin-source failure.",
+    "All8 canonical URLs were successfully fetched full-body with native HTTPS; focused sections/functions were semantically inspected.",
+    "Independent reviewer successfully browsed official callback docs through web and fetched4 documentation +4 immutable release sources.",
+    "Response Age/Date/ETag and byte equality do not establish source-origin contact; all origin freshness remains unknown."
+  ],
+  "source_ledger": [
+    {
+      "url": "https://docs.litellm.ai/docs/tutorials/prompt_caching",
+      "retrieved_at": "2026-11-29T07:19:06.993Z",
+      "status": 200,
+      "final_url": "https://docs.litellm.ai/docs/tutorials/prompt_caching",
+      "sha256": "15186513ad136205238e601c43418f9ec47998e89f0af6bb87d34c1ac518b607",
+      "bytes": 165036,
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:19:11 GMT",
+        "age": "0",
+        "etag": "W/\"f4bfc32e6860a71ea1fdf5f191a9af18\"",
+        "last-modified": "Sun, 29 Nov 2026 07:19:11 GMT",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-cache": null,
+        "cf-cache-status": null
+      },
+      "source_freshness": "unknown"
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/proxy/caching",
+      "retrieved_at": "2026-11-29T07:19:08.911Z",
+      "status": 200,
+      "final_url": "https://docs.litellm.ai/docs/proxy/caching",
+      "sha256": "e640019a2ecbf3320e15e1d8c41f9cd07211ea700766e67b2ebbbef6fddb1b17",
+      "bytes": 78187,
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:19:12 GMT",
+        "age": "132",
+        "etag": "W/\"fef02c8c431134f23f65f12f47d530bb\"",
+        "last-modified": "Sun, 29 Nov 2026 07:17:00 GMT",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-cache": null,
+        "cf-cache-status": null
+      },
+      "source_freshness": "unknown"
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/observability/custom_callback",
+      "retrieved_at": "2026-11-29T07:19:09.705Z",
+      "status": 200,
+      "final_url": "https://docs.litellm.ai/docs/observability/custom_callback",
+      "sha256": "de2b7fbffd0acc38590e048a30c4535a918ad5918f1c3d05552ecac21667e414",
+      "bytes": 133435,
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:19:13 GMT",
+        "age": "0",
+        "etag": "W/\"f634b3c41bb1a5ae666b1fcb8c7150c3\"",
+        "last-modified": "Sun, 29 Nov 2026 07:19:13 GMT",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-cache": null,
+        "cf-cache-status": null
+      },
+      "source_freshness": "unknown"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/integrations/custom_logger.py",
+      "retrieved_at": "2026-11-29T07:19:11.064Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/integrations/custom_logger.py",
+      "sha256": "8ec11e9d26d895f04dd859efef16111669d8e118b3195dbf89d214679d418150",
+      "bytes": 49328,
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:19:17 GMT",
+        "age": null,
+        "etag": "W/\"ef31a1a2bff73916f58afa9851ac64e59386b7e7ed00a53ef06c216c8aefbc1c\"",
+        "last-modified": null,
+        "cache-control": "max-age=300",
+        "x-cache": "MISS",
+        "cf-cache-status": null
+      },
+      "source_freshness": "unknown"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/anthropic/chat/transformation.py",
+      "retrieved_at": "2026-11-29T07:19:15.163Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/anthropic/chat/transformation.py",
+      "sha256": "31dffd8c6eae08b7ea17204393452e661a54371801c815a0c47d5187938fc445",
+      "bytes": 173588,
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:19:18 GMT",
+        "age": null,
+        "etag": "W/\"68f7b30845de735d6875367a0593c1b1a9a25678ddee415e35fc719d8a8f919c\"",
+        "last-modified": null,
+        "cache-control": "max-age=300",
+        "x-cache": "MISS",
+        "cf-cache-status": null
+      },
+      "source_freshness": "unknown"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/bedrock/chat/converse_transformation.py",
+      "retrieved_at": "2026-11-29T07:19:15.831Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/bedrock/chat/converse_transformation.py",
+      "sha256": "5967dce2ec4b8e741cad5f196906488e1e7a1ddd7b34124d6efbe4992843d0a3",
+      "bytes": 165975,
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:19:19 GMT",
+        "age": null,
+        "etag": "W/\"312d6e24cb6d473cf6cc9eb634983c6bf4aae80e7f5a958bd666381411fd0125\"",
+        "last-modified": null,
+        "cache-control": "max-age=300",
+        "x-cache": "MISS",
+        "cf-cache-status": null
+      },
+      "source_freshness": "unknown"
+    },
+    {
+      "url": "https://docs.litellm.ai/release_notes/v1.108.0/v1-108-0",
+      "retrieved_at": "2026-11-29T07:19:16.362Z",
+      "status": 200,
+      "final_url": "https://docs.litellm.ai/release_notes/v1.108.0/v1-108-0",
+      "sha256": "ddb8488037a297943d589da60a728638ee975cc39b00c17bf6e6e7a248189f8d",
+      "bytes": 342507,
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:19:19 GMT",
+        "age": "0",
+        "etag": "W/\"caa00fa636693e29afeb20375c1833bd\"",
+        "last-modified": "Sun, 29 Nov 2026 07:19:19 GMT",
+        "cache-control": "public, max-age=0, must-revalidate",
+        "x-cache": null,
+        "cf-cache-status": null
+      },
+      "source_freshness": "unknown"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/litellm_core_utils/litellm_logging.py",
+      "retrieved_at": "2026-11-29T07:19:16.851Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/litellm_core_utils/litellm_logging.py",
+      "sha256": "b5172a8a24a65d3b3f8413a3b07be9b7295049fdd405f9036f2b7beac4207e0f",
+      "bytes": 455359,
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:19:20 GMT",
+        "age": null,
+        "etag": "W/\"e8c570f8b309ace9f1138b34f9b46515dc7735833a02ec4747a32878df5022dc\"",
+        "last-modified": null,
+        "cache-control": "max-age=300",
+        "x-cache": "MISS",
+        "cf-cache-status": null
+      },
+      "source_freshness": "unknown"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/integrations/custom_logger.py",
+      "retrieved_at": "2026-11-29T07:21:45.222Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/integrations/custom_logger.py",
+      "sha256": "8ec11e9d26d895f04dd859efef16111669d8e118b3195dbf89d214679d418150",
+      "bytes": 49328,
+      "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:21:50 GMT",
+        "age": null,
+        "etag": "W/\"ef31a1a2bff73916f58afa9851ac64e59386b7e7ed00a53ef06c216c8aefbc1c\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/llms/anthropic/chat/transformation.py",
+      "retrieved_at": "2026-11-29T07:21:47.913Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/llms/anthropic/chat/transformation.py",
+      "sha256": "31dffd8c6eae08b7ea17204393452e661a54371801c815a0c47d5187938fc445",
+      "bytes": 173588,
+      "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:21:52 GMT",
+        "age": null,
+        "etag": "W/\"68f7b30845de735d6875367a0593c1b1a9a25678ddee415e35fc719d8a8f919c\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/llms/bedrock/chat/converse_transformation.py",
+      "retrieved_at": "2026-11-29T07:21:49.784Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/llms/bedrock/chat/converse_transformation.py",
+      "sha256": "5967dce2ec4b8e741cad5f196906488e1e7a1ddd7b34124d6efbe4992843d0a3",
+      "bytes": 165975,
+      "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:21:54 GMT",
+        "age": null,
+        "etag": "W/\"312d6e24cb6d473cf6cc9eb634983c6bf4aae80e7f5a958bd666381411fd0125\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/litellm_core_utils/litellm_logging.py",
+      "retrieved_at": "2026-11-29T07:21:52.074Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/litellm_core_utils/litellm_logging.py",
+      "sha256": "b5172a8a24a65d3b3f8413a3b07be9b7295049fdd405f9036f2b7beac4207e0f",
+      "bytes": 455359,
+      "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:21:56 GMT",
+        "age": null,
+        "etag": "W/\"e8c570f8b309ace9f1138b34f9b46515dc7735833a02ec4747a32878df5022dc\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/integrations/anthropic_cache_control_hook.py",
+      "retrieved_at": "2026-11-29T07:21:54.111Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/integrations/anthropic_cache_control_hook.py",
+      "sha256": "582142175f676364f9ae1eb6b3df384d14266bff4be1093a8311a7f5f025c5e7",
+      "bytes": 93106,
+      "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:21:58 GMT",
+        "age": null,
+        "etag": "W/\"cabb5c656227914040cde4047de3e0aa402b51f0932d9d4659e9af262b620737\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/types/integrations/anthropic_cache_control_hook.py",
+      "retrieved_at": "2026-11-29T07:21:56.027Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/types/integrations/anthropic_cache_control_hook.py",
+      "sha256": "8edbbec770ca24b78122186167dad0ed876bab1b923ce2790deb6fe07352d13c",
+      "bytes": 1490,
+      "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:21:59 GMT",
+        "age": null,
+        "etag": "W/\"1014494e91514cbe0c28a09d0852ff7a75178d6735c1a9e399d40fcfaeb51450\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/proxy/common_utils/cache_aware_routing.py",
+      "retrieved_at": "2026-11-29T07:21:56.893Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/proxy/common_utils/cache_aware_routing.py",
+      "sha256": "c5ddc33423c6b2d273e8bd336d67cec1649bb9abd3a189b8d317c9627615f58e",
+      "bytes": 14058,
+      "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:22:00 GMT",
+        "age": null,
+        "etag": "W/\"1a2ed054490862cdc1abba6bc792adfa813685df0d4821c0d15a7953118a2be1\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/integrations/custom_logger.py",
+      "retrieved_at": "2026-11-29T07:21:57.498Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/integrations/custom_logger.py",
+      "sha256": "e358845cb96f475e206f4bffd544744863dbe4db1e089c86a54ebeb835b4a669",
+      "bytes": 46290,
+      "source_revision": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:22:00 GMT",
+        "age": null,
+        "etag": "W/\"dd12cd25e097999072ad86c57acd71112710bd398ddaf3d78ff5c064c2ddb919\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/llms/anthropic/chat/transformation.py",
+      "retrieved_at": "2026-11-29T07:21:57.897Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/llms/anthropic/chat/transformation.py",
+      "sha256": "55ac41695a3a7c114f8403f38e3a0c45f95f9b79383360cfd6b5a8e6d8080af8",
+      "bytes": 160364,
+      "source_revision": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:22:01 GMT",
+        "age": null,
+        "etag": "W/\"6f985427587bad8be6d52881a2967d169ebac14919de2d98dc3548f7f507c63f\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/llms/bedrock/chat/converse_transformation.py",
+      "retrieved_at": "2026-11-29T07:21:58.389Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/llms/bedrock/chat/converse_transformation.py",
+      "sha256": "fdb7d2838acb6ea287da5859a7c53003807778c821a292de279393fe8e90f7e0",
+      "bytes": 145901,
+      "source_revision": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:22:01 GMT",
+        "age": null,
+        "etag": "W/\"72ae10f60ff49c08040e5ce78067d1e366b0d3231b5e5d171c36ae3db4dbbb23\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/litellm_core_utils/litellm_logging.py",
+      "retrieved_at": "2026-11-29T07:21:59.054Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/litellm_core_utils/litellm_logging.py",
+      "sha256": "8a9f79f47079af95342faa9b37cfd68fbb93807f7c8ff16484b1613b5b49a06f",
+      "bytes": 425394,
+      "source_revision": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:22:02 GMT",
+        "age": null,
+        "etag": "W/\"d1fa1c0c77951fa6689596b7b037e5f8b72a932e2aa5d4e88c38e7710fd333aa\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/integrations/anthropic_cache_control_hook.py",
+      "retrieved_at": "2026-11-29T07:22:00.127Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/integrations/anthropic_cache_control_hook.py",
+      "sha256": "2537f3ab8f177734ed2369f1a4d141033c6ce133631fe83ed4d244c17d742bdc",
+      "bytes": 92340,
+      "source_revision": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:22:04 GMT",
+        "age": null,
+        "etag": "W/\"0ac5abacb67476384a77b726e780cd6e8b52d8ed6c59ea7237ace40c8a7233a4\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/types/integrations/anthropic_cache_control_hook.py",
+      "retrieved_at": "2026-11-29T07:22:01.363Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/types/integrations/anthropic_cache_control_hook.py",
+      "sha256": "8edbbec770ca24b78122186167dad0ed876bab1b923ce2790deb6fe07352d13c",
+      "bytes": 1490,
+      "source_revision": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:22:05 GMT",
+        "age": null,
+        "etag": "W/\"1014494e91514cbe0c28a09d0852ff7a75178d6735c1a9e399d40fcfaeb51450\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/proxy/common_utils/cache_aware_routing.py",
+      "retrieved_at": "2026-11-29T07:22:02.571Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/5da7b2353e560e137bfff716fa7247692fed7883/litellm/proxy/common_utils/cache_aware_routing.py",
+      "sha256": "c5cfb6ec2cb54721b60f3b8eae30cf60ce8041777d3ecdcbaacadf229e8809f4",
+      "bytes": 14173,
+      "source_revision": "5da7b2353e560e137bfff716fa7247692fed7883",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:22:06 GMT",
+        "age": null,
+        "etag": "W/\"be12d68537d3f70ad855292b8f3885ede79c2fd87546331a23c70e0c2044b7b1\"",
+        "cache_control": "max-age=300"
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/router_utils/pre_call_checks/prompt_caching_deployment_check.py",
+      "request_started_at": "2026-11-29T07:35:09.498Z",
+      "retrieved_at": "2026-11-29T07:35:10.741Z",
+      "status": 200,
+      "final_url": "https://raw.githubusercontent.com/BerriAI/litellm/f77bd937f7805486e0a6daa94e880e28de74a33e/litellm/router_utils/pre_call_checks/prompt_caching_deployment_check.py",
+      "sha256": "029eeb56823053ba3a9b4a9cbf93c8c7abc23a1ae942237acd207843c2dcff28",
+      "bytes": 23735,
+      "source_revision": "f77bd937f7805486e0a6daa94e880e28de74a33e",
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:35:13 GMT",
+        "age": null,
+        "etag": "W/\"ee27b030ec7bf4b608b861a2d8b39762f318ff52d00e2819ed4d3fb008ee990c\""
+      }
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/proxy/auto_routing",
+      "request_started_at": "2026-11-29T07:35:10.741Z",
+      "retrieved_at": "2026-11-29T07:35:13.651Z",
+      "status": 200,
+      "final_url": "https://docs.litellm.ai/docs/proxy/auto_routing",
+      "sha256": "cd4209655ffef9201173ffe22fe25479068d74b4e8fe0742bfd918c9cce25f2f",
+      "bytes": 255995,
+      "source_revision": null,
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:35:16 GMT",
+        "age": "1431",
+        "etag": "W/\"fb43d01875ea63303a9cf8a0e09e8e26\""
+      }
+    },
+    {
+      "url": "https://pypi.org/pypi/litellm/json",
+      "request_started_at": "2026-11-29T07:35:13.652Z",
+      "retrieved_at": "2026-11-29T07:35:16.327Z",
+      "status": 200,
+      "final_url": "https://pypi.org/pypi/litellm/json",
+      "sha256": "a8e3406f54999ff077bbb920e35374369e5fb504ab02339f725b4884c054cb54",
+      "bytes": 2476435,
+      "source_revision": null,
+      "source_freshness": "unknown",
+      "headers": {
+        "date": "Sun, 29 Nov 2026 07:35:18 GMT",
+        "age": null,
+        "etag": "\"OcdSntjhZFywBKHxKpWhMw\""
+      }
+    }
+  ],
+  "experiments": {
+    "paid_provider_calls": 0,
+    "new_dispatch_tests": 0,
+    "product_tests_run_by_this_worker": 0
+  },
+  "skipped_checks_blockers": [
+    "No live-provider cache/quality/cost validation",
+    "No new per-attempt or batch-dispatch experiment",
+    "Independent moving-main re-fetch not performed by reviewer; recorded release/docs independent scope only"
+  ],
+  "independent_review_performed": {
+    "task_id": "R06",
+    "reviewer_id": "/root/verify_litellm",
+    "original_assessor_id": "/root/verify_other_providers",
+    "started_at": "2026-11-29T08:16:11.565864+00:00",
+    "ended_at": "2026-11-29T08:19:36.409Z",
+    "status": "complete_documentary_independent_review",
+    "coverage": {
+      "applicable": 7,
+      "confirmed": 7,
+      "changed": 0,
+      "unverified": 0,
+      "distinct_primary_urls": 8
+    },
+    "claim_assessments": [
+      {
+        "claim_id": "DEEPSEEK_CONTROLS",
+        "assertion": "DeepSeek Responses ignores unsupported prompt_cache_key and prompt_cache_retention controls.",
+        "scope": "native Responses compatibility",
+        "outcome": "confirmed",
+        "reviewed_by": "/root/verify_litellm",
+        "assessed_by": "/root/verify_other_providers",
+        "checked_at": "2026-11-29T08:19:36.409Z",
+        "confidence": "high documentary, scoped to the exact native endpoint/usage contract",
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "An ignored option must not be reported as successful optimization.",
+          "No live provider, forwarding, billing, residency or quality experiment was performed.",
+          "Origin freshness remains unknown despite a new successful remote retrieval."
+        ],
+        "sources": [
+          {
+            "url": "https://api-docs.deepseek.com/guides/responses_api/",
+            "request_started_at": "2026-11-29T08:17:05.523Z",
+            "retrieved_at": "2026-11-29T08:17:07.164Z",
+            "http_status": 200,
+            "final_url": "https://api-docs.deepseek.com/guides/responses_api/",
+            "bytes": 72823,
+            "content_digest": "329a3eced8d8e5eab0a214884472f6b82e281ae2e1b9cf5cc2663bae0380fa99",
+            "source_status": "fetched",
+            "source_freshness": "unknown",
+            "retrieval_method": "page_fetch",
+            "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+            "headers": {
+              "date": "Sun, 29 Nov 2026 08:17:10 GMT",
+              "age": "270",
+              "last-modified": "Fri, 27 Nov 2026 07:29:06 GMT",
+              "etag": "\"692205161c5d192baa4e07679de329f5\"",
+              "cache-control": "max-age=0"
+            },
+            "locator": "Compatibility Details / Top-level Request Parameters",
+            "evidence": "The native Responses compatibility table marks prompt_cache_key and prompt_cache_retention unsupported; the surrounding text says unsupported parameters are silently ignored."
+          }
+        ]
+      },
+      {
+        "claim_id": "DEEPSEEK_USAGE",
+        "assertion": "Chat reports prompt_cache_hit_tokens and prompt_cache_miss_tokens; Responses uses input_tokens_details.cached_tokens.",
+        "scope": "native Chat versus Responses",
+        "outcome": "confirmed",
+        "reviewed_by": "/root/verify_litellm",
+        "assessed_by": "/root/verify_other_providers",
+        "checked_at": "2026-11-29T08:19:36.409Z",
+        "confidence": "high documentary, scoped to the exact native endpoint/usage contract",
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "No current numeric cache minimum is established here.",
+          "No live provider, forwarding, billing, residency or quality experiment was performed.",
+          "Origin freshness remains unknown despite a new successful remote retrieval."
+        ],
+        "sources": [
+          {
+            "url": "https://api-docs.deepseek.com/guides/kv_cache/",
+            "request_started_at": "2026-11-29T08:17:07.165Z",
+            "retrieved_at": "2026-11-29T08:17:07.423Z",
+            "http_status": 200,
+            "final_url": "https://api-docs.deepseek.com/guides/kv_cache/",
+            "bytes": 39005,
+            "content_digest": "475ca0c271073b5f6d5f02dd45e66cc86ea5e751aa18c61dd5a6597f338950e8",
+            "source_status": "fetched",
+            "source_freshness": "unknown",
+            "retrieval_method": "page_fetch",
+            "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+            "headers": {
+              "date": "Sun, 29 Nov 2026 08:17:10 GMT",
+              "age": null,
+              "last-modified": "Fri, 27 Nov 2026 07:29:12 GMT",
+              "etag": "\"a365025f0513055441f37f80f9707ac1\"",
+              "cache-control": "max-age=0"
+            },
+            "locator": "Checking Cache Hit Status",
+            "evidence": "The native caching guide defines prompt_cache_hit_tokens and prompt_cache_miss_tokens within usage."
+          },
+          {
+            "url": "https://api-docs.deepseek.com/guides/responses_api/",
+            "request_started_at": "2026-11-29T08:17:05.523Z",
+            "retrieved_at": "2026-11-29T08:17:07.164Z",
+            "http_status": 200,
+            "final_url": "https://api-docs.deepseek.com/guides/responses_api/",
+            "bytes": 72823,
+            "content_digest": "329a3eced8d8e5eab0a214884472f6b82e281ae2e1b9cf5cc2663bae0380fa99",
+            "source_status": "fetched",
+            "source_freshness": "unknown",
+            "retrieval_method": "page_fetch",
+            "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+            "headers": {
+              "date": "Sun, 29 Nov 2026 08:17:10 GMT",
+              "age": "270",
+              "last-modified": "Fri, 27 Nov 2026 07:29:06 GMT",
+              "etag": "\"692205161c5d192baa4e07679de329f5\"",
+              "cache-control": "max-age=0"
+            },
+            "locator": "Response Fields / Token usage",
+            "evidence": "The Responses guide locates cached input under usage.input_tokens_details.cached_tokens; this is distinct from the Chat fields."
+          }
+        ]
+      },
+      {
+        "claim_id": "XAI_KEYS",
+        "assertion": "prompt_cache_key or x-grok-conv-id provides affinity, with body-key precedence; changing affinity does not reliably force a miss.",
+        "scope": "native Chat/Responses affinity",
+        "outcome": "confirmed",
+        "reviewed_by": "/root/verify_litellm",
+        "assessed_by": "/root/verify_other_providers",
+        "checked_at": "2026-11-29T08:19:36.409Z",
+        "confidence": "high documentary, scoped to the exact native endpoint/usage contract",
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Affinity is not authorization; adapter forwarding remains version-dependent.",
+          "No live provider, forwarding, billing, residency or quality experiment was performed.",
+          "Origin freshness remains unknown despite a new successful remote retrieval."
+        ],
+        "sources": [
+          {
+            "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/maximizing-cache-hits",
+            "request_started_at": "2026-11-29T08:17:07.423Z",
+            "retrieved_at": "2026-11-29T08:17:08.030Z",
+            "http_status": 200,
+            "final_url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/maximizing-cache-hits",
+            "bytes": 416414,
+            "content_digest": "27424f2119642038d1a4b16fc4dce999ee06f49cd5af956f4694fdb7ae4da4fa",
+            "source_status": "fetched",
+            "source_freshness": "unknown",
+            "retrieval_method": "page_fetch",
+            "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+            "headers": {
+              "date": "Sun, 29 Nov 2026 08:17:11 GMT",
+              "age": null,
+              "last-modified": null,
+              "etag": null,
+              "cache-control": "s-maxage=10, stale-while-revalidate=290"
+            },
+            "locator": "Set prompt_cache_key; Set x-grok-conv-id",
+            "evidence": "The guide says both native Responses and Chat accept body prompt_cache_key or header x-grok-conv-id, with the body field taking precedence when both are present."
+          },
+          {
+            "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/best-practices",
+            "request_started_at": "2026-11-29T08:17:08.033Z",
+            "retrieved_at": "2026-11-29T08:17:08.429Z",
+            "http_status": 200,
+            "final_url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/best-practices",
+            "bytes": 359870,
+            "content_digest": "a9e06426cb3d91f637587f7c0d0dcbcbd34acef17eab212e15ff4a572f4720d3",
+            "source_status": "fetched",
+            "source_freshness": "unknown",
+            "retrieval_method": "page_fetch",
+            "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+            "headers": {
+              "date": "Sun, 29 Nov 2026 08:17:11 GMT",
+              "age": null,
+              "last-modified": null,
+              "etag": null,
+              "cache-control": "s-maxage=10, stale-while-revalidate=290"
+            },
+            "locator": "FAQ / Can I force a cache miss?",
+            "evidence": "The FAQ says changing or omitting affinity does not reliably force a miss because another routed server may already contain the prefix."
+          }
+        ]
+      },
+      {
+        "claim_id": "XAI_USAGE",
+        "assertion": "Chat uses prompt_tokens_details.cached_tokens; Responses uses input_tokens_details.cached_tokens.",
+        "scope": "native endpoint usage",
+        "outcome": "confirmed",
+        "reviewed_by": "/root/verify_litellm",
+        "assessed_by": "/root/verify_other_providers",
+        "checked_at": "2026-11-29T08:19:36.409Z",
+        "confidence": "high documentary, scoped to the exact native endpoint/usage contract",
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "gRPC has another usage schema.",
+          "No live provider, forwarding, billing, residency or quality experiment was performed.",
+          "Origin freshness remains unknown despite a new successful remote retrieval."
+        ],
+        "sources": [
+          {
+            "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/usage-and-pricing",
+            "request_started_at": "2026-11-29T08:17:08.430Z",
+            "retrieved_at": "2026-11-29T08:17:08.914Z",
+            "http_status": 200,
+            "final_url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/usage-and-pricing",
+            "bytes": 392489,
+            "content_digest": "9157d9081e7d754763724b2a6c6dfef1ef219b3b39b9560c05d34fcafa377fab",
+            "source_status": "fetched",
+            "source_freshness": "unknown",
+            "retrieval_method": "page_fetch",
+            "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+            "headers": {
+              "date": "Sun, 29 Nov 2026 08:17:12 GMT",
+              "age": null,
+              "last-modified": null,
+              "etag": null,
+              "cache-control": "s-maxage=10, stale-while-revalidate=290"
+            },
+            "locator": "Responses API; Chat Completions API",
+            "evidence": "The endpoint-specific examples place reads in usage.input_tokens_details.cached_tokens for Responses and usage.prompt_tokens_details.cached_tokens for Chat."
+          }
+        ]
+      },
+      {
+        "claim_id": "MISTRAL_KEY",
+        "assertion": "Stable prompt_cache_key plus stable prefixes improve reuse likelihood; prompt_tokens_details.cached_tokens reports cached input.",
+        "scope": "documented cache key and usage",
+        "outcome": "confirmed",
+        "reviewed_by": "/root/verify_litellm",
+        "assessed_by": "/root/verify_other_providers",
+        "checked_at": "2026-11-29T08:19:36.409Z",
+        "confidence": "high documentary, scoped to the exact native endpoint/usage contract",
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Granularity examples conflict; no arithmetic threshold is asserted.",
+          "Exclude sensitive data from keys.",
+          "No live provider, forwarding, billing, residency or quality experiment was performed.",
+          "Origin freshness remains unknown despite a new successful remote retrieval."
+        ],
+        "sources": [
+          {
+            "url": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+            "request_started_at": "2026-11-29T08:17:08.916Z",
+            "retrieved_at": "2026-11-29T08:17:09.564Z",
+            "http_status": 200,
+            "final_url": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+            "bytes": 304904,
+            "content_digest": "f5ce41bade0adb186da0b0b981cb76dc0b0fcdcc12b512f548e83431dacc803c",
+            "source_status": "fetched",
+            "source_freshness": "unknown",
+            "retrieval_method": "page_fetch",
+            "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+            "headers": {
+              "date": "Sun, 29 Nov 2026 08:17:12 GMT",
+              "age": "69505",
+              "last-modified": null,
+              "etag": "W/\"13l5g586iqz6j9c\"",
+              "cache-control": "public,max-age=0,must-revalidate"
+            },
+            "locator": "Enable prompt caching in your requests; Check cached tokens",
+            "evidence": "The guide recommends stable keys for shared prefixes, explicitly avoids a hit guarantee, and places the counter in usage.prompt_tokens_details.cached_tokens. Its numeric block-size example conflict is outside this narrow assertion."
+          }
+        ]
+      },
+      {
+        "claim_id": "FIREWORKS_ISOLATION",
+        "assertion": "Routing affinity and cache isolation are separate. Isolation uses x-prompt-cache-isolation-key or prompt_cache_isolation_key.",
+        "scope": "routing versus isolation",
+        "outcome": "confirmed",
+        "reviewed_by": "/root/verify_litellm",
+        "assessed_by": "/root/verify_other_providers",
+        "checked_at": "2026-11-29T08:19:36.409Z",
+        "confidence": "high documentary, scoped to the exact native endpoint/usage contract",
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Do not use affinity as tenant access control.",
+          "No live provider, forwarding, billing, residency or quality experiment was performed.",
+          "Origin freshness remains unknown despite a new successful remote retrieval."
+        ],
+        "sources": [
+          {
+            "url": "https://docs.fireworks.ai/guides/prompt-caching",
+            "request_started_at": "2026-11-29T08:17:09.565Z",
+            "retrieved_at": "2026-11-29T08:17:10.122Z",
+            "http_status": 200,
+            "final_url": "https://docs.fireworks.ai/guides/prompt-caching",
+            "bytes": 437305,
+            "content_digest": "bf2e2abfef804ce3030a69f7a3fe9e001dfc9f58b0cbf5fe1aff2788c2c4844c",
+            "source_status": "fetched",
+            "source_freshness": "unknown",
+            "retrieval_method": "page_fetch",
+            "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+            "headers": {
+              "date": "Sun, 29 Nov 2026 08:17:13 GMT",
+              "age": "46774",
+              "last-modified": "Sun, 29 Nov 2026 08:17:13 GMT",
+              "etag": null,
+              "cache-control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+            },
+            "locator": "Resetting or isolating cache state",
+            "evidence": "The guide separates changing a sticky-routing session key from requesting cache separation with x-prompt-cache-isolation-key or prompt_cache_isolation_key. This does not establish application authorization."
+          }
+        ]
+      },
+      {
+        "claim_id": "TOGETHER_USAGE",
+        "assertion": "Cached counts can be prompt_tokens_details.cached_tokens or top-level cached_tokens depending on model.",
+        "scope": "model-specific response shape",
+        "outcome": "confirmed",
+        "reviewed_by": "/root/verify_litellm",
+        "assessed_by": "/root/verify_other_providers",
+        "checked_at": "2026-11-29T08:19:36.409Z",
+        "confidence": "high documentary, scoped to the exact native endpoint/usage contract",
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Resolve schema before handling absent fields.",
+          "No live provider, forwarding, billing, residency or quality experiment was performed.",
+          "Origin freshness remains unknown despite a new successful remote retrieval."
+        ],
+        "sources": [
+          {
+            "url": "https://docs.together.ai/docs/inference/chat/prompt-caching.md",
+            "request_started_at": "2026-11-29T08:17:10.124Z",
+            "retrieved_at": "2026-11-29T08:17:10.393Z",
+            "http_status": 200,
+            "final_url": "https://docs.together.ai/docs/inference/chat/prompt-caching.md",
+            "bytes": 12391,
+            "content_digest": "53737ac661c40f869682fc243206a9575176b8d2c1a1269017bfbe07376d940d",
+            "source_status": "fetched",
+            "source_freshness": "unknown",
+            "retrieval_method": "page_fetch",
+            "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+            "headers": {
+              "date": "Sun, 29 Nov 2026 08:17:13 GMT",
+              "age": "45391",
+              "last-modified": "Sun, 29 Nov 2026 07:29:14 GMT",
+              "etag": null,
+              "cache-control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+            },
+            "locator": "Check cached tokens / model-dependent usage placement",
+            "evidence": "The guide names usage.prompt_tokens_details.cached_tokens for KimiK3 and says some models put cached_tokens directly within usage. Top-level in this claim means the usage object, not the response root."
+          }
+        ]
+      }
+    ],
+    "source_ledger": [
+      {
+        "url": "https://api-docs.deepseek.com/guides/responses_api/",
+        "request_started_at": "2026-11-29T08:17:05.523Z",
+        "retrieved_at": "2026-11-29T08:17:07.164Z",
+        "http_status": 200,
+        "final_url": "https://api-docs.deepseek.com/guides/responses_api/",
+        "bytes": 72823,
+        "content_digest": "329a3eced8d8e5eab0a214884472f6b82e281ae2e1b9cf5cc2663bae0380fa99",
+        "source_status": "fetched",
+        "source_freshness": "unknown",
+        "retrieval_method": "page_fetch",
+        "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+        "headers": {
+          "date": "Sun, 29 Nov 2026 08:17:10 GMT",
+          "age": "270",
+          "last-modified": "Fri, 27 Nov 2026 07:29:06 GMT",
+          "etag": "\"692205161c5d192baa4e07679de329f5\"",
+          "cache-control": "max-age=0"
+        }
+      },
+      {
+        "url": "https://api-docs.deepseek.com/guides/kv_cache/",
+        "request_started_at": "2026-11-29T08:17:07.165Z",
+        "retrieved_at": "2026-11-29T08:17:07.423Z",
+        "http_status": 200,
+        "final_url": "https://api-docs.deepseek.com/guides/kv_cache/",
+        "bytes": 39005,
+        "content_digest": "475ca0c271073b5f6d5f02dd45e66cc86ea5e751aa18c61dd5a6597f338950e8",
+        "source_status": "fetched",
+        "source_freshness": "unknown",
+        "retrieval_method": "page_fetch",
+        "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+        "headers": {
+          "date": "Sun, 29 Nov 2026 08:17:10 GMT",
+          "age": null,
+          "last-modified": "Fri, 27 Nov 2026 07:29:12 GMT",
+          "etag": "\"a365025f0513055441f37f80f9707ac1\"",
+          "cache-control": "max-age=0"
+        }
+      },
+      {
+        "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/maximizing-cache-hits",
+        "request_started_at": "2026-11-29T08:17:07.423Z",
+        "retrieved_at": "2026-11-29T08:17:08.030Z",
+        "http_status": 200,
+        "final_url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/maximizing-cache-hits",
+        "bytes": 416414,
+        "content_digest": "27424f2119642038d1a4b16fc4dce999ee06f49cd5af956f4694fdb7ae4da4fa",
+        "source_status": "fetched",
+        "source_freshness": "unknown",
+        "retrieval_method": "page_fetch",
+        "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+        "headers": {
+          "date": "Sun, 29 Nov 2026 08:17:11 GMT",
+          "age": null,
+          "last-modified": null,
+          "etag": null,
+          "cache-control": "s-maxage=10, stale-while-revalidate=290"
+        }
+      },
+      {
+        "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/best-practices",
+        "request_started_at": "2026-11-29T08:17:08.033Z",
+        "retrieved_at": "2026-11-29T08:17:08.429Z",
+        "http_status": 200,
+        "final_url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/best-practices",
+        "bytes": 359870,
+        "content_digest": "a9e06426cb3d91f637587f7c0d0dcbcbd34acef17eab212e15ff4a572f4720d3",
+        "source_status": "fetched",
+        "source_freshness": "unknown",
+        "retrieval_method": "page_fetch",
+        "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+        "headers": {
+          "date": "Sun, 29 Nov 2026 08:17:11 GMT",
+          "age": null,
+          "last-modified": null,
+          "etag": null,
+          "cache-control": "s-maxage=10, stale-while-revalidate=290"
+        }
+      },
+      {
+        "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/usage-and-pricing",
+        "request_started_at": "2026-11-29T08:17:08.430Z",
+        "retrieved_at": "2026-11-29T08:17:08.914Z",
+        "http_status": 200,
+        "final_url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/usage-and-pricing",
+        "bytes": 392489,
+        "content_digest": "9157d9081e7d754763724b2a6c6dfef1ef219b3b39b9560c05d34fcafa377fab",
+        "source_status": "fetched",
+        "source_freshness": "unknown",
+        "retrieval_method": "page_fetch",
+        "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+        "headers": {
+          "date": "Sun, 29 Nov 2026 08:17:12 GMT",
+          "age": null,
+          "last-modified": null,
+          "etag": null,
+          "cache-control": "s-maxage=10, stale-while-revalidate=290"
+        }
+      },
+      {
+        "url": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+        "request_started_at": "2026-11-29T08:17:08.916Z",
+        "retrieved_at": "2026-11-29T08:17:09.564Z",
+        "http_status": 200,
+        "final_url": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+        "bytes": 304904,
+        "content_digest": "f5ce41bade0adb186da0b0b981cb76dc0b0fcdcc12b512f548e83431dacc803c",
+        "source_status": "fetched",
+        "source_freshness": "unknown",
+        "retrieval_method": "page_fetch",
+        "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+        "headers": {
+          "date": "Sun, 29 Nov 2026 08:17:12 GMT",
+          "age": "69505",
+          "last-modified": null,
+          "etag": "W/\"13l5g586iqz6j9c\"",
+          "cache-control": "public,max-age=0,must-revalidate"
+        }
+      },
+      {
+        "url": "https://docs.fireworks.ai/guides/prompt-caching",
+        "request_started_at": "2026-11-29T08:17:09.565Z",
+        "retrieved_at": "2026-11-29T08:17:10.122Z",
+        "http_status": 200,
+        "final_url": "https://docs.fireworks.ai/guides/prompt-caching",
+        "bytes": 437305,
+        "content_digest": "bf2e2abfef804ce3030a69f7a3fe9e001dfc9f58b0cbf5fe1aff2788c2c4844c",
+        "source_status": "fetched",
+        "source_freshness": "unknown",
+        "retrieval_method": "page_fetch",
+        "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+        "headers": {
+          "date": "Sun, 29 Nov 2026 08:17:13 GMT",
+          "age": "46774",
+          "last-modified": "Sun, 29 Nov 2026 08:17:13 GMT",
+          "etag": null,
+          "cache-control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+        }
+      },
+      {
+        "url": "https://docs.together.ai/docs/inference/chat/prompt-caching.md",
+        "request_started_at": "2026-11-29T08:17:10.124Z",
+        "retrieved_at": "2026-11-29T08:17:10.393Z",
+        "http_status": 200,
+        "final_url": "https://docs.together.ai/docs/inference/chat/prompt-caching.md",
+        "bytes": 12391,
+        "content_digest": "53737ac661c40f869682fc243206a9575176b8d2c1a1269017bfbe07376d940d",
+        "source_status": "fetched",
+        "source_freshness": "unknown",
+        "retrieval_method": "page_fetch",
+        "retrieval_implementation": "Unauthenticated full-body Node HTTPS fetch with transparent review User-Agent",
+        "headers": {
+          "date": "Sun, 29 Nov 2026 08:17:13 GMT",
+          "age": "45391",
+          "last-modified": "Sun, 29 Nov 2026 07:29:14 GMT",
+          "etag": null,
+          "cache-control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+        }
+      }
+    ],
+    "additional_browsing": {
+      "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/usage-and-pricing",
+      "method": "Official xAI page successfully opened in web tool in addition to the independently fetched full native HTTPS representation",
+      "evidence": "Responses/API and Chat/API sections semantically match the separately fetched body; web source-origin freshness is not established."
+    },
+    "clarifications": [
+      "Together top-level cached_tokens is directly inside usage, not response root.",
+      "Mistral key/usage assertion is confirmed; the guide still combines a64-token-multiple statement with a1008-token example, so no arithmetic granularity is adopted.",
+      "xAI affinity changes do not prove a cold cache, and routing affinity must not be treated as tenant authorization."
+    ],
+    "representation_comparison": [
+      {
+        "url": "https://api-docs.deepseek.com/guides/responses_api/",
+        "same_digest_as_original_assessor": true,
+        "semantic_result": "Focused canonical claim still supported; byte equality/difference alone is not semantic confirmation/change."
+      },
+      {
+        "url": "https://api-docs.deepseek.com/guides/kv_cache/",
+        "same_digest_as_original_assessor": true,
+        "semantic_result": "Focused canonical claim still supported; byte equality/difference alone is not semantic confirmation/change."
+      },
+      {
+        "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/maximizing-cache-hits",
+        "same_digest_as_original_assessor": false,
+        "semantic_result": "Focused canonical claim still supported; byte equality/difference alone is not semantic confirmation/change."
+      },
+      {
+        "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/best-practices",
+        "same_digest_as_original_assessor": false,
+        "semantic_result": "Focused canonical claim still supported; byte equality/difference alone is not semantic confirmation/change."
+      },
+      {
+        "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/usage-and-pricing",
+        "same_digest_as_original_assessor": false,
+        "semantic_result": "Focused canonical claim still supported; byte equality/difference alone is not semantic confirmation/change."
+      },
+      {
+        "url": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+        "same_digest_as_original_assessor": true,
+        "semantic_result": "Focused canonical claim still supported; byte equality/difference alone is not semantic confirmation/change."
+      },
+      {
+        "url": "https://docs.fireworks.ai/guides/prompt-caching",
+        "same_digest_as_original_assessor": true,
+        "semantic_result": "Focused canonical claim still supported; byte equality/difference alone is not semantic confirmation/change."
+      },
+      {
+        "url": "https://docs.together.ai/docs/inference/chat/prompt-caching.md",
+        "same_digest_as_original_assessor": true,
+        "semantic_result": "Focused canonical claim still supported; byte equality/difference alone is not semantic confirmation/change."
+      }
+    ],
+    "excluded_scope": [
+      "No repetition of completed R07 LiteLLM research or broad provider discovery",
+      "No assessment/promotion of new Kimi,Cerebras,Groq,Qwen recipes",
+      "No provider calls, new host installs, product changes or test reruns",
+      "No edits to R06 files, canonical KB or generated artifacts"
+    ],
+    "transport_notes": [
+      "All8 exact canonical primary URLs returned full-body HTTP200 with an explicit transparent source-review User-Agent.",
+      "HTTP Date,Age,ETag and digest observations do not establish origin contact or fresh-origin validation.",
+      "Initial Node session reported an inactivity reset before execution; reinitialization then performed the fetches."
+    ]
+  }
+}

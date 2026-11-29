@@ -260,6 +260,12 @@ PROCEDURES = (
         ("T_USAGE_NORMALIZATION", "T_CALLBACK_OBSERVER", "T_STREAM_OBSERVATION",
          "T_RESPONSE_SEPARATION", "T_NATIVE_PRESENCE", "T_BATCH_COVERAGE", "T_ALERTS"),
         (
+            "Bundled adapter boundary: `create_callback` records final logical requests only "
+            "through final success/failure hooks. Deployment-attempt hooks are no-ops; "
+            "per-attempt usage is not collected, and it provides no batch-line accounting. "
+            "Native batch-envelope normalization is a separate helper, not automatic SDK "
+            "callback ingestion. Broader attempt and batch techniques remain advisory "
+            "workflows requiring your own integration.",
             "Choose callback mode to preserve existing provider configuration; import "
             "`create_callback` from `cacheopt.integrations.litellm` only where LiteLLM is "
             "installed. Add its result to the application's existing callback list after "
@@ -278,7 +284,8 @@ PROCEDURES = (
             "Preserve absent/null/observed-zero distinctions and SDK fieldsets before dumping. "
             "Parse streamed usage independently of chunks and replace cumulative snapshots "
             "instead of summing them. Keep EOF/errors separate from usage completeness.",
-            "Ingest batch inference lines separately from submission/poll events and "
+            "For a separately implemented batch-line observer, ingest inference lines "
+            "separately from submission/poll events and "
             "deduplicate repeated parts by explicit identity. Respect no-log/dynamic "
             "exclusions; unavailable traffic stays outside a known denominator.",
             "Run `cacheopt dashboard ./run/usage.sqlite --output ./run/dashboard.html` "
@@ -763,13 +770,17 @@ Never install only a SKILL.md and discard its local references.
 ## Sourced host layouts
 
 The portable root `plugin.json` uses Agent Plugins 1.0. Claude metadata is at
-`.claude-plugin/plugin.json`; skills share `skills/cacheopt-*/SKILL.md`. Claude role adapters
-live under `agents/`, and Copilot CLI adapters under `com.github.copilot/agents/`.
+`.claude-plugin/plugin.json`; skills share `skills/cacheopt-*/SKILL.md`. The package includes
+four Claude role adapters under `agents/` and four Copilot role adapters under
+`com.github.copilot/agents/`.
 These layouts follow the dated sources below, not an assertion that every host was tested.
 
 - [Agent Plugins schema](https://agent-plugins.org/schemas/1.0.0/plugin.schema.json): version 1.0 fields.
 - [Claude manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference): manifest, default paths and strict validation.
+- [Claude skills reference](https://code.claude.com/docs/en/skills): Choose where skills load; How a skill gets its command name.
 - [Copilot CLI plugin reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference): installation, components and loading precedence.
+- [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins): Plugin structure; Create a plugin manually.
+- [OpenAI skills guide](https://developers.openai.com/plugins/build/skills): Create a skill; Define the workflow boundary.
 - [Agent Skills specification](https://agentskills.io/specification): frontmatter, names and bundled references.
 
 Stored source as-of: 2026-11-29. Recheck these exact sections before host configuration.
@@ -780,16 +791,20 @@ local path install command before running `copilot plugin install ./plugin`, the
 
 ## Resolve identity, not just installation
 
-In a clean disposable profile invoke cacheopt-audit and inspect the loaded content digest/path
+In a clean disposable Claude profile invoke `/litellm-cache-optimizer:cacheopt-audit`
+and inspect the loaded content digest/path
 where exposed. In a second disposable profile add a deliberately same-named project/personal
 component and check precedence. Product-prefixed names reduce collisions but do not prevent them.
 Do not overwrite real user configuration to force our component to win. If the host cannot
 show loaded identity, report installation present but execution identity unverified.
 
-Other Agent Skills hosts, including Codex, may consume exported skill directories through
-their documented mechanisms; this repository does not claim a Codex-specific plugin manifest
-or tested Codex loading. Follow the host's current sources, preserve bundled references,
-and record actual host/version results. Generic YAML/JSON checks are not installed-host tests.
+On supported OpenAI plugin surfaces, the existing root `plugin.json` is the portable entry
+point and the fixed skills/ directory identifies bundled skills. A separate
+`.codex-plugin/plugin.json` is an optional compatibility fallback for OpenAI-specific settings;
+the existing portable package needs no additional manifest for this documented route.
+Actual Codex loading and execution remain unverified here. Follow the host's current sources,
+preserve bundled references and record actual host/version results. Generic YAML/JSON checks
+are not installed-host tests.
 
 ## Portable entry points
 
@@ -979,9 +994,10 @@ def _page(title: str, body: str, *, as_of: str, prefix: str = "") -> str:
             'provider measurement.</footer></body></html>\n')
 
 
-def _details(title: str, body: str) -> str:
+def _details(title: str, body: str, *, content_id: str | None = None) -> str:
     content = _markdown(body, namespace=_anchor(title) + "-")
-    return f"<details><summary>{html.escape(title)}</summary><div>{content}</div></details>"
+    identifier = f' id="{html.escape(content_id, quote=True)}"' if content_id else ""
+    return f"<details><summary>{html.escape(title)}</summary><div{identifier}>{content}</div></details>"
 
 
 def generated_files(root: Path) -> dict[str, bytes]:
@@ -1004,6 +1020,7 @@ def generated_files(root: Path) -> dict[str, bytes]:
     }))
     put("plugin/README.md", INSTALLATION)
     put("plugin/references/claims.json", (root / "knowledge/claims.json").read_bytes())
+    put("src/cacheopt/data/knowledge.json", (root / "knowledge/claims.json").read_bytes())
     put("plugin/references/claims.md", _claim_markdown(data))
     put("plugin/references/techniques.md", _technique_markdown(data))
     put("plugin/references/bibliography.md", _bibliography(data))
@@ -1124,6 +1141,12 @@ def generated_files(root: Path) -> dict[str, bytes]:
         raise ValueError("Maintainer refresh state must be an object")
     successful_refresh = state.get("last_successful_refresh")
     refresh_label = str(successful_refresh) if successful_refresh is not None else "not recorded (null)"
+    coverage_report = "V01-user-verification-2026-11-29"
+    coverage_link = (
+        f'<p><a href="research/{coverage_report}.html">'
+        'All 28 techniques: coverage and verification (2026-11-29)</a></p>'
+        if any(note.stem == coverage_report for note in notes) else ""
+    )
     site = ['<section id="start"><h2>Start with a read-only review</h2>',
             f'<p>Last successful maintainer semantic refresh: {html.escape(refresh_label)}. '
             'A staleness check does not advance this timestamp.</p>',
@@ -1132,6 +1155,7 @@ def generated_files(root: Path) -> dict[str, bytes]:
             '<pre><code>cacheopt optimize ./target --output-dir ./run</code></pre>',
             '<p>This creates audit/review artifacts and stops for decisions. No credentials are '
             'required for static analysis. No provider benefit is inferred from the audit.</p>',
+            coverage_link,
             _details("Installation and host identity checks", INSTALLATION + "\n" + MARKETPLACE),
             _details("Runnable source-assessment examples", _verification_reference(data)), '</section>',
             '<section id="workflows"><h2>Workflows</h2><p>Each focused guide starts with a '
@@ -1145,14 +1169,24 @@ def generated_files(root: Path) -> dict[str, bytes]:
     site.append('</section><section id="claims"><h2>Scoped claims and source evidence</h2>')
     for chunk in _claim_markdown(data).split("\n## ")[1:]:
         identifier, _, body = chunk.partition("\n")
-        site.append(_details(identifier, body))
+        site.append(_details(identifier, body, content_id=_anchor(identifier)))
     site.extend(['</section><section id="methodology"><h2>Evidence and limits</h2>',
                  _markdown(METHODOLOGY), _details("Primary-source bibliography", _bibliography(data)),
                  '</section><section id="research"><h2>Complete research corpus</h2>',
                  '<p>Historical notes are preserved in full, including contradictions and owner '
                  'research. They are distinct from the installed end-user procedures.</p>',
                  "\n".join(research_html), "</section>"])
-    put("docs/index.html", _page("Guide", "\n".join(site), as_of=data["as_of"]))
+    site_html = _page("Guide", "\n".join(site), as_of=data["as_of"])
+    # Technique headings retain the detail namespace/title IDs; claims expose body IDs.
+    targets = {
+        **{f"techniques.md#{row['id'].lower()}": f"#{_anchor(row['id'])}-{_anchor(row['title'])}"
+           for row in data["techniques"]},
+        **{f"claims.md#{row['id'].lower()}": f"#{_anchor(row['id'])}" for row in data["claims"]},
+    }
+    for reference, target in targets.items():
+        for prefix in ("", "./"):
+            site_html = site_html.replace(f'href="{prefix}{reference}"', f'href="{target}"')
+    put("docs/index.html", site_html)
     # Links in HTML must resolve to HTML/Markdown actually shipped, not plugin-relative locations.
     files["docs/index.html"] = files["docs/index.html"].replace(b"./../verification-cases.json", b"verification-cases.json")
     errors = validate_links(files)

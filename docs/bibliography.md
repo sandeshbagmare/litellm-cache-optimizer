@@ -114,7 +114,7 @@ Exact registry URLs, claim IDs, dates and locators. Reachability is not semantic
   - REGRESSION_HMAC (2026-11-29; HMAC construction)
 
 - [https://github.com/syrupy-project/syrupy](https://github.com/syrupy-project/syrupy)
-  - REGRESSION_SNAPSHOTS (2026-11-29; Snapshot updates)
+  - REGRESSION_SNAPSHOTS (2026-11-29; Usage > Basic Usage; CLI Options)
 
 - [https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement](https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement)
   - REGRESSION_ASSERTIONS (2026-11-29; The assert statement)

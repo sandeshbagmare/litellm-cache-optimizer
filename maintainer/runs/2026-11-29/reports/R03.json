@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "run_id": "8a74c112c8c3464789be763a519c6ed1",
+  "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+  "task_id": "R03",
+  "agent_id": "/root/verify_google",
+  "started_at": "2026-11-29T07:12:51.954683+00:00",
+  "assessment_completed_at": "2026-11-29T07:27:36.678838+00:00",
+  "status": "source_assessment_complete; inbound independent Google review pending R04",
+  "coverage": {
+    "applicable": 4,
+    "assessed": 4,
+    "confirmed": 4,
+    "changed": 0,
+    "unverified": 0
+  },
+  "claim_assessments": [
+    {
+      "claim_id": "GEMINI_GENERATE_CONTENT",
+      "old_assertion": "Applicable models support cache creation and cached_content references; the documented default TTL is one hour and storage duration affects cost.",
+      "assertion": "Applicable models support cache creation and cached_content references; the documented default TTL is one hour and storage duration affects cost.",
+      "proposed_assertion": "Applicable models support cache creation and cached_content references; the documented default TTL is one hour and storage duration affects cost.",
+      "scope": "Developer GenerateContent explicit caches",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:27:36.678838+00:00",
+      "assessed_by": "/root/verify_google",
+      "independently_reviewed_by": null,
+      "confidence": "high for current documented contract; live behavior unmeasured",
+      "limitations": [
+        "No provider calls or measured cache/quality/cost results.",
+        "Source origin freshness is unknown; HTTPDate and absentAge do not establish it.",
+        "Independent second-person review is pending."
+      ],
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/caching?generate-content=true",
+          "locator": "Explicit caching; Generate content using a cache; How explicit caching reduces costs",
+          "evidence": "The guide uses client.caches.create and GenerateContentConfig(cached_content=cache.name), gives a one-hour default, and prices retained tokens by storage duration.",
+          "retrieved_at": "2026-11-29T07:14:22.927485+00:00",
+          "retrieval_method": "web.open full official page plus exact-URL urllib GET with Accept:text/markdown",
+          "source_status": "fetched",
+          "http_status": 200,
+          "representation": "text/markdown; charset=utf-8",
+          "representation_bytes": 21734,
+          "content_digest": "22ee7592ec789e30645038614664917b8f19458eedd8037e6039a5500daa005c",
+          "source_freshness": "unknown"
+        }
+      ]
+    },
+    {
+      "claim_id": "GEMINI_RESOURCE_SCOPE",
+      "old_assertion": "CachedContent is model-bound; model, contents, tools and systemInstruction are immutable while expiration can be updated.",
+      "assertion": "CachedContent is model-bound; model, contents, tools and systemInstruction are immutable while expiration can be updated.",
+      "proposed_assertion": "CachedContent is model-bound; model, contents, tools and systemInstruction are immutable while expiration can be updated.",
+      "scope": "Developer cachedContents API",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:27:36.678838+00:00",
+      "assessed_by": "/root/verify_google",
+      "independently_reviewed_by": null,
+      "confidence": "high for current documented contract; live behavior unmeasured",
+      "limitations": [
+        "No provider calls or measured cache/quality/cost results.",
+        "Source origin freshness is unknown; HTTPDate and absentAge do not establish it.",
+        "Independent second-person review is pending."
+      ],
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/api-reference/caching",
+          "locator": "Methods; Resources > CachedContent > model/systemInstruction/contents/tools",
+          "evidence": "The specification binds a resource to its creation model, marks the named content fields immutable, and permits expiration-only updates.",
+          "retrieved_at": "2026-11-29T07:14:23.061064+00:00",
+          "retrieval_method": "web.open full official page plus exact-URL urllib GET with Accept:text/markdown",
+          "source_status": "fetched",
+          "http_status": 200,
+          "representation": "text/markdown; charset=utf-8",
+          "representation_bytes": 69277,
+          "content_digest": "fb4a80e4f5ed13dbd572bfc55f569743f4194f30ef73044a6d77a55a841dee98",
+          "source_freshness": "unknown"
+        }
+      ]
+    },
+    {
+      "claim_id": "GEMINI_USAGE",
+      "old_assertion": "promptTokenCount includes cached content; cachedContentTokenCount is the cached part. Candidates, thoughts and tool-use prompt counts are separate fields.",
+      "assertion": "promptTokenCount includes cached content; cachedContentTokenCount is the cached part. Candidates, thoughts and tool-use prompt counts are separate fields.",
+      "proposed_assertion": "promptTokenCount includes cached content; cachedContentTokenCount is the cached part. Candidates, thoughts and tool-use prompt counts are separate fields.",
+      "scope": "native GenerateContent usageMetadata",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:27:36.678838+00:00",
+      "assessed_by": "/root/verify_google",
+      "independently_reviewed_by": null,
+      "confidence": "high for current documented contract; live behavior unmeasured",
+      "limitations": [
+        "No provider calls or measured cache/quality/cost results.",
+        "Source origin freshness is unknown; HTTPDate and absentAge do not establish it.",
+        "Independent second-person review is pending."
+      ],
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/api-reference/generate-content",
+          "locator": "GenerateContentResponse > usageMetadata",
+          "evidence": "promptTokenCount remains inclusive of cached content. cachedContentTokenCount is the cached subset; candidates, thoughts and tool-use counters remain separate.",
+          "retrieved_at": "2026-11-29T07:14:23.126496+00:00",
+          "retrieval_method": "web.open full official page plus exact-URL urllib GET with Accept:text/markdown",
+          "source_status": "fetched",
+          "http_status": 200,
+          "representation": "text/markdown; charset=utf-8",
+          "representation_bytes": 103146,
+          "content_digest": "829dabb8cb4b90bcbff71c53197ba8d834fc5dfb136294eaa9a1364a1b39a215",
+          "source_freshness": "unknown"
+        }
+      ]
+    },
+    {
+      "claim_id": "GEMINI_INTERACTIONS",
+      "old_assertion": "Interactions supports implicit caching and usage.total_cached_tokens; explicit cache objects are not supported by this API.",
+      "assertion": "Interactions supports implicit caching and usage.total_cached_tokens; explicit cache objects are not supported by this API.",
+      "proposed_assertion": "Interactions supports implicit caching and usage.total_cached_tokens; explicit cache objects are not supported by this API.",
+      "scope": "Developer Interactions",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:27:36.678838+00:00",
+      "assessed_by": "/root/verify_google",
+      "independently_reviewed_by": null,
+      "confidence": "high for current documented contract; live behavior unmeasured",
+      "limitations": [
+        "No provider calls or measured cache/quality/cost results.",
+        "Source origin freshness is unknown; HTTPDate and absentAge do not establish it.",
+        "Independent second-person review is pending."
+      ],
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/caching",
+          "locator": "Context caching note; Implicit caching; usage field",
+          "evidence": "This API excludes explicit objects and reports total_cached_tokens. The Gemini4 note separately conditions full previous-request reuse on2,050added tokens.",
+          "retrieved_at": "2026-11-29T07:14:22.997962+00:00",
+          "retrieval_method": "web.open full official page plus exact-URL urllib GET with Accept:text/markdown",
+          "source_status": "fetched",
+          "http_status": 200,
+          "representation": "text/markdown; charset=utf-8",
+          "representation_bytes": 2396,
+          "content_digest": "cc7e029be025d6feef3f2383f9f147d209d98d50375648dbe1f63ce3e2e106d9",
+          "source_freshness": "unknown"
+        }
+      ]
+    }
+  ],
+  "supplemental_sources": [
+    {
+      "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview",
+      "retrieved_at": "2026-11-29T07:18:45.422019+00:00",
+      "retrieval_method": "web.open/find focused current page plus urllib GET Accept:text/markdown",
+      "source_status": "fetched",
+      "http_status": 200,
+      "content_digest": "67c628d2e59441d80ef19eea73086454ccdbec0dbb107e9acf5b2e0527d259a6",
+      "representation_bytes": 16145,
+      "source_freshness": "unknown",
+      "locator": "Caching storage costs; Implicit caching; Explicit caching; Limits",
+      "evidence": "Cloud documents durable/in-memory tiers and explicit/implicit interaction. Its expiration floor differs from Developer. Hydrogen+ TTL/write-pricing change is explicitly scheduled for January12,2027, not current availability."
+    },
+    {
+      "url": "https://aistudio.google.com/docs/models",
+      "retrieved_at": "2026-11-29T07:18:50.735063+00:00",
+      "retrieval_method": "web.open full model catalog plus urllib GET Accept:text/markdown",
+      "source_status": "fetched",
+      "http_status": 200,
+      "content_digest": "4383dbcef15ffa7c1179acbc9d20a486854bc10e0ab073d84997e096450bc48c",
+      "representation_bytes": 25669,
+      "source_freshness": "unknown",
+      "locator": "Gemini4; All Gemini4 models",
+      "evidence": "Current catalog identifies the Carbon, Neon, Hydrogen and Argon endpoints. Their presence is not proof of explicit-cache eligibility."
+    }
+  ],
+  "new_leads": [
+    {
+      "id": "R03-D1",
+      "type": "documentary_enrichment",
+      "priority": "high",
+      "technique_ids": [
+        "T_APPEND_ONLY",
+        "T_MEASUREMENT"
+      ],
+      "claim_id": "GEMINI_INTERACTIONS",
+      "proposed_assertion": "Interactions supports implicit caching and usage.total_cached_tokens, not explicit cache objects. For Gemini4, full previous-request reuse requires at least2,050new tokens; otherwise the documented2,050-token tail is reprocessed at the standard input rate.",
+      "source_urls": [
+        "https://aistudio.google.com/docs/caching",
+        "https://aistudio.google.com/docs/caching?generate-content=true"
+      ],
+      "evidence_locator": "Implicit caching > Multi-turn and agent loops on Gemini4",
+      "recommendation": "Add scoped tail-reuse caveat to canonical guidance after independent review. Never add padding automatically.",
+      "implementation_status": "Not a new implementation; current research note already contains this detail."
+    },
+    {
+      "id": "R03-D2",
+      "type": "deployment_scope_clarification",
+      "priority": "high",
+      "technique_ids": [
+        "T_OBJECT_CACHES",
+        "T_TTL_ECONOMICS"
+      ],
+      "recommendation": "Keep Developer and Cloud policies separate: explicit/implicit combination and TTL bounds differ. Do not infer a universal Gemini cache policy.",
+      "source_urls": [
+        "https://aistudio.google.com/docs/caching?generate-content=true",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview"
+      ]
+    },
+    {
+      "id": "R03-D3",
+      "type": "retention_control_guidance",
+      "priority": "medium",
+      "technique_ids": [
+        "T_TENANT_PRIVACY",
+        "T_OBJECT_CACHES"
+      ],
+      "recommendation": "Include Cloud durable-tier/disable-setting review in the deployment privacy checklist. Existing generic trust-domain guidance is not deployment-setting verification.",
+      "source_urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview"
+      ]
+    },
+    {
+      "id": "R03-D4",
+      "type": "future_change_watch",
+      "priority": "medium",
+      "effective_date": "2027-01-12",
+      "status": "announced_future_not_observed_available",
+      "recommendation": "Recheck Hydrogen+ TTL/write pricing on or after the announced date; do not activate current recommendations from future text.",
+      "source_urls": [
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview"
+      ]
+    },
+    {
+      "id": "R03-D5",
+      "type": "live_experiment_gap",
+      "priority": "high",
+      "recommendation": "Per-API/model minima, object lifecycle, wrapper ordering and actual quality/cost require opt-in live or transport integration experiments; documentation does not establish measured gains.",
+      "source_urls": [
+        "https://aistudio.google.com/docs/caching?generate-content=true",
+        "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/context-cache/context-cache-overview"
+      ]
+    }
+  ],
+  "site_inventory_check": {
+    "files": [
+      "docs/index.html",
+      "knowledge/claims.json",
+      "docs/techniques.md"
+    ],
+    "main_index_contains_2050": false,
+    "canonical_technique_cards_contain_2050": false,
+    "historical_research_note_contains_2050": true,
+    "interpretation": "Main-card discoverability gap, not absence from the whole published research corpus."
+  },
+  "proposed_canonical_edits": [],
+  "actual_edits": [
+    "maintainer/runs/2026-11-29/reports/R03.json",
+    "maintainer/runs/2026-11-29/reports/R03.md"
+  ],
+  "provider_calls": 0,
+  "independent_peer_review": {
+    "reviewer": "/root/verify_bedrock",
+    "status": "reciprocal current-source review requested; not yet received at R03 closure",
+    "evidence_location": "Expected in R04 owned report and direct parent message; do not mark reviewed until received."
+  },
+  "limits": [
+    "These are documentary assessments, not live provider measurements.",
+    "No canonical, generated, product-code or shared-board files edited.",
+    "No new universal technique justified; findings enrich or scope existing techniques."
+  ],
+  "independent_review_performed": {
+    "reviewer_id": "/root/verify_google",
+    "assessor_id": "/root/verify_bedrock",
+    "reviewed_task_id": "R04",
+    "assessed_at": "2026-11-29T07:32:39.567069+00:00",
+    "scope": [
+      "BEDROCK_MARKER",
+      "BEDROCK_USAGE",
+      "BEDROCK_CUMULATIVE_MINIMUM",
+      "R04-D5 automatic Converse recipe"
+    ],
+    "outcomes": {
+      "BEDROCK_MARKER": "confirmed",
+      "BEDROCK_USAGE": "confirmed",
+      "BEDROCK_CUMULATIVE_MINIMUM": "confirmed",
+      "R04-D5": "documentary recipe confirmed, exact model and SDK passthrough still require verification"
+    },
+    "sources": [
+      {
+        "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+        "retrieved_at": "2026-11-29T07:31:30.043374+00:00",
+        "retrieval_method": "Independent urllib HTTPS GET full-body read with HTML parsing; current web.open corroboration for first3 URLs",
+        "http_status": 200,
+        "content_digest": "6eb26064b6c15127a4015541dbb715cb7a9cfa3aa6b571fb0a8ee8b155d3b9c1",
+        "representation_bytes": 80631,
+        "source_freshness": "unknown",
+        "locator": "Explicit Prompt Caching; Automatic caching; Getting started > Important input accounting",
+        "evidence": "Cumulative prefix minimum and uncached execution below it are explicit. Converse automatic control is nested under additionalModelRequestFields and consumes one checkpoint slot. Effective input adds ordinary, read and write counters."
+      },
+      {
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CachePointBlock.html",
+        "retrieved_at": "2026-11-29T07:31:30.044107+00:00",
+        "retrieval_method": "Independent urllib HTTPS GET full-body read with HTML parsing; current web.open corroboration for first3 URLs",
+        "http_status": 200,
+        "content_digest": "ee7170a176b340b47cf523b8db002a082465b3d74d21723cd4448f9916dd86e1",
+        "representation_bytes": 13904,
+        "source_freshness": "unknown",
+        "locator": "Contents > type and ttl",
+        "evidence": "Required type default and optional5m/1h enum match the claim; model acceptance is additionally constrained by the guide."
+      },
+      {
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_TokenUsage.html",
+        "retrieved_at": "2026-11-29T07:31:30.044794+00:00",
+        "retrieval_method": "Independent urllib HTTPS GET full-body read with HTML parsing; current web.open corroboration for first3 URLs",
+        "http_status": 200,
+        "content_digest": "99c8db6357c883d5b41bb3ec3bf24e18ae5a481bf441af55f432b5276340b1b8",
+        "representation_bytes": 15308,
+        "source_freshness": "unknown",
+        "locator": "cacheReadInputTokens; cacheWriteInputTokens; cacheDetails",
+        "evidence": "Read/write fields are distinct optional counters. cacheDetails describes creation by TTL."
+      },
+      {
+        "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CacheDetail.html",
+        "retrieved_at": "2026-11-29T07:31:30.045326+00:00",
+        "retrieval_method": "Independent urllib HTTPS GET full-body read with HTML parsing; current web.open corroboration for first3 URLs",
+        "http_status": 200,
+        "content_digest": "488d72384d8564a37ac7fd65ef4bc4ff3034da3bce73be7b7f6a6459a5138763",
+        "representation_bytes": 13543,
+        "source_freshness": "unknown",
+        "locator": "Contents > inputTokens and ttl",
+        "evidence": "Each TTL detail pairs a creation count with a required5m/1h TTL."
+      }
+    ],
+    "disagreements": [],
+    "limitations": [
+      "No Bedrock provider calls.",
+      "Web follow-up find call returned429; independent full native HTTPS GETs succeeded for all canonical sources.",
+      "Do not transplant Converse controls into another API dialect."
+    ]
+  },
+  "ended_at": "2026-11-29T07:43:41.221489+00:00",
+  "checks": [
+    {
+      "name": "Google deterministic accounting alignment",
+      "command": ".\\.venv\\Scripts\\python.exe -m pytest tests/test_usage.py::test_gemini_candidate_output_stays_separate_from_thought_and_tool_counts tests/test_usage.py::test_gemini_four_part_equation_is_checked_without_changing_reported_counts -q -p no:cacheprovider",
+      "exit_code": 0,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "duration_seconds": 0.64,
+      "evidence_kind": "offline synthetic tests; not provider captures"
+    },
+    {
+      "name": "Interactions unknown-input boundary",
+      "method": "Direct current-source normalize_usage call with usage={total_cached_tokens:100,total_input_tokens:200}, provider=google,usage_format=gemini_interactions,provenance=native; asserted cache_read_tokens==100 and input_tokens is None",
+      "exit_code": 0,
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "evidence_kind": "one offline synthetic assertion; not a new unit test or provider measurement"
+    }
+  ],
+  "remaining_runtime_scope": [
+    "Interactions mapping currently trusts cached-token count only; unknown input totals remain null rather than being guessed. This is a documented accounting scope limit, not measured full native API support."
+  ],
+  "last_activity_at": "2026-11-29T07:39:22.914754+00:00",
+  "applicable_claim_ids": [
+    "GEMINI_GENERATE_CONTENT",
+    "GEMINI_RESOURCE_SCOPE",
+    "GEMINI_USAGE",
+    "GEMINI_INTERACTIONS"
+  ]
+}

@@ -39,7 +39,7 @@ Failure modes and review limits:
 
 - Shapes are not interchangeable.
 - Below-floor prefixes may miss.
-- Explicit mode without markers does not cache.
+- Native OpenAI explicit mode without markers does not cache; verify other provider/API mode semantics separately.
 
 ## T_TTL_ECONOMICS
 
@@ -124,12 +124,13 @@ Failure modes and review limits:
 
 Depends on: [LITELLM_CALLBACKS](claims.md#litellm_callbacks), [TELEMETRY_EXCLUSIONS](claims.md#telemetry_exclusions), [TELEMETRY_FAILURES](claims.md#telemetry_failures), [OBSERVATION_CUMULATIVE](claims.md#observation_cumulative).
 
-1. Verify installed callback signatures.
-2. Append an observer while preserving current callbacks.
-3. Track final numeric usage and logical request versus deployment attempts separately.
-4. Allowlist metadata; never serialize arbitrary kwargs or responses.
-5. Expose drops/parser/sink failures and preserve application behavior.
-6. Exercise actual sync/async/stream/retry/fallback fixture paths.
+1. Bundled adapter status: final logical requests only; deployment-attempt hooks are no-ops and batch-line collection is unsupported. The broader observation steps below require a separately tested integration.
+2. Verify installed callback signatures.
+3. Append an observer while preserving current callbacks.
+4. Track final numeric usage and logical request versus deployment attempts separately.
+5. Allowlist metadata; never serialize arbitrary kwargs or responses.
+6. Expose drops/parser/sink failures and preserve application behavior.
+7. Exercise actual sync/async/stream/retry/fallback fixture paths.
 
 Worked example: One logical request with two fallback attempts has one outcome and two potentially billed attempts.
 
@@ -273,6 +274,7 @@ Failure modes and review limits:
 
 - API-shape compatibility is not cache compatibility.
 - Wrappers can strip or ignore controls.
+- A closed issue or merged upstream fix does not establish that the installed release preserves request order or controls.
 
 ## T_APPEND_ONLY
 
@@ -383,6 +385,7 @@ Failure modes and review limits:
 
 - Retries may duplicate external effects.
 - Different models/providers do not share one guaranteed cache.
+- The bundled request-level adapter does not establish per-attempt billed usage.
 
 ## T_TENANT_PRIVACY
 
@@ -465,11 +468,12 @@ Failure modes and review limits:
 
 Depends on: [BATCH_USAGE_ENVELOPES](claims.md#batch_usage_envelopes), [LITELLM_BATCH_LINES](claims.md#litellm_batch_lines), [LITELLM_CALLBACK_EXCLUSIONS](claims.md#litellm_callback_exclusions).
 
-1. Separate submission/polling events from inference-line outcomes.
-2. Enable a tested per-line observation surface when supported.
-3. Join by explicit line identity and deduplicate repeated parts.
-4. Preserve no-log/dynamic exclusions and state the unknown traffic denominator.
-5. Keep unsuccessful batch billing rules scoped to the documented provider outcome.
+1. Bundled status: documented native batch envelopes can be normalized, but the supplied LiteLLM callback does not collect batch lines or bypass logging opt-outs.
+2. Separate submission/polling events from inference-line outcomes.
+3. Enable a tested per-line observation surface when supported.
+4. Join by explicit line identity and deduplicate repeated parts.
+5. Preserve no-log/dynamic exclusions and state the unknown traffic denominator.
+6. Keep unsuccessful batch billing rules scoped to the documented provider outcome.
 
 Worked example: A repeated output-part delivery does not bill its line twice; a status-poll success is not an inference result.
 

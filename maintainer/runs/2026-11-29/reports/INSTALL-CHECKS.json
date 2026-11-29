@@ -1,0 +1,938 @@
+{
+  "schema_version": 1,
+  "stage": "fresh corrected release archive installation verification",
+  "started_at_utc": "2026-11-29T08:43:53.376406+00:00",
+  "completed_at_utc": "2026-11-29T08:44:07.980041+00:00",
+  "status": "passed",
+  "runtime": {
+    "python": "3.14.8 (tags/v3.14.8:8e6e75d, Sep 30 2026, 18:19:33) [MSC v.1944 64 bit (AMD64)]",
+    "executable": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "verification_script": "artifacts/followup/isolated-installs/verify_current_artifacts.py",
+  "verification_script_sha256": "22966a2dc27fa2bb44a1de0b0a8fd43677e97c1b96471ba7107bcb9cfa99c60a",
+  "scratch_directory": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125",
+  "scope": {
+    "global_installs": false,
+    "provider_calls": 0,
+    "paid_calls": 0,
+    "broad_test_runs": 0,
+    "source_files_changed": false,
+    "pythonpath_removed": true,
+    "probe_isolation": "-I -B",
+    "installation_flags": [
+      "--no-index",
+      "--no-deps",
+      "--no-build-isolation"
+    ],
+    "fresh_venvs": 2,
+    "skip_policy": "No skips; unavailable requirements fail this stage."
+  },
+  "canonical_registry": {
+    "path": "knowledge/claims.json",
+    "sha256": "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41",
+    "claims": 58,
+    "techniques": 28
+  },
+  "artifacts": [
+    {
+      "path": "dist/litellm_cache_optimizer-0.1.0-py3-none-any.whl",
+      "sha256": "5cf03d438b48c378909eac1b6d51ea3c97dc6453a5d4dd339f6297a788dd8285",
+      "size_bytes": 115528
+    },
+    {
+      "path": "dist/litellm_cache_optimizer-0.1.0.tar.gz",
+      "sha256": "7136cae6500211eef2dc2f8437118249758741131345f2575390c932aad30555",
+      "size_bytes": 107424
+    }
+  ],
+  "case_counts": {
+    "passed": 22,
+    "failed": 0,
+    "skipped": 0
+  },
+  "command_counts": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "name": "exact_release_artifact_identity",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:53.377552+00:00",
+      "ended_at": "2026-11-29T08:43:53.378541+00:00",
+      "details": {
+        "artifact_count": 2,
+        "canonical_registry_sha256": "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41",
+        "claims": 58,
+        "techniques": 28
+      }
+    },
+    {
+      "name": "wheel_inventory_metadata_record_registry",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:53.378578+00:00",
+      "ended_at": "2026-11-29T08:43:53.386288+00:00",
+      "details": {
+        "members": 24,
+        "record_rows": 24,
+        "hashed_rows": 23,
+        "package_files": 19,
+        "inventory": [
+          "cacheopt/__init__.py",
+          "cacheopt/__main__.py",
+          "cacheopt/benchmark.py",
+          "cacheopt/capabilities.py",
+          "cacheopt/cli.py",
+          "cacheopt/common.py",
+          "cacheopt/dashboard.py",
+          "cacheopt/data/knowledge.json",
+          "cacheopt/evidence.py",
+          "cacheopt/gateway.py",
+          "cacheopt/integrations/litellm.py",
+          "cacheopt/observer.py",
+          "cacheopt/py.typed",
+          "cacheopt/regression.py",
+          "cacheopt/reports.py",
+          "cacheopt/routing.py",
+          "cacheopt/scanner.py",
+          "cacheopt/transform.py",
+          "cacheopt/usage.py",
+          "litellm_cache_optimizer-0.1.0.dist-info/METADATA",
+          "litellm_cache_optimizer-0.1.0.dist-info/RECORD",
+          "litellm_cache_optimizer-0.1.0.dist-info/WHEEL",
+          "litellm_cache_optimizer-0.1.0.dist-info/entry_points.txt",
+          "litellm_cache_optimizer-0.1.0.dist-info/licenses/LICENSE"
+        ],
+        "registry_sha256": "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41"
+      }
+    },
+    {
+      "name": "sdist_inventory_package_metadata_registry",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:53.386322+00:00",
+      "ended_at": "2026-11-29T08:43:53.391002+00:00",
+      "details": {
+        "members": 24,
+        "package_files": 19,
+        "inventory": [
+          "litellm_cache_optimizer-0.1.0/LICENSE",
+          "litellm_cache_optimizer-0.1.0/PKG-INFO",
+          "litellm_cache_optimizer-0.1.0/README.md",
+          "litellm_cache_optimizer-0.1.0/_build_backend.py",
+          "litellm_cache_optimizer-0.1.0/pyproject.toml",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/__init__.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/__main__.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/benchmark.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/capabilities.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/cli.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/common.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/dashboard.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/data/knowledge.json",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/evidence.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/gateway.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/integrations/litellm.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/observer.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/py.typed",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/regression.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/reports.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/routing.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/scanner.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/transform.py",
+          "litellm_cache_optimizer-0.1.0/src/cacheopt/usage.py"
+        ],
+        "registry_sha256": "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41"
+      }
+    },
+    {
+      "name": "wheel_create_clean_venv",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:53.391066+00:00",
+      "ended_at": "2026-11-29T08:43:58.292325+00:00",
+      "details": ""
+    },
+    {
+      "name": "wheel_isolated_preflight",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:58.292359+00:00",
+      "ended_at": "2026-11-29T08:43:58.415199+00:00",
+      "details": {
+        "isolated": true,
+        "prefix": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel",
+        "distributions": [
+          "pip"
+        ],
+        "sys_path": [
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\python314.zip",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\DLLs",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\Lib",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314",
+          "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel",
+          "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Lib\\site-packages"
+        ]
+      }
+    },
+    {
+      "name": "wheel_offline_install",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:58.415227+00:00",
+      "ended_at": "2026-11-29T08:43:59.165645+00:00",
+      "details": "Processing C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\dist\\litellm_cache_optimizer-0.1.0-py3-none-any.whl\nInstalling collected packages: litellm-cache-optimizer\nSuccessfully installed litellm-cache-optimizer-0.1.0\n"
+    },
+    {
+      "name": "wheel_isolated_core_registry_scope",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:59.165674+00:00",
+      "ended_at": "2026-11-29T08:43:59.403596+00:00",
+      "details": {
+        "isolated": true,
+        "import_path": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Lib\\site-packages\\cacheopt\\__init__.py",
+        "core_modules_imported": [
+          "cacheopt",
+          "cacheopt.benchmark",
+          "cacheopt.capabilities",
+          "cacheopt.cli",
+          "cacheopt.common",
+          "cacheopt.dashboard",
+          "cacheopt.evidence",
+          "cacheopt.gateway",
+          "cacheopt.observer",
+          "cacheopt.regression",
+          "cacheopt.reports",
+          "cacheopt.routing",
+          "cacheopt.scanner",
+          "cacheopt.transform",
+          "cacheopt.usage"
+        ],
+        "optional_sdks_absent": [
+          "anthropic",
+          "azure",
+          "boto3",
+          "botocore",
+          "cohere",
+          "google",
+          "litellm",
+          "openai"
+        ],
+        "optional_import_attempts": [],
+        "registry_sha256": "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41",
+        "claims": 58,
+        "techniques": 28,
+        "azure_options_scope": "Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility",
+        "azure_options_assertion": "Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.",
+        "azure_usage_limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Use actual deployment and tier prices.",
+          "The guide's read/write billing examples describe Standard PAYG GPT-5.6+; do not infer PTU-M monetary pricing from them."
+        ],
+        "distributions": [
+          "litellm-cache-optimizer",
+          "pip"
+        ]
+      }
+    },
+    {
+      "name": "wheel_module_help",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:59.403627+00:00",
+      "ended_at": "2026-11-29T08:43:59.582423+00:00",
+      "details": "usage: cacheopt [-h]\n                {audit,detect,optimize,review,apply,rollback,capabilities,guide,normalize,observe,dashboard,metrics,keygen,gateway,snapshot,regression,benchmark,verify} ...\n\nStandalone local workflows; optimization always stops at a review boundary.\n\npositional arguments:\n  {audit,detect,optimize,review,apply,rollback,capabilities,guide,normalize,observe,dashboard,metrics,keygen,gateway,snapshot,regression,benchmark,verify}\n    optimize            Read-only audit and review artifacts; never applies.\n    gateway             Trusted loopback-only development relay.\n\noptions:\n  -h, --help            show this help message and exit\n"
+    },
+    {
+      "name": "wheel_console_help",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:59.582450+00:00",
+      "ended_at": "2026-11-29T08:43:59.784733+00:00",
+      "details": "usage: cacheopt [-h]\n                {audit,detect,optimize,review,apply,rollback,capabilities,guide,normalize,observe,dashboard,metrics,keygen,gateway,snapshot,regression,benchmark,verify} ...\n\nStandalone local workflows; optimization always stops at a review boundary.\n\npositional arguments:\n  {audit,detect,optimize,review,apply,rollback,capabilities,guide,normalize,observe,dashboard,metrics,keygen,gateway,snapshot,regression,benchmark,verify}\n    optimize            Read-only audit and review artifacts; never applies.\n    gateway             Trusted loopback-only development relay.\n\noptions:\n  -h, --help            show this help message and exit\n"
+    },
+    {
+      "name": "wheel_installed_cli_registry",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:59.784760+00:00",
+      "ended_at": "2026-11-29T08:43:59.957968+00:00",
+      "details": {
+        "canonical_semantic_equality": true,
+        "claims": 58,
+        "techniques": 28,
+        "full_output": "See matching command log; exact byte parity is checked separately by the installed resource probe."
+      }
+    },
+    {
+      "name": "wheel_real_uninstall",
+      "status": "passed",
+      "started_at": "2026-11-29T08:43:59.958083+00:00",
+      "ended_at": "2026-11-29T08:44:00.497400+00:00",
+      "details": "Found existing installation: litellm-cache-optimizer 0.1.0\nUninstalling litellm-cache-optimizer-0.1.0:\n  Successfully uninstalled litellm-cache-optimizer-0.1.0\n"
+    },
+    {
+      "name": "wheel_uninstall_cleanup",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:00.497426+00:00",
+      "ended_at": "2026-11-29T08:44:00.629417+00:00",
+      "details": {
+        "import_unavailable": true,
+        "package_directory_removed": true,
+        "distribution_metadata_removed": true,
+        "console_commands_removed": true
+      }
+    },
+    {
+      "name": "sdist_create_clean_venv",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:00.629496+00:00",
+      "ended_at": "2026-11-29T08:44:04.983721+00:00",
+      "details": ""
+    },
+    {
+      "name": "sdist_isolated_preflight",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:04.983748+00:00",
+      "ended_at": "2026-11-29T08:44:05.107999+00:00",
+      "details": {
+        "isolated": true,
+        "prefix": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist",
+        "distributions": [
+          "pip"
+        ],
+        "sys_path": [
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\python314.zip",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\DLLs",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\Lib",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314",
+          "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist",
+          "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Lib\\site-packages"
+        ]
+      }
+    },
+    {
+      "name": "sdist_offline_install",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:05.108031+00:00",
+      "ended_at": "2026-11-29T08:44:06.520696+00:00",
+      "details": "Processing C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\dist\\litellm_cache_optimizer-0.1.0.tar.gz\n  Preparing metadata (pyproject.toml): started\n  Preparing metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: litellm-cache-optimizer\n  Building wheel for litellm-cache-optimizer (pyproject.toml): started\n  Building wheel for litellm-cache-optimizer (pyproject.toml): finished with status 'done'\n  Created wheel for litellm-cache-optimizer: filename=litellm_cache_optimizer-0.1.0-py3-none-any.whl size=115528 sha256=5cf03d438b48c378909eac1b6d51ea3c97dc6453a5d4dd339f6297a788dd8285\n  Stored in directory: c:\\users\\bagma\\appdata\\local\\pip\\cache\\wheels\\c3\\50\\ac\\c562764d2fefe93e526d3384606dfec94820a7844a2e5011ed\nSuccessfully built litellm-cache-optimizer\nInstalling collected packages: litellm-cache-optimizer\nSuccessfully installed litellm-cache-optimizer-0.1.0\n"
+    },
+    {
+      "name": "sdist_isolated_core_registry_scope",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:06.520740+00:00",
+      "ended_at": "2026-11-29T08:44:06.743845+00:00",
+      "details": {
+        "isolated": true,
+        "import_path": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Lib\\site-packages\\cacheopt\\__init__.py",
+        "core_modules_imported": [
+          "cacheopt",
+          "cacheopt.benchmark",
+          "cacheopt.capabilities",
+          "cacheopt.cli",
+          "cacheopt.common",
+          "cacheopt.dashboard",
+          "cacheopt.evidence",
+          "cacheopt.gateway",
+          "cacheopt.observer",
+          "cacheopt.regression",
+          "cacheopt.reports",
+          "cacheopt.routing",
+          "cacheopt.scanner",
+          "cacheopt.transform",
+          "cacheopt.usage"
+        ],
+        "optional_sdks_absent": [
+          "anthropic",
+          "azure",
+          "boto3",
+          "botocore",
+          "cohere",
+          "google",
+          "litellm",
+          "openai"
+        ],
+        "optional_import_attempts": [],
+        "registry_sha256": "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41",
+        "claims": 58,
+        "techniques": 28,
+        "azure_options_scope": "Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility",
+        "azure_options_assertion": "Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.",
+        "azure_usage_limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Use actual deployment and tier prices.",
+          "The guide's read/write billing examples describe Standard PAYG GPT-5.6+; do not infer PTU-M monetary pricing from them."
+        ],
+        "distributions": [
+          "litellm-cache-optimizer",
+          "pip"
+        ]
+      }
+    },
+    {
+      "name": "sdist_module_help",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:06.743872+00:00",
+      "ended_at": "2026-11-29T08:44:06.912655+00:00",
+      "details": "usage: cacheopt [-h]\n                {audit,detect,optimize,review,apply,rollback,capabilities,guide,normalize,observe,dashboard,metrics,keygen,gateway,snapshot,regression,benchmark,verify} ...\n\nStandalone local workflows; optimization always stops at a review boundary.\n\npositional arguments:\n  {audit,detect,optimize,review,apply,rollback,capabilities,guide,normalize,observe,dashboard,metrics,keygen,gateway,snapshot,regression,benchmark,verify}\n    optimize            Read-only audit and review artifacts; never applies.\n    gateway             Trusted loopback-only development relay.\n\noptions:\n  -h, --help            show this help message and exit\n"
+    },
+    {
+      "name": "sdist_console_help",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:06.912684+00:00",
+      "ended_at": "2026-11-29T08:44:07.128060+00:00",
+      "details": "usage: cacheopt [-h]\n                {audit,detect,optimize,review,apply,rollback,capabilities,guide,normalize,observe,dashboard,metrics,keygen,gateway,snapshot,regression,benchmark,verify} ...\n\nStandalone local workflows; optimization always stops at a review boundary.\n\npositional arguments:\n  {audit,detect,optimize,review,apply,rollback,capabilities,guide,normalize,observe,dashboard,metrics,keygen,gateway,snapshot,regression,benchmark,verify}\n    optimize            Read-only audit and review artifacts; never applies.\n    gateway             Trusted loopback-only development relay.\n\noptions:\n  -h, --help            show this help message and exit\n"
+    },
+    {
+      "name": "sdist_installed_cli_registry",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:07.128088+00:00",
+      "ended_at": "2026-11-29T08:44:07.311354+00:00",
+      "details": {
+        "canonical_semantic_equality": true,
+        "claims": 58,
+        "techniques": 28,
+        "full_output": "See matching command log; exact byte parity is checked separately by the installed resource probe."
+      }
+    },
+    {
+      "name": "sdist_real_uninstall",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:07.311468+00:00",
+      "ended_at": "2026-11-29T08:44:07.862968+00:00",
+      "details": "Found existing installation: litellm-cache-optimizer 0.1.0\nUninstalling litellm-cache-optimizer-0.1.0:\n  Successfully uninstalled litellm-cache-optimizer-0.1.0\n"
+    },
+    {
+      "name": "sdist_uninstall_cleanup",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:07.862994+00:00",
+      "ended_at": "2026-11-29T08:44:07.978414+00:00",
+      "details": {
+        "import_unavailable": true,
+        "package_directory_removed": true,
+        "distribution_metadata_removed": true,
+        "console_commands_removed": true
+      }
+    },
+    {
+      "name": "release_artifacts_and_canonical_registry_unchanged",
+      "status": "passed",
+      "started_at": "2026-11-29T08:44:07.978451+00:00",
+      "ended_at": "2026-11-29T08:44:07.979976+00:00",
+      "details": [
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "commands": [
+    {
+      "name": "wheel-create-venv",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "venv",
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:43:53.391075+00:00",
+      "ended_at": "2026-11-29T08:43:58.292042+00:00",
+      "duration_seconds": 4.900978,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/01-wheel-create-venv.log",
+      "log_sha256": "92cd60b606812f3e8f6b9d6e4c6182142e33315fe0760ab421604de6277a05f4",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "wheel-preflight",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import importlib.metadata, importlib.util, json, pathlib, site, sys\nprefix = pathlib.Path(sys.prefix).resolve()\nassert sys.flags.isolated == 1 and sys.flags.ignore_environment == 1 and sys.flags.no_user_site == 1\nassert sys.prefix != sys.base_prefix and site.ENABLE_USER_SITE is False\nassert importlib.util.find_spec(\"cacheopt\") is None\nassert all(pathlib.Path(p).resolve().is_relative_to(prefix) for p in sys.path if p.endswith(\"site-packages\"))\nnames = sorted(str(d.metadata[\"Name\"]).lower() for d in importlib.metadata.distributions())\nassert names == [\"pip\"], names\nprint(json.dumps({\"isolated\": True, \"prefix\": str(prefix), \"distributions\": names, \"sys_path\": sys.path}))\n"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:43:58.292386+00:00",
+      "ended_at": "2026-11-29T08:43:58.414951+00:00",
+      "duration_seconds": 0.122572,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/02-wheel-preflight.log",
+      "log_sha256": "7a268bd05cbfa20c554a5080690a215c66d43eced394387a122fac03708c1e2f",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "wheel-install",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--no-build-isolation",
+        "--disable-pip-version-check",
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\dist\\litellm_cache_optimizer-0.1.0-py3-none-any.whl"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:43:58.415233+00:00",
+      "ended_at": "2026-11-29T08:43:59.165413+00:00",
+      "duration_seconds": 0.750189,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/03-wheel-install.log",
+      "log_sha256": "48bf4586561044c1ea4842e55a700ae9de8903d025ed5f18e38aef848f7a8140",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "wheel-installed-probe",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import hashlib, importlib, importlib.abc, importlib.metadata, importlib.util, json, pathlib, site, sys\nfrom importlib import resources\nprefix = pathlib.Path(sys.prefix).resolve()\nassert sys.flags.isolated == 1 and sys.flags.ignore_environment == 1 and sys.flags.no_user_site == 1\nassert sys.prefix != sys.base_prefix and site.ENABLE_USER_SITE is False\nassert all(pathlib.Path(p).resolve().is_relative_to(prefix) for p in sys.path if p.endswith(\"site-packages\"))\noptional = {\"litellm\", \"openai\", \"anthropic\", \"google\", \"boto3\", \"botocore\", \"azure\", \"cohere\"}\nassert all(importlib.util.find_spec(name) is None for name in optional)\nattempted = []\nclass BlockOptional(importlib.abc.MetaPathFinder):\n    def find_spec(self, fullname, path=None, target=None):\n        if fullname.split(\".\")[0] in optional:\n            attempted.append(fullname)\n            raise ImportError(\"optional SDK import forbidden during core probe: \" + fullname)\n        return None\nsys.meta_path.insert(0, BlockOptional())\nmodules = [\"cacheopt\", \"cacheopt.benchmark\", \"cacheopt.capabilities\", \"cacheopt.cli\", \"cacheopt.common\",\n           \"cacheopt.dashboard\", \"cacheopt.evidence\", \"cacheopt.gateway\", \"cacheopt.observer\",\n           \"cacheopt.regression\", \"cacheopt.reports\", \"cacheopt.routing\", \"cacheopt.scanner\",\n           \"cacheopt.transform\", \"cacheopt.usage\"]\nfor name in modules:\n    loaded = importlib.import_module(name)\n    assert pathlib.Path(loaded.__file__).resolve().is_relative_to(prefix), (name, loaded.__file__)\nassert not attempted, attempted\nraw = resources.files(\"cacheopt\").joinpath(\"data\", \"knowledge.json\").read_bytes()\nsha = hashlib.sha256(raw).hexdigest()\nassert sha == sys.argv[1], (sha, sys.argv[1])\nvalue = importlib.import_module(\"cacheopt.capabilities\").knowledge()\nassert json.loads(raw) == value\nassert len(value[\"claims\"]) == 58 and len(value[\"techniques\"]) == 28\noptions = next(claim for claim in value[\"claims\"] if claim[\"id\"] == \"AZURE_OPTIONS\")\nusage = next(claim for claim in value[\"claims\"] if claim[\"id\"] == \"AZURE_USAGE\")\nassert options[\"scope\"] == \"Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility\"\nassert \"Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+.\" in options[\"assertion\"]\nassert any(\"Standard PAYG GPT-5.6+\" in item and \"do not infer PTU-M monetary pricing\" in item for item in usage[\"limitations\"])\nassert resources.files(\"cacheopt\").joinpath(\"py.typed\").is_file()\nnames = sorted(str(d.metadata[\"Name\"]).lower() for d in importlib.metadata.distributions())\nassert names == [\"litellm-cache-optimizer\", \"pip\"], names\ndist = importlib.metadata.distribution(\"litellm-cache-optimizer\")\nassert any(entry.name == \"cacheopt\" and entry.value == \"cacheopt.cli:main\" and entry.group == \"console_scripts\" for entry in dist.entry_points)\nassert dist.version == \"0.1.0\"\nprint(json.dumps({\"isolated\": True, \"import_path\": importlib.import_module(\"cacheopt\").__file__,\n    \"core_modules_imported\": modules, \"optional_sdks_absent\": sorted(optional), \"optional_import_attempts\": attempted,\n    \"registry_sha256\": sha, \"claims\": len(value[\"claims\"]), \"techniques\": len(value[\"techniques\"]),\n    \"azure_options_scope\": options[\"scope\"], \"azure_options_assertion\": options[\"assertion\"],\n    \"azure_usage_limitations\": usage[\"limitations\"], \"distributions\": names}))\n",
+        "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:43:59.165681+00:00",
+      "ended_at": "2026-11-29T08:43:59.403307+00:00",
+      "duration_seconds": 0.237636,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/04-wheel-installed-probe.log",
+      "log_sha256": "f3844753cbdf9a9f4addebf53b4bb158a4ded12db9f75539b76d920719c63fb5",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "wheel-module-help",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "cacheopt",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:43:59.403633+00:00",
+      "ended_at": "2026-11-29T08:43:59.582225+00:00",
+      "duration_seconds": 0.1786,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/05-wheel-module-help.log",
+      "log_sha256": "94f1271f5980aecc63f2371976d28577fc44ccaee16d223f0e9e3aac8c892a83",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "wheel-console-help",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Scripts\\cacheopt.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:43:59.582469+00:00",
+      "ended_at": "2026-11-29T08:43:59.784543+00:00",
+      "duration_seconds": 0.202081,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/06-wheel-console-help.log",
+      "log_sha256": "94f1271f5980aecc63f2371976d28577fc44ccaee16d223f0e9e3aac8c892a83",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "wheel-capabilities",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "cacheopt",
+        "capabilities"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:43:59.784766+00:00",
+      "ended_at": "2026-11-29T08:43:59.957293+00:00",
+      "duration_seconds": 0.172536,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/07-wheel-capabilities.log",
+      "log_sha256": "a2d17a068d6e0b7da0022164b929bee0351bfa41cb94ff52ae092058a50b79bf",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "wheel-uninstall",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "uninstall",
+        "-y",
+        "--disable-pip-version-check",
+        "litellm-cache-optimizer"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:43:59.958095+00:00",
+      "ended_at": "2026-11-29T08:44:00.497178+00:00",
+      "duration_seconds": 0.53909,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/08-wheel-uninstall.log",
+      "log_sha256": "da5f02569de15a616e33b19b99a08260edc8793960ffff3c592b4a4a0d6d9c2b",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "wheel-uninstalled-probe",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import importlib.metadata, importlib.util, json, pathlib, sys\nassert sys.flags.isolated == 1\nassert importlib.util.find_spec(\"cacheopt\") is None\nprefix = pathlib.Path(sys.prefix)\nassert not (prefix / \"Lib\" / \"site-packages\" / \"cacheopt\").exists()\nassert not list((prefix / \"Lib\" / \"site-packages\").glob(\"litellm_cache_optimizer*.dist-info\"))\nassert not list((prefix / \"Scripts\").glob(\"cacheopt*\"))\ntry:\n    importlib.metadata.distribution(\"litellm-cache-optimizer\")\nexcept importlib.metadata.PackageNotFoundError:\n    pass\nelse:\n    raise AssertionError(\"package metadata still installed\")\nassert sorted(str(d.metadata[\"Name\"]).lower() for d in importlib.metadata.distributions()) == [\"pip\"]\nprint(json.dumps({\"import_unavailable\": True, \"package_directory_removed\": True,\n                  \"distribution_metadata_removed\": True, \"console_commands_removed\": True}))\n"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:44:00.497434+00:00",
+      "ended_at": "2026-11-29T08:44:00.629147+00:00",
+      "duration_seconds": 0.131724,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/09-wheel-uninstalled-probe.log",
+      "log_sha256": "059016514c4b4fd4e6a54e7d98403387e2ba923e924adc7f1b62874f0403d2b2",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "sdist-create-venv",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "venv",
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:44:00.629508+00:00",
+      "ended_at": "2026-11-29T08:44:04.983526+00:00",
+      "duration_seconds": 4.354023,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/10-sdist-create-venv.log",
+      "log_sha256": "92cd60b606812f3e8f6b9d6e4c6182142e33315fe0760ab421604de6277a05f4",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "sdist-preflight",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import importlib.metadata, importlib.util, json, pathlib, site, sys\nprefix = pathlib.Path(sys.prefix).resolve()\nassert sys.flags.isolated == 1 and sys.flags.ignore_environment == 1 and sys.flags.no_user_site == 1\nassert sys.prefix != sys.base_prefix and site.ENABLE_USER_SITE is False\nassert importlib.util.find_spec(\"cacheopt\") is None\nassert all(pathlib.Path(p).resolve().is_relative_to(prefix) for p in sys.path if p.endswith(\"site-packages\"))\nnames = sorted(str(d.metadata[\"Name\"]).lower() for d in importlib.metadata.distributions())\nassert names == [\"pip\"], names\nprint(json.dumps({\"isolated\": True, \"prefix\": str(prefix), \"distributions\": names, \"sys_path\": sys.path}))\n"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:44:04.983770+00:00",
+      "ended_at": "2026-11-29T08:44:05.107711+00:00",
+      "duration_seconds": 0.123953,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/11-sdist-preflight.log",
+      "log_sha256": "1daba9b04bc16d937960e3c7f0666dbdf09232a413cbce1a42f94b66e5ad92c1",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "sdist-install",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--no-index",
+        "--no-deps",
+        "--no-build-isolation",
+        "--disable-pip-version-check",
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\dist\\litellm_cache_optimizer-0.1.0.tar.gz"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:44:05.108039+00:00",
+      "ended_at": "2026-11-29T08:44:06.520365+00:00",
+      "duration_seconds": 1.412342,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/12-sdist-install.log",
+      "log_sha256": "6e7b33933da4ec28fe64b5dcbdb0c1be1ea58a082a2f26569be4f96e6e15b509",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "sdist-installed-probe",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import hashlib, importlib, importlib.abc, importlib.metadata, importlib.util, json, pathlib, site, sys\nfrom importlib import resources\nprefix = pathlib.Path(sys.prefix).resolve()\nassert sys.flags.isolated == 1 and sys.flags.ignore_environment == 1 and sys.flags.no_user_site == 1\nassert sys.prefix != sys.base_prefix and site.ENABLE_USER_SITE is False\nassert all(pathlib.Path(p).resolve().is_relative_to(prefix) for p in sys.path if p.endswith(\"site-packages\"))\noptional = {\"litellm\", \"openai\", \"anthropic\", \"google\", \"boto3\", \"botocore\", \"azure\", \"cohere\"}\nassert all(importlib.util.find_spec(name) is None for name in optional)\nattempted = []\nclass BlockOptional(importlib.abc.MetaPathFinder):\n    def find_spec(self, fullname, path=None, target=None):\n        if fullname.split(\".\")[0] in optional:\n            attempted.append(fullname)\n            raise ImportError(\"optional SDK import forbidden during core probe: \" + fullname)\n        return None\nsys.meta_path.insert(0, BlockOptional())\nmodules = [\"cacheopt\", \"cacheopt.benchmark\", \"cacheopt.capabilities\", \"cacheopt.cli\", \"cacheopt.common\",\n           \"cacheopt.dashboard\", \"cacheopt.evidence\", \"cacheopt.gateway\", \"cacheopt.observer\",\n           \"cacheopt.regression\", \"cacheopt.reports\", \"cacheopt.routing\", \"cacheopt.scanner\",\n           \"cacheopt.transform\", \"cacheopt.usage\"]\nfor name in modules:\n    loaded = importlib.import_module(name)\n    assert pathlib.Path(loaded.__file__).resolve().is_relative_to(prefix), (name, loaded.__file__)\nassert not attempted, attempted\nraw = resources.files(\"cacheopt\").joinpath(\"data\", \"knowledge.json\").read_bytes()\nsha = hashlib.sha256(raw).hexdigest()\nassert sha == sys.argv[1], (sha, sys.argv[1])\nvalue = importlib.import_module(\"cacheopt.capabilities\").knowledge()\nassert json.loads(raw) == value\nassert len(value[\"claims\"]) == 58 and len(value[\"techniques\"]) == 28\noptions = next(claim for claim in value[\"claims\"] if claim[\"id\"] == \"AZURE_OPTIONS\")\nusage = next(claim for claim in value[\"claims\"] if claim[\"id\"] == \"AZURE_USAGE\")\nassert options[\"scope\"] == \"Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility\"\nassert \"Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+.\" in options[\"assertion\"]\nassert any(\"Standard PAYG GPT-5.6+\" in item and \"do not infer PTU-M monetary pricing\" in item for item in usage[\"limitations\"])\nassert resources.files(\"cacheopt\").joinpath(\"py.typed\").is_file()\nnames = sorted(str(d.metadata[\"Name\"]).lower() for d in importlib.metadata.distributions())\nassert names == [\"litellm-cache-optimizer\", \"pip\"], names\ndist = importlib.metadata.distribution(\"litellm-cache-optimizer\")\nassert any(entry.name == \"cacheopt\" and entry.value == \"cacheopt.cli:main\" and entry.group == \"console_scripts\" for entry in dist.entry_points)\nassert dist.version == \"0.1.0\"\nprint(json.dumps({\"isolated\": True, \"import_path\": importlib.import_module(\"cacheopt\").__file__,\n    \"core_modules_imported\": modules, \"optional_sdks_absent\": sorted(optional), \"optional_import_attempts\": attempted,\n    \"registry_sha256\": sha, \"claims\": len(value[\"claims\"]), \"techniques\": len(value[\"techniques\"]),\n    \"azure_options_scope\": options[\"scope\"], \"azure_options_assertion\": options[\"assertion\"],\n    \"azure_usage_limitations\": usage[\"limitations\"], \"distributions\": names}))\n",
+        "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:44:06.520753+00:00",
+      "ended_at": "2026-11-29T08:44:06.743598+00:00",
+      "duration_seconds": 0.222851,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/13-sdist-installed-probe.log",
+      "log_sha256": "bd0d1c6233c43cf455fcb1cd09b64cc1504b3bd1a41321b6a93eb29be54fe577",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "sdist-module-help",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "cacheopt",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:44:06.743879+00:00",
+      "ended_at": "2026-11-29T08:44:06.912362+00:00",
+      "duration_seconds": 0.168493,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/14-sdist-module-help.log",
+      "log_sha256": "94f1271f5980aecc63f2371976d28577fc44ccaee16d223f0e9e3aac8c892a83",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "sdist-console-help",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Scripts\\cacheopt.exe",
+        "--help"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:44:06.912724+00:00",
+      "ended_at": "2026-11-29T08:44:07.127854+00:00",
+      "duration_seconds": 0.215137,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/15-sdist-console-help.log",
+      "log_sha256": "94f1271f5980aecc63f2371976d28577fc44ccaee16d223f0e9e3aac8c892a83",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "sdist-capabilities",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "cacheopt",
+        "capabilities"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:44:07.128094+00:00",
+      "ended_at": "2026-11-29T08:44:07.310704+00:00",
+      "duration_seconds": 0.182616,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/16-sdist-capabilities.log",
+      "log_sha256": "a2d17a068d6e0b7da0022164b929bee0351bfa41cb94ff52ae092058a50b79bf",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "sdist-uninstall",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "uninstall",
+        "-y",
+        "--disable-pip-version-check",
+        "litellm-cache-optimizer"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:44:07.311475+00:00",
+      "ended_at": "2026-11-29T08:44:07.862775+00:00",
+      "duration_seconds": 0.551307,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/17-sdist-uninstall.log",
+      "log_sha256": "da5f02569de15a616e33b19b99a08260edc8793960ffff3c592b4a4a0d6d9c2b",
+      "pythonpath_removed": true
+    },
+    {
+      "name": "sdist-uninstalled-probe",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Scripts\\python.exe",
+        "-I",
+        "-B",
+        "-c",
+        "import importlib.metadata, importlib.util, json, pathlib, sys\nassert sys.flags.isolated == 1\nassert importlib.util.find_spec(\"cacheopt\") is None\nprefix = pathlib.Path(sys.prefix)\nassert not (prefix / \"Lib\" / \"site-packages\" / \"cacheopt\").exists()\nassert not list((prefix / \"Lib\" / \"site-packages\").glob(\"litellm_cache_optimizer*.dist-info\"))\nassert not list((prefix / \"Scripts\").glob(\"cacheopt*\"))\ntry:\n    importlib.metadata.distribution(\"litellm-cache-optimizer\")\nexcept importlib.metadata.PackageNotFoundError:\n    pass\nelse:\n    raise AssertionError(\"package metadata still installed\")\nassert sorted(str(d.metadata[\"Name\"]).lower() for d in importlib.metadata.distributions()) == [\"pip\"]\nprint(json.dumps({\"import_unavailable\": True, \"package_directory_removed\": True,\n                  \"distribution_metadata_removed\": True, \"console_commands_removed\": True}))\n"
+      ],
+      "cwd": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125",
+      "started_at": "2026-11-29T08:44:07.863000+00:00",
+      "ended_at": "2026-11-29T08:44:07.978162+00:00",
+      "duration_seconds": 0.115171,
+      "exit_code": 0,
+      "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/18-sdist-uninstalled-probe.log",
+      "log_sha256": "059016514c4b4fd4e6a54e7d98403387e2ba923e924adc7f1b62874f0403d2b2",
+      "pythonpath_removed": true
+    }
+  ],
+  "environments": [
+    {
+      "artifact_kind": "wheel",
+      "venv": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel",
+      "preflight": {
+        "isolated": true,
+        "prefix": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel",
+        "distributions": [
+          "pip"
+        ],
+        "sys_path": [
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\python314.zip",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\DLLs",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\Lib",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314",
+          "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel",
+          "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Lib\\site-packages"
+        ]
+      },
+      "installed_probe": {
+        "isolated": true,
+        "import_path": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-wheel\\Lib\\site-packages\\cacheopt\\__init__.py",
+        "core_modules_imported": [
+          "cacheopt",
+          "cacheopt.benchmark",
+          "cacheopt.capabilities",
+          "cacheopt.cli",
+          "cacheopt.common",
+          "cacheopt.dashboard",
+          "cacheopt.evidence",
+          "cacheopt.gateway",
+          "cacheopt.observer",
+          "cacheopt.regression",
+          "cacheopt.reports",
+          "cacheopt.routing",
+          "cacheopt.scanner",
+          "cacheopt.transform",
+          "cacheopt.usage"
+        ],
+        "optional_sdks_absent": [
+          "anthropic",
+          "azure",
+          "boto3",
+          "botocore",
+          "cohere",
+          "google",
+          "litellm",
+          "openai"
+        ],
+        "optional_import_attempts": [],
+        "registry_sha256": "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41",
+        "claims": 58,
+        "techniques": 28,
+        "azure_options_scope": "Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility",
+        "azure_options_assertion": "Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.",
+        "azure_usage_limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Use actual deployment and tier prices.",
+          "The guide's read/write billing examples describe Standard PAYG GPT-5.6+; do not infer PTU-M monetary pricing from them."
+        ],
+        "distributions": [
+          "litellm-cache-optimizer",
+          "pip"
+        ]
+      },
+      "uninstalled_probe": {
+        "import_unavailable": true,
+        "package_directory_removed": true,
+        "distribution_metadata_removed": true,
+        "console_commands_removed": true
+      }
+    },
+    {
+      "artifact_kind": "sdist",
+      "venv": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist",
+      "preflight": {
+        "isolated": true,
+        "prefix": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist",
+        "distributions": [
+          "pip"
+        ],
+        "sys_path": [
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\python314.zip",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\DLLs",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314\\Lib",
+          "C:\\Users\\bagma\\AppData\\Local\\Programs\\Python\\Python314",
+          "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist",
+          "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Lib\\site-packages"
+        ]
+      },
+      "installed_probe": {
+        "isolated": true,
+        "import_path": "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\artifacts\\followup\\isolated-installs\\20261129T084353Z-624b88164125\\venv-sdist\\Lib\\site-packages\\cacheopt\\__init__.py",
+        "core_modules_imported": [
+          "cacheopt",
+          "cacheopt.benchmark",
+          "cacheopt.capabilities",
+          "cacheopt.cli",
+          "cacheopt.common",
+          "cacheopt.dashboard",
+          "cacheopt.evidence",
+          "cacheopt.gateway",
+          "cacheopt.observer",
+          "cacheopt.regression",
+          "cacheopt.reports",
+          "cacheopt.routing",
+          "cacheopt.scanner",
+          "cacheopt.transform",
+          "cacheopt.usage"
+        ],
+        "optional_sdks_absent": [
+          "anthropic",
+          "azure",
+          "boto3",
+          "botocore",
+          "cohere",
+          "google",
+          "litellm",
+          "openai"
+        ],
+        "optional_import_attempts": [],
+        "registry_sha256": "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41",
+        "claims": 58,
+        "techniques": 28,
+        "azure_options_scope": "Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility",
+        "azure_options_assertion": "Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.",
+        "azure_usage_limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Use actual deployment and tier prices.",
+          "The guide's read/write billing examples describe Standard PAYG GPT-5.6+; do not infer PTU-M monetary pricing from them."
+        ],
+        "distributions": [
+          "litellm-cache-optimizer",
+          "pip"
+        ]
+      },
+      "uninstalled_probe": {
+        "import_unavailable": true,
+        "package_directory_removed": true,
+        "distribution_metadata_removed": true,
+        "console_commands_removed": true
+      }
+    }
+  ],
+  "error": null,
+  "limitations": [
+    "Available Windows/Python 3.14 runtime only; no other runtime/platform was executed.",
+    "Azure scope checks verify installed documentary text parity; they are not provider experiments.",
+    "No optional SDK or live integration compatibility is established by dependency-free core imports.",
+    "The sdist installation wrote its freshly built wheel to the ordinary pip user cache; installs and uninstall probes operated only in the two clean virtual environments."
+  ],
+  "sdist_rebuild": {
+    "fresh_wheel_build_observed": true,
+    "wheel_filename": "litellm_cache_optimizer-0.1.0-py3-none-any.whl",
+    "size_bytes": 115528,
+    "sha256": "5cf03d438b48c378909eac1b6d51ea3c97dc6453a5d4dd339f6297a788dd8285",
+    "matches_release_wheel": true,
+    "log_path": "artifacts/followup/isolated-installs/20261129T084353Z-624b88164125/12-sdist-install.log",
+    "cache_note": "pip stored the newly built wheel in its ordinary per-user cache; it did not replay a cached wheel. No global package was installed."
+  },
+  "report_finalized_at_utc": "2026-11-29T08:45:26.783336+00:00"
+}

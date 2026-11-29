@@ -1,0 +1,248 @@
+{
+  "recorded_at": "2026-11-29T08:39:35.115282+00:00",
+  "initial_checks": [
+    {
+      "name": "generate",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "maintainer.generate",
+        "--root",
+        "."
+      ],
+      "started_at": "2026-11-29T08:31:03.387797+00:00",
+      "ended_at": "2026-11-29T08:31:04.461835+00:00",
+      "exit_code": 0,
+      "log_path": "artifacts/followup/generate.txt",
+      "log_sha256": "6749f646dbd52356f3f4c4fbe6b0fa6426c0a9ca70cbc4002f97eaf641b22852"
+    },
+    {
+      "name": "generation_parity",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "maintainer.generate",
+        "--root",
+        ".",
+        "--check"
+      ],
+      "started_at": "2026-11-29T08:31:04.462669+00:00",
+      "ended_at": "2026-11-29T08:31:05.460625+00:00",
+      "exit_code": 0,
+      "log_path": "artifacts/followup/generation_parity.txt",
+      "log_sha256": "2a925f5bf5022db940dae55b0d2b9845f6690e581843cce86b32205fb9b292b7"
+    },
+    {
+      "name": "lint",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "maintainer",
+        "_build_backend.py"
+      ],
+      "started_at": "2026-11-29T08:31:05.461384+00:00",
+      "ended_at": "2026-11-29T08:31:05.588027+00:00",
+      "exit_code": 0,
+      "log_path": "artifacts/followup/lint.txt",
+      "log_sha256": "98733c3446b52dc3e6b6943142b19a142025d9727521f6abc3783a20e4b6d3c6"
+    },
+    {
+      "name": "typing",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "mypy",
+        "--strict",
+        "src/cacheopt",
+        "maintainer",
+        "_build_backend.py"
+      ],
+      "started_at": "2026-11-29T08:31:05.588832+00:00",
+      "ended_at": "2026-11-29T08:31:11.275849+00:00",
+      "exit_code": 0,
+      "log_path": "artifacts/followup/typing.txt",
+      "log_sha256": "8cac014ae633f45865aa700f3cd9f9ce7e45d13adbae26d2cafe076405f54757"
+    },
+    {
+      "name": "offline_tests",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "-m",
+        "not live",
+        "-p",
+        "no:cacheprovider",
+        "--cov=cacheopt",
+        "--cov=maintainer",
+        "--cov=_build_backend",
+        "--cov-report=term",
+        "--junitxml=artifacts/followup/junit.xml"
+      ],
+      "started_at": "2026-11-29T08:31:11.276675+00:00",
+      "ended_at": "2026-11-29T08:32:39.399192+00:00",
+      "exit_code": 1,
+      "log_path": "artifacts/followup/offline_tests.txt",
+      "log_sha256": "1df3a8b23deb5363fa4d54f21d2cd7b0a433b665af81b93cc0e054e2f368194e"
+    }
+  ],
+  "initial_offline_tests": {
+    "tests": 734,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 5,
+    "passed": 727
+  },
+  "recovery_checks": [
+    {
+      "name": "regenerate",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "maintainer.generate",
+        "--root",
+        "."
+      ],
+      "started_at": "2026-11-29T08:38:54.979809+00:00",
+      "ended_at": "2026-11-29T08:38:56.091640+00:00",
+      "exit_code": 0,
+      "evidence": {
+        "path": "artifacts/followup/regenerate.txt",
+        "sha256": "1fe5fdd44ad5db285d82d45346a5a7d5612d6888fce41d3c9a4382adbdd5eb27"
+      }
+    },
+    {
+      "name": "recovery_generation_parity",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "maintainer.generate",
+        "--root",
+        ".",
+        "--check"
+      ],
+      "started_at": "2026-11-29T08:38:56.092912+00:00",
+      "ended_at": "2026-11-29T08:38:57.051893+00:00",
+      "exit_code": 0,
+      "evidence": {
+        "path": "artifacts/followup/recovery_generation_parity.txt",
+        "sha256": "91b63a17fc75dc9e6e6bb9fe8f67516934fd24d6a6d0405462923fc7dc384e81"
+      }
+    },
+    {
+      "name": "registry_generator_recovery",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pytest",
+        "tests/test_capabilities.py",
+        "tests/test_generated.py",
+        "-p",
+        "no:cacheprovider",
+        "--junitxml=artifacts/followup/recovery-junit.xml"
+      ],
+      "started_at": "2026-11-29T08:38:57.052718+00:00",
+      "ended_at": "2026-11-29T08:39:33.231022+00:00",
+      "exit_code": 0,
+      "evidence": {
+        "path": "artifacts/followup/registry_generator_recovery.txt",
+        "sha256": "5b54f1fd0ef76740cc98cceccd8be697e774b85005d9b8d4696468b023b1c860"
+      }
+    },
+    {
+      "name": "build",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "build"
+      ],
+      "started_at": "2026-11-29T08:39:33.231935+00:00",
+      "ended_at": "2026-11-29T08:39:34.697867+00:00",
+      "exit_code": 0,
+      "evidence": {
+        "path": "artifacts/followup/build.txt",
+        "sha256": "4db6b6a2f616bc4573cdcd79d4fdc787cece66e223fa1c12da982a1d443560d5"
+      }
+    },
+    {
+      "name": "synthetic_benchmark",
+      "command": [
+        "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+        "-m",
+        "cacheopt",
+        "benchmark",
+        "--output",
+        "artifacts/followup/benchmark.json"
+      ],
+      "started_at": "2026-11-29T08:39:34.698721+00:00",
+      "ended_at": "2026-11-29T08:39:35.055070+00:00",
+      "exit_code": 0,
+      "evidence": {
+        "path": "artifacts/followup/synthetic_benchmark.txt",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      }
+    }
+  ],
+  "focused_recovery_tests": {
+    "tests": 80,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 1,
+    "passed": 79
+  },
+  "initial_failures_resolved_by": "Generator now copies canonical bytes to packaged CLI data; actual capabilities and mutation tests pass. Unchanged passing offline cases were not replayed; full hosted CI remains a separate pending gate.",
+  "packages": {
+    "wheel": {
+      "path": "dist/litellm_cache_optimizer-0.1.0-py3-none-any.whl",
+      "sha256": "5cf03d438b48c378909eac1b6d51ea3c97dc6453a5d4dd339f6297a788dd8285",
+      "members": 24,
+      "excluded_maintainer_owner_workflow_files": 0
+    },
+    "sdist": {
+      "path": "dist/litellm_cache_optimizer-0.1.0.tar.gz",
+      "sha256": "7136cae6500211eef2dc2f8437118249758741131345f2575390c932aad30555",
+      "members": 24,
+      "excluded_maintainer_owner_workflow_files": 0
+    },
+    "plugin": {
+      "path": "artifacts/followup/litellm-cache-optimizer-plugin.zip",
+      "sha256": "1b2b125e8195a299b796b53e33c712a21b5363bbc595b070d323b510b8105f95",
+      "members": 29,
+      "excluded_maintainer_owner_workflow_files": 0
+    }
+  },
+  "source_manifest": {
+    "src/cacheopt/__init__.py": "7d410a06dd25e40c7a95d86217ec73e8e8a44481aa85892f9399912fcd8c052a",
+    "src/cacheopt/__main__.py": "8b04eb2e46fd48503056c7ebd796beed8f0e7be477fc6cf510f2ac0fda6d297a",
+    "src/cacheopt/benchmark.py": "550399386b1432586e05b4671299661a5c201d2a2c31f55469dbff8598a67841",
+    "src/cacheopt/capabilities.py": "f6396e8234f982a3a9a4c941a4acbe543ebc00765c32933e31efcb52ad20f251",
+    "src/cacheopt/cli.py": "4e977f0651d349de57bb2df6df594ccdbefa100e94f9b3e800428fc2452704db",
+    "src/cacheopt/common.py": "9d839eefb639dbeadae8892caec9792a9f37aac4785c886e991232532a37aefb",
+    "src/cacheopt/dashboard.py": "5b6220ca80bbfa7f4ea2cc8f247d2ed16be9e795b6cd70a55d1b18f4e609d2f7",
+    "src/cacheopt/evidence.py": "67465cd61d4381661425e47d767939c98e0f98019c1a07b386941f7a5e394880",
+    "src/cacheopt/gateway.py": "da3fd4bc5be532000075d711bf84aa7c09b088f143adc9cde88b84cb7b867c46",
+    "src/cacheopt/integrations/litellm.py": "f0b2c1bc4a6b69746d8d2d1d0ffb8e68c8f7aa49b280d0e81af18941a209d8fe",
+    "src/cacheopt/observer.py": "a6f0ffaaebf775bdab93c47620983b6327ad55317aeacef1910efc6999790dde",
+    "src/cacheopt/regression.py": "38c7d25f9c734bca2861d316c574a7bcf159bfe9f76495d574dfab24f8686cf4",
+    "src/cacheopt/reports.py": "5ed33e419d4e9a4949573daf72f5503ecbef6a26cfa7e6b23472682fc49555f2",
+    "src/cacheopt/routing.py": "d013eb41193772b2b03f5005cea54507c12e6f527795cd25d560f3cdc6ee073a",
+    "src/cacheopt/scanner.py": "a682561d2885f205dd4a599ad6ee796faefd575a584ede1fdf6580b5ee246e6a",
+    "src/cacheopt/transform.py": "85aaed8d2f98d6b72c667068be2650f72190a0c5b8949dc8eed431a51d5f69e4",
+    "src/cacheopt/usage.py": "0f5a8cb5a39d809999823d81469d95697d00791cd8f35df0697a792e1175920c",
+    "maintainer/__init__.py": "e96cba3f398aa02eb720f0b1b43eeba7e26ba8af8f954d5bbd3f1b1601732eab",
+    "maintainer/generate.py": "0ce313bd0c761b1826105f8ff05532a208f1b529c06abbeb5dce41f7f206261e",
+    "maintainer/issues.py": "680538c22673de65303e6cc3a78092ec7876dbc53e5765c44822cb5d25d42890",
+    "maintainer/refresh.py": "418d001c6b8f4ca50347088d76433a6488ff1f927a90d18a73355a4e322a372e",
+    "maintainer/staleness.py": "82a3fe5f03ffbb49bf086087399d281f9205f3dfc1c2f2a004b1a8d636cb311c",
+    "_build_backend.py": "3eae3d1420c51e512dca4c712a13de08f2ea1e9d156080a8bb53f6b671f86489",
+    "pyproject.toml": "8742ae4fa7414dfd9931d14a6d4617fb99647c480dc7d92cfb9c94e627796670",
+    "knowledge/claims.json": "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41",
+    "src/cacheopt/data/knowledge.json": "1f3a42c02c03068ee26ff7ae03c5d1aeb804e7ea8c129cab0a760d840b74ee41"
+  },
+  "paid_provider_calls": 0,
+  "successful_refresh_advanced": false
+}

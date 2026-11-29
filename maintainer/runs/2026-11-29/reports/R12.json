@@ -1,0 +1,439 @@
+{
+  "schema_version": 1,
+  "task_id": "R12",
+  "agent_id": "/root/verify_adversarial_evidence",
+  "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+  "started_at": "2026-11-29T07:16:46.070088+00:00",
+  "status": "completed_with_explicit_unverified_policy",
+  "assigned_claim_ids": [
+    "REGRESSION_BOUNDARY",
+    "REGRESSION_HMAC",
+    "EVIDENCE_DEPENDENCY_COVERAGE",
+    "EVIDENCE_ANCHORS",
+    "EVIDENCE_SCHEMA_LIMIT"
+  ],
+  "source_transport": [
+    {
+      "url": "https://agentskills.io/specification",
+      "retrieval_started_at": "2026-11-29T07:19:47.812340+00:00",
+      "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+      "source_freshness": "unknown",
+      "status": 200,
+      "source_status": "fetched",
+      "effective_url": "https://agentskills.io/specification",
+      "retrieved_at": "2026-11-29T07:19:49.621398+00:00",
+      "content_digest": "a6df78f1bb6222bd10ae5f45735bf5a8334b8d40efd4a5dff187449d41cc03de",
+      "byte_count": 247594,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Last-Modified": "Sat, 28 Nov 2026 20:20:56 GMT",
+        "Age": "41694",
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0"
+      },
+      "check_strings": {
+        "references": true
+      }
+    },
+    {
+      "url": "https://docs.python.org/3.14/library/hmac.html",
+      "retrieval_started_at": "2026-11-29T07:19:47.813273+00:00",
+      "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+      "source_freshness": "unknown",
+      "status": 200,
+      "source_status": "fetched",
+      "effective_url": "https://docs.python.org/3.14/library/hmac.html",
+      "retrieved_at": "2026-11-29T07:19:49.661174+00:00",
+      "content_digest": "44937100748e1ccf90b23174af23dda84fc4eacee6efdf3e404b1815594dac9d",
+      "byte_count": 30138,
+      "headers": {
+        "Content-Type": "text/html",
+        "ETag": "\"6b0b9ffd-75ba\"",
+        "Last-Modified": "Sun, 29 Nov 2026 03:46:05 GMT",
+        "Age": "0"
+      },
+      "check_strings": {
+        "compare_digest": true
+      }
+    },
+    {
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+      "retrieval_started_at": "2026-11-29T07:19:47.814099+00:00",
+      "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+      "source_freshness": "unknown",
+      "status": 200,
+      "source_status": "fetched",
+      "effective_url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+      "retrieved_at": "2026-11-29T07:19:49.894599+00:00",
+      "content_digest": "2d1f0699276dc7c2383738770c8a3e190c754e47d534c4c0d78c70db8d790f2c",
+      "byte_count": 169790,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "public, max-age=0, must-revalidate"
+      },
+      "check_strings": {
+        "format": true
+      }
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc2104.html",
+      "retrieval_started_at": "2026-11-29T07:19:47.814758+00:00",
+      "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+      "source_freshness": "unknown",
+      "status": 200,
+      "source_status": "fetched",
+      "effective_url": "https://www.rfc-editor.org/rfc/rfc2104.html",
+      "retrieved_at": "2026-11-29T07:19:49.590377+00:00",
+      "content_digest": "8a6bf38fbea0125e5aa45c4054d4e8f75ca8d81ed2949b12a961934fb7530f2b",
+      "byte_count": 26294,
+      "headers": {
+        "Content-Type": "text/html",
+        "ETag": "W/\"17beae7bc9cf72b3b89a8b27a9878377\""
+      },
+      "check_strings": {
+        "HMAC": true
+      }
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "retrieval_started_at": "2026-11-29T07:19:49.590559+00:00",
+      "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+      "source_freshness": "unknown",
+      "status": 200,
+      "source_status": "fetched",
+      "effective_url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "retrieved_at": "2026-11-29T07:19:51.078274+00:00",
+      "content_digest": "a644657e1e1fc460aa4958fb93c111cacf945a6b9f5999c854c60641c858b832",
+      "byte_count": 116977,
+      "headers": {
+        "Content-Type": "text/html",
+        "ETag": "W/\"099e3e849ac9484fbb94e8d835685a53\""
+      },
+      "check_strings": {
+        "serialization": true
+      }
+    },
+    {
+      "url": "https://www.w3.org/TR/annotation-model/",
+      "retrieval_started_at": "2026-11-29T07:19:49.622735+00:00",
+      "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+      "source_freshness": "unknown",
+      "status": 200,
+      "source_status": "fetched",
+      "effective_url": "https://www.w3.org/TR/annotation-model/",
+      "retrieved_at": "2026-11-29T07:19:50.865556+00:00",
+      "content_digest": "a7513e022f56c0a6f4e99ac11aec03f3451d1ff1ce14054780b3ccfb38fa7980",
+      "byte_count": 284185,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Last-Modified": "Wed, 22 Feb 2017 08:03:33 GMT",
+        "Age": "342571",
+        "Cache-Control": "max-age=31536000, s-maxage=2592001"
+      },
+      "check_strings": {
+        "TextQuoteSelector": true,
+        "TimeState": true
+      }
+    },
+    {
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "retrieval_started_at": "2026-11-29T07:19:49.661548+00:00",
+      "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+      "source_freshness": "unknown",
+      "status": 200,
+      "source_status": "fetched",
+      "effective_url": "https://www.w3.org/TR/prov-dm/",
+      "retrieved_at": "2026-11-29T07:19:50.792361+00:00",
+      "content_digest": "5c925c21bc96c285b25017c3b90d82cf74251d07713b71fcb81ca60f873c9e88",
+      "byte_count": 271572,
+      "headers": {
+        "Content-Type": "text/html; charset=utf-8",
+        "Last-Modified": "Fri, 10 May 2024 16:34:56 GMT",
+        "Age": "505367",
+        "Cache-Control": "max-age=31536000, s-maxage=2592001"
+      },
+      "check_strings": {
+        "Derivation": true
+      }
+    }
+  ],
+  "targeted_tests": {
+    "command": [
+      "C:\\Users\\bagma\\Documents\\litellm-cache-optimizer\\.venv\\Scripts\\python.exe",
+      "-m",
+      "pytest",
+      "tests\\test_evidence.py",
+      "tests\\test_regression.py",
+      "-q",
+      "-p",
+      "no:cacheprovider"
+    ],
+    "started_at": "2026-11-29T07:23:57.195174+00:00",
+    "ended_at": "2026-11-29T07:24:00.960954+00:00",
+    "exit_code": 0,
+    "output": "........................................................................ [ 50%]\r\n......................................................................   [100%]\r\ncacheopt test evidence: {\"passed\": 142, \"failed\": 0, \"skipped\": 0, \"errors\": 0} provider metrics=unavailable\r\n\r\n142 passed in 1.14s\r\n"
+  },
+  "ended_at": "2026-11-29T07:37:26.018627+00:00",
+  "baseline_commit": "4ba7fb00d95f14b5097da3c52b32359e3a1e414c",
+  "claim_assessments": [
+    {
+      "claim_id": "REGRESSION_BOUNDARY",
+      "old_assertion": "RFC 8785 canonicalizes a JSON representation; this is not evidence of equality of original serialized HTTP bytes.",
+      "assertion": "RFC 8785 canonicalizes a JSON representation; this is not evidence of equality of original serialized HTTP bytes.",
+      "proposed_assertion": "RFC 8785 canonicalizes a JSON representation; this is not evidence of equality of original serialized HTTP bytes.",
+      "scope": "canonical JSON versus original bytes",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:37:26.018627+00:00",
+      "assessed_by": "/root/verify_adversarial_evidence",
+      "independently_reviewed_by": "/root/verify_adversarial_evidence/site_scope_challenge",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+          "locator": "JSON Canonicalization Scheme",
+          "evidence": "The abstract distinguishes original wire data from a canonical counterpart; section3.2 removes whitespace and illustrates changed numeric/string serialization. Canonical equality cannot establish original-byte equality.",
+          "source_status": "fetched",
+          "retrieved_at": "2026-11-29T07:19:51.078274+00:00",
+          "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+          "source_freshness": "unknown",
+          "content_digest": "a644657e1e1fc460aa4958fb93c111cacf945a6b9f5999c854c60641c858b832",
+          "effective_url": "https://www.rfc-editor.org/rfc/rfc8785.html"
+        }
+      ],
+      "limitations": [
+        "Capture-boundary policy is a design inference; provider-token equality remains unobserved."
+      ]
+    },
+    {
+      "claim_id": "REGRESSION_HMAC",
+      "old_assertion": "HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.",
+      "assertion": "HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.",
+      "proposed_assertion": "HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.",
+      "scope": "HMAC API and construction",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:37:26.018627+00:00",
+      "assessed_by": "/root/verify_adversarial_evidence",
+      "independently_reviewed_by": "/root/verify_adversarial_evidence/site_scope_challenge",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.python.org/3.14/library/hmac.html",
+          "locator": "HMAC.update / compare_digest",
+          "evidence": "HMAC.update joins input chunks; compare_digest avoids content-dependent short-circuiting. Its note still permits type/length timing leakage on unequal lengths or errors.",
+          "source_status": "fetched",
+          "retrieved_at": "2026-11-29T07:19:49.661174+00:00",
+          "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+          "source_freshness": "unknown",
+          "content_digest": "44937100748e1ccf90b23174af23dda84fc4eacee6efdf3e404b1815594dac9d",
+          "effective_url": "https://docs.python.org/3.14/library/hmac.html"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc2104.html",
+          "locator": "HMAC construction",
+          "evidence": "Section2 constructs a message-authentication value using a secret key and a cryptographic hash.",
+          "source_status": "fetched",
+          "retrieved_at": "2026-11-29T07:19:49.590377+00:00",
+          "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+          "source_freshness": "unknown",
+          "content_digest": "8a6bf38fbea0125e5aa45c4054d4e8f75ca8d81ed2949b12a961934fb7530f2b",
+          "effective_url": "https://www.rfc-editor.org/rfc/rfc2104.html"
+        }
+      ],
+      "limitations": [
+        "Framing and scope are project choices; HMAC is not encryption or authorization.",
+        "compare_digest does not promise universal constant-time execution across type/length mismatches or errors."
+      ]
+    },
+    {
+      "claim_id": "EVIDENCE_DEPENDENCY_COVERAGE",
+      "old_assertion": "Determine applicable claims through referenced techniques, usage formulas, prices and recipes; assign every applicable claim a final confirmed/changed/unverified outcome, including unattempted facts.",
+      "assertion": "Determine applicable claims through referenced techniques, usage formulas, prices and recipes; assign every applicable claim a final confirmed/changed/unverified outcome, including unattempted facts.",
+      "proposed_assertion": "Determine applicable claims through referenced techniques, usage formulas, prices and recipes; assign every applicable claim a final confirmed/changed/unverified outcome, including unattempted facts.",
+      "scope": "project verification/report policy derived from provenance standards",
+      "outcome": "unverified",
+      "checked_at": "2026-11-29T07:37:26.018627+00:00",
+      "assessed_by": "/root/verify_adversarial_evidence",
+      "independently_reviewed_by": "/root/verify_adversarial_evidence/site_scope_challenge",
+      "confidence": "flagged",
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/prov-dm/#term-Derivation",
+          "locator": "Derivation and used entities",
+          "evidence": "Sections2.1.2/5.2.1 describe derivation relationships; the former explicitly leaves the conditions establishing derivation unspecified. This does not prescribe this project algorithm.",
+          "source_status": "fetched",
+          "retrieved_at": "2026-11-29T07:19:50.792361+00:00",
+          "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+          "source_freshness": "unknown",
+          "content_digest": "5c925c21bc96c285b25017c3b90d82cf74251d07713b71fcb81ca60f873c9e88",
+          "effective_url": "https://www.w3.org/TR/prov-dm/"
+        },
+        {
+          "url": "https://agentskills.io/specification#optional-directories",
+          "locator": "Optional directories / progressive disclosure",
+          "evidence": "Optional references and progressive disclosure organize on-demand resources. They do not prescribe complete applicable-claim closure or confirmed/changed/unverified outcomes.",
+          "source_status": "fetched",
+          "retrieved_at": "2026-11-29T07:19:49.621398+00:00",
+          "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+          "source_freshness": "unknown",
+          "content_digest": "a6df78f1bb6222bd10ae5f45735bf5a8334b8d40efd4a5dff187449d41cc03de",
+          "effective_url": "https://agentskills.io/specification"
+        }
+      ],
+      "limitations": [
+        "This dependency-closure algorithm is project policy, not prescribed by either cited standard.",
+        "Structural completeness does not certify factual truth."
+      ],
+      "reason": "A visible project policy, not a normative requirement supported by the two external citations. Retain flagged status unless an authoritative project-policy source and explicit policy scope are reviewed; do not silently promote it to an external fact."
+    },
+    {
+      "claim_id": "EVIDENCE_ANCHORS",
+      "old_assertion": "Exact text with surrounding context can disambiguate evidence anchors; position-only selectors are brittle under content changes and source time/version matters.",
+      "assertion": "Exact text with surrounding context can disambiguate evidence anchors; position-only selectors are brittle under content changes and source time/version matters.",
+      "proposed_assertion": "Exact text with surrounding context can disambiguate evidence anchors; position-only selectors are brittle under content changes and source time/version matters.",
+      "scope": "Web Annotation evidence selectors",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:37:26.018627+00:00",
+      "assessed_by": "/root/verify_adversarial_evidence",
+      "independently_reviewed_by": "/root/verify_adversarial_evidence/site_scope_challenge",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/annotation-model/#text-quote-selector",
+          "locator": "Text Quote Selector",
+          "evidence": "Sections4.2.4-4.2.5 use text plus contextual prefixes/suffixes and warn that position-only selection is brittle after resource edits.",
+          "source_status": "fetched",
+          "retrieved_at": "2026-11-29T07:19:50.865556+00:00",
+          "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+          "source_freshness": "unknown",
+          "content_digest": "a7513e022f56c0a6f4e99ac11aec03f3451d1ff1ce14054780b3ccfb38fa7980",
+          "effective_url": "https://www.w3.org/TR/annotation-model/"
+        },
+        {
+          "url": "https://www.w3.org/TR/annotation-model/#time-state",
+          "locator": "Time State",
+          "evidence": "Section4.3.1 associates annotations with an appropriate source time or preserved representation.",
+          "source_status": "fetched",
+          "retrieved_at": "2026-11-29T07:19:50.865556+00:00",
+          "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+          "source_freshness": "unknown",
+          "content_digest": "a7513e022f56c0a6f4e99ac11aec03f3451d1ff1ce14054780b3ccfb38fa7980",
+          "effective_url": "https://www.w3.org/TR/annotation-model/"
+        }
+      ],
+      "limitations": [
+        "An anchor match is evidence location, not an automatic semantic assessment."
+      ]
+    },
+    {
+      "claim_id": "EVIDENCE_SCHEMA_LIMIT",
+      "old_assertion": "Format annotation and assertion are separate; URI/date syntax validation does not verify URL existence or the truth of the linked assertion.",
+      "assertion": "Format annotation and assertion are separate; URI/date syntax validation does not verify URL existence or the truth of the linked assertion.",
+      "proposed_assertion": "Format annotation and assertion are separate; URI/date syntax validation does not verify URL existence or the truth of the linked assertion.",
+      "scope": "JSON Schema 2020-12 semantics",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:37:26.018627+00:00",
+      "assessed_by": "/root/verify_adversarial_evidence",
+      "independently_reviewed_by": "/root/verify_adversarial_evidence/site_scope_challenge",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation#section-7.2.1",
+          "locator": "Format-Annotation and Format-Assertion",
+          "evidence": "Section7.2 separates annotation from optional assertion; even assertion checks syntax and is not expected to contact URLs or establish entity existence. Sections7.3.1/7.3.5 scope date and URI formats.",
+          "source_status": "fetched",
+          "retrieved_at": "2026-11-29T07:19:49.894599+00:00",
+          "retrieval_method": "Python3.14 urllib anonymous HTTPS GET; full representation; semantic read separately in web tool",
+          "source_freshness": "unknown",
+          "content_digest": "2d1f0699276dc7c2383738770c8a3e190c754e47d534c4c0d78c70db8d790f2c",
+          "effective_url": "https://json-schema.org/draft/2020-12/json-schema-validation"
+        }
+      ],
+      "limitations": [
+        "The chosen validator must explicitly validate the required date and URI policy."
+      ]
+    }
+  ],
+  "coverage": {
+    "applicable": 5,
+    "attempted": 5,
+    "confirmed": 4,
+    "changed": 0,
+    "unverified": 1,
+    "not_attempted": 0,
+    "canonical_source_urls": 8,
+    "unique_source_representations": 7,
+    "unique_direct_http_200": 7
+  },
+  "paid_provider_calls": 0,
+  "independent_review": {
+    "agent_id": "/root/verify_adversarial_evidence/site_scope_challenge",
+    "started_at": "2026-11-29T07:17:50.880170+00:00",
+    "ended_at": "2026-11-29T07:28:51.740798+00:00",
+    "canonical_url_http_200": 8,
+    "outcome": "Agreed on all5 verdicts after independent primary-source reading and native requests.",
+    "body_digest_observation": "Six unique body digests match main assessment. JSONSchema raw-body digest differs (main2d1f0699276dc7c2383738770c8a3e190c754e47d534c4c0d78c70db8d790f2c; reviewer531102ece82e606bb19401ed28951a38280412ca9d6a32dfeeeb12fa958eb3c0). No semantic assertion change was established; raw-body drift is not a semantic verdict."
+  },
+  "documentation_findings": [
+    {
+      "id": "R12-DOC-01",
+      "severity": "medium",
+      "kind": "presentation_scope_gap",
+      "technique_ids": [
+        "T_CALLBACK_OBSERVER",
+        "T_BATCH_COVERAGE"
+      ],
+      "public_anchors": [
+        "https://sandeshbagmare.github.io/litellm-cache-optimizer/#t_callback_observer-observe-calls-and-attempts-safely",
+        "https://sandeshbagmare.github.io/litellm-cache-optimizer/#t_batch_coverage-collect-batch-lines-without-overriding-opt-outs"
+      ],
+      "evidence": [
+        "src/cacheopt/integrations/litellm.py:4-6 limits the shipped callback to final-request hooks; deployment hooks are no-ops and batch lines unsupported.",
+        "plugin/skills/cacheopt-observe/SKILL.md:94-99 and general technique text discuss broader observation recipes without a nearby shipped-adapter boundary.",
+        "VALIDATION.md:14 already discloses the actual implementation boundary."
+      ],
+      "proposed_change": "Add a nearby canonical observe-guide caveat and all-technique support matrix: bundled callback is final-request only; attempt and batch-line recipes require separate tested observation/import surfaces. Native batch-envelope normalization remains supported and must not be confused with automatic callback ingestion."
+    }
+  ],
+  "policy_provenance_recommendation": "Keep EVIDENCE_DEPENDENCY_COVERAGE visibly flagged as project-defined policy. If closing it as a confirmed policy, cite and review immutable project procedure/code as the authority, explicitly classify external PROV/AgentSkills sources as background, and preserve that this is not a provider or standards-prescribed rule.",
+  "additional_source_attempts": [
+    {
+      "urls": [
+        "https://raw.githubusercontent.com/sandeshbagmare/litellm-cache-optimizer/4ba7fb00d95f14b5097da3c52b32359e3a1e414c/maintainer/REFRESH.md",
+        "https://raw.githubusercontent.com/sandeshbagmare/litellm-cache-optimizer/4ba7fb00d95f14b5097da3c52b32359e3a1e414c/src/cacheopt/evidence.py"
+      ],
+      "method": "web tool supplemental immutable-project-policy lookup",
+      "result": "Tool gateway_concurrency_limit429; no source retrieval result. These are supplemental leads, not canonical-source coverage gaps."
+    }
+  ],
+  "independent_site_snapshot": {
+    "actor": "/root/verify_adversarial_evidence/site_scope_challenge",
+    "checked_at": "2026-11-29T07:22:13.394402+00:00",
+    "http_status": 200,
+    "bytes": 305615,
+    "sha256": "6e34e9587209b755ba2fff44aba59356e2a4e89124fa962daf9df946197f94f5",
+    "matches_local_at_assessment": true,
+    "technique_titles_present": 28,
+    "canonical_techniques": 28,
+    "utf8_replacement_characters": 0,
+    "note": "Pre-follow-up published snapshot. Parent must verify the newly published revision separately."
+  },
+  "secondary_independent_experiments": {
+    "actor": "/root/verify_adversarial_evidence/site_scope_challenge",
+    "mock_benchmark": {
+      "eligible_reuse": 0.95,
+      "total_input_fraction": 0.76,
+      "deterministic_pairs_passed": 20,
+      "production_quality_status": "unverified"
+    },
+    "degraded_quality_case": {
+      "status": "fail",
+      "quality_delta": -1.0
+    },
+    "provenance": "Reported by distinct read-only reviewer; main R12 separately ran142 evidence/regression tests, and parent retains responsibility for full fresh gates."
+  },
+  "limits": [
+    "No canonical/code/shared edits or source refresh marker changes made.",
+    "No full project test suite, real model evaluation, paid request, host model execution or production/native endpoint matrix was performed by R12.",
+    "An HTTP200/digest/valid schema does not establish source-origin freshness or semantic truth.",
+    "The single unverified policy remains in the denominator; do not report5/5 externally confirmed."
+  ]
+}

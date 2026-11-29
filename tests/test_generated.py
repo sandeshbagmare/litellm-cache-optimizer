@@ -308,3 +308,157 @@ def test_research_hashes_match_canonical_exported_bytes(source: Path) -> None:
     )
     assert match is not None
     assert match.group(1) == hashlib.sha256(exported).hexdigest()
+
+
+def test_observe_guide_declares_adapter_limits_before_callback_setup(source: Path) -> None:
+    files = generator().generated_files(source)
+    for path in ("plugin/skills/cacheopt-observe/SKILL.md", "docs/workflows.md", "docs/index.html"):
+        guide = files[path].decode("utf-8")
+        assert "final logical requests only" in guide
+        assert "attempt hooks are no-ops" in guide
+        assert "no batch-line accounting" in guide
+        assert "Native batch-envelope normalization is a separate helper" in guide
+        assert "advisory workflows requiring your own integration" in guide
+        assert guide.index("final logical requests only") < guide.index("Choose callback mode")
+
+
+def test_host_guide_distinguishes_supported_layout_from_codex_execution(source: Path) -> None:
+    files = generator().generated_files(source)
+    for path in ("plugin/README.md", "docs/installation.md", "docs/index.html"):
+        guide = files[path].decode("utf-8")
+        assert "/litellm-cache-optimizer:cacheopt-audit" in guide
+        assert "four Claude role adapters" in guide and "four Copilot role adapters" in guide
+        assert "supported OpenAI plugin surfaces" in guide
+        assert "fixed skills/ directory" in guide
+        assert "optional compatibility fallback" in guide
+        assert "Actual Codex loading and execution remain unverified" in guide
+        assert "https://developers.openai.com/plugins/build/plugins" in guide
+        assert "https://developers.openai.com/plugins/build/skills" in guide
+        assert "https://code.claude.com/docs/en/skills" in guide
+
+
+class _SiteNavigation(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.ids: set[str] = set()
+        self.target_cards: dict[str, int] = {}
+        self.card_labels: dict[int, str] = {}
+        self.links: list[tuple[str, str, str, int]] = []
+        self._cards: list[int] = []
+        self._sections: list[str] = []
+        self._summary: int | None = None
+        self._link: tuple[str, str, int] | None = None
+        self._label = ""
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = dict(attrs)
+        if tag == "section":
+            self._sections.append(values.get("id") or "")
+        elif tag == "details":
+            card = len(self.card_labels)
+            self.card_labels[card] = ""
+            self._cards.append(card)
+        elif tag == "summary":
+            self._summary = self._cards[-1]
+        identifier = values.get("id")
+        if identifier:
+            self.ids.add(identifier)
+            if self._cards:
+                self.target_cards[identifier] = self._cards[-1]
+        if tag == "a" and values.get("href"):
+            self._link = (str(values["href"]), self._sections[-1] if self._sections else "", len(self._cards))
+            self._label = ""
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._link is not None:
+            href, section, depth = self._link
+            self.links.append((href, " ".join(self._label.split()), section, depth))
+            self._link = None
+        elif tag == "summary":
+            self._summary = None
+        elif tag == "details":
+            self._cards.pop()
+        elif tag == "section":
+            self._sections.pop()
+
+    def handle_data(self, data: str) -> None:
+        if self._summary is not None:
+            self.card_labels[self._summary] += data
+        if self._link is not None:
+            self._label += data
+
+
+def test_site_rule_links_reach_the_matching_rendered_cards(source: Path) -> None:
+    files = generator().generated_files(source)
+    page = files["docs/index.html"].decode("utf-8")
+    navigation = _SiteNavigation()
+    navigation.feed(page)
+    claims = json.loads((source / "knowledge/claims.json").read_text(encoding="utf-8"))["claims"]
+    rule_ids = REQUIRED | {claim["id"] for claim in claims}
+    rule_links = [(label, href) for href, label, _, _ in navigation.links if label in rule_ids]
+    assert REQUIRED <= {label for label, _ in rule_links}
+    for label, href in rule_links:
+        assert href.startswith("#"), f"{label} navigates to a Markdown download: {href}"
+        assert href[1:] in navigation.target_cards, f"{label} has no rendered card target"
+        assert navigation.card_labels[navigation.target_cards[href[1:]]] == label
+    for claim in claims:
+        target = claim["id"].lower()
+        assert target in navigation.target_cards
+        assert navigation.card_labels[navigation.target_cards[target]] == claim["id"]
+    assert dict(rule_links)["T_STATIC_PREFIX"] == "#t_static_prefix-preserve-a-stable-prefix"
+    assert not re.search(r'href="(?:\./)?(?:claims|techniques)\.md#', page)
+    assert b"(../../references/techniques.md#t_static_prefix)" in files[
+        "plugin/skills/cacheopt-audit/SKILL.md"
+    ]
+    assert b"(./techniques.md#t_static_prefix)" in files["docs/workflows.md"]
+    assert b"(claims.md#openai_prefix)" in files["docs/techniques.md"]
+    assert 'href="./claims.md"' in page  # Unfragmented Markdown downloads remain valid.
+
+
+@pytest.mark.parametrize("present", [False, True])
+def test_dated_coverage_report_is_promoted_only_when_note_exists(source: Path, present: bool) -> None:
+    note = source / "knowledge/notes/V01-user-verification-2026-11-29.md"
+    if present:
+        note.write_text("# All 28 techniques\n\nDated coverage report.\n", encoding="utf-8")
+    else:
+        note.unlink(missing_ok=True)
+    files = generator().generated_files(source)
+    navigation = _SiteNavigation()
+    navigation.feed(files["docs/index.html"].decode("utf-8"))
+    promoted = [link for link in navigation.links if link[0] ==
+                "research/V01-user-verification-2026-11-29.html" and link[2] == "start"]
+    assert bool(promoted) is present
+    if present:
+        assert promoted[0][3] == 0  # Visible without opening an accordion.
+        assert "28" in promoted[0][1] and "2026-11-29" in promoted[0][1]
+        assert "docs/" + promoted[0][0] in files
+
+
+@pytest.mark.parametrize("newline", ["\n", "\r\n"], ids=["LF", "CRLF"])
+def test_registry_refresh_updates_the_cli_copy_and_detects_stale_data(
+    source: Path, tmp_path: Path, newline: str,
+) -> None:
+    module = generator()
+    registry = source / "knowledge/claims.json"
+    previous = registry.read_bytes()
+    data = json.loads(previous)
+    azure = next(claim for claim in data["claims"] if claim["id"] == "AZURE_USAGE")
+    azure["assertion"] = "Fixture-only refreshed Azure assertion."
+    azure["limitations"].append("Fixture-only newly recorded scope limit.")
+    refreshed = (json.dumps(data, indent=2) + "\n").replace("\n", newline).encode("utf-8")
+    registry.write_bytes(refreshed)
+    files = module.generated_files(source)
+    cli_data = "src/cacheopt/data/knowledge.json"
+    assert cli_data in files, "The generator does not own the bundled CLI registry copy"
+    for relative in (cli_data, "plugin/references/claims.json", "docs/claims.json"):
+        assert files[relative] == refreshed
+
+    output = tmp_path / "distribution"
+    assert module.generate(source, output=output)["ok"] is True
+    packaged = output / cli_data
+    assert packaged.read_bytes() == refreshed
+    packaged.write_bytes(previous)
+    checked = module.generate(source, output=output, check=True)
+    assert checked["ok"] is False
+    assert len(checked["errors"]) == 1 and cli_data in checked["errors"][0]
+    assert packaged.read_bytes() == previous  # Read-only checks must not repair stale data.

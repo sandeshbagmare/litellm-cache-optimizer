@@ -1,0 +1,965 @@
+{
+  "schema_version": 1,
+  "run_id": "8a74c112c8c3464789be763a519c6ed1",
+  "task_id": "R01",
+  "agent_id": "/root/verify_anthropic",
+  "started_at": "2026-11-29T07:11:53.397317+00:00",
+  "status": "complete_for_documentary_scope",
+  "sdk_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+  "source_retrievals": [
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "retrieved_at": "2026-11-29T07:15:29.448700+00:00",
+      "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1931603,
+      "content_digest": "ae034c7a8d6bde476dfefecda2b659c0d0d3ad3c5b2c000a630baa45b05193e9",
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:15:31.895742+00:00",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:34 GMT",
+        "Age": null,
+        "ETag": null,
+        "Last-Modified": null,
+        "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      "focus_checks": {
+        "cache_control": true,
+        "cache_creation_input_tokens": true,
+        "cache_read_input_tokens": true,
+        "ephemeral_1h_input_tokens": true,
+        "cumulative": true,
+        "previous_message_id": false,
+        "max_tokens": true
+      }
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "retrieved_at": "2026-11-29T07:15:29.450133+00:00",
+      "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1173350,
+      "content_digest": "878043c87212c7d1b6234ac88c50702bb6c63d7f8de76e3dbe57ca1ced12393b",
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:15:31.534912+00:00",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:34 GMT",
+        "Age": null,
+        "ETag": null,
+        "Last-Modified": null,
+        "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      "focus_checks": {
+        "cache_control": false,
+        "cache_creation_input_tokens": true,
+        "cache_read_input_tokens": true,
+        "ephemeral_1h_input_tokens": false,
+        "cumulative": true,
+        "previous_message_id": false,
+        "max_tokens": true
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_control_ephemeral_param.py",
+      "retrieved_at": "2026-11-29T07:15:29.450771+00:00",
+      "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_control_ephemeral_param.py",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 562,
+      "content_digest": "21d07310937d21db4b4ef843f8cf18bc8fc2d2d1e0d525c02e2dffec7c39294f",
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:15:30.687448+00:00",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:33 GMT",
+        "Age": null,
+        "ETag": "\"66742968ae9644de54fd4834d9a91eb12782cfff9680c29565ec986aa147bacb\"",
+        "Last-Modified": null,
+        "Cache-Control": "max-age=300"
+      },
+      "source_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+      "immutable_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/cache_control_ephemeral_param.py",
+      "immutable_digest": "21d07310937d21db4b4ef843f8cf18bc8fc2d2d1e0d525c02e2dffec7c39294f",
+      "canonical_matches_revision": true,
+      "focus_checks": {
+        "cache_control": false,
+        "cache_creation_input_tokens": false,
+        "cache_read_input_tokens": false,
+        "ephemeral_1h_input_tokens": false,
+        "cumulative": false,
+        "previous_message_id": false,
+        "max_tokens": false
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_creation.py",
+      "retrieved_at": "2026-11-29T07:15:31.537972+00:00",
+      "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_creation.py",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 320,
+      "content_digest": "3f874c714ccf030e8877496320562956f845ec3fc4fdc51c3d94c980994a7f9d",
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:15:32.054363+00:00",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:34 GMT",
+        "Age": null,
+        "ETag": "\"d9d1fbfc2ed80cd91f98b8a4dfb0b2e19040a803cd1a7fabbd67d795ee4f510f\"",
+        "Last-Modified": null,
+        "Cache-Control": "max-age=300"
+      },
+      "source_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+      "immutable_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/cache_creation.py",
+      "immutable_digest": "3f874c714ccf030e8877496320562956f845ec3fc4fdc51c3d94c980994a7f9d",
+      "canonical_matches_revision": true,
+      "focus_checks": {
+        "cache_control": false,
+        "cache_creation_input_tokens": false,
+        "cache_read_input_tokens": false,
+        "ephemeral_1h_input_tokens": true,
+        "cumulative": false,
+        "previous_message_id": false,
+        "max_tokens": false
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/message_create_params.py",
+      "retrieved_at": "2026-11-29T07:15:31.854595+00:00",
+      "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/message_create_params.py",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 13171,
+      "content_digest": "cbb28d20fb642956e4d297e320f0c6550f822b2e2d8ac8e9d4ecc32329a50d3e",
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:15:32.056653+00:00",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:34 GMT",
+        "Age": null,
+        "ETag": "\"076e9d90c2af2b706a01dff271643a6c6d02717f11d07f5fc227c1a4678e34bb\"",
+        "Last-Modified": null,
+        "Cache-Control": "max-age=300"
+      },
+      "source_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+      "immutable_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/message_create_params.py",
+      "immutable_digest": "cbb28d20fb642956e4d297e320f0c6550f822b2e2d8ac8e9d4ecc32329a50d3e",
+      "canonical_matches_revision": true,
+      "focus_checks": {
+        "cache_control": true,
+        "cache_creation_input_tokens": false,
+        "cache_read_input_tokens": false,
+        "ephemeral_1h_input_tokens": false,
+        "cumulative": false,
+        "previous_message_id": true,
+        "max_tokens": true
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/text_block_param.py",
+      "retrieved_at": "2026-11-29T07:15:31.898080+00:00",
+      "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/text_block_param.py",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 572,
+      "content_digest": "68936d0c6fa87c3d8cd4969c0e87d6a13d782c64bdc2189deebcb9e46a09eeda",
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:15:32.397375+00:00",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:35 GMT",
+        "Age": null,
+        "ETag": "\"51dd7f5ea844ad9ed8f2e354681f1fdf7f95d551fd340891adbcec3946e8a8a4\"",
+        "Last-Modified": null,
+        "Cache-Control": "max-age=300"
+      },
+      "source_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+      "immutable_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/text_block_param.py",
+      "immutable_digest": "68936d0c6fa87c3d8cd4969c0e87d6a13d782c64bdc2189deebcb9e46a09eeda",
+      "canonical_matches_revision": true,
+      "focus_checks": {
+        "cache_control": true,
+        "cache_creation_input_tokens": false,
+        "cache_read_input_tokens": false,
+        "ephemeral_1h_input_tokens": false,
+        "cumulative": false,
+        "previous_message_id": false,
+        "max_tokens": false
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/usage.py",
+      "retrieved_at": "2026-11-29T07:15:32.555919+00:00",
+      "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/usage.py",
+      "content_type": "text/plain; charset=utf-8",
+      "bytes": 1683,
+      "content_digest": "f764427ccd4a722ddb72ebedcbf4bc168e348de7657b565764d84b6110ed6ad1",
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:15:33.021761+00:00",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:35 GMT",
+        "Age": null,
+        "ETag": "\"1998c4569e5584ca809f8e510243dd41dbe34e89934c1f0706c19ce6e2ed99dc\"",
+        "Last-Modified": null,
+        "Cache-Control": "max-age=300"
+      },
+      "source_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+      "immutable_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/usage.py",
+      "immutable_digest": "f764427ccd4a722ddb72ebedcbf4bc168e348de7657b565764d84b6110ed6ad1",
+      "canonical_matches_revision": true,
+      "focus_checks": {
+        "cache_control": false,
+        "cache_creation_input_tokens": true,
+        "cache_read_input_tokens": true,
+        "ephemeral_1h_input_tokens": false,
+        "cumulative": false,
+        "previous_message_id": false,
+        "max_tokens": false
+      }
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "retrieved_at": "2026-11-29T07:15:32.561527+00:00",
+      "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 931822,
+      "content_digest": "2cbbf3b57deb4e09abc5d74712e20119533f7260063269dc3189f06576804b3b",
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:15:33.633836+00:00",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:36 GMT",
+        "Age": null,
+        "ETag": null,
+        "Last-Modified": null,
+        "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      "focus_checks": {
+        "cache_control": true,
+        "cache_creation_input_tokens": true,
+        "cache_read_input_tokens": true,
+        "ephemeral_1h_input_tokens": false,
+        "cumulative": false,
+        "previous_message_id": true,
+        "max_tokens": true
+      }
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching",
+      "retrieved_at": "2026-11-29T07:15:32.867992+00:00",
+      "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+      "source_freshness": "unknown",
+      "source_origin_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 443390,
+      "content_digest": "ab205c887112d01c9240774e3502ca0549bb70cbeb863812c9637bfed5010043",
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:15:33.599741+00:00",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:36 GMT",
+        "Age": null,
+        "ETag": null,
+        "Last-Modified": null,
+        "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
+      },
+      "focus_checks": {
+        "cache_control": true,
+        "cache_creation_input_tokens": false,
+        "cache_read_input_tokens": false,
+        "ephemeral_1h_input_tokens": false,
+        "cumulative": false,
+        "previous_message_id": false,
+        "max_tokens": false
+      }
+    }
+  ],
+  "claim_assessments": [
+    {
+      "claim_id": "ANTHROPIC_MARKERS",
+      "old_assertion": "cache_control requires type ephemeral and optionally accepts ttl 5m or 1h on supported blocks.",
+      "assertion": "cache_control requires type ephemeral and optionally accepts ttl 5m or 1h on supported blocks.",
+      "proposed_assertion": "cache_control requires type ephemeral and optionally accepts ttl 5m or 1h on supported blocks.",
+      "scope": "native Claude content schema",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:19:58.917120+00:00",
+      "assessed_by": "/root/verify_anthropic",
+      "independently_reviewed_by": "/root/verify_anthropic/anthropic_gap_check",
+      "confidence": "high",
+      "limitations": [
+        "No authenticated provider execution or billing measurement.",
+        "Source-origin freshness remains unknown.",
+        "SDK main is mutable; assessed bytes were checked against an immutable revision."
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_control_ephemeral_param.py",
+          "retrieved_at": "2026-11-29T07:15:29.450771+00:00",
+          "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_control_ephemeral_param.py",
+          "content_type": "text/plain; charset=utf-8",
+          "bytes": 562,
+          "content_digest": "21d07310937d21db4b4ef843f8cf18bc8fc2d2d1e0d525c02e2dffec7c39294f",
+          "source_status": "fetched",
+          "retrieval_completed_at": "2026-11-29T07:15:30.687448+00:00",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:33 GMT",
+            "Age": null,
+            "ETag": "\"66742968ae9644de54fd4834d9a91eb12782cfff9680c29565ec986aa147bacb\"",
+            "Last-Modified": null,
+            "Cache-Control": "max-age=300"
+          },
+          "source_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+          "immutable_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/cache_control_ephemeral_param.py",
+          "immutable_digest": "21d07310937d21db4b4ef843f8cf18bc8fc2d2d1e0d525c02e2dffec7c39294f",
+          "canonical_matches_revision": true,
+          "focus_checks": {
+            "cache_control": false,
+            "cache_creation_input_tokens": false,
+            "cache_read_input_tokens": false,
+            "ephemeral_1h_input_tokens": false,
+            "cumulative": false,
+            "previous_message_id": false,
+            "max_tokens": false
+          },
+          "locator": "CacheControlEphemeralParam",
+          "evidence": "CacheControlEphemeralParam requires type=ephemeral; ttl admits5m/1h and documents a5m default.",
+          "semantic_outcome": "confirmed",
+          "assessment_method": "Human-readable model review of the fetched full official documentation or SDK source, not keyword/digest inference."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/text_block_param.py",
+          "retrieved_at": "2026-11-29T07:15:31.898080+00:00",
+          "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/text_block_param.py",
+          "content_type": "text/plain; charset=utf-8",
+          "bytes": 572,
+          "content_digest": "68936d0c6fa87c3d8cd4969c0e87d6a13d782c64bdc2189deebcb9e46a09eeda",
+          "source_status": "fetched",
+          "retrieval_completed_at": "2026-11-29T07:15:32.397375+00:00",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:35 GMT",
+            "Age": null,
+            "ETag": "\"51dd7f5ea844ad9ed8f2e354681f1fdf7f95d551fd340891adbcec3946e8a8a4\"",
+            "Last-Modified": null,
+            "Cache-Control": "max-age=300"
+          },
+          "source_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+          "immutable_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/text_block_param.py",
+          "immutable_digest": "68936d0c6fa87c3d8cd4969c0e87d6a13d782c64bdc2189deebcb9e46a09eeda",
+          "canonical_matches_revision": true,
+          "focus_checks": {
+            "cache_control": true,
+            "cache_creation_input_tokens": false,
+            "cache_read_input_tokens": false,
+            "ephemeral_1h_input_tokens": false,
+            "cumulative": false,
+            "previous_message_id": false,
+            "max_tokens": false
+          },
+          "locator": "TextBlockParam.cache_control",
+          "evidence": "TextBlockParam has an optional cache_control field typed as CacheControlEphemeralParam.",
+          "semantic_outcome": "confirmed",
+          "assessment_method": "Human-readable model review of the fetched full official documentation or SDK source, not keyword/digest inference."
+        }
+      ],
+      "confidence_scope": "Retrieved official documentation and SDK schema; live provider behavior not measured."
+    },
+    {
+      "claim_id": "ANTHROPIC_ORDER",
+      "old_assertion": "The cached prefix covers tools, then system, then messages through the selected endpoint.",
+      "assertion": "The cached prefix covers tools, then system, then messages through the selected endpoint.",
+      "proposed_assertion": "The cached prefix covers tools, then system, then messages through the selected endpoint.",
+      "scope": "native Claude prefix hierarchy",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:19:58.917120+00:00",
+      "assessed_by": "/root/verify_anthropic",
+      "independently_reviewed_by": "/root/verify_anthropic/anthropic_gap_check",
+      "confidence": "high",
+      "limitations": [
+        "No authenticated provider execution or billing measurement.",
+        "Source-origin freshness remains unknown."
+      ],
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "retrieved_at": "2026-11-29T07:15:29.448700+00:00",
+          "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "http_status": 200,
+          "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 1931603,
+          "content_digest": "ae034c7a8d6bde476dfefecda2b659c0d0d3ad3c5b2c000a630baa45b05193e9",
+          "source_status": "fetched",
+          "retrieval_completed_at": "2026-11-29T07:15:31.895742+00:00",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:34 GMT",
+            "Age": null,
+            "ETag": null,
+            "Last-Modified": null,
+            "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
+          },
+          "focus_checks": {
+            "cache_control": true,
+            "cache_creation_input_tokens": true,
+            "cache_read_input_tokens": true,
+            "ephemeral_1h_input_tokens": true,
+            "cumulative": true,
+            "previous_message_id": false,
+            "max_tokens": true
+          },
+          "locator": "How prompt caching works",
+          "evidence": "Prefix scope is ordered tools, system, then messages through the marked block.",
+          "semantic_outcome": "confirmed",
+          "assessment_method": "Human-readable model review of the fetched full official documentation or SDK source, not keyword/digest inference."
+        }
+      ],
+      "confidence_scope": "Retrieved official documentation and SDK schema; live provider behavior not measured."
+    },
+    {
+      "claim_id": "ANTHROPIC_AUTOMATIC",
+      "old_assertion": "Top-level cache_control automatically marks the last eligible block, separately from explicit content markers.",
+      "assertion": "Top-level cache_control automatically marks the last eligible block, separately from explicit content markers.",
+      "proposed_assertion": "Top-level cache_control automatically marks the last eligible block, separately from explicit content markers.",
+      "scope": "native Claude request schema",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:19:58.917120+00:00",
+      "assessed_by": "/root/verify_anthropic",
+      "independently_reviewed_by": "/root/verify_anthropic/anthropic_gap_check",
+      "confidence": "high",
+      "limitations": [
+        "No authenticated provider execution or billing measurement.",
+        "Source-origin freshness remains unknown.",
+        "SDK main is mutable; assessed bytes were checked against an immutable revision."
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/message_create_params.py",
+          "retrieved_at": "2026-11-29T07:15:31.854595+00:00",
+          "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/message_create_params.py",
+          "content_type": "text/plain; charset=utf-8",
+          "bytes": 13171,
+          "content_digest": "cbb28d20fb642956e4d297e320f0c6550f822b2e2d8ac8e9d4ecc32329a50d3e",
+          "source_status": "fetched",
+          "retrieval_completed_at": "2026-11-29T07:15:32.056653+00:00",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:34 GMT",
+            "Age": null,
+            "ETag": "\"076e9d90c2af2b706a01dff271643a6c6d02717f11d07f5fc227c1a4678e34bb\"",
+            "Last-Modified": null,
+            "Cache-Control": "max-age=300"
+          },
+          "source_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+          "immutable_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/message_create_params.py",
+          "immutable_digest": "cbb28d20fb642956e4d297e320f0c6550f822b2e2d8ac8e9d4ecc32329a50d3e",
+          "canonical_matches_revision": true,
+          "focus_checks": {
+            "cache_control": true,
+            "cache_creation_input_tokens": false,
+            "cache_read_input_tokens": false,
+            "ephemeral_1h_input_tokens": false,
+            "cumulative": false,
+            "previous_message_id": true,
+            "max_tokens": true
+          },
+          "locator": "MessageCreateParamsBase.cache_control",
+          "evidence": "MessageCreateParamsBase.cache_control documents automatic placement on the last cacheable request block.",
+          "semantic_outcome": "confirmed",
+          "assessment_method": "Human-readable model review of the fetched full official documentation or SDK source, not keyword/digest inference."
+        }
+      ],
+      "confidence_scope": "Retrieved official documentation and SDK schema; live provider behavior not measured."
+    },
+    {
+      "claim_id": "ANTHROPIC_USAGE",
+      "old_assertion": "Native input_tokens is ordinary input; cache_read_input_tokens and cache_creation_input_tokens are disjoint cache buckets. Creation details split five-minute and one-hour writes.",
+      "assertion": "Native input_tokens is ordinary input; cache_read_input_tokens and cache_creation_input_tokens are disjoint cache buckets. Creation details split five-minute and one-hour writes.",
+      "proposed_assertion": "Native input_tokens is ordinary input; cache_read_input_tokens and cache_creation_input_tokens are disjoint cache buckets. Creation details split five-minute and one-hour writes.",
+      "scope": "native Claude usage; not normalized LiteLLM",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:19:58.917120+00:00",
+      "assessed_by": "/root/verify_anthropic",
+      "independently_reviewed_by": "/root/verify_anthropic/anthropic_gap_check",
+      "confidence": "high",
+      "limitations": [
+        "No authenticated provider execution or billing measurement.",
+        "Source-origin freshness remains unknown.",
+        "SDK main is mutable; assessed bytes were checked against an immutable revision."
+      ],
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/usage.py",
+          "retrieved_at": "2026-11-29T07:15:32.555919+00:00",
+          "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/usage.py",
+          "content_type": "text/plain; charset=utf-8",
+          "bytes": 1683,
+          "content_digest": "f764427ccd4a722ddb72ebedcbf4bc168e348de7657b565764d84b6110ed6ad1",
+          "source_status": "fetched",
+          "retrieval_completed_at": "2026-11-29T07:15:33.021761+00:00",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:35 GMT",
+            "Age": null,
+            "ETag": "\"1998c4569e5584ca809f8e510243dd41dbe34e89934c1f0706c19ce6e2ed99dc\"",
+            "Last-Modified": null,
+            "Cache-Control": "max-age=300"
+          },
+          "source_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+          "immutable_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/usage.py",
+          "immutable_digest": "f764427ccd4a722ddb72ebedcbf4bc168e348de7657b565764d84b6110ed6ad1",
+          "canonical_matches_revision": true,
+          "focus_checks": {
+            "cache_control": false,
+            "cache_creation_input_tokens": true,
+            "cache_read_input_tokens": true,
+            "ephemeral_1h_input_tokens": false,
+            "cumulative": false,
+            "previous_message_id": false,
+            "max_tokens": false
+          },
+          "locator": "Usage cache fields",
+          "evidence": "Usage exposes input/output totals alongside optional cache_read_input_tokens, cache_creation_input_tokens and cache_creation details.",
+          "semantic_outcome": "confirmed",
+          "assessment_method": "Human-readable model review of the fetched full official documentation or SDK source, not keyword/digest inference."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_creation.py",
+          "retrieved_at": "2026-11-29T07:15:31.537972+00:00",
+          "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_creation.py",
+          "content_type": "text/plain; charset=utf-8",
+          "bytes": 320,
+          "content_digest": "3f874c714ccf030e8877496320562956f845ec3fc4fdc51c3d94c980994a7f9d",
+          "source_status": "fetched",
+          "retrieval_completed_at": "2026-11-29T07:15:32.054363+00:00",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:34 GMT",
+            "Age": null,
+            "ETag": "\"d9d1fbfc2ed80cd91f98b8a4dfb0b2e19040a803cd1a7fabbd67d795ee4f510f\"",
+            "Last-Modified": null,
+            "Cache-Control": "max-age=300"
+          },
+          "source_revision": "f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c",
+          "immutable_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/cache_creation.py",
+          "immutable_digest": "3f874c714ccf030e8877496320562956f845ec3fc4fdc51c3d94c980994a7f9d",
+          "canonical_matches_revision": true,
+          "focus_checks": {
+            "cache_control": false,
+            "cache_creation_input_tokens": false,
+            "cache_read_input_tokens": false,
+            "ephemeral_1h_input_tokens": true,
+            "cumulative": false,
+            "previous_message_id": false,
+            "max_tokens": false
+          },
+          "locator": "CacheCreation",
+          "evidence": "CacheCreation separately names ephemeral_1h_input_tokens and ephemeral_5m_input_tokens.",
+          "semantic_outcome": "confirmed",
+          "assessment_method": "Human-readable model review of the fetched full official documentation or SDK source, not keyword/digest inference."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "retrieved_at": "2026-11-29T07:15:29.448700+00:00",
+          "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "http_status": 200,
+          "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 1931603,
+          "content_digest": "ae034c7a8d6bde476dfefecda2b659c0d0d3ad3c5b2c000a630baa45b05193e9",
+          "source_status": "fetched",
+          "retrieval_completed_at": "2026-11-29T07:15:31.895742+00:00",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:34 GMT",
+            "Age": null,
+            "ETag": null,
+            "Last-Modified": null,
+            "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
+          },
+          "focus_checks": {
+            "cache_control": true,
+            "cache_creation_input_tokens": true,
+            "cache_read_input_tokens": true,
+            "ephemeral_1h_input_tokens": true,
+            "cumulative": true,
+            "previous_message_id": false,
+            "max_tokens": true
+          },
+          "locator": "Tracking performance",
+          "evidence": "The total-input formula adds ordinary input, cached reads and cached creations; creation detail is not another independent total.",
+          "semantic_outcome": "confirmed",
+          "assessment_method": "Human-readable model review of the fetched full official documentation or SDK source, not keyword/digest inference."
+        }
+      ],
+      "confidence_scope": "Retrieved official documentation and SDK schema; live provider behavior not measured."
+    },
+    {
+      "claim_id": "ANTHROPIC_TTL_ORDER",
+      "old_assertion": "Longer-lived breakpoints precede shorter-lived ones; cache reads refresh lifetime under the documented model-specific rules.",
+      "assertion": "Longer-lived breakpoints precede shorter-lived ones; cache reads refresh lifetime under the documented model-specific rules.",
+      "proposed_assertion": "Longer-lived breakpoints precede shorter-lived ones; cache reads refresh lifetime under the documented model-specific rules.",
+      "scope": "native Claude mixed-TTL prefix",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:19:58.917120+00:00",
+      "assessed_by": "/root/verify_anthropic",
+      "independently_reviewed_by": "/root/verify_anthropic/anthropic_gap_check",
+      "confidence": "high",
+      "limitations": [
+        "No authenticated provider execution or billing measurement.",
+        "Source-origin freshness remains unknown."
+      ],
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "retrieved_at": "2026-11-29T07:15:29.448700+00:00",
+          "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "http_status": 200,
+          "final_url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 1931603,
+          "content_digest": "ae034c7a8d6bde476dfefecda2b659c0d0d3ad3c5b2c000a630baa45b05193e9",
+          "source_status": "fetched",
+          "retrieval_completed_at": "2026-11-29T07:15:31.895742+00:00",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:34 GMT",
+            "Age": null,
+            "ETag": null,
+            "Last-Modified": null,
+            "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
+          },
+          "focus_checks": {
+            "cache_control": true,
+            "cache_creation_input_tokens": true,
+            "cache_read_input_tokens": true,
+            "ephemeral_1h_input_tokens": true,
+            "cumulative": true,
+            "previous_message_id": false,
+            "max_tokens": true
+          },
+          "locator": "Mixing TTLs / cache lifetime",
+          "evidence": "Hourly breakpoints precede five-minute ones. Hits restart the entry lifetime from request start; reading an existing5m entry does not upgrade it to1h.",
+          "semantic_outcome": "confirmed",
+          "assessment_method": "Human-readable model review of the fetched full official documentation or SDK source, not keyword/digest inference."
+        }
+      ],
+      "confidence_scope": "Retrieved official documentation and SDK schema; live provider behavior not measured."
+    },
+    {
+      "claim_id": "OBSERVATION_CUMULATIVE",
+      "old_assertion": "message_delta usage counters are cumulative snapshots and must not be summed as independent requests.",
+      "assertion": "message_delta usage counters are cumulative snapshots and must not be summed as independent requests.",
+      "proposed_assertion": "message_delta usage counters are cumulative snapshots and must not be summed as independent requests.",
+      "scope": "native Claude streaming usage",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:19:58.917120+00:00",
+      "assessed_by": "/root/verify_anthropic",
+      "independently_reviewed_by": "/root/verify_anthropic/anthropic_gap_check",
+      "confidence": "high",
+      "limitations": [
+        "No authenticated provider execution or billing measurement.",
+        "Source-origin freshness remains unknown."
+      ],
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "retrieved_at": "2026-11-29T07:15:29.450133+00:00",
+          "retrieval_method": "Python urllib.request GET over HTTPS; public unauthenticated; Accept-Encoding identity",
+          "source_freshness": "unknown",
+          "source_origin_freshness": "unknown",
+          "http_status": 200,
+          "final_url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "content_type": "text/html; charset=utf-8",
+          "bytes": 1173350,
+          "content_digest": "878043c87212c7d1b6234ac88c50702bb6c63d7f8de76e3dbe57ca1ced12393b",
+          "source_status": "fetched",
+          "retrieval_completed_at": "2026-11-29T07:15:31.534912+00:00",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:34 GMT",
+            "Age": null,
+            "ETag": null,
+            "Last-Modified": null,
+            "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate"
+          },
+          "focus_checks": {
+            "cache_control": false,
+            "cache_creation_input_tokens": true,
+            "cache_read_input_tokens": true,
+            "ephemeral_1h_input_tokens": false,
+            "cumulative": true,
+            "previous_message_id": false,
+            "max_tokens": true
+          },
+          "locator": "Streaming event types",
+          "evidence": "message_delta usage is cumulative, so repeated snapshots must replace earlier values rather than be added.",
+          "semantic_outcome": "confirmed",
+          "assessment_method": "Human-readable model review of the fetched full official documentation or SDK source, not keyword/digest inference."
+        }
+      ],
+      "confidence_scope": "Retrieved official documentation and SDK schema; live provider behavior not measured."
+    }
+  ],
+  "provider_calls": 0,
+  "coverage": {
+    "applicable": 6,
+    "assessed": 6,
+    "confirmed": 6,
+    "changed": 0,
+    "unverified": 0,
+    "canonical_unique_urls": 7,
+    "canonical_sources_fetched": 7,
+    "independent_review": "6/6 confirmed by a distinct actual host agent"
+  },
+  "retrieval_limitations": [
+    {
+      "method": "Later optional batch through web tool",
+      "outcome": "gateway_concurrency_limit429 from web service; not an Anthropic-origin response",
+      "affected_urls": [
+        "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching"
+      ],
+      "effect": "Earlier native GETs of both returned200; no canonical coverage removed."
+    },
+    {
+      "method": "Later default urllib User-Agent optional diagnostics read",
+      "outcome": "HTTP403",
+      "effect": "Earlier explicit CacheOptResearch/1.0 retrieval returned200; capture retained honestly."
+    }
+  ],
+  "canonical_changes_proposed": [],
+  "independent_review": {
+    "agent_id": "/root/verify_anthropic/anthropic_gap_check",
+    "started_at": "2026-11-29T07:12:25.567+00:00",
+    "ended_at": "2026-11-29T07:19:46+00:00",
+    "outcomes": {
+      "ANTHROPIC_MARKERS": "confirmed",
+      "ANTHROPIC_ORDER": "confirmed",
+      "ANTHROPIC_AUTOMATIC": "confirmed",
+      "ANTHROPIC_USAGE": "confirmed",
+      "ANTHROPIC_TTL_ORDER": "confirmed",
+      "OBSERVATION_CUMULATIVE": "confirmed"
+    },
+    "source_retrieval_interval": [
+      "2026-11-29T07:17:23.924012+00:00",
+      "2026-11-29T07:17:24.500786+00:00"
+    ],
+    "streaming_markdown": {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming.md",
+      "retrieved_at": "2026-11-29T07:17:24.326522+00:00",
+      "content_digest": "5f2e4d3559649aec8d41e0a9b85e1e218f6dcb61748ff32ebfc6954811564123",
+      "locator": "Streaming event types: cumulative usage warning"
+    },
+    "method": "Distinct host child agent independently fetched the official guides and five immutable SDK files; no writes or paid calls."
+  },
+  "new_leads_sources": [
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages.md",
+      "retrieved_at": "2026-11-29T07:25:47.657840+00:00",
+      "retrieval_method": "Public unauthenticated urllib GET; CacheOptResearch/1.0; identity encoding",
+      "source_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages.md",
+      "content_digest": "50fde2ecda1d5c7c7c3014cb3f0f05a82e9cd406c22127c0a44d7bf618e0a18b",
+      "bytes": 112793,
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:25:51.266865+00:00"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/message_param.py",
+      "retrieved_at": "2026-11-29T07:25:51.272449+00:00",
+      "retrieval_method": "Public unauthenticated urllib GET; CacheOptResearch/1.0; identity encoding",
+      "source_freshness": "unknown",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/message_param.py",
+      "content_digest": "90f35a0cffda47e1b5ceb257d8f2f432781cd7979d0ac9e00a0ff37a0f5cbe95",
+      "bytes": 385,
+      "source_status": "fetched",
+      "retrieval_completed_at": "2026-11-29T07:25:53.678830+00:00"
+    }
+  ],
+  "ended_at": "2026-11-29T07:29:03.470992+00:00",
+  "new_leads": [
+    {
+      "id": "ANTHROPIC_DIAGNOSTICS_PROMOTION",
+      "priority": "high",
+      "classification": "existing research detail not promoted to a named canonical procedure",
+      "techniques": [
+        "T_CALLBACK_OBSERVER",
+        "T_ALERTS",
+        "T_NATIVE_PRESENCE"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/build-with-claude/cache-diagnostics"
+      ],
+      "evidence": "The native API offers opt-in comparison with an earlier message; diagnostic divergence is separate from actual cached usage.",
+      "proposed_change": "Add a source-scoped optional recipe, sanitize correlation identifiers, preserve pending/unavailable states, and require installed LiteLLM passthrough tests before promising support.",
+      "limitations": [
+        "Already documented in the previous R01 note; not a newly discovered feature.",
+        "No transport or provider probe performed."
+      ]
+    },
+    {
+      "id": "ANTHROPIC_INLINE_SYSTEM_TOOLS",
+      "priority": "high",
+      "classification": "new scoped refinement for existing append-only and tool-stability procedures",
+      "techniques": [
+        "T_APPEND_ONLY",
+        "T_STABLE_TOOLS"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages",
+        "https://platform.claude.com/docs/en/build-with-claude/mid-conversation-system-messages.md",
+        "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/types/message_param.py"
+      ],
+      "evidence": "On eligible Messages API models, append operator-system content or supported inline tool changes rather than mutate the initial prefix.",
+      "supported_models_as_documented": [
+        "claude-fable-5-2",
+        "claude-mythos-5-2",
+        "claude-fable-5-1",
+        "claude-mythos-5-1",
+        "claude-fable-5",
+        "claude-mythos-5",
+        "claude-opus-5-5",
+        "claude-opus-5",
+        "claude-sonnet-5-5",
+        "claude-haiku-5-5",
+        "claude-opus-4-8"
+      ],
+      "explicitly_excluded_model": "claude-sonnet-5",
+      "bedrock_runtime_scope": "InvokeModel only, not Converse.",
+      "beta_headers": {
+        "inline-tools-2026-09-15": "Claude API, Claude Platform on AWS, Anthropic-managed Google, Foundry; also definitions by value.",
+        "mid-conversation-tool-changes-2026-07-01": "Also Bedrock and Google-managed platforms; excludes definitions by value."
+      },
+      "proposed_change": "Refine T_APPEND_ONLY/T_STABLE_TOOLS with eligibility, beta and placement checks; advisory only, not automatic source edits.",
+      "safety_limits": [
+        "Do not elevate untrusted user or retrieved content into system authority.",
+        "Do not insert between a tool call and its result.",
+        "Check exact model/API/deployment and current source before use.",
+        "Keep authorization/available-tools tests and paired quality checks.",
+        "No installed-wrapper forwarding or actual caching was verified."
+      ],
+      "independent_reviewers": [
+        "/root/verify_anthropic",
+        "/root/verify_anthropic/anthropic_gap_check"
+      ]
+    },
+    {
+      "id": "ANTHROPIC_PREWARM_REFINEMENT",
+      "priority": "medium",
+      "classification": "already covered generically",
+      "techniques": [
+        "T_TTL_ECONOMICS"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+      ],
+      "evidence": "The zero-output warmup path is documented, but remains a separately billed operation with request restrictions.",
+      "proposed_change": "Link the exact native recipe as a conditional example; do not enable warming by default."
+    },
+    {
+      "id": "ANTHROPIC_SERVER_TOOL_TTL",
+      "priority": "medium",
+      "classification": "existing specialized research edge case",
+      "techniques": [
+        "T_TTL_ECONOMICS",
+        "T_USAGE_NORMALIZATION"
+      ],
+      "source_urls": [
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-use-with-prompt-caching"
+      ],
+      "evidence": "Server-tool iterations may add five-minute result writes even when application markers use one-hour retention.",
+      "proposed_change": "Retain TTL partition evidence; do not infer a dropped application TTL from those writes alone."
+    },
+    {
+      "id": "ANTHROPIC_MODEL_MINIMA_DISCOVERY",
+      "priority": "medium",
+      "classification": "dynamic inventory lead, not an existing-claim correction",
+      "source_urls": [
+        "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+      ],
+      "evidence": "The current selected model/pricing inventory includes newer Fable/Mythos entries.",
+      "proposed_change": "Keep model eligibility/minimum/pricing discovery explicit; the previous table was intentionally nonexhaustive, and unknown models must not inherit guessed limits."
+    }
+  ],
+  "dismissed_leads": [
+    {
+      "lead": "One universal read multiplier or prefix minimum",
+      "reason": "The existing scoped policy already refuses this inference; model tables vary."
+    },
+    {
+      "lead": "Automatically enable paid warmup or add markers",
+      "reason": "Would exceed passive research and can change cost, marker budget and behavior."
+    },
+    {
+      "lead": "Treat diagnostic similarity as cached-token proof",
+      "reason": "Structural diagnostics and actual cache usage answer different questions."
+    },
+    {
+      "lead": "Reclassify old six assertions as changed because the model list grew",
+      "reason": "Those assertions deliberately omit exhaustive model lists and numeric universal thresholds."
+    }
+  ],
+  "experiments": [
+    {
+      "name": "Canonical-source retrieval and immutable SDK comparison",
+      "result": "7/7 canonical URLs returnedHTTP200; five main SDK source bodies match the recorded immutable revision.",
+      "provider_calls": 0
+    },
+    {
+      "name": "Runtime diagnostic recipe search",
+      "command": "rg -n 'diagnostics|previous_message_id|max_tokens.?0|pre.?warm' src/cacheopt plugin/skills",
+      "result": "Only generic telemetry-diagnostics matches; no native cache_miss_reason observer/opt-in recipe found.",
+      "limitations": "Text search identifies a likely promotion/integration gap, not exhaustive runtime proof."
+    }
+  ],
+  "skipped_checks_blockers": [
+    "No authenticated Anthropic cache, TTL-expiry, diagnostics, latency, billing, or output-quality experiment.",
+    "No installed LiteLLM passthrough test for newly identified inline-system/tool or diagnostics features.",
+    "Source-origin freshness remains unknown."
+  ]
+}

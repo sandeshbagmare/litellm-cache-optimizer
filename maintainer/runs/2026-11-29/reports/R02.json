@@ -1,0 +1,1908 @@
+{
+  "schema_version": 1,
+  "run_id": "8a74c112c8c3464789be763a519c6ed1",
+  "task_id": "R02",
+  "agent_id": "/root/verify_openai",
+  "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+  "started_at": "2026-11-29T07:12:43.481562+00:00",
+  "status": "research_complete",
+  "applicable_claim_ids": [
+    "APPEND_ONLY_CONTEXT",
+    "OPENAI_KEY_SCOPE",
+    "OPENAI_MARKERS",
+    "OPENAI_MODES",
+    "OPENAI_PREFIX",
+    "OPENAI_TTL",
+    "OPENAI_USAGE",
+    "SDK_FIELD_PRESENCE",
+    "TOOL_STABILITY"
+  ],
+  "old_claims": [
+    {
+      "id": "OPENAI_PREFIX",
+      "provider": "openai",
+      "scope": "rendered prefix; eligible model/API",
+      "assertion": "Reuse requires the rendered prefix to match at an eligible lookup boundary.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "locator": "What is the prompt cache? / How prefix matching works",
+          "check": "rendered prefix"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Lookup-window counts conflict across primary sources and are excluded."
+      ]
+    },
+    {
+      "id": "OPENAI_MARKERS",
+      "provider": "openai",
+      "scope": "GPT-5.6+ native Responses input_text schema",
+      "assertion": "prompt_cache_breakpoint accepts mode explicit and optional TTL inherited from request options.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_input_text_param.py",
+          "locator": "PromptCacheBreakpoint / ResponseInputTextParam",
+          "check": "prompt_cache_breakpoint"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "This schema does not establish LiteLLM forwarding."
+      ]
+    },
+    {
+      "id": "OPENAI_MODES",
+      "provider": "openai",
+      "scope": "GPT-5.6+ native Responses",
+      "assertion": "prompt_cache_options.mode selects implicit or explicit. Explicit mode without markers does not use prompt caching; requests write at most four breakpoints.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+          "locator": "PromptCacheOptions.mode",
+          "check": "explicit"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "No numerical lookup-window policy is asserted."
+      ]
+    },
+    {
+      "id": "OPENAI_KEY_SCOPE",
+      "provider": "openai",
+      "scope": "earlier models versus GPT-5.6+",
+      "assertion": "Stable prompt_cache_key values aid routing before GPT-5.6; on GPT-5.6+ they are optional for separate accounting, not required for cache optimization.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "locator": "Prompt cache keys / Separate cache accounting",
+          "check": "prompt_cache_key"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Do not generalize to unknown compatible endpoints."
+      ]
+    },
+    {
+      "id": "OPENAI_USAGE",
+      "provider": "openai",
+      "scope": "native Responses usage",
+      "assertion": "input_tokens_details exposes cached_tokens, cache_write_tokens and optional TTL write details; input_tokens includes the read/write categories.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_usage.py",
+          "locator": "InputTokensDetails / ResponseUsage",
+          "check": "cache_write_tokens"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "locator": "Usage cost example",
+          "check": "ordinary input"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Missing write counters can make full costing unavailable."
+      ]
+    },
+    {
+      "id": "OPENAI_TTL",
+      "provider": "openai",
+      "scope": "native Responses versus Chat request options",
+      "assertion": "Responses request TTL supports 30m and 12h; current Chat request-level options support only 30m.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+          "locator": "PromptCacheOptions.ttl",
+          "check": "12h"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py",
+          "locator": "PromptCacheOptions.ttl",
+          "check": "30m"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Chat block schema also lists 12h; override support remains unresolved."
+      ]
+    },
+    {
+      "id": "SDK_FIELD_PRESENCE",
+      "provider": "openai",
+      "scope": "OpenAI Python optional SDK fields",
+      "assertion": "Missing and explicit JSON-null fields can both have Python None values; model_fields_set distinguishes explicitly set instance fields. Serializers with different unset/null policies can collapse this distinction.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing",
+          "locator": "How to tell whether None means null or missing",
+          "check": "model_fields_set"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/_models.py",
+          "locator": "BaseModel.to_dict / model_dump",
+          "check": "exclude_unset"
+        }
+      ],
+      "limitations": [
+        "Inspected mutable upstream source, not proof of installed-version or live-provider behavior.",
+        "Reconstructed instance presence is not authenticated wire provenance; preserve nested presence."
+      ]
+    },
+    {
+      "id": "APPEND_ONLY_CONTEXT",
+      "provider": "openai",
+      "scope": "documented multi-turn prefix preservation",
+      "assertion": "Appending new messages and tool results preserves earlier context; editing earlier history can reduce reuse and newer models may discard following reasoning items.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
+          "locator": "What is a prefix change / integration updates",
+          "check": "prefix"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/reasoning",
+          "locator": "Keeping reasoning items in context",
+          "check": "original order"
+        }
+      ],
+      "limitations": [
+        "Exact model/API compatibility applies; application quality still needs independent checks."
+      ]
+    },
+    {
+      "id": "TOOL_STABILITY",
+      "provider": "openai",
+      "scope": "supported native tool selection",
+      "assertion": "Stable tool definitions can be retained while tool_choice none disables calls or allowed_tools restricts a subset, instead of deleting definitions between requests.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/function-calling",
+          "locator": "Tool choice / allowed_tools",
+          "check": "allowed_tools"
+        }
+      ],
+      "limitations": [
+        "Do not change the actual permitted tool set without explicit review and permission tests."
+      ]
+    }
+  ],
+  "observed_sdk_head": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+  "sdk_head_retrieval": {
+    "url": "https://api.github.com/repos/openai/openai-python/commits/main",
+    "retrieved_at": "2026-11-29T07:15:21.006340+00:00",
+    "request_started_at": "2026-11-29T07:15:20.472871+00:00",
+    "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+    "http_status": 200,
+    "final_url": "https://api.github.com/repos/openai/openai-python/commits/main",
+    "content_digest": "7c1b5e44cc3680fcd2e027783995ea7d0e66c81dcbc57eead769ea5a22483fa5",
+    "content_digest_algorithm": "sha256",
+    "content_digest_scope": "complete HTTP response body bytes",
+    "response_bytes": 12978,
+    "source_freshness": "unknown",
+    "response_headers": {
+      "Date": "Sun, 29 Nov 2026 07:15:23 GMT",
+      "ETag": "W/\"b7c4e84cf43bef924676846b8296d431777540e9bd52af42c1c6f5dc234b9470\"",
+      "Last-Modified": "Thu, 26 Nov 2026 07:03:20 GMT",
+      "Cache-Control": "public, max-age=60, s-maxage=60",
+      "Content-Type": "application/json; charset=utf-8"
+    }
+  },
+  "source_retrievals": [
+    {
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "retrieved_at": "2026-11-29T07:15:21.616803+00:00",
+      "request_started_at": "2026-11-29T07:15:21.007487+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "content_digest": "4a8eb97889537997e37ba043b78c0a82cac2104618914722715d5090304dab7b",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 846642,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "Age": "133849",
+        "ETag": "\"df1235239ef582dfb67200be4cd70136\"",
+        "Last-Modified": "Fri, 27 Nov 2026 18:04:34 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Type": "text/html; charset=utf-8"
+      },
+      "canonical_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": true,
+        "prompt_cache_breakpoint": true,
+        "cache_write_tokens": true,
+        "ttl_30m_tokens": true,
+        "ttl_12h_tokens": true,
+        "allowed_tools": true,
+        "additional_tools": true,
+        "configuration_update": true,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": true,
+        "12h": true,
+        "latest 80": false,
+        "latest 50": true
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_input_text_param.py",
+      "retrieved_at": "2026-11-29T07:15:21.525323+00:00",
+      "request_started_at": "2026-11-29T07:15:21.007879+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_input_text_param.py",
+      "content_digest": "e9619446166e7312ddbe46246dc054d781486a40cbef804bf4103ff2bb2a030c",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 1231,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "ETag": "\"1de40089b27ed9aa791a37e12fd8f47a4d875b29318b12e57b7ff06c99db9288\"",
+        "Cache-Control": "max-age=300",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_input_text_param.py",
+      "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": true,
+        "prompt_cache_breakpoint": true,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": false,
+        "additional_tools": false,
+        "configuration_update": false,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": true,
+        "12h": true,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_create_params.py",
+      "retrieved_at": "2026-11-29T07:15:21.537063+00:00",
+      "request_started_at": "2026-11-29T07:15:21.008185+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_create_params.py",
+      "content_digest": "245f990686bf3260231f7847ad9b30b73e6221bde152314be329caa4b98d75cf",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 22942,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "ETag": "\"2c1fe58616b8523576c7f6acbf3dce08c0fc4aa9cf2b69527738622a6e6c6977\"",
+        "Cache-Control": "max-age=300",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+      "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": true,
+        "prompt_cache_breakpoint": true,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": false,
+        "additional_tools": false,
+        "configuration_update": false,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": true,
+        "12h": true,
+        "latest 80": true,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_usage.py",
+      "retrieved_at": "2026-11-29T07:15:21.511118+00:00",
+      "request_started_at": "2026-11-29T07:15:21.008542+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_usage.py",
+      "content_digest": "202f0ed5af03395319f28db230665599b294457bb9e8f9d6c6181da5b6bb3923",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 1728,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "ETag": "\"71326d29dc3b50bdd0b8d9c2c4590544ac24a8d246dfcb105a54ef8c3cc450c3\"",
+        "Cache-Control": "max-age=300",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_usage.py",
+      "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": false,
+        "prompt_cache_breakpoint": false,
+        "cache_write_tokens": true,
+        "ttl_30m_tokens": true,
+        "ttl_12h_tokens": true,
+        "allowed_tools": false,
+        "additional_tools": false,
+        "configuration_update": false,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": true,
+        "12h": true,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/chat/completion_create_params.py",
+      "retrieved_at": "2026-11-29T07:15:21.531210+00:00",
+      "request_started_at": "2026-11-29T07:15:21.008910+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/chat/completion_create_params.py",
+      "content_digest": "803adfabf6964aff4fe80c816b83ee3aa3946ada8647ed826c8a7fa970f5b957",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 27599,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "ETag": "\"ec06fc44ae81d0a280b8d8e7b4c071a1e1093c76e81c7c4326fe3141e9d6fd1b\"",
+        "Cache-Control": "max-age=300",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py",
+      "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": true,
+        "prompt_cache_breakpoint": true,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": false,
+        "additional_tools": false,
+        "configuration_update": false,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": true,
+        "12h": false,
+        "latest 80": true,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing",
+      "retrieved_at": "2026-11-29T07:15:22.470831+00:00",
+      "request_started_at": "2026-11-29T07:15:21.009648+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing",
+      "content_digest": "8f1cae0d7da582b7e1a75fb8612263d070ef1ce1331f4126bea41effbc7e1bd2",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 664756,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "ETag": "W/\"788747baa3ba216949901928f9527daa\"",
+        "Cache-Control": "max-age=0, private, must-revalidate",
+        "Content-Type": "text/html; charset=utf-8"
+      },
+      "canonical_url": "https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": false,
+        "prompt_cache_breakpoint": false,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": false,
+        "additional_tools": false,
+        "configuration_update": false,
+        "model_fields_set": true,
+        "exclude_unset": false,
+        "30m": false,
+        "12h": true,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/_models.py",
+      "retrieved_at": "2026-11-29T07:15:21.779236+00:00",
+      "request_started_at": "2026-11-29T07:15:21.511294+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/_models.py",
+      "content_digest": "859732b2bcd10abb8673adffedf7c5283015dd5e3d198c6da4a5f0001ff84297",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 37759,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "ETag": "\"781d5cb609af15595bd3a1de545b4d4765320c7a08cc84868c61996a4105d08a\"",
+        "Cache-Control": "max-age=300",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/_models.py",
+      "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": false,
+        "prompt_cache_breakpoint": false,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": false,
+        "additional_tools": false,
+        "configuration_update": false,
+        "model_fields_set": true,
+        "exclude_unset": true,
+        "30m": false,
+        "12h": false,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
+      "retrieved_at": "2026-11-29T07:15:22.345806+00:00",
+      "request_started_at": "2026-11-29T07:15:21.525456+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
+      "content_digest": "d8c189b8404917a145163df5670c6678e44b0b4d2f86cda20b5b680ddc4a9591",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 404429,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "Age": "133586",
+        "ETag": "\"38721dc40590ae4fb4b4cb5938bc58b6\"",
+        "Last-Modified": "Fri, 27 Nov 2026 18:08:58 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Type": "text/html; charset=utf-8"
+      },
+      "canonical_url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": true,
+        "prompt_cache_breakpoint": false,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": true,
+        "additional_tools": true,
+        "configuration_update": true,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": false,
+        "12h": false,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/reasoning",
+      "retrieved_at": "2026-11-29T07:15:22.526950+00:00",
+      "request_started_at": "2026-11-29T07:15:21.531892+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/guides/reasoning",
+      "content_digest": "f2c83922342be97036bb6de27264bf8852213baec47f06c92db759ad54c64215",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 1138188,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "Age": "133058",
+        "ETag": "\"b3cfecb107d9f67bc5e459a5ed8fdaa8\"",
+        "Last-Modified": "Fri, 27 Nov 2026 18:17:46 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Type": "text/html; charset=utf-8"
+      },
+      "canonical_url": "https://developers.openai.com/api/docs/guides/reasoning",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": false,
+        "prompt_cache_breakpoint": false,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": false,
+        "additional_tools": false,
+        "configuration_update": true,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": false,
+        "12h": false,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "retrieved_at": "2026-11-29T07:15:22.537314+00:00",
+      "request_started_at": "2026-11-29T07:15:21.537345+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "content_digest": "b7fa6b628bb5c349773352089e957134c74a143727724cd98c3cf0e50d3bee08",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 1590009,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "Age": "133825",
+        "ETag": "\"711c4192c131b2a89937cec2c98a17d9\"",
+        "Last-Modified": "Fri, 27 Nov 2026 18:04:59 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Type": "text/html; charset=utf-8"
+      },
+      "canonical_url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": false,
+        "prompt_cache_breakpoint": false,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": true,
+        "additional_tools": false,
+        "configuration_update": false,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": false,
+        "12h": false,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+      "retrieved_at": "2026-11-29T07:15:21.957951+00:00",
+      "request_started_at": "2026-11-29T07:15:21.623297+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+      "content_digest": "41fd5ad72dc74045ffb0fbe33e8213a879cc018a473b1e022b7be8fa04057625",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 58157,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "Age": "133726",
+        "ETag": "\"c7be0db2f62807622755e7b02da7d824\"",
+        "Last-Modified": "Fri, 27 Nov 2026 18:06:37 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Type": "text/markdown; charset=utf-8"
+      },
+      "canonical_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": true,
+        "prompt_cache_breakpoint": true,
+        "cache_write_tokens": true,
+        "ttl_30m_tokens": true,
+        "ttl_12h_tokens": true,
+        "allowed_tools": true,
+        "additional_tools": true,
+        "configuration_update": true,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": true,
+        "12h": true,
+        "latest 80": false,
+        "latest 50": true
+      }
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics.md",
+      "retrieved_at": "2026-11-29T07:15:22.292357+00:00",
+      "request_started_at": "2026-11-29T07:15:21.779585+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics.md",
+      "content_digest": "b0a605cc1e446b4a72506449ffca391ced03d3f9e1adca493cc937761a1ae691",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 21400,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+        "Age": "127078",
+        "ETag": "\"7afce1973e30791038430b4d526c7a07\"",
+        "Last-Modified": "Fri, 27 Nov 2026 19:57:26 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Type": "text/markdown; charset=utf-8"
+      },
+      "canonical_url": "https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics.md",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": true,
+        "prompt_cache_breakpoint": false,
+        "cache_write_tokens": true,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": true,
+        "additional_tools": false,
+        "configuration_update": true,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": false,
+        "12h": false,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/chat/chat_completion_content_part_text_param.py",
+      "retrieved_at": "2026-11-29T07:15:22.760553+00:00",
+      "request_started_at": "2026-11-29T07:15:21.958477+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/chat/chat_completion_content_part_text_param.py",
+      "content_digest": "f76ceaec2e0a7e02949b3a825f9262069b870d6d0fcead05582961d6834a4392",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 1271,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:25 GMT",
+        "ETag": "\"16f04022d2387f2f0c31a7f1cb606bb223052142c4d9544941277d49cca02fad\"",
+        "Cache-Control": "max-age=300",
+        "Content-Type": "text/plain; charset=utf-8"
+      },
+      "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/chat_completion_content_part_text_param.py",
+      "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": true,
+        "prompt_cache_breakpoint": true,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": false,
+        "additional_tools": false,
+        "configuration_update": false,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": true,
+        "12h": true,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/tools-tool-search.md",
+      "retrieved_at": "2026-11-29T07:15:22.537291+00:00",
+      "request_started_at": "2026-11-29T07:15:22.292650+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/guides/tools-tool-search.md",
+      "content_digest": "9daf8cde2620f5cbeade289c82b6c331be0eefb62d4c2a43cc3f1a4202131e6b",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 39484,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:25 GMT",
+        "Age": "132889",
+        "ETag": "\"b953167226687c9c4b0c9a599e8ef0db\"",
+        "Last-Modified": "Fri, 27 Nov 2026 18:20:36 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Type": "text/markdown; charset=utf-8"
+      },
+      "canonical_url": "https://developers.openai.com/api/docs/guides/tools-tool-search.md",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": false,
+        "prompt_cache_breakpoint": false,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": false,
+        "additional_tools": true,
+        "configuration_update": false,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": false,
+        "12h": false,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs.md",
+      "retrieved_at": "2026-11-29T07:15:22.760742+00:00",
+      "request_started_at": "2026-11-29T07:15:22.349239+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/guides/structured-outputs.md",
+      "content_digest": "ff97956c60d2a7ccf19b6ba2b8f686d420a34955f3bd61333b1b5689c1f3f7c4",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 152817,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:25 GMT",
+        "Age": "133633",
+        "ETag": "\"1444c78ff1fa32f8ceb135ed08fd1d52\"",
+        "Last-Modified": "Fri, 27 Nov 2026 18:08:12 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Type": "text/markdown; charset=utf-8"
+      },
+      "canonical_url": "https://developers.openai.com/api/docs/guides/structured-outputs.md",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": false,
+        "prompt_cache_breakpoint": false,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": false,
+        "additional_tools": false,
+        "configuration_update": true,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": false,
+        "12h": false,
+        "latest 80": false,
+        "latest 50": false
+      }
+    },
+    {
+      "url": "https://developers.openai.com/api/docs/deprecations.md",
+      "retrieved_at": "2026-11-29T07:15:22.845488+00:00",
+      "request_started_at": "2026-11-29T07:15:22.475930+00:00",
+      "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+      "http_status": 200,
+      "final_url": "https://developers.openai.com/api/docs/deprecations.md",
+      "content_digest": "e3156f0da3826ac3e4a940c4ccc763ca0c61a7705f62ce0ab1001e8bd3de6263",
+      "content_digest_algorithm": "sha256",
+      "content_digest_scope": "complete HTTP response body bytes",
+      "response_bytes": 63773,
+      "source_freshness": "unknown",
+      "response_headers": {
+        "Date": "Sun, 29 Nov 2026 07:15:25 GMT",
+        "Age": "133715",
+        "ETag": "\"f4aa0cc520f42ea8aa264803f7599619\"",
+        "Last-Modified": "Fri, 27 Nov 2026 18:06:49 GMT",
+        "Cache-Control": "public, max-age=0, must-revalidate",
+        "Content-Type": "text/markdown; charset=utf-8"
+      },
+      "canonical_url": "https://developers.openai.com/api/docs/deprecations.md",
+      "source_status": "fetched",
+      "semantic_probe_terms": {
+        "prompt_cache_options": false,
+        "prompt_cache_breakpoint": false,
+        "cache_write_tokens": false,
+        "ttl_30m_tokens": false,
+        "ttl_12h_tokens": false,
+        "allowed_tools": false,
+        "additional_tools": false,
+        "configuration_update": false,
+        "model_fields_set": false,
+        "exclude_unset": false,
+        "30m": false,
+        "12h": false,
+        "latest 80": false,
+        "latest 50": false
+      }
+    }
+  ],
+  "paid_provider_calls": 0,
+  "claim_assessments": [
+    {
+      "claim_id": "OPENAI_PREFIX",
+      "old_assertion": "Reuse requires the rendered prefix to match at an eligible lookup boundary.",
+      "assertion": "Reuse requires the rendered prefix to match at an eligible lookup boundary.",
+      "proposed_assertion": "Reuse requires the rendered prefix to match at an eligible lookup boundary.",
+      "scope": "rendered prefix; eligible model/API",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:18:48.281002+00:00",
+      "assessed_by": "/root/verify_openai",
+      "independently_reviewed_by": "/root/verify_openai/sdk_history_crosscheck",
+      "confidence": "high_documentary_not_live",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "retrieved_at": "2026-11-29T07:15:21.616803+00:00",
+          "request_started_at": "2026-11-29T07:15:21.007487+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "content_digest": "4a8eb97889537997e37ba043b78c0a82cac2104618914722715d5090304dab7b",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 846642,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "Age": "133849",
+            "ETag": "\"df1235239ef582dfb67200be4cd70136\"",
+            "Last-Modified": "Fri, 27 Nov 2026 18:04:34 GMT",
+            "Cache-Control": "public, max-age=0, must-revalidate",
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "canonical_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": true,
+            "prompt_cache_breakpoint": true,
+            "cache_write_tokens": true,
+            "ttl_30m_tokens": true,
+            "ttl_12h_tokens": true,
+            "allowed_tools": true,
+            "additional_tools": true,
+            "configuration_update": true,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": true,
+            "12h": true,
+            "latest 80": false,
+            "latest 50": true
+          },
+          "locator": "What is the prompt cache? / How prefix matching works",
+          "evidence": "The reusable portion must match the rendered prefix at an eligible boundary; both text and relevant settings matter.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Lookup-window counts conflict across primary sources and are excluded.",
+        "High documentary agreement on matching; lookup-candidate selection differs between guide and SDK and remains excluded."
+      ],
+      "independent_review_completed_at": "2026-11-29T07:21:09.693262Z"
+    },
+    {
+      "claim_id": "OPENAI_MARKERS",
+      "old_assertion": "prompt_cache_breakpoint accepts mode explicit and optional TTL inherited from request options.",
+      "assertion": "prompt_cache_breakpoint accepts mode explicit and optional TTL inherited from request options.",
+      "proposed_assertion": "prompt_cache_breakpoint accepts mode explicit and optional TTL inherited from request options.",
+      "scope": "GPT-5.6+ native Responses input_text schema",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:18:48.281002+00:00",
+      "assessed_by": "/root/verify_openai",
+      "independently_reviewed_by": "/root/verify_openai/sdk_history_crosscheck",
+      "confidence": "high_documentary_not_live",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_input_text_param.py",
+          "retrieved_at": "2026-11-29T07:15:21.525323+00:00",
+          "request_started_at": "2026-11-29T07:15:21.007879+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_input_text_param.py",
+          "content_digest": "e9619446166e7312ddbe46246dc054d781486a40cbef804bf4103ff2bb2a030c",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 1231,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "ETag": "\"1de40089b27ed9aa791a37e12fd8f47a4d875b29318b12e57b7ff06c99db9288\"",
+            "Cache-Control": "max-age=300",
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_input_text_param.py",
+          "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": true,
+            "prompt_cache_breakpoint": true,
+            "cache_write_tokens": false,
+            "ttl_30m_tokens": false,
+            "ttl_12h_tokens": false,
+            "allowed_tools": false,
+            "additional_tools": false,
+            "configuration_update": false,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": true,
+            "12h": true,
+            "latest 80": false,
+            "latest 50": false
+          },
+          "locator": "PromptCacheBreakpoint / ResponseInputTextParam",
+          "evidence": "The text-block schema requires explicit mode; optional per-block lifetime inherits the request default.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_input_text_param.py",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "This schema does not establish LiteLLM forwarding.",
+        "Schema support is not proof that a given installed wrapper forwards fields or that a live deployment accepts them."
+      ],
+      "independent_review_completed_at": "2026-11-29T07:21:09.693262Z"
+    },
+    {
+      "claim_id": "OPENAI_MODES",
+      "old_assertion": "prompt_cache_options.mode selects implicit or explicit. Explicit mode without markers does not use prompt caching; requests write at most four breakpoints.",
+      "assertion": "prompt_cache_options.mode selects implicit or explicit. Explicit mode without markers does not use prompt caching; requests write at most four breakpoints.",
+      "proposed_assertion": "prompt_cache_options.mode selects implicit or explicit. Explicit mode without markers does not use prompt caching; requests write at most four breakpoints.",
+      "scope": "GPT-5.6+ native Responses",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:18:48.281002+00:00",
+      "assessed_by": "/root/verify_openai",
+      "independently_reviewed_by": "/root/verify_openai/sdk_history_crosscheck",
+      "confidence": "high_documentary_not_live",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+          "retrieved_at": "2026-11-29T07:15:21.537063+00:00",
+          "request_started_at": "2026-11-29T07:15:21.008185+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_create_params.py",
+          "content_digest": "245f990686bf3260231f7847ad9b30b73e6221bde152314be329caa4b98d75cf",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 22942,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "ETag": "\"2c1fe58616b8523576c7f6acbf3dce08c0fc4aa9cf2b69527738622a6e6c6977\"",
+            "Cache-Control": "max-age=300",
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+          "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": true,
+            "prompt_cache_breakpoint": true,
+            "cache_write_tokens": false,
+            "ttl_30m_tokens": false,
+            "ttl_12h_tokens": false,
+            "allowed_tools": false,
+            "additional_tools": false,
+            "configuration_update": false,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": true,
+            "12h": true,
+            "latest 80": true,
+            "latest 50": false
+          },
+          "locator": "PromptCacheOptions.mode",
+          "evidence": "Implicit chooses an automatic endpoint plus up to three explicit writes; explicit permits four and caches nothing without markers.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_create_params.py",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "No numerical lookup-window policy is asserted.",
+        "The current numeric lookup-window discrepancy does not alter the consistently documented maximum write count."
+      ],
+      "independent_review_completed_at": "2026-11-29T07:21:09.693262Z"
+    },
+    {
+      "claim_id": "OPENAI_KEY_SCOPE",
+      "old_assertion": "Stable prompt_cache_key values aid routing before GPT-5.6; on GPT-5.6+ they are optional for separate accounting, not required for cache optimization.",
+      "assertion": "Stable prompt_cache_key values aid routing before GPT-5.6; on GPT-5.6+ they are optional for separate accounting, not required for cache optimization.",
+      "proposed_assertion": "Stable prompt_cache_key values aid routing before GPT-5.6; on GPT-5.6+ they are optional for separate accounting, not required for cache optimization.",
+      "scope": "earlier models versus GPT-5.6+",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:18:48.281002+00:00",
+      "assessed_by": "/root/verify_openai",
+      "independently_reviewed_by": "/root/verify_openai/sdk_history_crosscheck",
+      "confidence": "high_documentary_not_live",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "retrieved_at": "2026-11-29T07:15:21.616803+00:00",
+          "request_started_at": "2026-11-29T07:15:21.007487+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "content_digest": "4a8eb97889537997e37ba043b78c0a82cac2104618914722715d5090304dab7b",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 846642,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "Age": "133849",
+            "ETag": "\"df1235239ef582dfb67200be4cd70136\"",
+            "Last-Modified": "Fri, 27 Nov 2026 18:04:34 GMT",
+            "Cache-Control": "public, max-age=0, must-revalidate",
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "canonical_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": true,
+            "prompt_cache_breakpoint": true,
+            "cache_write_tokens": true,
+            "ttl_30m_tokens": true,
+            "ttl_12h_tokens": true,
+            "allowed_tools": true,
+            "additional_tools": true,
+            "configuration_update": true,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": true,
+            "12h": true,
+            "latest 80": false,
+            "latest 50": true
+          },
+          "locator": "Prompt cache keys / Separate cache accounting",
+          "evidence": "Older-model keys guide affinity. Newer-model keys divide accounting while routing is automatic.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Do not generalize to unknown compatible endpoints.",
+        "Accounting or affinity is not application authorization; no cross-provider compatible-endpoint guarantee."
+      ],
+      "independent_review_completed_at": "2026-11-29T07:21:09.693262Z"
+    },
+    {
+      "claim_id": "OPENAI_USAGE",
+      "old_assertion": "input_tokens_details exposes cached_tokens, cache_write_tokens and optional TTL write details; input_tokens includes the read/write categories.",
+      "assertion": "input_tokens_details exposes cached_tokens, cache_write_tokens and optional TTL write details; input_tokens includes the read/write categories.",
+      "proposed_assertion": "input_tokens_details exposes cached_tokens, cache_write_tokens and optional TTL write details; input_tokens includes the read/write categories.",
+      "scope": "native Responses usage",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:18:48.281002+00:00",
+      "assessed_by": "/root/verify_openai",
+      "independently_reviewed_by": "/root/verify_openai/sdk_history_crosscheck",
+      "confidence": "high_documentary_not_live",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_usage.py",
+          "retrieved_at": "2026-11-29T07:15:21.511118+00:00",
+          "request_started_at": "2026-11-29T07:15:21.008542+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_usage.py",
+          "content_digest": "202f0ed5af03395319f28db230665599b294457bb9e8f9d6c6181da5b6bb3923",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 1728,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "ETag": "\"71326d29dc3b50bdd0b8d9c2c4590544ac24a8d246dfcb105a54ef8c3cc450c3\"",
+            "Cache-Control": "max-age=300",
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_usage.py",
+          "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": false,
+            "prompt_cache_breakpoint": false,
+            "cache_write_tokens": true,
+            "ttl_30m_tokens": true,
+            "ttl_12h_tokens": true,
+            "allowed_tools": false,
+            "additional_tools": false,
+            "configuration_update": false,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": true,
+            "12h": true,
+            "latest 80": false,
+            "latest 50": false
+          },
+          "locator": "InputTokensDetails / ResponseUsage",
+          "evidence": "Read and write buckets partition total input. Optional lifetime write details split the write bucket, so never add both twice.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_usage.py",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "retrieved_at": "2026-11-29T07:15:21.616803+00:00",
+          "request_started_at": "2026-11-29T07:15:21.007487+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "content_digest": "4a8eb97889537997e37ba043b78c0a82cac2104618914722715d5090304dab7b",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 846642,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "Age": "133849",
+            "ETag": "\"df1235239ef582dfb67200be4cd70136\"",
+            "Last-Modified": "Fri, 27 Nov 2026 18:04:34 GMT",
+            "Cache-Control": "public, max-age=0, must-revalidate",
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "canonical_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": true,
+            "prompt_cache_breakpoint": true,
+            "cache_write_tokens": true,
+            "ttl_30m_tokens": true,
+            "ttl_12h_tokens": true,
+            "allowed_tools": true,
+            "additional_tools": true,
+            "configuration_update": true,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": true,
+            "12h": true,
+            "latest 80": false,
+            "latest 50": true
+          },
+          "locator": "Usage cost example",
+          "evidence": "Read and write buckets partition total input. Optional lifetime write details split the write bucket, so never add both twice.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Missing write counters can make full costing unavailable.",
+        "Scope write accounting to responses exposing it; absent details remain unknown, not assumed zero."
+      ],
+      "independent_review_completed_at": "2026-11-29T07:21:09.693262Z"
+    },
+    {
+      "claim_id": "OPENAI_TTL",
+      "old_assertion": "Responses request TTL supports 30m and 12h; current Chat request-level options support only 30m.",
+      "assertion": "Responses request TTL supports 30m and 12h; current Chat request-level options support only 30m.",
+      "proposed_assertion": "Responses request TTL supports 30m and 12h; current Chat request-level options support only 30m.",
+      "scope": "native Responses versus Chat request options",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:18:48.281002+00:00",
+      "assessed_by": "/root/verify_openai",
+      "independently_reviewed_by": "/root/verify_openai/sdk_history_crosscheck",
+      "confidence": "high_documentary_not_live",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+          "retrieved_at": "2026-11-29T07:15:21.537063+00:00",
+          "request_started_at": "2026-11-29T07:15:21.008185+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_create_params.py",
+          "content_digest": "245f990686bf3260231f7847ad9b30b73e6221bde152314be329caa4b98d75cf",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 22942,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "ETag": "\"2c1fe58616b8523576c7f6acbf3dce08c0fc4aa9cf2b69527738622a6e6c6977\"",
+            "Cache-Control": "max-age=300",
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+          "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": true,
+            "prompt_cache_breakpoint": true,
+            "cache_write_tokens": false,
+            "ttl_30m_tokens": false,
+            "ttl_12h_tokens": false,
+            "allowed_tools": false,
+            "additional_tools": false,
+            "configuration_update": false,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": true,
+            "12h": true,
+            "latest 80": true,
+            "latest 50": false
+          },
+          "locator": "PromptCacheOptions.ttl",
+          "evidence": "Responses accepts thirty-minute or twelve-hour request lifetimes; Chat request options declare only thirty minutes.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_create_params.py",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py",
+          "retrieved_at": "2026-11-29T07:15:21.531210+00:00",
+          "request_started_at": "2026-11-29T07:15:21.008910+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/chat/completion_create_params.py",
+          "content_digest": "803adfabf6964aff4fe80c816b83ee3aa3946ada8647ed826c8a7fa970f5b957",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 27599,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "ETag": "\"ec06fc44ae81d0a280b8d8e7b4c071a1e1093c76e81c7c4326fe3141e9d6fd1b\"",
+            "Cache-Control": "max-age=300",
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py",
+          "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": true,
+            "prompt_cache_breakpoint": true,
+            "cache_write_tokens": false,
+            "ttl_30m_tokens": false,
+            "ttl_12h_tokens": false,
+            "allowed_tools": false,
+            "additional_tools": false,
+            "configuration_update": false,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": true,
+            "12h": false,
+            "latest 80": true,
+            "latest 50": false
+          },
+          "locator": "PromptCacheOptions.ttl",
+          "evidence": "Responses accepts thirty-minute or twelve-hour request lifetimes; Chat request options declare only thirty minutes.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/chat/completion_create_params.py",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Chat block schema also lists 12h; override support remains unresolved.",
+        "Chat content-block schema separately lists twelve hours; this does not establish that override works in a live request."
+      ],
+      "independent_review_completed_at": "2026-11-29T07:21:09.693262Z"
+    },
+    {
+      "claim_id": "SDK_FIELD_PRESENCE",
+      "old_assertion": "Missing and explicit JSON-null fields can both have Python None values; model_fields_set distinguishes explicitly set instance fields. Serializers with different unset/null policies can collapse this distinction.",
+      "assertion": "Missing and explicit JSON-null fields can both have Python None values; model_fields_set distinguishes explicitly set instance fields. Serializers with different unset/null policies can collapse this distinction.",
+      "proposed_assertion": "Missing and explicit JSON-null fields can both have Python None values; model_fields_set distinguishes explicitly set instance fields. Serializers with different unset/null policies can collapse this distinction.",
+      "scope": "OpenAI Python optional SDK fields",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:18:48.281002+00:00",
+      "assessed_by": "/root/verify_openai",
+      "independently_reviewed_by": "/root/verify_openai/sdk_history_crosscheck",
+      "confidence": "high_documentary_not_live",
+      "sources": [
+        {
+          "url": "https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing",
+          "retrieved_at": "2026-11-29T07:15:22.470831+00:00",
+          "request_started_at": "2026-11-29T07:15:21.009648+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing",
+          "content_digest": "8f1cae0d7da582b7e1a75fb8612263d070ef1ce1331f4126bea41effbc7e1bd2",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 664756,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "ETag": "W/\"788747baa3ba216949901928f9527daa\"",
+            "Cache-Control": "max-age=0, private, must-revalidate",
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "canonical_url": "https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": false,
+            "prompt_cache_breakpoint": false,
+            "cache_write_tokens": false,
+            "ttl_30m_tokens": false,
+            "ttl_12h_tokens": false,
+            "allowed_tools": false,
+            "additional_tools": false,
+            "configuration_update": false,
+            "model_fields_set": true,
+            "exclude_unset": false,
+            "30m": false,
+            "12h": true,
+            "latest 80": false,
+            "latest 50": false
+          },
+          "locator": "How to tell whether None means null or missing",
+          "evidence": "Missing and explicit null both map to None; field-presence metadata and unset/null serialization policies distinguish their provenance.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/_models.py",
+          "retrieved_at": "2026-11-29T07:15:21.779236+00:00",
+          "request_started_at": "2026-11-29T07:15:21.511294+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/_models.py",
+          "content_digest": "859732b2bcd10abb8673adffedf7c5283015dd5e3d198c6da4a5f0001ff84297",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 37759,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "ETag": "\"781d5cb609af15595bd3a1de545b4d4765320c7a08cc84868c61996a4105d08a\"",
+            "Cache-Control": "max-age=300",
+            "Content-Type": "text/plain; charset=utf-8"
+          },
+          "canonical_url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/_models.py",
+          "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": false,
+            "prompt_cache_breakpoint": false,
+            "cache_write_tokens": false,
+            "ttl_30m_tokens": false,
+            "ttl_12h_tokens": false,
+            "allowed_tools": false,
+            "additional_tools": false,
+            "configuration_update": false,
+            "model_fields_set": true,
+            "exclude_unset": true,
+            "30m": false,
+            "12h": false,
+            "latest 80": false,
+            "latest 50": false
+          },
+          "locator": "BaseModel.to_dict / model_dump",
+          "evidence": "Missing and explicit null both map to None; field-presence metadata and unset/null serialization policies distinguish their provenance.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/_models.py",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        }
+      ],
+      "limitations": [
+        "Inspected mutable upstream source, not proof of installed-version or live-provider behavior.",
+        "Reconstructed instance presence is not authenticated wire provenance; preserve nested presence.",
+        "Field presence reconstructed after a transformation is not authenticated original-wire evidence."
+      ],
+      "independent_review_completed_at": "2026-11-29T07:21:09.693262Z"
+    },
+    {
+      "claim_id": "APPEND_ONLY_CONTEXT",
+      "old_assertion": "Appending new messages and tool results preserves earlier context; editing earlier history can reduce reuse and newer models may discard following reasoning items.",
+      "assertion": "Appending new messages and tool results preserves earlier context; editing earlier history can reduce reuse and newer models may discard following reasoning items.",
+      "proposed_assertion": "Appending new messages and tool results preserves earlier context; editing earlier history can reduce reuse and newer models may discard following reasoning items.",
+      "scope": "documented multi-turn prefix preservation",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:18:48.281002+00:00",
+      "assessed_by": "/root/verify_openai",
+      "independently_reviewed_by": "/root/verify_openai/sdk_history_crosscheck",
+      "confidence": "high_documentary_not_live",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
+          "retrieved_at": "2026-11-29T07:15:22.345806+00:00",
+          "request_started_at": "2026-11-29T07:15:21.525456+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
+          "content_digest": "d8c189b8404917a145163df5670c6678e44b0b4d2f86cda20b5b680ddc4a9591",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 404429,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "Age": "133586",
+            "ETag": "\"38721dc40590ae4fb4b4cb5938bc58b6\"",
+            "Last-Modified": "Fri, 27 Nov 2026 18:08:58 GMT",
+            "Cache-Control": "public, max-age=0, must-revalidate",
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "canonical_url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": true,
+            "prompt_cache_breakpoint": false,
+            "cache_write_tokens": false,
+            "ttl_30m_tokens": false,
+            "ttl_12h_tokens": false,
+            "allowed_tools": true,
+            "additional_tools": true,
+            "configuration_update": true,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": false,
+            "12h": false,
+            "latest 80": false,
+            "latest 50": false
+          },
+          "locator": "What is a prefix change / integration updates",
+          "evidence": "Append turns instead of editing earlier messages; changed earlier context can defeat reuse and invalidate subsequent reasoning items.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/reasoning",
+          "retrieved_at": "2026-11-29T07:15:22.526950+00:00",
+          "request_started_at": "2026-11-29T07:15:21.531892+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://developers.openai.com/api/docs/guides/reasoning",
+          "content_digest": "f2c83922342be97036bb6de27264bf8852213baec47f06c92db759ad54c64215",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 1138188,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "Age": "133058",
+            "ETag": "\"b3cfecb107d9f67bc5e459a5ed8fdaa8\"",
+            "Last-Modified": "Fri, 27 Nov 2026 18:17:46 GMT",
+            "Cache-Control": "public, max-age=0, must-revalidate",
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "canonical_url": "https://developers.openai.com/api/docs/guides/reasoning",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": false,
+            "prompt_cache_breakpoint": false,
+            "cache_write_tokens": false,
+            "ttl_30m_tokens": false,
+            "ttl_12h_tokens": false,
+            "allowed_tools": false,
+            "additional_tools": false,
+            "configuration_update": true,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": false,
+            "12h": false,
+            "latest 80": false,
+            "latest 50": false
+          },
+          "locator": "Keeping reasoning items in context",
+          "evidence": "Append turns instead of editing earlier messages; changed earlier context can defeat reuse and invalidate subsequent reasoning items.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://developers.openai.com/api/docs/guides/reasoning",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        }
+      ],
+      "limitations": [
+        "Exact model/API compatibility applies; application quality still needs independent checks.",
+        "History, model and API compatibility still apply; append-only construction does not guarantee a resident cache entry."
+      ],
+      "independent_review_completed_at": "2026-11-29T07:21:09.693262Z"
+    },
+    {
+      "claim_id": "TOOL_STABILITY",
+      "old_assertion": "Stable tool definitions can be retained while tool_choice none disables calls or allowed_tools restricts a subset, instead of deleting definitions between requests.",
+      "assertion": "Stable tool definitions can be retained while tool_choice none disables calls or allowed_tools restricts a subset, instead of deleting definitions between requests.",
+      "proposed_assertion": "Stable tool definitions can be retained while tool_choice none disables calls or allowed_tools restricts a subset, instead of deleting definitions between requests.",
+      "scope": "supported native tool selection",
+      "outcome": "confirmed",
+      "checked_at": "2026-11-29T07:18:48.281002+00:00",
+      "assessed_by": "/root/verify_openai",
+      "independently_reviewed_by": "/root/verify_openai/sdk_history_crosscheck",
+      "confidence": "high_documentary_not_live",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/function-calling",
+          "retrieved_at": "2026-11-29T07:15:22.537314+00:00",
+          "request_started_at": "2026-11-29T07:15:21.537345+00:00",
+          "retrieval_method": "anonymous direct HTTPS urllib GET; no authentication; no provider inference call",
+          "http_status": 200,
+          "final_url": "https://developers.openai.com/api/docs/guides/function-calling",
+          "content_digest": "b7fa6b628bb5c349773352089e957134c74a143727724cd98c3cf0e50d3bee08",
+          "content_digest_algorithm": "sha256",
+          "content_digest_scope": "complete HTTP response body bytes",
+          "response_bytes": 1590009,
+          "source_freshness": "unknown",
+          "response_headers": {
+            "Date": "Sun, 29 Nov 2026 07:15:24 GMT",
+            "Age": "133825",
+            "ETag": "\"711c4192c131b2a89937cec2c98a17d9\"",
+            "Last-Modified": "Fri, 27 Nov 2026 18:04:59 GMT",
+            "Cache-Control": "public, max-age=0, must-revalidate",
+            "Content-Type": "text/html; charset=utf-8"
+          },
+          "canonical_url": "https://developers.openai.com/api/docs/guides/function-calling",
+          "source_status": "fetched",
+          "semantic_probe_terms": {
+            "prompt_cache_options": false,
+            "prompt_cache_breakpoint": false,
+            "cache_write_tokens": false,
+            "ttl_30m_tokens": false,
+            "ttl_12h_tokens": false,
+            "allowed_tools": true,
+            "additional_tools": false,
+            "configuration_update": false,
+            "model_fields_set": false,
+            "exclude_unset": false,
+            "30m": false,
+            "12h": false,
+            "latest 80": false,
+            "latest 50": false
+          },
+          "locator": "Tool choice / allowed_tools",
+          "evidence": "Keep definitions stable and restrict callable subsets with supported selection controls rather than deleting tool definitions.",
+          "semantic_outcome": "confirmed",
+          "checked_at": "2026-11-29T07:18:48.281002+00:00",
+          "retrieved_url": "https://developers.openai.com/api/docs/guides/function-calling",
+          "url_semantics": "Tracked canonical primary URL; retrieved_url/final_url records exact representation and source_revision pins SDK HEAD observed during run."
+        }
+      ],
+      "limitations": [
+        "Do not change the actual permitted tool set without explicit review and permission tests.",
+        "Preserving definitions must not weaken allowed-tool authorization. Do not assume every API/provider accepts the same selection shape."
+      ],
+      "independent_review_completed_at": "2026-11-29T07:21:09.693262Z"
+    }
+  ],
+  "direct_assessment_completed_at": "2026-11-29T07:18:48.281002+00:00",
+  "coverage": {
+    "applicable": 9,
+    "assessed": 9,
+    "confirmed": 9,
+    "changed": 0,
+    "unverified": 0
+  },
+  "proposed_canonical_changes": [],
+  "scope_precision_suggestions": [
+    {
+      "claim_id": "OPENAI_USAGE",
+      "suggestion": "If editing scope labels, identify write counters as the current documented cache-write usage surface; never require their presence in every historical/native Responses result. Existing missing-counter limitation already protects the implementation."
+    },
+    {
+      "claim_id": "TOOL_STABILITY",
+      "suggestion": "Keep allowed_tools scoped to supported native API/model shapes; do not generalize its exact Responses syntax to arbitrary compatible providers."
+    }
+  ],
+  "unresolved_contradictions": [
+    {
+      "id": "OA-LOOKUP-WINDOW",
+      "sources": [
+        "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+        "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_create_params.py"
+      ],
+      "observation": "Guide uses a first-plus-recent selection; SDK describes a larger recent-only bound. Neither proves deployed lookup policy. Existing KB correctly omits the numeric lookup window.",
+      "resolution": "Retain unknown; require controlled provider experiment or authoritative reconciliation before automation."
+    },
+    {
+      "id": "OA-CHAT-BLOCK-TTL",
+      "sources": [
+        "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/chat/completion_create_params.py",
+        "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/chat/chat_completion_content_part_text_param.py"
+      ],
+      "observation": "Chat request TTL is thirty-minute-only while content blocks allow twelve-hour literals. Block override behavior remains unverified.",
+      "resolution": "Do not advertise or insert a Chat twelve-hour override without exact API/deployment proof."
+    }
+  ],
+  "new_technique_leads": [
+    {
+      "id": "OA-NATIVE-DIAGNOSTICS",
+      "title": "Use provider-native cache-miss diagnostics",
+      "primary_url": "https://developers.openai.com/api/docs/guides/prompt-caching/diagnostics.md",
+      "locator": "How it works / cache_miss reason",
+      "finding": "Supported Responses requests can compare against a recent same-organization response through comparison_response_id; returned diagnostics explain misses while numeric usage measures reuse.",
+      "existing_coverage": "Prior research R02 covers it, but the28 canonical techniques lack a dedicated operator-facing native diagnostics recipe.",
+      "recommendation": "Add a scoped advisory troubleshooting recipe after wrapper passthrough verification.",
+      "limitations": [
+        "The comparison neither loads history nor creates a hit.",
+        "Feature availability and sensitive diagnostic handling require review."
+      ]
+    },
+    {
+      "id": "OA-DEFERRED-TOOLS",
+      "title": "Append tool discovery rather than rewrite earlier tool context",
+      "primary_url": "https://developers.openai.com/api/docs/guides/tools-tool-search.md",
+      "locator": "Introduction / add tools at a specific point in the input",
+      "finding": "Supported Responses tool search defers schemas and appends discoveries; additional_tools records explicit tool-loading positions.",
+      "existing_coverage": "T_STABLE_TOOLS covers fixed definitions and selection, not an explicit deferred-loading recipe.",
+      "recommendation": "Extend advisory tool-stability guidance, testing permission and task-quality invariants; no automatic source rewrite.",
+      "limitations": [
+        "Tool search is API/model scoped.",
+        "Loading fewer tools can alter selection and task success; preserve loading history."
+      ]
+    },
+    {
+      "id": "OA-APPENDED-CONFIGURATION",
+      "title": "Append supported effort/format updates",
+      "primary_urls": [
+        "https://developers.openai.com/api/docs/guides/reasoning",
+        "https://developers.openai.com/api/docs/guides/structured-outputs.md"
+      ],
+      "locator": "Change reasoning mid-conversation / Change the response format mid-conversation",
+      "finding": "Supported configuration updates change later behavior without replacing the initial configuration in the prefix.",
+      "existing_coverage": "T_APPEND_ONLY and prior R02 discuss context stability, but no dedicated canonical recipe specifies update compatibility.",
+      "recommendation": "Document model/API scope, replay order and incompatibilities as an advisory recipe.",
+      "limitations": [
+        "Do not assume equivalent behavior from modifying top-level settings.",
+        "Current explicit compatibility limits must be preserved."
+      ]
+    },
+    {
+      "id": "OA-INSTRUCTION-PLACEMENT",
+      "title": "Audit model-specific instructions placement",
+      "primary_url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+      "locator": "How prefix matching works / GPT6.2 instructions",
+      "finding": "Newer model instruction placement creates an important reusable-versus-request-only boundary distinction.",
+      "existing_coverage": "Prior R02 documents it; current generic static-prefix technique does not expose a concise GPT6.2 operator checklist.",
+      "recommendation": "Cross-link a model-scoped recipe; require instruction-priority and application-quality review before relocation.",
+      "limitations": [
+        "The rule is not universal to older models or other APIs.",
+        "No blind role or wording changes."
+      ]
+    }
+  ],
+  "dismissed_or_existing_leads": [
+    {
+      "lead": "Native prewarming",
+      "reason": "Already covered by T_TTL_ECONOMICS; clarify the source-supported knob and billed writes rather than claim a new optimization."
+    },
+    {
+      "lead": "Near-minimum prefix expansion",
+      "reason": "Only useful stable content with explicit cost/quality review is defensible. Existing procedure forbids automatic padding; no universal beneficial threshold is inferred."
+    },
+    {
+      "lead": "Background scheduling and deprecations",
+      "reason": "Adjacent operational concerns, not new prompt-cache reuse guarantees. Keep exact model/API discovery current instead of extending cache claims."
+    }
+  ],
+  "experiments_not_performed": [
+    "No provider inference calls, paid or free.",
+    "No deployed cache residency, hit-rate, latency or cost experiment.",
+    "No semantic equivalence proof for context/tool/configuration changes.",
+    "No installed LiteLLM passthrough validation by this research task."
+  ],
+  "source_origin_freshness_note": "All native sources were fetched as complete HTTP200 representations. CDN/cache metadata does not prove origin contact; source_freshness remains unknown for every retrieval. Semantic review is distinct from that transport observation.",
+  "independent_review": {
+    "agent_id": "/root/verify_openai/sdk_history_crosscheck",
+    "pool_id": "8a74c112c8c3464789be763a519c6ed1",
+    "task_id": "R02",
+    "started_at": "2026-11-29T07:13:33.258Z",
+    "ended_at": "2026-11-29T07:21:09.693262Z",
+    "coverage": {
+      "applicable": 9,
+      "confirmed": 9,
+      "changed": 0,
+      "unverified": 0
+    },
+    "claim_ids": [
+      "APPEND_ONLY_CONTEXT",
+      "OPENAI_KEY_SCOPE",
+      "OPENAI_MARKERS",
+      "OPENAI_MODES",
+      "OPENAI_PREFIX",
+      "OPENAI_TTL",
+      "OPENAI_USAGE",
+      "SDK_FIELD_PRESENCE",
+      "TOOL_STABILITY"
+    ],
+    "disagreements": [],
+    "source_retrievals": [
+      {
+        "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/README.md",
+        "retrieved_at": "2026-11-29T07:15:01.820283+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "912003db7914e7bf2218e308cb44c969bacb41ebde9baa7ebf9e144320372f15",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown",
+        "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/_models.py",
+        "retrieved_at": "2026-11-29T07:15:02.708423+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "859732b2bcd10abb8673adffedf7c5283015dd5e3d198c6da4a5f0001ff84297",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown",
+        "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_input_text_param.py",
+        "retrieved_at": "2026-11-29T07:19:42.065632+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "e9619446166e7312ddbe46246dc054d781486a40cbef804bf4103ff2bb2a030c",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown",
+        "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_create_params.py",
+        "retrieved_at": "2026-11-29T07:19:42.251530+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "245f990686bf3260231f7847ad9b30b73e6221bde152314be329caa4b98d75cf",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown",
+        "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/responses/response_usage.py",
+        "retrieved_at": "2026-11-29T07:19:42.345551+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "202f0ed5af03395319f28db230665599b294457bb9e8f9d6c6181da5b6bb3923",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown",
+        "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/chat/completion_create_params.py",
+        "retrieved_at": "2026-11-29T07:19:42.542825+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "803adfabf6964aff4fe80c816b83ee3aa3946ada8647ed826c8a7fa970f5b957",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown",
+        "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/openai/openai-python/f2b2399c8615bcc667660b5a014b8f34792e37c5/src/openai/types/chat/chat_completion_content_part_text_param.py",
+        "retrieved_at": "2026-11-29T07:21:09.693096+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "f76ceaec2e0a7e02949b3a825f9262069b870d6d0fcead05582961d6834a4392",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown",
+        "source_revision": "f2b2399c8615bcc667660b5a014b8f34792e37c5"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged.md",
+        "retrieved_at": "2026-11-29T07:15:03.027911+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "34a378d311d9e59437559630389de721f2dc09e0ea2bb5b884a36ddd29ceea44",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/reasoning.md",
+        "retrieved_at": "2026-11-29T07:15:03.332649+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "f0c480788b035a289f34aef88a58cb48abead8abd82194ae8f68b110d5971bfa",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/function-calling.md",
+        "retrieved_at": "2026-11-29T07:15:03.660910+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "e99cad2d7a28c54cd679c6b2d6c492d968e8c312c42ce6d438368dd11ee272ee",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown"
+      },
+      {
+        "url": "https://developers.openai.com/api/docs/guides/prompt-caching.md",
+        "retrieved_at": "2026-11-29T07:19:41.862780+00:00",
+        "http_status": 200,
+        "source_status": "fetched",
+        "retrieval_method": "independent worker anonymous native HTTPS urllib.request.urlopen",
+        "content_digest": "41fd5ad72dc74045ffb0fbe33e8213a879cc018a473b1e022b7be8fa04057625",
+        "content_digest_algorithm": "sha256",
+        "content_digest_scope": "complete HTTP response body bytes",
+        "source_freshness": "unknown"
+      }
+    ],
+    "origin_freshness_note": "Worker observed documentation Age values around130000-134000s despite a no-cache request. No origin contact inferred.",
+    "method": "Distinct actual child agent independently read current official primary documents and pinned source; no source/report file writes; evidence returned through collaboration message."
+  },
+  "supplemental_pricing_check": {
+    "url": "https://developers.openai.com/api/docs/pricing.md",
+    "retrieved_at": "2026-11-29T07:25:26.565365+00:00",
+    "retrieval_method": "anonymous native HTTPS urllib GET",
+    "http_status": 200,
+    "content_digest": "6ebbb366b72d25dbe6e77bd24ad09e5063f4872589b81b5a77b1b172d68da8d7",
+    "content_digest_algorithm": "sha256",
+    "response_bytes": 26148,
+    "source_freshness": "unknown",
+    "locator": "Standard pricing data / gpt-6.2-sol / short context",
+    "outcome": "Historical dated example still matches the retrieved table; no new permanent pricing default.",
+    "rates_per_million": {
+      "ordinary_input": 2.0,
+      "output": 10.0,
+      "cached_input": 0.1,
+      "write_30m": 2.5,
+      "write_12h": 5.0
+    },
+    "limitations": [
+      "Rates are model/tier/context/date specific, not measured bills or future defaults."
+    ]
+  },
+  "input_registry_sha256": "29b7120729612e03c1f74b18ce0a73c9a00992ff9b7620eb8dacf6833a941648",
+  "ended_at": "2026-11-29T07:25:26.576794+00:00",
+  "followup_review_needed": [],
+  "assessment_scope_note": "All9 assigned canonical assertions have direct and distinct fresh independent documentary review. The two stated API ambiguities remain outside asserted guarantees; no deployed-provider validation was attempted."
+}

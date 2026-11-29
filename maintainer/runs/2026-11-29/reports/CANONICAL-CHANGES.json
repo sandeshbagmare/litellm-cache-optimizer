@@ -1,0 +1,554 @@
+{
+  "recorded_at": "2026-11-29T08:18:26.567562+00:00",
+  "assertion_corrections": [
+    "AZURE_OPTIONS"
+  ],
+  "guidance_and_limitations_only": [
+    "OPENAI_PREFIX",
+    "GEMINI_INTERACTIONS",
+    "AZURE_USAGE",
+    "REGRESSION_SNAPSHOTS",
+    "BATCH_USAGE_ENVELOPES",
+    "T_EXPLICIT_BOUNDARIES",
+    "T_CALLBACK_OBSERVER",
+    "T_WRAPPERS",
+    "T_RETRIES_FALLBACKS",
+    "T_BATCH_COVERAGE"
+  ],
+  "changes": [
+    {
+      "collection": "claims",
+      "id": "OPENAI_PREFIX",
+      "old": {
+        "id": "OPENAI_PREFIX",
+        "provider": "openai",
+        "scope": "rendered prefix; eligible model/API",
+        "assertion": "Reuse requires the rendered prefix to match at an eligible lookup boundary.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+            "locator": "What is the prompt cache? / How prefix matching works",
+            "check": "rendered prefix"
+          }
+        ],
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Lookup-window counts conflict across primary sources and are excluded."
+        ]
+      },
+      "new": {
+        "id": "OPENAI_PREFIX",
+        "provider": "openai",
+        "scope": "rendered prefix; eligible model/API",
+        "assertion": "Reuse requires the rendered prefix to match at an eligible lookup boundary.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+            "locator": "What is the prompt cache? / How prefix matching works",
+            "check": "rendered prefix"
+          }
+        ],
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Lookup-window counts conflict across primary sources and are excluded.",
+          "On GPT-6.2+ Responses, top-level instructions follow input and are billed uncached; reusable instructions belong in an initial developer input message. This is model/API-specific and not permission to change roles without review."
+        ]
+      }
+    },
+    {
+      "collection": "claims",
+      "id": "GEMINI_INTERACTIONS",
+      "old": {
+        "id": "GEMINI_INTERACTIONS",
+        "provider": "google",
+        "scope": "Developer Interactions",
+        "assertion": "Interactions supports implicit caching and usage.total_cached_tokens; explicit cache objects are not supported by this API.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://aistudio.google.com/docs/caching",
+            "locator": "Implicit caching / usage",
+            "check": "total_cached_tokens"
+          }
+        ],
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Exact-model minima differ across APIs and deployments."
+        ]
+      },
+      "new": {
+        "id": "GEMINI_INTERACTIONS",
+        "provider": "google",
+        "scope": "Developer Interactions",
+        "assertion": "Interactions supports implicit caching and usage.total_cached_tokens; explicit cache objects are not supported by this API.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://aistudio.google.com/docs/caching",
+            "locator": "Implicit caching / usage",
+            "check": "total_cached_tokens"
+          }
+        ],
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Exact-model minima differ across APIs and deployments.",
+          "For Gemini 4 multi-turn reuse, the Developer guide requires at least 2,050 added tokens to reuse the full previous request; otherwise its last 2,050 tokens are reprocessed normally. Output, thoughts and function results count. Do not add padding automatically or apply this rule to other APIs."
+        ]
+      }
+    },
+    {
+      "collection": "claims",
+      "id": "AZURE_OPTIONS",
+      "old": {
+        "id": "AZURE_OPTIONS",
+        "provider": "azure",
+        "scope": "supported model/deployment combinations",
+        "assertion": "New-model Chat supports implicit/explicit cache options with 30m TTL; Responses also exposes 12h. Older deployments can reject the new controls.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion",
+            "locator": "prompt_cache_options",
+            "check": "30m"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response",
+            "locator": "prompt_cache_options",
+            "check": "12h"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+            "locator": "Supported models/deployments",
+            "check": "GPT-5.6"
+          }
+        ],
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Lookup-window descriptions conflict and are excluded."
+        ]
+      },
+      "new": {
+        "id": "AZURE_OPTIONS",
+        "provider": "azure",
+        "scope": "Azure Standard PAYG GPT-5.6+ versus PTU-M GPT-6+; exact API and deployment eligibility",
+        "assertion": "Standard PAYG GPT-5.6+ supports prompt-cache breakpoints; PTU-M breakpoint support requires GPT-6+. Chat request TTL is 30m; supported Responses and Decisions deployments also expose 12h. Earlier model/deployment combinations can reject these controls.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion",
+            "locator": "prompt_cache_options",
+            "check": "30m"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response",
+            "locator": "prompt_cache_options",
+            "check": "12h"
+          },
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+            "locator": "Supported models/deployments",
+            "check": "GPT-5.6"
+          }
+        ],
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Lookup-window descriptions conflict and are excluded."
+        ]
+      }
+    },
+    {
+      "collection": "claims",
+      "id": "AZURE_USAGE",
+      "old": {
+        "id": "AZURE_USAGE",
+        "provider": "azure",
+        "scope": "new-model Chat usage",
+        "assertion": "New models may report cache_write_tokens alongside prompt_tokens_details.cached_tokens; write charges must be considered separately from reads.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+            "locator": "Usage monitoring",
+            "check": "cache_write_tokens"
+          }
+        ],
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Use actual deployment and tier prices."
+        ]
+      },
+      "new": {
+        "id": "AZURE_USAGE",
+        "provider": "azure",
+        "scope": "new-model Chat usage",
+        "assertion": "New models may report cache_write_tokens alongside prompt_tokens_details.cached_tokens; write charges must be considered separately from reads.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+            "locator": "Usage monitoring",
+            "check": "cache_write_tokens"
+          }
+        ],
+        "limitations": [
+          "Documentary evidence, not an observed live-provider experiment.",
+          "Use actual deployment and tier prices.",
+          "The guide's read/write billing examples describe Standard PAYG GPT-5.6+; do not infer PTU-M monetary pricing from them."
+        ]
+      }
+    },
+    {
+      "collection": "claims",
+      "id": "REGRESSION_SNAPSHOTS",
+      "old": {
+        "id": "REGRESSION_SNAPSHOTS",
+        "provider": "generic",
+        "scope": "documented Syrupy behavior",
+        "assertion": "Missing snapshots fail by default; updates require explicit snapshot-update behavior.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://github.com/syrupy-project/syrupy",
+            "locator": "Snapshot updates",
+            "check": "snapshot-update"
+          }
+        ],
+        "limitations": [
+          "Baseline governance is project policy; acknowledgement flags cannot authenticate humans."
+        ]
+      },
+      "new": {
+        "id": "REGRESSION_SNAPSHOTS",
+        "provider": "generic",
+        "scope": "documented Syrupy behavior",
+        "assertion": "Missing snapshots fail by default; updates require explicit snapshot-update behavior.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://github.com/syrupy-project/syrupy",
+            "locator": "Usage > Basic Usage; CLI Options",
+            "check": "snapshot-update"
+          }
+        ],
+        "limitations": [
+          "Baseline governance is project policy; acknowledgement flags cannot authenticate humans."
+        ]
+      }
+    },
+    {
+      "collection": "claims",
+      "id": "BATCH_USAGE_ENVELOPES",
+      "old": {
+        "id": "BATCH_USAGE_ENVELOPES",
+        "provider": "generic",
+        "scope": "native OpenAI and Anthropic batch results",
+        "assertion": "OpenAI batch successes place response data under response.body and identify lines by custom_id. Anthropic successes use result.message.usage; errored/canceled/expired outcomes are documented as unbilled.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://developers.openai.com/api/docs/guides/batch",
+            "locator": "Retrieving results",
+            "check": "custom_id"
+          },
+          {
+            "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+            "locator": "Batch result types / billing",
+            "check": "succeeded"
+          }
+        ],
+        "limitations": [
+          "No universal free-error rule follows; distinguish batch wall time from per-call latency."
+        ]
+      },
+      "new": {
+        "id": "BATCH_USAGE_ENVELOPES",
+        "provider": "generic",
+        "scope": "native OpenAI and Anthropic batch results",
+        "assertion": "OpenAI batch successes place response data under response.body and identify lines by custom_id. Anthropic successes use result.message.usage; errored/canceled/expired outcomes are documented as unbilled.",
+        "as_of": "2026-11-29",
+        "confidence": "high",
+        "sources": [
+          {
+            "url": "https://developers.openai.com/api/docs/guides/batch",
+            "locator": "Retrieving results",
+            "check": "custom_id"
+          },
+          {
+            "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+            "locator": "Batch result types / billing",
+            "check": "succeeded"
+          }
+        ],
+        "limitations": [
+          "No universal free-error rule follows; distinguish batch wall time from per-call latency.",
+          "Native Anthropic Message Batches reject zero-output prewarming; concurrent/out-of-order batch processing makes cache reuse best-effort. Verify batch eligibility separately from synchronous prewarming."
+        ]
+      }
+    },
+    {
+      "collection": "techniques",
+      "id": "T_EXPLICIT_BOUNDARIES",
+      "old": {
+        "id": "T_EXPLICIT_BOUNDARIES",
+        "title": "Place supported cache endpoints",
+        "claim_ids": [
+          "OPENAI_MARKERS",
+          "OPENAI_MODES",
+          "ANTHROPIC_MARKERS",
+          "BEDROCK_MARKER",
+          "BEDROCK_CUMULATIVE_MINIMUM"
+        ],
+        "procedure": [
+          "Resolve marker dialect and model/API eligibility.",
+          "Count tool, root and content markers.",
+          "Measure cumulative prefix length with an appropriate tokenizer.",
+          "Propose a stable-content endpoint without automatic padding or wording reduction.",
+          "After acceptance, inspect actual payload and cold/warm usage."
+        ],
+        "example": "Responses input_text uses prompt_cache_breakpoint={mode: explicit}; Claude uses cache_control={type: ephemeral}.",
+        "failure_modes": [
+          "Shapes are not interchangeable.",
+          "Below-floor prefixes may miss.",
+          "Explicit mode without markers does not cache."
+        ]
+      },
+      "new": {
+        "id": "T_EXPLICIT_BOUNDARIES",
+        "title": "Place supported cache endpoints",
+        "claim_ids": [
+          "OPENAI_MARKERS",
+          "OPENAI_MODES",
+          "ANTHROPIC_MARKERS",
+          "BEDROCK_MARKER",
+          "BEDROCK_CUMULATIVE_MINIMUM"
+        ],
+        "procedure": [
+          "Resolve marker dialect and model/API eligibility.",
+          "Count tool, root and content markers.",
+          "Measure cumulative prefix length with an appropriate tokenizer.",
+          "Propose a stable-content endpoint without automatic padding or wording reduction.",
+          "After acceptance, inspect actual payload and cold/warm usage."
+        ],
+        "example": "Responses input_text uses prompt_cache_breakpoint={mode: explicit}; Claude uses cache_control={type: ephemeral}.",
+        "failure_modes": [
+          "Shapes are not interchangeable.",
+          "Below-floor prefixes may miss.",
+          "Native OpenAI explicit mode without markers does not cache; verify other provider/API mode semantics separately."
+        ]
+      }
+    },
+    {
+      "collection": "techniques",
+      "id": "T_CALLBACK_OBSERVER",
+      "old": {
+        "id": "T_CALLBACK_OBSERVER",
+        "title": "Observe calls and attempts safely",
+        "claim_ids": [
+          "LITELLM_CALLBACKS",
+          "TELEMETRY_EXCLUSIONS",
+          "TELEMETRY_FAILURES",
+          "OBSERVATION_CUMULATIVE"
+        ],
+        "procedure": [
+          "Verify installed callback signatures.",
+          "Append an observer while preserving current callbacks.",
+          "Track final numeric usage and logical request versus deployment attempts separately.",
+          "Allowlist metadata; never serialize arbitrary kwargs or responses.",
+          "Expose drops/parser/sink failures and preserve application behavior.",
+          "Exercise actual sync/async/stream/retry/fallback fixture paths."
+        ],
+        "example": "One logical request with two fallback attempts has one outcome and two potentially billed attempts.",
+        "failure_modes": [
+          "Direct hook invocation does not prove dispatch.",
+          "Final snapshots plus deltas can double-count.",
+          "Hidden telemetry drops bias reports."
+        ]
+      },
+      "new": {
+        "id": "T_CALLBACK_OBSERVER",
+        "title": "Observe calls and attempts safely",
+        "claim_ids": [
+          "LITELLM_CALLBACKS",
+          "TELEMETRY_EXCLUSIONS",
+          "TELEMETRY_FAILURES",
+          "OBSERVATION_CUMULATIVE"
+        ],
+        "procedure": [
+          "Bundled adapter status: final logical requests only; deployment-attempt hooks are no-ops and batch-line collection is unsupported. The broader observation steps below require a separately tested integration.",
+          "Verify installed callback signatures.",
+          "Append an observer while preserving current callbacks.",
+          "Track final numeric usage and logical request versus deployment attempts separately.",
+          "Allowlist metadata; never serialize arbitrary kwargs or responses.",
+          "Expose drops/parser/sink failures and preserve application behavior.",
+          "Exercise actual sync/async/stream/retry/fallback fixture paths."
+        ],
+        "example": "One logical request with two fallback attempts has one outcome and two potentially billed attempts.",
+        "failure_modes": [
+          "Direct hook invocation does not prove dispatch.",
+          "Final snapshots plus deltas can double-count.",
+          "Hidden telemetry drops bias reports."
+        ]
+      }
+    },
+    {
+      "collection": "techniques",
+      "id": "T_WRAPPERS",
+      "old": {
+        "id": "T_WRAPPERS",
+        "title": "Verify wrapper passthrough",
+        "claim_ids": [
+          "LITELLM_INJECTION",
+          "LITELLM_CALLBACKS",
+          "OPENAI_MARKERS",
+          "ANTHROPIC_MARKERS",
+          "AZURE_OPTIONS"
+        ],
+        "procedure": [
+          "Trace direct/Router/proxy/wrapper paths and resolved deployment identity.",
+          "Inspect signatures and allowlists without running target application code.",
+          "Prefer existing terminal deployment configuration.",
+          "Capture actual outgoing payloads in transport tests.",
+          "Only then propose a supported minimal adapter or extension."
+        ],
+        "example": "Accepting cache_control_injection_points at a caller is not proof the provider receives a supported marker.",
+        "failure_modes": [
+          "API-shape compatibility is not cache compatibility.",
+          "Wrappers can strip or ignore controls."
+        ]
+      },
+      "new": {
+        "id": "T_WRAPPERS",
+        "title": "Verify wrapper passthrough",
+        "claim_ids": [
+          "LITELLM_INJECTION",
+          "LITELLM_CALLBACKS",
+          "OPENAI_MARKERS",
+          "ANTHROPIC_MARKERS",
+          "AZURE_OPTIONS"
+        ],
+        "procedure": [
+          "Trace direct/Router/proxy/wrapper paths and resolved deployment identity.",
+          "Inspect signatures and allowlists without running target application code.",
+          "Prefer existing terminal deployment configuration.",
+          "Capture actual outgoing payloads in transport tests.",
+          "Only then propose a supported minimal adapter or extension."
+        ],
+        "example": "Accepting cache_control_injection_points at a caller is not proof the provider receives a supported marker.",
+        "failure_modes": [
+          "API-shape compatibility is not cache compatibility.",
+          "Wrappers can strip or ignore controls.",
+          "A closed issue or merged upstream fix does not establish that the installed release preserves request order or controls."
+        ]
+      }
+    },
+    {
+      "collection": "techniques",
+      "id": "T_RETRIES_FALLBACKS",
+      "old": {
+        "id": "T_RETRIES_FALLBACKS",
+        "title": "Keep retries and fallbacks observable",
+        "claim_ids": [
+          "LITELLM_CALLBACKS",
+          "LITELLM_RESPONSE_CACHE",
+          "LITELLM_CALLBACK_EXCLUSIONS",
+          "OPENAI_PREFIX"
+        ],
+        "procedure": [
+          "Trace logical requests through retries, fallbacks, provider/model changes and wrappers.",
+          "Preserve reusable content and stable request construction when permitted.",
+          "Record each attempt and avoid charging request-level final usage twice.",
+          "Do not add automatic paid POST retries after uncertain completion.",
+          "Expose excluded/unobserved traffic separately."
+        ],
+        "example": "One final successful answer can include multiple billable attempts and different cache domains.",
+        "failure_modes": [
+          "Retries may duplicate external effects.",
+          "Different models/providers do not share one guaranteed cache."
+        ]
+      },
+      "new": {
+        "id": "T_RETRIES_FALLBACKS",
+        "title": "Keep retries and fallbacks observable",
+        "claim_ids": [
+          "LITELLM_CALLBACKS",
+          "LITELLM_RESPONSE_CACHE",
+          "LITELLM_CALLBACK_EXCLUSIONS",
+          "OPENAI_PREFIX"
+        ],
+        "procedure": [
+          "Trace logical requests through retries, fallbacks, provider/model changes and wrappers.",
+          "Preserve reusable content and stable request construction when permitted.",
+          "Record each attempt and avoid charging request-level final usage twice.",
+          "Do not add automatic paid POST retries after uncertain completion.",
+          "Expose excluded/unobserved traffic separately."
+        ],
+        "example": "One final successful answer can include multiple billable attempts and different cache domains.",
+        "failure_modes": [
+          "Retries may duplicate external effects.",
+          "Different models/providers do not share one guaranteed cache.",
+          "The bundled request-level adapter does not establish per-attempt billed usage."
+        ]
+      }
+    },
+    {
+      "collection": "techniques",
+      "id": "T_BATCH_COVERAGE",
+      "old": {
+        "id": "T_BATCH_COVERAGE",
+        "title": "Collect batch lines without overriding opt-outs",
+        "claim_ids": [
+          "BATCH_USAGE_ENVELOPES",
+          "LITELLM_BATCH_LINES",
+          "LITELLM_CALLBACK_EXCLUSIONS"
+        ],
+        "procedure": [
+          "Separate submission/polling events from inference-line outcomes.",
+          "Enable a tested per-line observation surface when supported.",
+          "Join by explicit line identity and deduplicate repeated parts.",
+          "Preserve no-log/dynamic exclusions and state the unknown traffic denominator.",
+          "Keep unsuccessful batch billing rules scoped to the documented provider outcome."
+        ],
+        "example": "A repeated output-part delivery does not bill its line twice; a status-poll success is not an inference result.",
+        "failure_modes": [
+          "Absent line usage is unavailable.",
+          "Observer exclusions cannot be repaired by silently bypassing privacy settings."
+        ]
+      },
+      "new": {
+        "id": "T_BATCH_COVERAGE",
+        "title": "Collect batch lines without overriding opt-outs",
+        "claim_ids": [
+          "BATCH_USAGE_ENVELOPES",
+          "LITELLM_BATCH_LINES",
+          "LITELLM_CALLBACK_EXCLUSIONS"
+        ],
+        "procedure": [
+          "Bundled status: documented native batch envelopes can be normalized, but the supplied LiteLLM callback does not collect batch lines or bypass logging opt-outs.",
+          "Separate submission/polling events from inference-line outcomes.",
+          "Enable a tested per-line observation surface when supported.",
+          "Join by explicit line identity and deduplicate repeated parts.",
+          "Preserve no-log/dynamic exclusions and state the unknown traffic denominator.",
+          "Keep unsuccessful batch billing rules scoped to the documented provider outcome."
+        ],
+        "example": "A repeated output-part delivery does not bill its line twice; a status-poll success is not an inference result.",
+        "failure_modes": [
+          "Absent line usage is unavailable.",
+          "Observer exclusions cannot be repaired by silently bypassing privacy settings."
+        ]
+      }
+    }
+  ]
+}
