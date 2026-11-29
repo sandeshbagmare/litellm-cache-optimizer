@@ -1,0 +1,334 @@
+{
+  "schema_version": 1,
+  "case_id": "aider",
+  "repository": "https://github.com/Aider-AI/aider",
+  "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+  "license": "Apache-2.0",
+  "as_of": "2026-11-29",
+  "status": "offline_annotation_enablement_verified",
+  "change_kind": "supported_configuration",
+  "source_changes": 0,
+  "configuration": {
+    "cache-prompts": true,
+    "cache-keepalive-pings": 0
+  },
+  "boundary": "actual Aider Coder -> Model.send_completion -> installed LiteLLM -> loopback Anthropic HTTP request",
+  "workload": {
+    "sessions_per_scenario": 2,
+    "turns_per_session": 5,
+    "requests_per_scenario": 10,
+    "loopback_requests_total": 20
+  },
+  "metrics": {
+    "baseline_explicit_marker_requests": 0,
+    "candidate_explicit_marker_requests": 10,
+    "baseline_markers_per_request": 0,
+    "candidate_markers_per_request": 3,
+    "baseline_explicitly_marked_prefix_text_bytes": 0,
+    "candidate_explicitly_marked_prefix_text_bytes": 9830,
+    "candidate_distinct_marked_prefixes": 1,
+    "paired_content_invariants_passed": 10,
+    "measured_provider_cache_hit_gain": null,
+    "measured_cost_change_usd": null,
+    "measured_model_latency_change_ms": null,
+    "measured_answer_quality_change": null,
+    "provider_token_counts": null
+  },
+  "tests": {
+    "case_passed": 8,
+    "case_failed": 0,
+    "case_errors": 0,
+    "coverage": null,
+    "upstream_selected": {
+      "tests_run": 4,
+      "passed": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "names": [
+        "tests.basic.test_main.TestMain.test_sonnet_and_cache_options",
+        "tests.basic.test_main.TestMain.test_sonnet_and_cache_prompts_options",
+        "tests.basic.test_main.TestMain.test_4o_and_cache_options",
+        "tests.basic.test_coder.TestCoder.test_system_prompt_prefix"
+      ],
+      "scope": "Unmodified upstream tests; metadata/environment/token-count helpers mocked. No model call or full upstream suite."
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "audit": {
+    "tool": "cacheopt audit",
+    "files_scanned": 161,
+    "findings": 0,
+    "limitation": "The actual static audit did not suggest this CLI opt-in; a human-reviewed configuration case was applied."
+  },
+  "sources": [
+    {
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/LICENSE.txt",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "supports": "Apache-2.0 license"
+    },
+    {
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/args.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "supports": "--cache-prompts defaults False; keepalive defaults zero; config parser"
+    },
+    {
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/coders/base_coder.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "supports": "conditional cache capability gate and real prompt construction"
+    },
+    {
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/coders/chat_chunks.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "supports": "stable chunk order and explicit boundaries"
+    },
+    {
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "supports": "Model.send_completion passes constructed messages to LiteLLM"
+    },
+    {
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/resources/model-settings.yml",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "supports": "exact unprefixed model fixture has cache_control true"
+    },
+    {
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/tests/basic/test_main.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "supports": "three selected existing cache configuration tests"
+    },
+    {
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/tests/basic/test_coder.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "supports": "selected existing system prefix test"
+    },
+    {
+      "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/requirements.txt",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "supports": "LiteLLM version in pinned upstream dependency set"
+    }
+  ],
+  "limitations": [
+    "Local mock transport executes no model; mock usage zeros are not provider measurements.",
+    "Existing supported cache opt-in, not a new upstream caching implementation or plugin-applied edit.",
+    "Explicit marker coverage is not a cache hit rate, cache eligibility, tokens, cost or latency.",
+    "System/context bytes and their order are unchanged; this case does not improve an already stable prefix.",
+    "Metadata and token-count branch inputs are fixed test doubles, not provider facts.",
+    "Quality is unverified; prompt preservation alone cannot establish answer-quality equivalence.",
+    "Replay covers nonstreaming text diff agent requests only; no tool, multimodal or live-provider matrix."
+  ],
+  "rows": [
+    {
+      "scenario": "baseline",
+      "session": 0,
+      "turn": 0,
+      "marker_count": 0,
+      "marked_prefix_text_bytes": 0,
+      "marked_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_text_bytes": 12301,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "baseline",
+      "session": 0,
+      "turn": 1,
+      "marker_count": 0,
+      "marked_prefix_text_bytes": 0,
+      "marked_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_text_bytes": 12384,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "baseline",
+      "session": 0,
+      "turn": 2,
+      "marker_count": 0,
+      "marked_prefix_text_bytes": 0,
+      "marked_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_text_bytes": 12448,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "baseline",
+      "session": 0,
+      "turn": 3,
+      "marker_count": 0,
+      "marked_prefix_text_bytes": 0,
+      "marked_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_text_bytes": 12517,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "baseline",
+      "session": 0,
+      "turn": 4,
+      "marker_count": 0,
+      "marked_prefix_text_bytes": 0,
+      "marked_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_text_bytes": 12584,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "baseline",
+      "session": 1,
+      "turn": 0,
+      "marker_count": 0,
+      "marked_prefix_text_bytes": 0,
+      "marked_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_text_bytes": 12301,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "baseline",
+      "session": 1,
+      "turn": 1,
+      "marker_count": 0,
+      "marked_prefix_text_bytes": 0,
+      "marked_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_text_bytes": 12384,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "baseline",
+      "session": 1,
+      "turn": 2,
+      "marker_count": 0,
+      "marked_prefix_text_bytes": 0,
+      "marked_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_text_bytes": 12448,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "baseline",
+      "session": 1,
+      "turn": 3,
+      "marker_count": 0,
+      "marked_prefix_text_bytes": 0,
+      "marked_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_text_bytes": 12517,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "baseline",
+      "session": 1,
+      "turn": 4,
+      "marker_count": 0,
+      "marked_prefix_text_bytes": 0,
+      "marked_prefix_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "all_text_bytes": 12584,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "candidate",
+      "session": 0,
+      "turn": 0,
+      "marker_count": 3,
+      "marked_prefix_text_bytes": 9830,
+      "marked_prefix_sha256": "e6f9c18935d157630e302b116fb40ef1db89fcd380fad3f8edd2841fcdf34d5d",
+      "all_text_bytes": 12301,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "candidate",
+      "session": 0,
+      "turn": 1,
+      "marker_count": 3,
+      "marked_prefix_text_bytes": 9830,
+      "marked_prefix_sha256": "e6f9c18935d157630e302b116fb40ef1db89fcd380fad3f8edd2841fcdf34d5d",
+      "all_text_bytes": 12384,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "candidate",
+      "session": 0,
+      "turn": 2,
+      "marker_count": 3,
+      "marked_prefix_text_bytes": 9830,
+      "marked_prefix_sha256": "e6f9c18935d157630e302b116fb40ef1db89fcd380fad3f8edd2841fcdf34d5d",
+      "all_text_bytes": 12448,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "candidate",
+      "session": 0,
+      "turn": 3,
+      "marker_count": 3,
+      "marked_prefix_text_bytes": 9830,
+      "marked_prefix_sha256": "e6f9c18935d157630e302b116fb40ef1db89fcd380fad3f8edd2841fcdf34d5d",
+      "all_text_bytes": 12517,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "candidate",
+      "session": 0,
+      "turn": 4,
+      "marker_count": 3,
+      "marked_prefix_text_bytes": 9830,
+      "marked_prefix_sha256": "e6f9c18935d157630e302b116fb40ef1db89fcd380fad3f8edd2841fcdf34d5d",
+      "all_text_bytes": 12584,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "candidate",
+      "session": 1,
+      "turn": 0,
+      "marker_count": 3,
+      "marked_prefix_text_bytes": 9830,
+      "marked_prefix_sha256": "e6f9c18935d157630e302b116fb40ef1db89fcd380fad3f8edd2841fcdf34d5d",
+      "all_text_bytes": 12301,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "candidate",
+      "session": 1,
+      "turn": 1,
+      "marker_count": 3,
+      "marked_prefix_text_bytes": 9830,
+      "marked_prefix_sha256": "e6f9c18935d157630e302b116fb40ef1db89fcd380fad3f8edd2841fcdf34d5d",
+      "all_text_bytes": 12384,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "candidate",
+      "session": 1,
+      "turn": 2,
+      "marker_count": 3,
+      "marked_prefix_text_bytes": 9830,
+      "marked_prefix_sha256": "e6f9c18935d157630e302b116fb40ef1db89fcd380fad3f8edd2841fcdf34d5d",
+      "all_text_bytes": 12448,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "candidate",
+      "session": 1,
+      "turn": 3,
+      "marker_count": 3,
+      "marked_prefix_text_bytes": 9830,
+      "marked_prefix_sha256": "e6f9c18935d157630e302b116fb40ef1db89fcd380fad3f8edd2841fcdf34d5d",
+      "all_text_bytes": 12517,
+      "provider_cache_hit_tokens": null
+    },
+    {
+      "scenario": "candidate",
+      "session": 1,
+      "turn": 4,
+      "marker_count": 3,
+      "marked_prefix_text_bytes": 9830,
+      "marked_prefix_sha256": "e6f9c18935d157630e302b116fb40ef1db89fcd380fad3f8edd2841fcdf34d5d",
+      "all_text_bytes": 12584,
+      "provider_cache_hit_tokens": null
+    }
+  ]
+}

@@ -72,3 +72,16 @@ Public closure: hosted code2983385 fullCI run46234943748 passes bothPythonversio
 
 ## User-requested verification and research follow-up (2026-11-29)
 Lead /root claims full claim review, live Pages/link/coverage verification, public all-technique report, canonical factual corrections if supported, and publication. Refresh board maintainer/runs/2026-11-29; twelve actual independent research workers plus focused site verification. Preserve previous evidence; advance no successful-refresh marker unless its full gate passes.
+
+
+2026-11-29T09:36:45.199800+00:00 D01 documentation layout | /root | in progress | pinned LangChain shell; complete content preservation | coordination/plans/2026-11-29-documentation-layout.md
+
+PBR01 five public agent repository cache checks | /root/public_repo_benchmarks | in progress | native subagents, real request paths, no available provider API; root publishes honest benchmark page | benchmarks/public-repos/
+
+SEO01 install pinned Claude SEO skill, full before audit, safe SEO fixes, after audit/publication | /root (seo_install owns install) | in progress | GitHub Pages only; visible copy/facts/design frozen; external-only limits disclosed | artifacts/seo/
+
+## Final closure (2026-11-29)
+
+D01 | Documentation shell and preservation | /root | complete | Generated shell, responsive QA, and independent content parity | artifacts/langchain-redesign/content/after-seo.json
+PBR01 | Five public repository benchmark cases | /root/public_repo_benchmarks | complete | Offline request-boundary evidence; provider/cache/quality fields remain null | benchmarks/public-repos/REPORT.md
+SEO01 | GitHub Pages technical/content/schema/AI-search audit | /root | complete | Before/after audit, metadata, JSON-LD, sitemap, robots/llms discovery, social tags | artifacts/seo/after/AFTER-AUDIT.md

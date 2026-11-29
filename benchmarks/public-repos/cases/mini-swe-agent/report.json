@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "case_id": "mini-swe-agent",
+  "status": "offline_request_construction_verified_live_benefit_unverified",
+  "as_of": "2026-11-29",
+  "repository": {
+    "name": "SWE-agent/mini-swe-agent",
+    "url": "https://github.com/SWE-agent/mini-swe-agent",
+    "commit": "04d809ceab9df28f9adaed044884180159172930",
+    "license": "MIT",
+    "license_url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/LICENSE.md",
+    "clone_method": "git clone --depth 1, exact HEAD pinned before edits"
+  },
+  "optimization": {
+    "mode": "agent_assisted_source_change_using_existing_factory",
+    "scope": "Python-bindings hello_world.main path only; main mini.py CLI already uses get_model and enables its existing Anthropic cache policy.",
+    "changes": [
+      "Use get_model(model_name) instead of directly constructing LitellmModel in hello_world.main.",
+      "Keep tool-result content representation unchanged when applying existing top-level cache_control metadata; remove the redundant trailing tool branch.",
+      "Update existing upstream test mock target and add three focused regression cases."
+    ],
+    "automatic_cli_transform": false,
+    "source_files": [
+      "src/minisweagent/run/hello_world.py",
+      "src/minisweagent/models/utils/cache_control.py"
+    ],
+    "source_patch": "candidate.patch",
+    "human_quality_review": "Independent native-agent review is evidence of code/trace review, not model task-quality measurement."
+  },
+  "sources": [
+    {
+      "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/run/hello_world.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "claim": "The baseline hello_world binding directly constructs LitellmModel."
+    },
+    {
+      "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "claim": "Direct model configuration defaults set_cache_control to None and passes prepared requests to litellm.completion."
+    },
+    {
+      "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/__init__.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "claim": "get_model sets default_end for Anthropic-like names when no explicit policy was supplied."
+    },
+    {
+      "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/utils/cache_control.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "claim": "The existing cache helper converts tool text to a block list before moving its marker to message level."
+    },
+    {
+      "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/run/mini.py",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "claim": "Main CLI uses the existing get_model factory."
+    },
+    {
+      "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/LICENSE.md",
+      "retrieved": "2026-11-29",
+      "confidence": "high",
+      "claim": "Upstream source is MIT licensed."
+    }
+  ],
+  "method": {
+    "workload": "Unmodified upstream default.yaml prompts, one synthetic harmless task, two echo actions and a submit action supplied by a deterministic transport fixture; three real agent-loop requests per variant.",
+    "boundary": "Actual hello_world.main -> DefaultAgent -> LitellmModel.query -> installed LiteLLM 1.111.1 Anthropic adapter -> mocked HTTPHandler.post; socket connections disabled while agent runs.",
+    "privacy": "Sanitized child environment allowlist; dummy API keys and explicit loopback endpoint; raw request/prompt traces and logs remain only in ignored artifacts; public report contains hashes/counts/paths.",
+    "comparison": "Exact ordered final provider-wire JSON equality after recursively removing only cache_control. Text, tools, schemas, commands, role order and all other request fields preserved in three of three pairs.",
+    "units": "UTF-8 bytes of message text only; excludes tool schemas, tool arguments, role framing and provider tokenization. Marker reach is not cached token count or proven provider eligibility.",
+    "network": "Public tokenizer assets may be downloaded during setup. Zero real provider/model calls; actual model request phase blocks sockets and mocks HTTP transport.",
+    "fixture_cost": "completion_cost mocked to 0.001 only for agent-loop bookkeeping; never a measured price, bill, or saving."
+  },
+  "audit": {
+    "tool": "actual cacheopt audit CLI",
+    "source_tree": "Pinned clone plus added regression-test file, before optimization edits",
+    "files": 120,
+    "call_sites": 3,
+    "findings": 3,
+    "finding_titles": [
+      "Request cannot be fully reconstructed",
+      "Request cannot be fully reconstructed",
+      "Request cannot be fully reconstructed"
+    ],
+    "limitation": "Static scanner could not fully reconstruct these dynamic requests; an agent inspected source and runtime traces. This is not an automatic cacheopt transform success."
+  },
+  "offline_results": {
+    "passed": true,
+    "request_pair_count": 3,
+    "checks": [
+      {
+        "request": 1,
+        "passed": true,
+        "wire_semantic_sha256": "17693600d76cf433c37251faebf520a0a87b1df54d0daeb35c8200a45960a854",
+        "baseline_wire_markers": 0,
+        "candidate_wire_markers": 1,
+        "candidate_marker_paths": [
+          [
+            "messages",
+            0,
+            "content",
+            0
+          ]
+        ],
+        "message_text_utf8_bytes": 2878
+      },
+      {
+        "request": 2,
+        "passed": true,
+        "wire_semantic_sha256": "2684f452475d1b7e05a968da657fa52229f05086adde0011956fc4b6b4097844",
+        "baseline_wire_markers": 0,
+        "candidate_wire_markers": 1,
+        "candidate_marker_paths": [
+          [
+            "messages",
+            2,
+            "content",
+            0
+          ]
+        ],
+        "message_text_utf8_bytes": 2941
+      },
+      {
+        "request": 3,
+        "passed": true,
+        "wire_semantic_sha256": "4fc6f679063ef99f6def1a0284dc84d237d668ca862696b236e7b2caa65987ce",
+        "baseline_wire_markers": 0,
+        "candidate_wire_markers": 1,
+        "candidate_marker_paths": [
+          [
+            "messages",
+            4,
+            "content",
+            0
+          ]
+        ],
+        "message_text_utf8_bytes": 3003
+      }
+    ],
+    "scope": "Exact ordered provider-wire JSON equality after recursively removing only cache_control; all request fields retained.",
+    "baseline_marker_requests": 0,
+    "candidate_marker_requests": 3,
+    "baseline_text_bytes_through_explicit_markers": 0,
+    "candidate_text_bytes_through_explicit_markers": 8822,
+    "cache_hit_rate": null,
+    "cached_tokens": null,
+    "cost_savings_usd": null,
+    "cache_latency_improvement_ms": null,
+    "answer_quality_change": null
+  },
+  "requests": [
+    {
+      "request": 1,
+      "passed": true,
+      "wire_semantic_sha256": "17693600d76cf433c37251faebf520a0a87b1df54d0daeb35c8200a45960a854",
+      "baseline_wire_markers": 0,
+      "candidate_wire_markers": 1,
+      "candidate_marker_paths": [
+        [
+          "messages",
+          0,
+          "content",
+          0
+        ]
+      ],
+      "message_text_utf8_bytes": 2878
+    },
+    {
+      "request": 2,
+      "passed": true,
+      "wire_semantic_sha256": "2684f452475d1b7e05a968da657fa52229f05086adde0011956fc4b6b4097844",
+      "baseline_wire_markers": 0,
+      "candidate_wire_markers": 1,
+      "candidate_marker_paths": [
+        [
+          "messages",
+          2,
+          "content",
+          0
+        ]
+      ],
+      "message_text_utf8_bytes": 2941
+    },
+    {
+      "request": 3,
+      "passed": true,
+      "wire_semantic_sha256": "4fc6f679063ef99f6def1a0284dc84d237d668ca862696b236e7b2caa65987ce",
+      "baseline_wire_markers": 0,
+      "candidate_wire_markers": 1,
+      "candidate_marker_paths": [
+        [
+          "messages",
+          4,
+          "content",
+          0
+        ]
+      ],
+      "message_text_utf8_bytes": 3003
+    }
+  ],
+  "tests": {
+    "upstream_baseline_model_cache_tests": {
+      "passed": 17,
+      "failed": 0
+    },
+    "unique_candidate_model_cache_and_guard_tests": {
+      "passed": 20,
+      "failed": 0,
+      "includes_new_guards": 3
+    },
+    "baseline_red_guards": {
+      "expected_failures": 2,
+      "passing_control": 1,
+      "runs": "Anthropic marker absence (1fail/1pass), then tool content-shape guard (1fail/2deselected)"
+    },
+    "original_hello_world_fixture": {
+      "baseline_passed": 0,
+      "baseline_failed": 1,
+      "candidate_passed": 0,
+      "candidate_failed": 1,
+      "reason": "The upstream test replaces all os.environ with only MSWEA_MODEL_NAME; on this Windows runner, shell execution reports neither ComSpec nor SystemRoot set, then deterministic outputs exhaust with IndexError. Both variants fail identically. Test expectations were not rewritten."
+    },
+    "coverage": {
+      "src\\minisweagent\\models\\utils\\cache_control.py": {
+        "covered_lines": 30,
+        "num_statements": 37,
+        "percent_covered": 81.08108108108108,
+        "percent_covered_display": "81",
+        "missing_lines": 7,
+        "excluded_lines": 0,
+        "percent_statements_covered": 81.08108108108108,
+        "percent_statements_covered_display": "81"
+      },
+      "src\\minisweagent\\run\\hello_world.py": {
+        "covered_lines": 17,
+        "num_statements": 18,
+        "percent_covered": 94.44444444444444,
+        "percent_covered_display": "94",
+        "missing_lines": 1,
+        "excluded_lines": 0,
+        "percent_statements_covered": 94.44444444444444,
+        "percent_statements_covered_display": "94"
+      }
+    }
+  },
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Windows",
+    "packages": {
+      "litellm": "1.111.1",
+      "pydantic": "2.14.0",
+      "pytest": "9.1.1",
+      "typer": "0.29.3"
+    }
+  },
+  "live_measurements": {
+    "real_provider_calls": 0,
+    "cache_hit_rate_before": null,
+    "cache_hit_rate_after": null,
+    "cached_tokens": null,
+    "input_cost_savings_usd": null,
+    "latency_improvement_ms": null,
+    "answer_quality_change": null,
+    "reason": "No provider account is available. Native agent tools do not expose provider cached-token counters or billing. Deterministic transport replies cannot establish answer quality."
+  },
+  "limitations": [
+    "Official small hello-world prompt; provider minimum eligibility was not measured and no padding was added.",
+    "No end-to-end learned-model task-quality comparison; transport commands are canned, not generated.",
+    "No Anthropic service, cache write/read, expiry, routing, streaming, multimodal or tenant-sharing measurement.",
+    "Candidate was tested on this one pinned upstream revision and Python/Windows environment; upstream main may change.",
+    "Actual static cacheopt audit had three unresolved request-reconstruction findings; this benchmark required agent-assisted source analysis.",
+    "Optimization remains unverified for live cache improvement and answer-quality change under the product acceptance rule."
+  ],
+  "artifacts": {
+    "public": [
+      "candidate.patch",
+      "test_hello_world_cache_boundary.py",
+      "probe.py",
+      "run.py",
+      "verify.py",
+      "apply_candidate.py",
+      "UPSTREAM_LICENSE.txt"
+    ],
+    "ignored_raw": "artifacts/public-repo-benchmarks/mini-swe-agent/",
+    "strict_comparison_sha256": "e0c412e16dddb170a739092e96e4b789e639a35a7764dd5fa2910f22297f5c20"
+  },
+  "commands": [
+    "python run.py --repo <pinned-clone> --python <isolated-python> --variant baseline --output-dir <ignored-artifacts>",
+    "<isolated-python> apply_candidate.py <pinned-clone>",
+    "python run.py --repo <pinned-clone> --python <isolated-python> --variant candidate --output-dir <ignored-artifacts>",
+    "python verify.py --baseline <ignored-artifacts>/baseline.json --candidate <ignored-artifacts>/candidate.json --output <ignored-artifacts>/comparison.json"
+  ]
+}

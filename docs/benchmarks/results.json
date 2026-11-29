@@ -1,0 +1,862 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-29",
+  "benchmark_kind": "offline_request_boundary",
+  "external_provider_calls": 0,
+  "measurement_statement": "All numeric results are local source, configuration, request-construction, or test measurements. No live provider cache hit, cached-token, price, latency, or learned-answer-quality result was measured.",
+  "cases": [
+    {
+      "id": "smolagents",
+      "repository_url": "https://github.com/huggingface/smolagents",
+      "commit": "474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2",
+      "license": "Apache-2.0",
+      "source_result_path": "benchmarks/public-repos/cases/smolagents/results.json",
+      "change_summary": "Enable LiteLLM’s existing Anthropic system cache-marker injection option through the pinned CodeAgent path. No upstream source edit; this is configuration-only and agent-assisted.",
+      "execution_boundary": "Actual smolagents CodeAgent → LiteLLMModel → installed LiteLLM 1.111.1 Anthropic adapter → loopback HTTP receiver; deterministic tool responses; outbound provider sockets blocked.",
+      "automatic_cli_application": false,
+      "metrics": [
+        {
+          "name": "requests with explicit system cache checkpoint",
+          "unit": "requests / 6",
+          "method": "Count final loopback Anthropic HTTP requests whose final system block contains the explicit cache marker.",
+          "baseline": 0,
+          "candidate": 6,
+          "source_paths": {
+            "baseline": [
+              "baseline",
+              "requests_with_explicit_system_checkpoint"
+            ],
+            "candidate": [
+              "candidate",
+              "requests_with_explicit_system_checkpoint"
+            ]
+          }
+        },
+        {
+          "name": "system text bytes covered by checkpoint",
+          "unit": "UTF-8 bytes per request",
+          "method": "Sum UTF-8 bytes of the captured system text behind the final explicit marker; application text only.",
+          "baseline": 0,
+          "candidate": 8480,
+          "source_paths": {
+            "baseline": [
+              "baseline",
+              "marker_covered_system_text_utf8_bytes_per_request",
+              0
+            ],
+            "candidate": [
+              "candidate",
+              "marker_covered_system_text_utf8_bytes_per_request",
+              0
+            ]
+          }
+        },
+        {
+          "name": "stable tools/system projection",
+          "unit": "UTF-8 bytes per request",
+          "method": "Exact compact JSON tools and system projection after removing only cache_control; request payload equality is checked separately.",
+          "baseline": 8759,
+          "candidate": 8759,
+          "source_paths": {
+            "baseline": [
+              "baseline",
+              "projected_tools_system_prefix_bytes",
+              0
+            ],
+            "candidate": [
+              "candidate",
+              "projected_tools_system_prefix_bytes",
+              0
+            ]
+          }
+        }
+      ],
+      "cacheopt_audit": {
+        "files_scanned": 82,
+        "call_sites_resolved": 0,
+        "findings": 0,
+        "limitation": "The LiteLLM-focused static resolver did not resolve the indirect retryer/wrapper call; no automatic finding or application was claimed."
+      },
+      "final_test_runs": [
+        {
+          "role": "owner",
+          "command": "python benchmarks/public-repos/cases/smolagents/benchmark.py --output <ignored-result.json>",
+          "scope": "The actual recorded local case and its seven test assertions; loopback HTTP only.",
+          "passed": 7,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "role": "independent",
+          "command": "artifacts/public-repo-benchmarks/smolagents/venv/Scripts/python.exe artifacts/public-repo-benchmarks/smolagents/independent-review/review_runner.py",
+          "scope": "Independent fresh run of the seven-test case suite and actual benchmark CLI; final wire and metadata parity reviewed.",
+          "passed": 7,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "independent_review": {
+        "offline_checks_passed": true,
+        "summary": "Independent reviewer passed the scoped offline request checks; explicit marker delivery changed, while the tools/system projection was already stable. No cache eligibility or provider outcome was established.",
+        "report_path": "benchmarks/public-repos/reviews/smolagents-independent.md"
+      },
+      "unmeasured": {
+        "cache_hit_rate": null,
+        "cached_tokens": null,
+        "cache_write_tokens": null,
+        "cost_change_usd": null,
+        "latency_change_ms": null,
+        "model_answer_quality_change": null
+      },
+      "sources": [
+        {
+          "url": "https://github.com/huggingface/smolagents/blob/474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2/src/smolagents/models.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Native LiteLLMModel forwards prepared kwargs into actual completion; same source is installed editable and executed."
+        },
+        {
+          "url": "https://github.com/huggingface/smolagents/blob/474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2/src/smolagents/agents.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Actual CodeAgent with unmodified template/final-answer execution is exercised."
+        },
+        {
+          "url": "https://docs.litellm.ai/docs/tutorials/prompt_caching",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high for tested installation",
+          "claim": "Documents cache_control_injection_points location message role system."
+        },
+        {
+          "url": "https://github.com/BerriAI/litellm/blob/v1.111.1/litellm/integrations/anthropic_cache_control_hook.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high for tested installation",
+          "claim": "Native injection hook implementation in installed version1.111.1."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high for published documentation; provider execution unverified",
+          "claim": "Defines tools/system/messages prefix order and block cache_control; no latency/cost/token claim inferred."
+        },
+        {
+          "url": "https://github.com/huggingface/smolagents/blob/474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2/LICENSE",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Pinned repository Apache-2.0 license."
+        }
+      ],
+      "limitations": [
+        "No external provider account or API key was supplied; no provider calls made.",
+        "Projected prefix byte counts are benchmark-defined UTF-8 JSON, not provider input bytes/tokens.",
+        "No token-minimum eligibility, actual cache hit rate, latency, cost, or answer-quality improvement was measured.",
+        "CodeAgent's unmodified native system prompt with its built-in final_answer execution, 3 tasks repeated twice; not the full smolagents suite or all models/routes.",
+        "Anthropic-only configuration case; other providers require their own capability check."
+      ],
+      "public_evidence": [
+        {
+          "path": "benchmarks/public-repos/cases/smolagents/results.json",
+          "sha256": "abec9c8b10337dcea194e395b3fc15035e5e03d4d166ddf27bf13ad74c4b4d22"
+        },
+        {
+          "path": "benchmarks/public-repos/reviews/smolagents-independent.md",
+          "sha256": "fab7104ff4187b6edacf082144b9021d2d29b92665f21784dccfb85910058c19"
+        }
+      ]
+    },
+    {
+      "id": "aider",
+      "repository_url": "https://github.com/Aider-AI/aider",
+      "commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "license": "Apache-2.0",
+      "source_result_path": "benchmarks/public-repos/cases/aider/results.json",
+      "change_summary": "Enable Aider’s existing cache-prompts configuration with keepalive pings disabled. No upstream source changes; this is a supported configuration case selected after manual inspection.",
+      "execution_boundary": "Actual Aider Coder → Model.send_completion → installed LiteLLM → loopback Anthropic HTTP receiver; two sessions with five turns each; outbound provider sockets blocked.",
+      "automatic_cli_application": false,
+      "metrics": [
+        {
+          "name": "requests carrying explicit cache markers",
+          "unit": "requests / 10 per arm",
+          "method": "Count captured loopback Anthropic requests carrying an explicit marker across the measured first session.",
+          "baseline": 0,
+          "candidate": 10,
+          "source_paths": {
+            "baseline": [
+              "metrics",
+              "baseline_explicit_marker_requests"
+            ],
+            "candidate": [
+              "metrics",
+              "candidate_explicit_marker_requests"
+            ]
+          }
+        },
+        {
+          "name": "marked prefix text",
+          "unit": "UTF-8 bytes per request",
+          "method": "Count Aider’s explicitly marked prefix text in captured application messages; this is not tokenization or a provider cache hit.",
+          "baseline": 0,
+          "candidate": 9830,
+          "source_paths": {
+            "baseline": [
+              "metrics",
+              "baseline_explicitly_marked_prefix_text_bytes"
+            ],
+            "candidate": [
+              "metrics",
+              "candidate_explicitly_marked_prefix_text_bytes"
+            ]
+          }
+        },
+        {
+          "name": "unique marked prefix projection",
+          "unit": "distinct projections",
+          "method": "Count distinct marked-prefix fingerprints across the candidate sessions. Baseline has no explicit marked prefix.",
+          "baseline": 0,
+          "candidate": 1,
+          "source_paths": {
+            "baseline": [
+              "metrics",
+              "baseline_explicit_marker_requests"
+            ],
+            "candidate": [
+              "metrics",
+              "candidate_distinct_marked_prefixes"
+            ]
+          }
+        }
+      ],
+      "cacheopt_audit": {
+        "files_scanned": 161,
+        "call_sites_resolved": 0,
+        "findings": 0,
+        "limitation": "The product’s static audit did not identify this Aider CLI configuration option. The change was agent-assisted configuration, not an automatic CLI transformation."
+      },
+      "final_test_runs": [
+        {
+          "role": "owner",
+          "command": "python benchmarks/public-repos/cases/aider/benchmark_case.py --repo <pinned-clone> --output <ignored-results.json>",
+          "scope": "Eight focused case tests and twenty loopback requests across the baseline/candidate workload.",
+          "passed": 8,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "role": "independent",
+          "command": "artifacts/public-repo-benchmarks/aider/independent-review/rerun.py",
+          "scope": "Independent receiver, fresh case-test execution and 51 additional deterministic assertions; assertions are not extra tests.",
+          "passed": 8,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "independent_review": {
+        "offline_checks_passed": true,
+        "summary": "Independent reviewer confirmed the local annotation/configuration path and paired request content. Prefix content itself did not change; enabling the existing opt-in is not evidence of provider cache savings.",
+        "report_path": "benchmarks/public-repos/reviews/aider-independent.md"
+      },
+      "unmeasured": {
+        "cache_hit_rate": null,
+        "cached_tokens": null,
+        "cache_write_tokens": null,
+        "cost_change_usd": null,
+        "latency_change_ms": null,
+        "model_answer_quality_change": null
+      },
+      "sources": [
+        {
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/LICENSE.txt",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Apache-2.0 license"
+        },
+        {
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/args.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "--cache-prompts defaults False; keepalive defaults zero; config parser"
+        },
+        {
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/coders/base_coder.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "conditional cache capability gate and real prompt construction"
+        },
+        {
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/coders/chat_chunks.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "stable chunk order and explicit boundaries"
+        },
+        {
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/models.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Model.send_completion passes constructed messages to LiteLLM"
+        },
+        {
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/resources/model-settings.yml",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "exact unprefixed model fixture has cache_control true"
+        },
+        {
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/tests/basic/test_main.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "three selected existing cache configuration tests"
+        },
+        {
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/tests/basic/test_coder.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "selected existing system prefix test"
+        },
+        {
+          "url": "https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/requirements.txt",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "LiteLLM version in pinned upstream dependency set"
+        }
+      ],
+      "limitations": [
+        "Local mock transport executes no model; mock usage zeros are not provider measurements.",
+        "Existing supported cache opt-in, not a new upstream caching implementation or plugin-applied edit.",
+        "Explicit marker coverage is not a cache hit rate, cache eligibility, tokens, cost or latency.",
+        "System/context bytes and their order are unchanged; this case does not improve an already stable prefix.",
+        "Metadata and token-count branch inputs are fixed test doubles, not provider facts.",
+        "Quality is unverified; prompt preservation alone cannot establish answer-quality equivalence.",
+        "Replay covers nonstreaming text diff agent requests only; no tool, multimodal or live-provider matrix."
+      ],
+      "public_evidence": [
+        {
+          "path": "benchmarks/public-repos/cases/aider/results.json",
+          "sha256": "3cea342e4c40c7878134258b2a9186c7f3fe8d1d104c52cd3d77a3388290bbfd"
+        },
+        {
+          "path": "benchmarks/public-repos/reviews/aider-independent.md",
+          "sha256": "d5706ac71be2512d49b8fad2878415d26f23f40a5fc60992e1ee7ebe4ae40de5"
+        }
+      ]
+    },
+    {
+      "id": "openmanus",
+      "repository_url": "https://github.com/FoundationAgents/OpenManus",
+      "commit": "3309bf4e416fb1c74b008f3e86494439a31bad53",
+      "license": "MIT",
+      "source_result_path": "benchmarks/public-repos/cases/openmanus/result.json",
+      "change_summary": "Sort only the model-visible MCP tool schema presentation by function name to remove discovery-order variation. Keep the execution collection and dispatch lookup unchanged. This is a manual source candidate.",
+      "execution_boundary": "Pinned OpenManus MCP discovery, tool collection and LLM.ask_tool path → real pinned OpenAI SDK serialization → HTTPX MockTransport; tool execution and external services disabled.",
+      "automatic_cli_application": false,
+      "metrics": [
+        {
+          "name": "unique static request projections",
+          "unit": "distinct projections / 12 requests",
+          "method": "Compact UTF-8 JSON benchmark projection of captured tools and first system message, with alternating MCP discovery order.",
+          "baseline": 2,
+          "candidate": 1,
+          "source_paths": {
+            "baseline": [
+              "measurement",
+              "baseline",
+              "unique_static_prefix_projections"
+            ],
+            "candidate": [
+              "measurement",
+              "candidate",
+              "unique_static_prefix_projections"
+            ]
+          }
+        },
+        {
+          "name": "equal adjacent static-prefix pairs",
+          "unit": "pairs / 11 comparisons",
+          "method": "Count identical adjacent static projections in the deliberately alternating twelve-request MCP-order fixture.",
+          "baseline": 0,
+          "candidate": 11,
+          "source_paths": {
+            "baseline": [
+              "measurement",
+              "baseline",
+              "adjacent_equal_static_prefix_projections"
+            ],
+            "candidate": [
+              "measurement",
+              "candidate",
+              "adjacent_equal_static_prefix_projections"
+            ]
+          }
+        },
+        {
+          "name": "mean adjacent common tool-schema prefix",
+          "unit": "UTF-8 bytes",
+          "method": "Average common-prefix length of adjacent serialized tool schema arrays; benchmark serialization only.",
+          "baseline": 3566,
+          "candidate": 3787,
+          "source_paths": {
+            "baseline": [
+              "measurement",
+              "baseline",
+              "mean_adjacent_common_tool_schema_prefix_bytes"
+            ],
+            "candidate": [
+              "measurement",
+              "candidate",
+              "mean_adjacent_common_tool_schema_prefix_bytes"
+            ]
+          }
+        }
+      ],
+      "cacheopt_audit": {
+        "files_scanned": 97,
+        "call_sites_resolved": 0,
+        "findings": 0,
+        "limitation": "The case calls the OpenAI SDK directly rather than LiteLLM; the LiteLLM-focused static audit did not identify the opportunity. It was found and applied by an agent."
+      },
+      "final_test_runs": [
+        {
+          "role": "owner",
+          "command": "python artifacts/public-repo-benchmarks/openmanus/repo/benchmarks/public-repos/cases/openmanus/reproduce.py --work-dir <new-ignored-work-dir>",
+          "scope": "Twelve baseline and twelve candidate SDK/MockTransport captures; candidate focused suite passes.",
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "role": "independent",
+          "command": "artifacts/public-repo-benchmarks/openmanus/venv312/Scripts/python.exe -m pytest benchmarks/public-repos/cases/openmanus/test_case.py -q -p no:cacheprovider",
+          "scope": "Independent case rerun plus four captures using the unmodified upstream method in memory and the candidate method.",
+          "passed": 6,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "independent_review": {
+        "offline_checks_passed": true,
+        "summary": "The adversarial MCP discovery-order fixture became stable and the average common tool-schema prefix grew by 221 bytes. Tool order is model-visible, so answer quality and deployment suitability remain unverified.",
+        "report_path": "benchmarks/public-repos/reviews/openmanus-independent.md"
+      },
+      "unmeasured": {
+        "cache_hit_rate": null,
+        "cached_tokens": null,
+        "cache_write_tokens": null,
+        "cost_change_usd": null,
+        "latency_change_ms": null,
+        "model_answer_quality_change": null
+      },
+      "sources": [
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/tool_collection.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "to_params preserves insertion order; tool_map dispatch is a separate lookup."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/mcp.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "MCP discovery response order becomes the tools tuple; _initialize_and_list_tools creates MCPClientTool entries from reported schemas."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/agent/manus.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Manus adds MCP-discovered tools to its available collection."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/llm.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "LLM.ask_tool sends formatted messages and tools through an OpenAI-compatible client. This is direct SDK code rather than a LiteLLM call."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/tests/tools/test_browser_use_mcp.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "The upstream public FakeSession defines the two browser schemas used here. Two original upstream MCP test bodies are also executed by an isolated AST slice."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/requirements.txt",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "The experiment pins the declared OpenAI, pydantic, tiktoken, tenacity, MCP, pytest and pytest-asyncio versions rather than using the host versions."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/LICENSE",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "MIT license; original copyright notice retained in upstream-LICENSE.txt."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/python_execute.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Read exact public runtime literal schema or system template without rewriting it; full request captures stay in ignored artifacts."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/str_replace_editor.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Read exact public runtime literal schema or system template without rewriting it; full request captures stay in ignored artifacts."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/ask_human.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Read exact public runtime literal schema or system template without rewriting it; full request captures stay in ignored artifacts."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/terminate.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Read exact public runtime literal schema or system template without rewriting it; full request captures stay in ignored artifacts."
+        },
+        {
+          "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/prompt/manus.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Read exact public runtime literal schema or system template without rewriting it; full request captures stay in ignored artifacts."
+        }
+      ],
+      "limitations": [],
+      "public_evidence": [
+        {
+          "path": "benchmarks/public-repos/cases/openmanus/result.json",
+          "sha256": "6c838d0f5f682f49c5ae061703de2846a208fb930ee374a521efb6b28c3e9de1"
+        },
+        {
+          "path": "benchmarks/public-repos/reviews/openmanus-independent.md",
+          "sha256": "043dbfdc1b022dc738aa40778c84eb7b73b514e5f76562042f80dc9d581ceb40"
+        }
+      ]
+    },
+    {
+      "id": "agno",
+      "repository_url": "https://github.com/agno-agi/agno",
+      "commit": "9a5bdbe2a87f1359074114849159399731827de9",
+      "license": "Apache-2.0",
+      "source_result_path": "benchmarks/public-repos/cases/agno/results.json",
+      "change_summary": "Add Agno’s existing root cache-control request option to the pinned Anthropic sample model constructor. This is a manual, agent-assisted configuration example; no automatic optimizer transformation.",
+      "execution_boundary": "Pinned native Agno Agent and Claude adapter with Anthropic SDK/HTTPX MockTransport; actual sync, stream, async and async-stream request serialization; no external service.",
+      "automatic_cli_application": false,
+      "metrics": [
+        {
+          "name": "requests carrying the root cache option",
+          "unit": "requests / 8",
+          "method": "Count requests serialized by the actual SDK/adapter paths in four modes (sync, stream, async, async stream).",
+          "baseline": 0,
+          "candidate": 8,
+          "source_paths": {
+            "baseline": [
+              "root_cache_control_request_counts",
+              "baseline"
+            ],
+            "candidate": [
+              "root_cache_control_request_counts",
+              "candidate"
+            ]
+          }
+        },
+        {
+          "name": "common application-prefix projection",
+          "unit": "UTF-8 bytes",
+          "method": "Compact JSON application projection in tools, system, messages order; benchmark application layout only.",
+          "baseline": 7392,
+          "candidate": 7392,
+          "source_paths": {
+            "baseline": [
+              "application_common_prefix_bytes",
+              "baseline"
+            ],
+            "candidate": [
+              "application_common_prefix_bytes",
+              "candidate"
+            ]
+          }
+        },
+        {
+          "name": "complete marked application payload across requests",
+          "unit": "UTF-8 bytes / arm total",
+          "method": "Sum full application payload JSON bytes for requests carrying the option, including dynamic questions; not a static-prefix count.",
+          "baseline": 0,
+          "candidate": 59620,
+          "source_paths": {
+            "baseline": [
+              "marker_covered_application_payload_bytes_total",
+              "baseline"
+            ],
+            "candidate": [
+              "marker_covered_application_payload_bytes_total",
+              "candidate"
+            ]
+          }
+        }
+      ],
+      "cacheopt_audit": {
+        "files_scanned": 5644,
+        "call_sites_resolved": 0,
+        "findings": 0,
+        "limitation": "The LiteLLM-focused scanner did not resolve this native Agno SDK path. The configuration change is agent-assisted."
+      },
+      "final_test_runs": [
+        {
+          "role": "owner",
+          "command": "artifacts/public-repo-benchmarks/agno/.venv/Scripts/python.exe -m pytest benchmarks/public-repos/cases/agno/test_case.py -q -p no:cacheprovider -p no:cov",
+          "scope": "Five focused candidate tests across the four SDK paths; local MockTransport only.",
+          "passed": 5,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "role": "independent",
+          "command": "artifacts/public-repo-benchmarks/agno/.venv/Scripts/python.exe -m pytest benchmarks/public-repos/cases/agno/test_case.py -q -p no:cacheprovider -p no:cov",
+          "scope": "Independent fresh case suite and read-back of saved review log; five passed. Reviewer’s final prose sign-off was interrupted by HTTP 429.",
+          "passed": 5,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "independent_review": {
+        "offline_checks_passed": true,
+        "summary": "The request option reached all eight offline calls; the common application prefix did not grow. A final independent prose sign-off was interrupted; the execution log and compiled review receipt are retained. The pinned sample emits an SDK model end-of-life warning.",
+        "report_path": "benchmarks/public-repos/reviews/agno-independent.md"
+      },
+      "unmeasured": {
+        "cache_hit_rate": null,
+        "cached_tokens": null,
+        "cache_write_tokens": null,
+        "cost_change_usd": null,
+        "latency_change_ms": null,
+        "model_answer_quality_change": null
+      },
+      "sources": [
+        {
+          "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/cookbook/90_models/anthropic/tool_use.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high for inspected/executed pinned source; provider behavior unverified",
+          "claim": "Pinned upstream source and license provenance."
+        },
+        {
+          "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/libs/agno/agno/models/anthropic/claude.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high for inspected/executed pinned source; provider behavior unverified",
+          "claim": "Pinned upstream source and license provenance."
+        },
+        {
+          "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/libs/agno/agno/models/base.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high for inspected/executed pinned source; provider behavior unverified",
+          "claim": "Pinned upstream source and license provenance."
+        },
+        {
+          "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/libs/agno/tests/unit/utils/test_claude.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high for inspected/executed pinned source; provider behavior unverified",
+          "claim": "Pinned upstream source and license provenance."
+        },
+        {
+          "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/LICENSE",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high for inspected/executed pinned source; provider behavior unverified",
+          "claim": "Pinned upstream source and license provenance."
+        },
+        {
+          "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/README.md",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high for inspected/executed pinned source; provider behavior unverified",
+          "claim": "Pinned upstream source and license provenance."
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "retrieved_at": "2026-11-29",
+          "confidence": "official documentation inspected by case agents; actual provider execution unverified",
+          "claim": "Pinned upstream source and license provenance."
+        }
+      ],
+      "limitations": [
+        "No provider requests: cache reads, cache writes, model token thresholds, latency, cost and answer quality are unmeasured.",
+        "Marker-covered bytes are UTF-8 application JSON bytes, not tokens, eligibility, cache hits, or savings.",
+        "Common prefix uses explicit tools/system/messages application ordering, not private provider serialization.",
+        "Mock end-turn response exercises no tool execution; tools are still constructed and serialized by the real agent.",
+        "The original sample's model ID emits an SDK deprecation warning; live use requires separate current-model review."
+      ],
+      "public_evidence": [
+        {
+          "path": "benchmarks/public-repos/cases/agno/results.json",
+          "sha256": "4e9722e099a45e31392e720a973066a101e3a885a64c7a30b32f4d8934c2e1ba"
+        },
+        {
+          "path": "benchmarks/public-repos/reviews/agno-independent.md",
+          "sha256": "a5971e17ee94d71fe8530b1c350737d6c38625e49c707bed51b2f25c003e1a45"
+        }
+      ]
+    },
+    {
+      "id": "mini-swe-agent",
+      "repository_url": "https://github.com/SWE-agent/mini-swe-agent",
+      "commit": "04d809ceab9df28f9adaed044884180159172930",
+      "license": "MIT",
+      "source_result_path": "benchmarks/public-repos/cases/mini-swe-agent/report.json",
+      "change_summary": "In the hello-world Python binding, reuse the existing get_model factory and preserve the original tool-result representation while marking it. The primary mini.py CLI already uses the factory. Agent-assisted LibCST patch, not automatic cacheopt application.",
+      "execution_boundary": "Actual pinned hello_world.main → DefaultAgent → LitellmModel.query → installed LiteLLM 1.111.1 Anthropic adapter → final mocked HTTP POST; sockets blocked and three canned tool actions.",
+      "automatic_cli_application": false,
+      "metrics": [
+        {
+          "name": "requests carrying an explicit cache marker",
+          "unit": "requests / 3",
+          "method": "Count final Anthropic provider-wire JSON requests carrying the existing cache marker.",
+          "baseline": 0,
+          "candidate": 3,
+          "source_paths": {
+            "baseline": [
+              "offline_results",
+              "baseline_marker_requests"
+            ],
+            "candidate": [
+              "offline_results",
+              "candidate_marker_requests"
+            ]
+          }
+        },
+        {
+          "name": "marked message text",
+          "unit": "UTF-8 bytes total across three calls",
+          "method": "Sum UTF-8 message-text bytes through explicit marker boundaries; text only, not token counts, eligibility or cache hits.",
+          "baseline": 0,
+          "candidate": 8822,
+          "source_paths": {
+            "baseline": [
+              "offline_results",
+              "baseline_text_bytes_through_explicit_markers"
+            ],
+            "candidate": [
+              "offline_results",
+              "candidate_text_bytes_through_explicit_markers"
+            ]
+          }
+        },
+        {
+          "name": "exact remaining provider-wire pairs after removing only cache_control",
+          "unit": "pairs / 3",
+          "method": "Strict ordered recursive JSON equality after removal of only cache_control; no normalization of tool-result strings/lists or other fields.",
+          "baseline": 3,
+          "candidate": 3,
+          "source_paths": {
+            "baseline": [
+              "offline_results",
+              "request_pair_count"
+            ],
+            "candidate": [
+              "offline_results",
+              "request_pair_count"
+            ]
+          }
+        }
+      ],
+      "cacheopt_audit": {
+        "files_scanned": 120,
+        "call_sites_resolved": 3,
+        "findings": 3,
+        "unresolved_findings": 3,
+        "limitation": "Static audit left all three dynamic request sites unreconstructed. Agent-assisted source analysis plus runtime capture supplied context; not an automatic scanner/transformation pass."
+      },
+      "final_test_runs": [
+        {
+          "role": "owner",
+          "command": "python benchmarks/public-repos/cases/mini-swe-agent/run.py --repo <pinned-clone> --python <isolated-python> --variant candidate --output-dir <ignored-artifacts>",
+          "scope": "Final selected upstream/helper/guard candidate suite; 20 unique tests, including three added guards.",
+          "passed": 20,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "role": "independent",
+          "command": "python benchmarks/public-repos/cases/mini-swe-agent/run.py --repo <fresh-separate-clone> --python <isolated-python> --variant candidate --output-dir <ignored-artifacts>",
+          "scope": "Independent fresh-clone run; 20 selected tests, three strict provider-wire pair comparisons, and separate original example baseline/candidate runs.",
+          "passed": 20,
+          "failed": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ],
+      "independent_review": {
+        "offline_checks_passed": true,
+        "summary": "The existing factory adds markers to three requests without altering any other final request field. The original hello-world end-to-end fixture failed identically on baseline and candidate on Windows; cache eligibility, live cache performance and answer quality remain unmeasured.",
+        "report_path": "benchmarks/public-repos/reviews/mini-swe-independent.md"
+      },
+      "unmeasured": {
+        "cache_hit_rate": null,
+        "cached_tokens": null,
+        "cache_write_tokens": null,
+        "cost_change_usd": null,
+        "latency_change_ms": null,
+        "model_answer_quality_change": null
+      },
+      "sources": [
+        {
+          "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/run/hello_world.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "The baseline hello_world binding directly constructs LitellmModel."
+        },
+        {
+          "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/litellm_model.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Direct model configuration defaults set_cache_control to None and passes prepared requests to litellm.completion."
+        },
+        {
+          "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/__init__.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "get_model sets default_end for Anthropic-like names when no explicit policy was supplied."
+        },
+        {
+          "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/models/utils/cache_control.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "The existing cache helper converts tool text to a block list before moving its marker to message level."
+        },
+        {
+          "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/src/minisweagent/run/mini.py",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Main CLI uses the existing get_model factory."
+        },
+        {
+          "url": "https://github.com/SWE-agent/mini-swe-agent/blob/04d809ceab9df28f9adaed044884180159172930/LICENSE.md",
+          "retrieved_at": "2026-11-29",
+          "confidence": "high",
+          "claim": "Upstream source is MIT licensed."
+        }
+      ],
+      "limitations": [
+        "Official small hello-world prompt; provider minimum eligibility was not measured and no padding was added.",
+        "No end-to-end learned-model task-quality comparison; transport commands are canned, not generated.",
+        "No Anthropic service, cache write/read, expiry, routing, streaming, multimodal or tenant-sharing measurement.",
+        "Candidate was tested on this one pinned upstream revision and Python/Windows environment; upstream main may change.",
+        "Actual static cacheopt audit had three unresolved request-reconstruction findings; this benchmark required agent-assisted source analysis.",
+        "Optimization remains unverified for live cache improvement and answer-quality change under the product acceptance rule."
+      ],
+      "public_evidence": [
+        {
+          "path": "benchmarks/public-repos/cases/mini-swe-agent/report.json",
+          "sha256": "0d4996d00875b614a4a4a2f7c014f8294f73b3c0645d1ba506b2f2d0f128c0af"
+        },
+        {
+          "path": "benchmarks/public-repos/reviews/mini-swe-independent.md",
+          "sha256": "1c06093f24132e15f41a63ebfa25fd5cdc42437cff7b85bab183fe71b018345c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Project-path copy; crawler policy belongs at the origin root:
+# https://sandeshbagmare.github.io/robots.txt
+# This project-path copy does not control the origin's crawler policy.
+User-agent: *
+Allow: /
+
+Sitemap: https://sandeshbagmare.github.io/litellm-cache-optimizer/sitemap.xml

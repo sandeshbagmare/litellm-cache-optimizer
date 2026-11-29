@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "case_id": "aider",
+  "recorded_at": "2026-11-29T10:32:12.649962+00:00",
+  "optimizer_base_commit": "86741fabce72f43cfb604a0f8e72eddf7e1244c5",
+  "upstream_commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+  "upstream_tracked_source_clean": true,
+  "harness_sha256": "08654ece833df56fa462487c632c18092a6d4ec2f5ea66193243315f3cc955cb",
+  "results_sha256": "3cea342e4c40c7878134258b2a9186c7f3fe8d1d104c52cd3d77a3388290bbfd",
+  "decoded_reserialized_capture_sha256": "164fe876307b230a78896982970fd45028d33d54aca43987867b4408a6e4adee",
+  "raw_http_body_parity_claimed": false,
+  "audit": {
+    "files": 161,
+    "findings": 0,
+    "artifact_sha256": "90d8464aea977c364072cdcc5eea64b9b78ca2901d5d1a88d2a4a3ab3516ccb0"
+  },
+  "python": "3.12.16",
+  "litellm": "1.82.3",
+  "provider_calls": 0,
+  "live_quality_evaluations": 0,
+  "full_optimization_acceptance": "unverified: no measured provider-cache improvement or answer-quality change",
+  "recovery_notes": [
+    "Original pip install exceeded Windows path limit in LiteLLM package data; same install passed through temporary shorter R: drive alias to owned artifact directory.",
+    "Initial provider-prefixed model fixture produced zero markers at capability gate; tests failed; exact sourced unprefixed name restored expected markers without overriding capability.",
+    "Ruff import-only cleanup was independently rerun; no behavior changes after green tests."
+  ],
+  "source_sha256": {
+    "LICENSE.txt": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+    "aider/args.py": "bf18e2a67cb926da7d9e0cfc842119326dfe9be9adee8623ccd20d97dc5e8b8a",
+    "aider/coders/base_coder.py": "2ccd66672cc6e0efba18b044ae14f98e7639d113adaf64ff0840ab2a1e21e125",
+    "aider/coders/chat_chunks.py": "895b9a6ea2fd607a706b37f38e93dfe46651bba47a1a65084f478c55969eb37a",
+    "aider/models.py": "95bf5297675d138850f6930569f0080092470a79b014b4fad1e6c4156641628a",
+    "aider/resources/model-settings.yml": "8c84a49ddd9a7c6734ea118fe8283d578e51244d8b22245c169a44083f5d85c6",
+    "requirements.txt": "a22fab60fbc680cd552a5f8e247a67acd7ee55126f4a54805842e55c524bd277"
+  }
+}

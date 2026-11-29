@@ -1,0 +1,304 @@
+{
+  "schema_version": 1,
+  "case": "smolagents",
+  "repo": "https://github.com/huggingface/smolagents",
+  "commit": "474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2",
+  "retrieved_at": "2026-11-29",
+  "license": "Apache-2.0",
+  "measurement_kind": "offline_real_agent_and_sdk_loopback_http_wire",
+  "configuration_only": true,
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "smolagents": "1.27.0.dev0",
+    "litellm": "1.111.1"
+  },
+  "baseline": {
+    "http_requests": 6,
+    "checkpoints_per_request": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "projected_tools_system_prefix_bytes": [
+      8759,
+      8759,
+      8759,
+      8759,
+      8759,
+      8759
+    ],
+    "projected_prefix_sha256": [
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec"
+    ],
+    "unique_projected_prefixes": 1,
+    "requests_with_explicit_system_checkpoint": 0,
+    "explicit_checkpoint_coverage_fraction": 0.0,
+    "marker_covered_system_text_utf8_bytes_per_request": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "provider_cache_hit_rate": null,
+    "provider_cached_tokens": null,
+    "provider_cache_write_tokens": null,
+    "provider_uncached_tokens": null,
+    "provider_cost_usd": null,
+    "provider_savings_usd": null,
+    "provider_latency_ms": null,
+    "answer_quality_score": null
+  },
+  "candidate": {
+    "http_requests": 6,
+    "checkpoints_per_request": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "projected_tools_system_prefix_bytes": [
+      8759,
+      8759,
+      8759,
+      8759,
+      8759,
+      8759
+    ],
+    "projected_prefix_sha256": [
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec"
+    ],
+    "unique_projected_prefixes": 1,
+    "requests_with_explicit_system_checkpoint": 6,
+    "explicit_checkpoint_coverage_fraction": 1.0,
+    "marker_covered_system_text_utf8_bytes_per_request": [
+      8480,
+      8480,
+      8480,
+      8480,
+      8480,
+      8480
+    ],
+    "provider_cache_hit_rate": null,
+    "provider_cached_tokens": null,
+    "provider_cache_write_tokens": null,
+    "provider_uncached_tokens": null,
+    "provider_cost_usd": null,
+    "provider_savings_usd": null,
+    "provider_latency_ms": null,
+    "answer_quality_score": null
+  },
+  "fault": {
+    "http_requests": 6,
+    "checkpoints_per_request": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "projected_tools_system_prefix_bytes": [
+      8759,
+      8759,
+      8759,
+      8759,
+      8759,
+      8759
+    ],
+    "projected_prefix_sha256": [
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+      "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec"
+    ],
+    "unique_projected_prefixes": 1,
+    "requests_with_explicit_system_checkpoint": 0,
+    "explicit_checkpoint_coverage_fraction": 0.0,
+    "marker_covered_system_text_utf8_bytes_per_request": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "provider_cache_hit_rate": null,
+    "provider_cached_tokens": null,
+    "provider_cache_write_tokens": null,
+    "provider_uncached_tokens": null,
+    "provider_cost_usd": null,
+    "provider_savings_usd": null,
+    "provider_latency_ms": null,
+    "answer_quality_score": null
+  },
+  "invariants": {
+    "same_request_count": true,
+    "all_body_fields_equal_except_cache_control": true,
+    "all_projected_prefix_bytes_equal": true,
+    "stub_tool_execution_answers_equal": true,
+    "each_candidate_has_one_system_checkpoint": true,
+    "candidate_has_no_message_checkpoints": true,
+    "stripped_parameter_fault_detected": true,
+    "all_http_paths_are_anthropic_messages": true
+  },
+  "raw_usage_provenance": "Synthetic local fixture only: input_tokens=1 and output_tokens=1 are not measurements and are excluded from all provider metrics.",
+  "paid_provider_calls": 0,
+  "quality_status": "unverified: deterministic fixture proves tool lifecycle/invariants only, not model answer quality",
+  "limits": [
+    "No external provider account or API key was supplied; no provider calls made.",
+    "Projected prefix byte counts are benchmark-defined UTF-8 JSON, not provider input bytes/tokens.",
+    "No token-minimum eligibility, actual cache hit rate, latency, cost, or answer-quality improvement was measured.",
+    "CodeAgent's unmodified native system prompt with its built-in final_answer execution, 3 tasks repeated twice; not the full smolagents suite or all models/routes.",
+    "Anthropic-only configuration case; other providers require their own capability check."
+  ],
+  "audit": {
+    "inventoried_files": 82,
+    "resolved_call_sites": 0,
+    "findings": 0,
+    "automatic_application": false,
+    "limitation": "Indirect retryer/wrapper call is not resolved by shipped static scanner."
+  },
+  "tests": {
+    "case": {
+      "passed": 7,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duration_seconds": 9.17
+    },
+    "upstream_scoped": {
+      "passed": 27,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 2,
+      "deselected": 2
+    },
+    "upstream_initial_broader_attempt": {
+      "passed": 27,
+      "failed": 1,
+      "errors": 1,
+      "skipped": 2,
+      "failure_reason": "Optional torch/transformers dependency absent",
+      "error_reason": "Optional shared_datadir fixture unavailable without pytest-datadir"
+    }
+  },
+  "coverage": {
+    "scope": "Only benchmark case files, not upstream coverage; tests included in total; CLI branch exercised separately by standalone command.",
+    "total": {
+      "covered_lines": 133,
+      "num_statements": 149,
+      "percent_covered": 89.26174496644295,
+      "percent_covered_display": "89",
+      "missing_lines": 16,
+      "excluded_lines": 0,
+      "percent_statements_covered": 89.26174496644295,
+      "percent_statements_covered_display": "89"
+    },
+    "configuration_helper": {
+      "covered_lines": 7,
+      "num_statements": 7,
+      "percent_covered": 100.0,
+      "percent_covered_display": "100",
+      "missing_lines": 0,
+      "excluded_lines": 0,
+      "percent_statements_covered": 100.0,
+      "percent_statements_covered_display": "100"
+    },
+    "harness": {
+      "covered_lines": 89,
+      "num_statements": 105,
+      "percent_covered": 84.76190476190476,
+      "percent_covered_display": "85",
+      "missing_lines": 16,
+      "excluded_lines": 0,
+      "percent_statements_covered": 84.76190476190476,
+      "percent_statements_covered_display": "85"
+    }
+  },
+  "validation": {
+    "ruff": "passed",
+    "ruff_format": "passed",
+    "strict_mypy_scoped_two_files": "passed with follow-imports=skip and ignore-missing-imports",
+    "upstream_worktree": "unmodified",
+    "performance_status": "unverified",
+    "model_quality_status": "unverified"
+  },
+  "sources": [
+    {
+      "id": "SMOL_MODELS",
+      "url": "https://github.com/huggingface/smolagents/blob/474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2/src/smolagents/models.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "fact": "Native LiteLLMModel forwards prepared kwargs into actual completion; same source is installed editable and executed."
+    },
+    {
+      "id": "SMOL_AGENT",
+      "url": "https://github.com/huggingface/smolagents/blob/474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2/src/smolagents/agents.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "fact": "Actual CodeAgent with unmodified template/final-answer execution is exercised."
+    },
+    {
+      "id": "LITELLM_GUIDE",
+      "url": "https://docs.litellm.ai/docs/tutorials/prompt_caching",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high for tested installation",
+      "fact": "Documents cache_control_injection_points location message role system."
+    },
+    {
+      "id": "LITELLM_SOURCE",
+      "url": "https://github.com/BerriAI/litellm/blob/v1.111.1/litellm/integrations/anthropic_cache_control_hook.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high for tested installation",
+      "fact": "Native injection hook implementation in installed version1.111.1."
+    },
+    {
+      "id": "ANTHROPIC_PREFIX",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high for published documentation; provider execution unverified",
+      "fact": "Defines tools/system/messages prefix order and block cache_control; no latency/cost/token claim inferred."
+    },
+    {
+      "id": "UPSTREAM_LICENSE",
+      "url": "https://github.com/huggingface/smolagents/blob/474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2/LICENSE",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "fact": "Pinned repository Apache-2.0 license."
+    }
+  ],
+  "case_file_sha256": {
+    "benchmark.py": "3b4420720749fe7f776b3bc410988e7e8e140ee9ddbeffa75fd9d9104ee32d66",
+    "configured_model.py": "6a513cb1fe08f19525a5e9270a41b0b455f7205bfc70d7846df9408ef5d95345",
+    "test_case.py": "75d6f52a7ca5451435fe94cfd80ea467d04c437a487ae97f0105435278f6f7d4"
+  },
+  "provider_measurement_unavailable_reason": "No external provider account/API key supplied; loopback fixture usage is synthetic and excluded.",
+  "scope": {
+    "agent": "CodeAgent",
+    "native_prompt": "unmodified",
+    "custom_tools_count": 0,
+    "http_tools_field_present": false,
+    "full_upstream_suite": false,
+    "provider_calls": false
+  }
+}

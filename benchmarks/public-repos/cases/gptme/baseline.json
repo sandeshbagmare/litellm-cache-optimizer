@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "repository": "gptme/gptme",
+  "phase": "baseline",
+  "commit": "ced41609fd486dae83e0659ef0ce8c7490015dad",
+  "provider_calls": 0,
+  "requests_captured": 20,
+  "boundary": "actual llm_openai.chat -> SDK with_raw_response.create mock",
+  "workload": "20 separate session dates, actual get_prompt + prepare_messages, pinned AGENTS.md, native save tool, same task",
+  "measured_metrics": {
+    "unit": "UTF-8 text bytes, message texts concatenated in emitted order",
+    "request_text_bytes": 11690,
+    "static_boundary_message_index": 1,
+    "explicit_markers_per_request": 2,
+    "min_common_text_prefix_bytes": 11524,
+    "min_reusable_explicit_boundary_bytes": 11229,
+    "max_reusable_explicit_boundary_bytes": 11229,
+    "content_without_cache_metadata_sha256": "7cb97a73c659ea289b440425c41a5afbfb8e498b98e456dbf0b7b10b40c45e4d"
+  },
+  "provider_cache_hit_rate": null,
+  "provider_cached_tokens": null,
+  "cost_savings_usd": null,
+  "provider_latency_change_ms": null,
+  "model_quality_change": null,
+  "runtime": {
+    "python": "3.14.8",
+    "platform": "win32",
+    "openai": "2.54.0"
+  },
+  "limitations": [
+    "Gateway/provider lowering beyond SDK boundary was not exercised.",
+    "Marker coverage is not a measurement of cache reads, savings, or quality.",
+    "Date variation is a controlled session fixture; no agent tools were executed.",
+    "Byte accounting omits provider serialization, role tokens and tool-schema token costs."
+  ]
+}

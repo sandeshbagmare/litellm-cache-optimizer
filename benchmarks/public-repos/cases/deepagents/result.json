@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "status": "already_optimized_control",
+  "repo_sha": "d4841f3eac26eeff83b33068653601f292196ab1",
+  "candidate_changes": 0,
+  "wire_observations": [
+    {
+      "provider_adapter": "anthropic",
+      "captured_requests": 3,
+      "components": {
+        "tools": {
+          "equal": true,
+          "utf8_bytes": 10194,
+          "sha256": "b796246e13593b0c19055a2e42a1292ee0c6bbaec65eee4d7fa1a5acce539639"
+        },
+        "system": {
+          "equal": true,
+          "utf8_bytes": 87,
+          "sha256": "a03e875e2615f9b35a4ba66eee224f8c1afc2c1b65e28f3b620d2572f01bd3ea"
+        }
+      }
+    },
+    {
+      "provider_adapter": "openai",
+      "captured_requests": 3,
+      "components": {
+        "tools": {
+          "equal": true,
+          "utf8_bytes": 10274,
+          "sha256": "2d84230672530284fa4deed346ac917dad0e8a1943576dd64339da17ab9cd8fb"
+        },
+        "input_prefix": {
+          "equal": true,
+          "utf8_bytes": 122,
+          "sha256": "2de168ba7a64d97031c77043369f7b5db5db89ad1a7672f2c0da8a30dc6279e5"
+        }
+      }
+    }
+  ],
+  "upstream_test_exit_code": 0,
+  "denied_external_connect_attempts": 0,
+  "model_api_calls": 0,
+  "cache_hit_rate": null,
+  "cached_tokens": null,
+  "cost_change_usd": null,
+  "latency_change_ms": null,
+  "quality_change": null,
+  "environment": {
+    "python": "3.14.8",
+    "deepagents": "0.7.43",
+    "langchain": "1.5.2",
+    "langchain-core": "1.8.5",
+    "langchain-anthropic": "1.7.13",
+    "langchain-openai": "1.8.5",
+    "langgraph": "1.2.24",
+    "anthropic": "0.120.0",
+    "httpx": "0.28.1",
+    "pytest": "9.1.1"
+  },
+  "method": "Real upstream agent graph and provider adapters; scripted upstream HTTP responses. Serialized component bytes are not provider tokens or cache hits.",
+  "case_id": "deepagents",
+  "role": "negative_control_not_one_of_five_improvements",
+  "retrieved_at": "2026-11-29",
+  "repository": "https://github.com/langchain-ai/deepagents",
+  "license": "MIT",
+  "source_changes": 0,
+  "scope": "Pinned unchanged current SDK forked sub-agent wire-prefix control",
+  "test_counts": {
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0
+  },
+  "audit": {
+    "files": 1252,
+    "findings": 2,
+    "limitation": "The current cacheopt scanner is LiteLLM-focused; Deep Agents uses LangChain model adapters. Audit inventory is not complete framework-aware inference."
+  },
+  "cache_improvement": null,
+  "provider_token_metrics": null,
+  "quality_status": "unverified_no_model_evaluation",
+  "sources": [
+    {
+      "url": "https://github.com/langchain-ai/deepagents/blob/d4841f3eac26eeff83b33068653601f292196ab1/LICENSE",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "basis": "Pinned upstream source read locally; relevant source and test pages also opened through public web lookup."
+    },
+    {
+      "url": "https://github.com/langchain-ai/deepagents/blob/d4841f3eac26eeff83b33068653601f292196ab1/libs/deepagents/deepagents/middleware/_prompt_caching.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "basis": "Pinned upstream source read locally; relevant source and test pages also opened through public web lookup."
+    },
+    {
+      "url": "https://github.com/langchain-ai/deepagents/blob/d4841f3eac26eeff83b33068653601f292196ab1/libs/deepagents/deepagents/graph.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "basis": "Pinned upstream source read locally; relevant source and test pages also opened through public web lookup."
+    },
+    {
+      "url": "https://github.com/langchain-ai/deepagents/blob/d4841f3eac26eeff83b33068653601f292196ab1/libs/deepagents/tests/unit_tests/middleware/test_fork_payload.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "basis": "Pinned upstream source read locally; relevant source and test pages also opened through public web lookup."
+    },
+    {
+      "url": "https://github.com/langchain-ai/deepagents/blob/d4841f3eac26eeff83b33068653601f292196ab1/libs/deepagents/deepagents/backends/filesystem.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "basis": "Pinned upstream source read locally; relevant source and test pages also opened through public web lookup."
+    },
+    {
+      "url": "https://github.com/langchain-ai/deepagents/blob/d4841f3eac26eeff83b33068653601f292196ab1/libs/deepagents/uv.lock",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "basis": "Pinned upstream source read locally; relevant source and test pages also opened through public web lookup."
+    }
+  ],
+  "limitations": [
+    "No safe new default optimization was identified in this scoped audit; this is not a claim that the entire repository is globally optimal.",
+    "Provider responses were scripted by upstream mock transports; cached-token counts, hit rate, latency, cost, and answer quality were not measured.",
+    "Serialized UTF-8 component bytes are not provider tokens or a claim about provider cache keys.",
+    "Only the upstream fork payload test module was executed; not the whole Deep Agents test suite.",
+    "Coverage was not collected for unchanged third-party source."
+  ],
+  "artifacts": {
+    "raw": "artifacts/public-repo-benchmarks/deepagents/",
+    "reproducer": "benchmarks/public-repos/cases/deepagents/control.py"
+  }
+}

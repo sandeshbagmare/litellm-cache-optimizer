@@ -1,0 +1,6 @@
+--- a/.aider.conf.yml
++++ b/.aider.conf.yml
+@@ -1,2 +1,2 @@
+-cache-prompts: false
++cache-prompts: true
+ cache-keepalive-pings: 0

@@ -1,0 +1,23 @@
+# LiteLLM Cache Optimizer
+
+> A local audit, review and observation workflow with scoped source evidence, reversible changes and independent quality checks.
+
+This optional reader-discovery file links to the documentation and source. Guidance covers more techniques than the automatic transformer implements. Verify applicable provider-specific sources for each run; a static audit is not evidence of provider cache savings.
+
+## Documentation
+
+- [Overview](https://sandeshbagmare.github.io/litellm-cache-optimizer/): Audit, review, observation and independent quality checks.
+- [Workflows](https://sandeshbagmare.github.io/litellm-cache-optimizer/workflows.md): Procedures, inputs, outputs and limits.
+- [Techniques](https://sandeshbagmare.github.io/litellm-cache-optimizer/techniques.md): Technique catalogue, scope and evidence.
+- [Claims](https://sandeshbagmare.github.io/litellm-cache-optimizer/claims.md): Sourced claims, confidence, dates and limitations.
+- [Research](https://sandeshbagmare.github.io/litellm-cache-optimizer/research.md): Research index; investigation notes may be historical.
+- [Technique coverage and verification](https://sandeshbagmare.github.io/litellm-cache-optimizer/research/V01-user-verification-2026-11-29.html): Dated implementation coverage and remaining work, distinct from historical notes.
+
+## Public-repository checks
+
+- [Benchmark methods and results](https://sandeshbagmare.github.io/litellm-cache-optimizer/benchmarks/): Agent-assisted changes and local request-boundary checks. Provider cache hits, cost and inference latency remain unmeasured.
+
+## Source
+
+- [Repository](https://github.com/sandeshbagmare/litellm-cache-optimizer): Python package, plugin, tests and source evidence.
+- [MIT license](https://github.com/sandeshbagmare/litellm-cache-optimizer/blob/main/LICENSE): Project license.

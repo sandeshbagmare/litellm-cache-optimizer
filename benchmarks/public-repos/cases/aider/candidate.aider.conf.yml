@@ -1,0 +1,3 @@
+# Enable Aider's supported explicit-cache metadata; do not schedule paid warming.
+cache-prompts: true
+cache-keepalive-pings: 0

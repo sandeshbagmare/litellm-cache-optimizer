@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "case_id": "gptme",
+  "status": "no_op_control",
+  "count_toward_five_improved_repositories": false,
+  "repository": "https://github.com/gptme/gptme",
+  "commit": "ced41609fd486dae83e0659ef0ce8c7490015dad",
+  "license": "MIT",
+  "retrieved_at": "2026-11-29",
+  "confidence": "high for the exercised pinned-source path only",
+  "candidate_patch": null,
+  "decision": "Keep upstream unchanged: full lifecycle already merges and marks the static bootstrap before volatile session context.",
+  "method": "Actual get_prompt -> prepare_messages -> llm_openai.chat -> mocked SDK with_raw_response.create; 20 dates per baseline/control run; network socket guard; isolated configuration environment.",
+  "captures": {"baseline": 20, "unchanged_control": 20, "real_provider_calls": 0},
+  "optimizer_audit": {"files": 1292, "recognized_litellm_calls": 0, "findings": 0,
+                      "artifact": "artifacts/public-repo-benchmarks/gptme/cacheopt-audit.json"},
+  "baseline": {"text_bytes": 11690, "min_common_text_prefix_bytes": 11524,
+               "min_reusable_explicit_boundary_bytes": 11229, "explicit_markers": 2},
+  "control": {"text_bytes": 11690, "min_common_text_prefix_bytes": 11524,
+              "min_reusable_explicit_boundary_bytes": 11229, "explicit_markers": 2},
+  "measured_explicit_boundary_byte_gain": 0,
+  "content_without_cache_metadata_sha256": "7cb97a73c659ea289b440425c41a5afbfb8e498b98e456dbf0b7b10b40c45e4d",
+  "tests": {
+    "upstream_cache_helper": {"passed": 9, "failed": 0, "deselected": 193},
+    "control_integrity": {"passed": 3, "failed": 0},
+    "broader_isolated_upstream_utils": {
+      "passed": 196,
+      "failed": 6,
+      "failure_scope": "Windows/noninteractive ANSI terminal projection assertions; run uses --noconftest, not the full upstream test environment"
+    },
+    "full_upstream_suite": "not run",
+    "upstream_application_coverage": null
+  },
+  "provider_cache_hit_rate": null,
+  "provider_cached_tokens": null,
+  "provider_latency_change_ms": null,
+  "cost_savings_usd": null,
+  "model_quality_change": null,
+  "runtime": {"python": "3.14.8", "platform": "win32", "openai": "2.54.0"},
+  "sources": [
+    {"url": "https://github.com/gptme/gptme/blob/ced41609fd486dae83e0659ef0ce8c7490015dad/LICENSE", "retrieved_at": "2026-11-29", "evidence": "MIT permission notice"},
+    {"url": "https://github.com/gptme/gptme/blob/ced41609fd486dae83e0659ef0ce8c7490015dad/gptme/prompts/__init__.py", "retrieved_at": "2026-11-29", "evidence": "get_prompt emits cacheable sections before SYSTEM_PROMPT_CACHE_BOUNDARY and dynamic sections"},
+    {"url": "https://github.com/gptme/gptme/blob/ced41609fd486dae83e0659ef0ce8c7490015dad/gptme/logmanager/manager.py", "retrieved_at": "2026-11-29", "evidence": "prepare_messages merges consecutive messages and embeds attached context before provider formatting"},
+    {"url": "https://github.com/gptme/gptme/blob/ced41609fd486dae83e0659ef0ce8c7490015dad/gptme/llm/llm_openai.py", "retrieved_at": "2026-11-29", "evidence": "OpenRouter/Anthropic branch invokes apply_cache_control before SDK send"},
+    {"url": "https://github.com/gptme/gptme/blob/ced41609fd486dae83e0659ef0ce8c7490015dad/gptme/llm/utils.py", "retrieved_at": "2026-11-29", "evidence": "apply_cache_control marks first system and last two user messages"}
+  ],
+  "limitations": [
+    "SDK-call capture, not HTTP-wire or provider-cache measurement.",
+    "Byte accounting excludes provider serialization, tokenization, role separators and tool-schema token costs.",
+    "Constant mocked answer does not evaluate model quality.",
+    "The environment uses host site packages plus case-local additions; not every upstream dependency combination was tested.",
+    "This own-SDK agent has zero detected LiteLLM call sites; no automatic cacheopt transformation was applied.",
+    "The earlier direct-builder diagnostic omitted prepare_messages and is invalid for the real application lifecycle; it is retained only in ignored artifacts."
+  ]
+}

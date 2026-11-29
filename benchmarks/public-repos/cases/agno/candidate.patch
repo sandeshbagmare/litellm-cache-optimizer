@@ -1,0 +1,7 @@
+diff --git a/cookbook/90_models/anthropic/tool_use.py b/cookbook/90_models/anthropic/tool_use.py
+index 9aab5bd..b91a6fb 100644
+--- a/cookbook/90_models/anthropic/tool_use.py
++++ b/cookbook/90_models/anthropic/tool_use.py
+@@ -14 +14 @@ agent = Agent(
+-    model=Claude(id="claude-sonnet-4-20250514"),
++    model=Claude(id="claude-sonnet-4-20250514", request_params={"cache_control": {"type": "ephemeral"}}),

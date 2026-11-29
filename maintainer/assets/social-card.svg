@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">LiteLLM Cache Optimizer</title>
+  <desc id="description">Optimize reuse. Preserve behavior. Evidence-driven prompt caching.</desc>
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="1199" height="629" fill="none" stroke="#e5e7eb"/>
+  <rect x="0" width="12" height="630" fill="#0f766e"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+    <text x="80" y="106" fill="#0f766e" font-size="25" font-weight="600">Evidence-driven prompt caching</text>
+    <path d="M80 148H1120" stroke="#e5e7eb"/>
+    <text x="80" y="242" fill="#52525b" font-size="43" font-weight="400">LiteLLM Cache Optimizer</text>
+    <text x="80" y="355" fill="#18181b" font-size="68" font-weight="600">Optimize reuse.</text>
+    <text x="80" y="444" fill="#18181b" font-size="68" font-weight="600">Preserve behavior.</text>
+  </g>
+  <rect x="80" y="522" width="136" height="5" rx="2.5" fill="#0f766e"/>
+</svg>

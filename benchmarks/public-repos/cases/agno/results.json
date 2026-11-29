@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "repository": "https://github.com/agno-agi/agno",
+  "revision": "9a5bdbe2a87f1359074114849159399731827de9",
+  "license": "Apache-2.0",
+  "source": "cookbook/90_models/anthropic/tool_use.py",
+  "retrieved_at": "2026-11-29",
+  "scope": "Original upstream tool-use Agent, real Agno and Anthropic SDK, HTTPX MockTransport only",
+  "input": {
+    "context_source": "README.md",
+    "context_sha256": "12dd410bfe18679095d2b63fe0cd0852d4e60c47d9b53245d2237836c1eedcae",
+    "context_utf8_bytes": 6177,
+    "question_count": 2,
+    "question_sha256": [
+      "e9a9f6e371a262ab7f5bfda240f7cca721accca89ff7a222a7b878cbf8a814e3",
+      "7a74f30cc4695332112e70dc1d5b7566458dbae2e8073a1d77bb4e8d28a068d1"
+    ],
+    "modes": [
+      "sync",
+      "stream",
+      "async",
+      "async_stream"
+    ]
+  },
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "anthropic": "1.13.0",
+    "httpx2": "2.13.1",
+    "ddgs": "9.16.1"
+  },
+  "request_counts": {
+    "baseline": 8,
+    "candidate": 8
+  },
+  "root_cache_control_request_counts": {
+    "baseline": 0,
+    "candidate": 8
+  },
+  "application_prompt_payload_bytes": {
+    "baseline": [
+      7456,
+      7449,
+      7456,
+      7449,
+      7456,
+      7449,
+      7456,
+      7449
+    ],
+    "candidate": [
+      7456,
+      7449,
+      7456,
+      7449,
+      7456,
+      7449,
+      7456,
+      7449
+    ]
+  },
+  "marker_covered_application_payload_bytes_total": {
+    "baseline": 0,
+    "candidate": 59620
+  },
+  "application_common_prefix_bytes": {
+    "baseline": 7392,
+    "candidate": 7392
+  },
+  "application_common_prefix_gain_bytes": 0,
+  "prompt_payloads_pairwise_identical": true,
+  "full_requests_identical_except_root_cache_control": true,
+  "test_transport_outputs_identical": true,
+  "prompt_payload_sha256": {
+    "baseline": [
+      "75431e5d367b0e26f1e1361316efa3e9e8620517f9b89c7550016b45ad9a7e58",
+      "40a76a55c8add0f24b0a1055dd378d48ef4a6912baffa7a904624c8468fc3de0",
+      "75431e5d367b0e26f1e1361316efa3e9e8620517f9b89c7550016b45ad9a7e58",
+      "40a76a55c8add0f24b0a1055dd378d48ef4a6912baffa7a904624c8468fc3de0",
+      "75431e5d367b0e26f1e1361316efa3e9e8620517f9b89c7550016b45ad9a7e58",
+      "40a76a55c8add0f24b0a1055dd378d48ef4a6912baffa7a904624c8468fc3de0",
+      "75431e5d367b0e26f1e1361316efa3e9e8620517f9b89c7550016b45ad9a7e58",
+      "40a76a55c8add0f24b0a1055dd378d48ef4a6912baffa7a904624c8468fc3de0"
+    ],
+    "candidate": [
+      "75431e5d367b0e26f1e1361316efa3e9e8620517f9b89c7550016b45ad9a7e58",
+      "40a76a55c8add0f24b0a1055dd378d48ef4a6912baffa7a904624c8468fc3de0",
+      "75431e5d367b0e26f1e1361316efa3e9e8620517f9b89c7550016b45ad9a7e58",
+      "40a76a55c8add0f24b0a1055dd378d48ef4a6912baffa7a904624c8468fc3de0",
+      "75431e5d367b0e26f1e1361316efa3e9e8620517f9b89c7550016b45ad9a7e58",
+      "40a76a55c8add0f24b0a1055dd378d48ef4a6912baffa7a904624c8468fc3de0",
+      "75431e5d367b0e26f1e1361316efa3e9e8620517f9b89c7550016b45ad9a7e58",
+      "40a76a55c8add0f24b0a1055dd378d48ef4a6912baffa7a904624c8468fc3de0"
+    ]
+  },
+  "fault_injection_controls": {
+    "unchanged_prefix": "pass",
+    "timestamp_in_prefix": "fail",
+    "reordered_tools": "fail"
+  },
+  "live_provider_requests": 0,
+  "provider_cache_hit_rate": null,
+  "provider_cached_tokens": null,
+  "provider_cache_write_tokens": null,
+  "provider_latency_change_ms": null,
+  "provider_cost_change_usd": null,
+  "answer_quality_change": null,
+  "limitations": [
+    "No provider requests: cache reads, cache writes, model token thresholds, latency, cost and answer quality are unmeasured.",
+    "Marker-covered bytes are UTF-8 application JSON bytes, not tokens, eligibility, cache hits, or savings.",
+    "Common prefix uses explicit tools/system/messages application ordering, not private provider serialization.",
+    "Mock end-turn response exercises no tool execution; tools are still constructed and serialized by the real agent.",
+    "The original sample's model ID emits an SDK deprecation warning; live use requires separate current-model review."
+  ],
+  "status": "offline_request_configuration_verified_provider_effect_unverified",
+  "automatic_cli_application": false,
+  "cacheopt_audit": {
+    "files": 5644,
+    "call_sites": 0,
+    "findings": 0,
+    "limitation": "The current LiteLLM-focused static scanner did not resolve this native Agno Claude path; candidate is agent-assisted configuration."
+  },
+  "tests": {
+    "owner_custom": {
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "independent_custom": {
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "owner_broader_selection": {
+      "passed": 26,
+      "failed": 3,
+      "scope": "Saved upstream-focused.log; not a complete suite pass."
+    },
+    "coordinator_exact_utils_file_baseline": {
+      "variant": "baseline",
+      "exit_code": 1,
+      "total": 25,
+      "passed": 22,
+      "failed": 3,
+      "failed_test_ids": [
+        "tests.unit.utils.test_claude.TestFormatFileForMessage::test_filepath_text_csv_returns_text_source",
+        "tests.unit.utils.test_claude.TestFormatFileForMessage::test_filepath_no_mime_guesses_from_extension",
+        "tests.unit.utils.test_claude.TestFormatFileForMessage::test_text_data_is_not_base64_encoded"
+      ]
+    },
+    "coordinator_exact_utils_file_candidate": {
+      "variant": "candidate",
+      "exit_code": 1,
+      "total": 25,
+      "passed": 22,
+      "failed": 3,
+      "failed_test_ids": [
+        "tests.unit.utils.test_claude.TestFormatFileForMessage::test_filepath_text_csv_returns_text_source",
+        "tests.unit.utils.test_claude.TestFormatFileForMessage::test_filepath_no_mime_guesses_from_extension",
+        "tests.unit.utils.test_claude.TestFormatFileForMessage::test_text_data_is_not_base64_encoded"
+      ]
+    }
+  },
+  "coverage": null,
+  "independent_review": {
+    "reviewer": "/root/public_repo_benchmarks/agno_independent",
+    "executed_suite_passed": true,
+    "final_prose_status": "interrupted_by_429",
+    "receipt": "Saved independent pytest log and reviewer messages confirmed 5 passed, 0 failed, 16 SDK deprecation warnings. Coordinator compiled the review receipt; no independent final prose sign-off is claimed."
+  },
+  "sources": [
+    {
+      "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/cookbook/90_models/anthropic/tool_use.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high for inspected/executed pinned source; provider behavior unverified"
+    },
+    {
+      "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/libs/agno/agno/models/anthropic/claude.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high for inspected/executed pinned source; provider behavior unverified"
+    },
+    {
+      "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/libs/agno/agno/models/base.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high for inspected/executed pinned source; provider behavior unverified"
+    },
+    {
+      "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/libs/agno/tests/unit/utils/test_claude.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high for inspected/executed pinned source; provider behavior unverified"
+    },
+    {
+      "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/LICENSE",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high for inspected/executed pinned source; provider behavior unverified"
+    },
+    {
+      "url": "https://github.com/agno-agi/agno/blob/9a5bdbe2a87f1359074114849159399731827de9/README.md",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high for inspected/executed pinned source; provider behavior unverified"
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "retrieved_at": "2026-11-29",
+      "confidence": "official documentation inspected by case agents; actual provider execution unverified"
+    }
+  ],
+  "source_sha256": {
+    "cookbook/90_models/anthropic/tool_use.py": "f94c3c9e9345b1d018165376383d8d10189cf7ff6330028a0bce540529cd9f4b",
+    "libs/agno/agno/models/anthropic/claude.py": "3cefc65f96c85b7146acede68ee394c2bea8e8cbe71115c8040ad86d533cdb9f",
+    "libs/agno/agno/models/base.py": "14d6217a1c0a02bd3084ce0f88528bd08365863977fe981f92afd4b15bd4f730",
+    "libs/agno/tests/unit/utils/test_claude.py": "9f19eea0ed2a04de2dd8e6ee5cfd861d9cb76d78fb96305262e9f8ba9e7f7fb6",
+    "LICENSE": "7504bf0fe32a486487ec309d5ef30597ca87d2508450be380f6ef4772c3371ca",
+    "README.md": "12dd410bfe18679095d2b63fe0cd0852d4e60c47d9b53245d2237836c1eedcae"
+  }
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import importlib.util
 import json
 import posixpath
 import re
@@ -18,6 +19,10 @@ from datetime import date
 from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import unquote, urlsplit
+
+from .seo import auxiliary_files, head_markup
+from .site import SCRIPT, STYLE
+from .site import render_page as _page
 
 REQUIRED_TECHNIQUES = frozenset("""
 T_STATIC_PREFIX T_EXPLICIT_BOUNDARIES T_TTL_ECONOMICS T_KEYS T_OBJECT_CACHES
@@ -873,28 +878,6 @@ Marketplace file / Top-level fields / Relative source, and
 Reverify these current sections before changing host configuration.
 """
 
-STYLE = """
-:root{color-scheme:light;--ink:#172b35;--muted:#52636b;--line:#dbe4e8;--accent:#096b70}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafcfc;color:var(--ink);
-font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);overflow-wrap:anywhere;
-text-underline-offset:.18em}a:hover{color:#04474b}a:focus-visible,summary:focus-visible{outline:3px solid #d58c31;
-outline-offset:4px}header,main,footer{max-width:1120px;margin:auto;padding:1.5rem 2rem}header{border-bottom:1px solid var(--line)}
-.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}h1{font-size:clamp(2rem,5vw,3.3rem);
-line-height:1.13;max-width:23ch;margin:.7rem 0 1rem}h2{font-size:1.6rem;margin:2.5rem 0 1rem}h3{font-size:1.15rem}
-nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;margin:1.3rem 0 .3rem}.intro{max-width:70ch;color:var(--muted)}
-section{scroll-margin-top:1rem}p,li{max-width:85ch}details{background:white;border:1px solid var(--line);border-radius:7px;
-margin:.8rem 0;padding:1rem 1.25rem}summary{cursor:pointer;font-weight:650;color:var(--accent)}details>div{padding-top:.6rem}
-pre{background:#eef3f5;padding:1rem;border-radius:4px;overflow:auto;font-size:.85rem;line-height:1.5;white-space:pre-wrap;
-overflow-wrap:anywhere}code{font-size:.86em;background:#eef3f5;padding:.1rem .23rem;border-radius:3px}pre code{padding:0}
-.table-scroll{overflow-x:auto;max-width:100%;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:620px}
-th,td{border:1px solid var(--line);padding:.6rem;vertical-align:top;text-align:left}th{background:#f0f5f6}
-td{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
-.research-list{columns:2;column-gap:2rem}.research-list li{break-inside:avoid;margin:.3rem 0}.skip{position:absolute;left:-9999px}
-.skip:focus{left:1rem;top:1rem;background:white;padding:1rem} @media(max-width:650px){header,main,footer{padding:1.2rem}
-body{font-size:16px}details{padding:.8rem}.research-list{columns:1}nav{gap:.4rem 1rem}table{min-width:560px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-"""
-
 
 def _inline(value: str) -> str:
     pattern = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)|`([^`]+)`|\*\*([^*]+)\*\*")
@@ -918,7 +901,7 @@ def _anchor(title: str) -> str:
     return re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
 
 
-def _markdown(text: str, *, namespace: str = "") -> str:
+def _markdown(text: str, *, namespace: str = "", heading_offset: int = 1) -> str:
     """Render the small generated Markdown dialect; all raw content is escaped."""
     lines = text.splitlines()
     output: list[str] = []
@@ -947,7 +930,7 @@ def _markdown(text: str, *, namespace: str = "") -> str:
             continue
         elif re.match(r"#{1,6} ", line):
             prefix, title = line.split(" ", 1)
-            level = min(len(prefix) + 1, 6)
+            level = min(len(prefix) + heading_offset, 6)
             anchor = namespace + _anchor(title)
             output.append(f'<h{level} id="{anchor}">{_inline(title)}</h{level}>')
         elif line.startswith("- ") or re.match(r"\d+\. ", line):
@@ -974,35 +957,88 @@ def _markdown(text: str, *, namespace: str = "") -> str:
     return "\n".join(output)
 
 
-def _page(title: str, body: str, *, as_of: str, prefix: str = "") -> str:
-    return ("<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\">"
-            '<meta name="viewport" content="width=device-width, initial-scale=1">'
-            f"<title>{html.escape(title)} | LiteLLM Cache Optimizer</title>"
-            f'<link rel="stylesheet" href="{prefix}styles.css"></head><body>'
-            '<a class="skip" href="#main">Skip to content</a><header>'
-            '<div class="eyebrow">Evidence-driven prompt caching</div>'
-            '<h1>Optimize reuse. Preserve behavior.</h1>'
-            '<p class="intro">A local audit, review and observation workflow with scoped source '
-            'evidence, reversible changes and independent quality checks.</p>'
-            f'<nav aria-label="Main navigation"><a href="{prefix}index.html">Overview</a>'
-            f'<a href="{prefix}index.html#workflows">Workflows</a>'
-            f'<a href="{prefix}index.html#techniques">Techniques</a>'
-            f'<a href="{prefix}index.html#claims">Claims</a>'
-            f'<a href="{prefix}index.html#research">Research</a></nav></header>'
-            f'<main id="main">{body}</main><footer>Stored knowledge as-of {html.escape(as_of)}. '
-            'Reverify applicable primary sources for each run. Synthetic evidence is not a '
-            'provider measurement.</footer></body></html>\n')
-
-
 def _details(title: str, body: str, *, content_id: str | None = None) -> str:
     content = _markdown(body, namespace=_anchor(title) + "-")
+    levels = [int(level) for level in re.findall(r"<h([1-6])(?:[ >])", content)]
+    if levels:
+        shift = 3 - min(levels)
+        content = re.sub(
+            r"<(/?)h([1-6])(?=[ >])",
+            lambda match: f"<{match.group(1)}h{min(6, int(match.group(2)) + shift)}",
+            content,
+        )
     identifier = f' id="{html.escape(content_id, quote=True)}"' if content_id else ""
     return f"<details><summary>{html.escape(title)}</summary><div{identifier}>{content}</div></details>"
+
+
+_BENCHMARK_IDS = ("smolagents", "aider", "openmanus", "agno", "mini-swe-agent")
+
+
+def _benchmark_report(root: Path) -> tuple[str, str, bytes, bytes, dict[str, bytes]] | None:
+    """REPORT.md is the producer's final publication sentinel, never JSON alone."""
+    directory = root / "benchmarks/public-repos"
+    report_path = directory / "REPORT.md"
+    if not report_path.exists():
+        return None
+    report = report_path.read_bytes()
+    try:
+        results = (directory / "results.json").read_bytes()
+        data = json.loads(results.decode("utf-8-sig"))
+        json.dumps(data, allow_nan=False)
+    except (OSError, ValueError) as error:
+        raise ValueError("Benchmark report requires valid results.json") from error
+    if (not isinstance(data, dict) or type(data.get("schema_version")) is not int
+            or data["schema_version"] != 1 or not isinstance(data.get("as_of"), str)
+            or data.get("benchmark_kind") != "offline_request_boundary"
+            or type(data.get("external_provider_calls")) is not int
+            or data["external_provider_calls"] != 0 or not isinstance(data.get("cases"), list)
+            or tuple(case.get("id") for case in data["cases"] if isinstance(case, dict))
+            != _BENCHMARK_IDS or len(data["cases"]) != len(_BENCHMARK_IDS)):
+        raise ValueError("Benchmark results.json does not match the five-case offline schema")
+    validator_path = directory / "validate.py"
+    spec = importlib.util.spec_from_file_location("_cacheopt_public_benchmark_validator", validator_path)
+    if spec is None or spec.loader is None:
+        raise ValueError("Benchmark report requires its independent results validator")
+    validator = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(validator)
+    errors = validator.validate(data, root)
+    if errors:
+        raise ValueError("Invalid benchmark results.json: " + "; ".join(errors[:5]))
+    reports = {
+        f"docs/benchmarks/cases/{identifier}/REPORT.md": (
+            directory / "cases" / identifier / "REPORT.md"
+        ).read_bytes()
+        for identifier in _BENCHMARK_IDS
+    }
+    # Preserve local evidence links embedded in a case report.  These are source
+    # artifacts, not generated page inputs; copying only explicitly referenced
+    # files keeps the publication deterministic and prevents dead local links.
+    for identifier in _BENCHMARK_IDS:
+        source_dir = directory / "cases" / identifier
+        report_text = reports[f"docs/benchmarks/cases/{identifier}/REPORT.md"].decode("utf-8-sig")
+        for relative in re.findall(r"\[[^\]]+\]\(([^)\s]+)\)", report_text):
+            if urlsplit(relative).scheme or relative.startswith(("/", "\\")):
+                continue
+            local = PurePosixPath(relative.split("#", 1)[0])
+            if len(local.parts) != 1 or local.name in {"", ".", ".."}:
+                continue
+            source_file = source_dir / local.name
+            if source_file.is_file():
+                reports[f"docs/benchmarks/cases/{identifier}/{local.name}"] = source_file.read_bytes()
+    lines = report.decode("utf-8-sig").splitlines()
+    title_index = next((index for index, line in enumerate(lines)
+                        if line.startswith("# ") and line[2:].strip()), None)
+    if title_index is None:
+        raise ValueError("Benchmark report requires a level-one title")
+    title = lines.pop(title_index)[2:].strip()
+    return title, "\n".join(lines).lstrip("\n"), report, results, reports
 
 
 def generated_files(root: Path) -> dict[str, bytes]:
     """Validate source completeness before returning a deterministic distribution inventory."""
     data = _knowledge(root)
+    benchmark = _benchmark_report(root)
+    has_benchmarks = benchmark is not None
     files: dict[str, bytes] = {}
 
     def put(path: str, value: str | bytes) -> None:
@@ -1123,6 +1159,7 @@ def generated_files(root: Path) -> dict[str, bytes]:
                 "identifies the exported Markdown bytes. Owner-only notes are site research, "
                 "not installed end-user instructions.\n"]
     research_html: list[str] = ['<ul class="research-list">']
+    seo_pages = ["index.html"]
     coverage_report = "V01-user-verification-2026-11-29"
     for note in notes:
         # Hash the canonical exported bytes, independent of checkout newline conversion.
@@ -1135,12 +1172,16 @@ def generated_files(root: Path) -> dict[str, bytes]:
             else f"<h2>{html.escape(title)}</h2><pre>{html.escape(text)}</pre>"
         )
         put(f"docs/research/{note.stem}.html",
-            _page(title, note_body, as_of=data["as_of"], prefix="../"))
+            _page(title, note_body, as_of=data["as_of"], prefix="../",
+                      has_benchmarks=has_benchmarks,
+                      seo_head=head_markup(title, note_body, page_path=f"research/{note.stem}.html")))
+        seo_pages.append(f"research/{note.stem}.html")
         research.append(f"- [{title}](research/{note.name}) — SHA-256 {hashlib.sha256(payload).hexdigest()}")
         research_html.append(f'<li><a href="research/{note.stem}.html">{html.escape(title)}</a></li>')
     research_html.append("</ul>")
     put("docs/research.md", "\n".join(research) + "\n")
     put("docs/styles.css", STYLE.strip() + "\n")
+    put("docs/site.js", SCRIPT.strip() + "\n")
     state_path = root / "maintainer/state.json"
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {}
     if not isinstance(state, dict):
@@ -1181,7 +1222,9 @@ def generated_files(root: Path) -> dict[str, bytes]:
                  '<p>Historical notes are preserved in full, including contradictions and owner '
                  'research. They are distinct from the installed end-user procedures.</p>',
                  "\n".join(research_html), "</section>"])
-    site_html = _page("Guide", "\n".join(site), as_of=data["as_of"])
+    site_html = _page("Guide", "\n".join(site), as_of=data["as_of"],
+                      has_benchmarks=has_benchmarks,
+                      seo_head=head_markup("Guide", "\n".join(site), page_path="index.html"))
     # Technique headings retain the detail namespace/title IDs; claims expose body IDs.
     targets = {
         **{f"techniques.md#{row['id'].lower()}": f"#{_anchor(row['id'])}-{_anchor(row['title'])}"
@@ -1194,6 +1237,20 @@ def generated_files(root: Path) -> dict[str, bytes]:
     put("docs/index.html", site_html)
     # Links in HTML must resolve to HTML/Markdown actually shipped, not plugin-relative locations.
     files["docs/index.html"] = files["docs/index.html"].replace(b"./../verification-cases.json", b"verification-cases.json")
+    if benchmark is not None:
+        title, remainder, report, results, case_reports = benchmark
+        seo_pages.append("benchmarks/index.html")
+        put("docs/benchmarks/index.html", _page(
+            title, _markdown(remainder, heading_offset=0), as_of=data["as_of"], prefix="../",
+                has_benchmarks=True, page_kind="benchmarks",
+                seo_head=head_markup(title, _markdown(remainder, heading_offset=0),
+                                     page_path="benchmarks/index.html"),
+        ))
+        put("docs/benchmarks/results.json", results)
+        put("docs/benchmarks/report.md", report)
+        for path, payload in case_reports.items():
+            put(path, payload)
+    files.update(auxiliary_files(seo_pages))
     errors = validate_links(files)
     if errors:
         raise ValueError("Generated links are invalid: " + "; ".join(errors[:8]))

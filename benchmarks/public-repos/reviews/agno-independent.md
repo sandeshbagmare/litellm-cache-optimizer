@@ -1,0 +1,11 @@
+# Agno independent execution receipt
+
+Reviewed 2026-11-29. This receipt is compiled by the benchmark coordinator from the saved native reviewer execution log and delivered findings. The independent native reviewer was `/root/public_repo_benchmarks/agno_independent`; it did not implement the candidate. Its final prose turn was interrupted by HTTP429. **No completed independent final prose sign-off is claimed.**
+
+The reviewer independently ran `artifacts/public-repo-benchmarks/agno/.venv/Scripts/python.exe -m pytest benchmarks/public-repos/cases/agno/test_case.py -q -p no:cacheprovider -p no:cov`: **5 passed, 0 failed/errors/skipped, 16 SDK deprecation warnings, exit0**. The saved log was read by the coordinator. The tests execute the actual Agno Agent and real SDK serializer through an in-memory transport over sync, stream, async and async-stream paths. They assert exact request equality after removing only the root cache option, delivered configuration in all eight candidate calls, honest null provider/quality fields, and the existing optimizer's timestamp/tool-order fault detection.
+
+The reviewer found and communicated the obsolete upstream sample-model warning and the three broader CSV/newline failures. Those findings remain visible in the case report. The coordinator separately reproduced the exact utility file on an unchanged baseline archive and candidate source: **22 passed, 3 failed in each**, with the same three failure IDs and external sockets blocked. This confirms those failures are present without the candidate in this environment; it does not turn them into passes.
+
+The native reviewer inspected metadata-only request equality and the four request paths. Real provider reads/writes, tokens, cost, latency, model availability and answer quality were not measured. Canned transport outputs are not model-quality evidence. The original model generated a deprecation warning naming June15,2026; a current model must be independently selected before any live follow-up.
+
+The receipt supports independently executed offline checks only. A maintainer should complete the interrupted prose review before promoting this into an end-to-end provider-performance claim. No raw prompts or service credentials are published.

@@ -1,0 +1,3 @@
+# Aider's default: no explicit caching opt-in and no paid keepalive requests.
+cache-prompts: false
+cache-keepalive-pings: 0

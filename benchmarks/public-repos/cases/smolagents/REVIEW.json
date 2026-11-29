@@ -1,0 +1,220 @@
+{
+  "schema_version": 1,
+  "case": "smolagents",
+  "reviewer": "independent native review agent",
+  "reviewed_at": "2026-11-29",
+  "verdict": "PASS",
+  "scope": "Offline real CodeAgent -> pinned source LiteLLMModel -> LiteLLM1.111.1 -> loopback Anthropic Messages HTTP. Configuration-only candidate.",
+  "findings": [],
+  "severity_counts": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "upstream": {
+    "url": "https://github.com/huggingface/smolagents",
+    "commit": "474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2",
+    "license_spdx": "Apache-2.0",
+    "license_path": "LICENSE",
+    "retrieved_at": "2026-11-29",
+    "clean_before": true,
+    "clean_after": true,
+    "tracked_source_changes": 0
+  },
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "smolagents": "1.27.0.dev0",
+    "litellm": "1.111.1"
+  },
+  "case_sha256": {
+    "benchmark.py": "9ccb770fb8d957765051f114953b3b65cda88866922f8dc045ee2fe7d233e7dc",
+    "configured_model.py": "6a513cb1fe08f19525a5e9270a41b0b455f7205bfc70d7846df9408ef5d95345",
+    "test_case.py": "69466989a58c07bd23b94436316d3c542b6a401f3ba3f6afc2bd14599ca8541c"
+  },
+  "capture": {
+    "requests_per_mode": {
+      "baseline": 6,
+      "candidate": 6,
+      "stripped_parameter_fault": 6
+    },
+    "total_per_run": 18,
+    "independent_guarded_run_socket_connections": 18,
+    "blocked_external_attempts": 0,
+    "independent_review_total_local_fixture_requests": 72,
+    "capture_boundary": "HTTP POST /v1/messages, decoded JSON request body; headers never persisted",
+    "wire_artifact": "artifacts/public-repo-benchmarks/smolagents/review/guarded-run/wire.json",
+    "wire_sha256": "f509d006dce90cacd1c61cc3f4595a7fd095392c4adff60f32246e244783aced",
+    "wire_artifacts_are_ignored": true
+  },
+  "checks": {
+    "original_case_tests": {
+      "passed": 7,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "warning_reason": "Pytest could not persist its optional cache file; tests and JUnit completed."
+    },
+    "invariants_passed": 8,
+    "same_body_except_cache_control": true,
+    "one_native_unmodified_system_text_block_per_request": true,
+    "same_six_dynamic_task_sequence": true,
+    "no_http_tools_field": true,
+    "native_final_answer_lifecycle_only": true,
+    "no_implicit_prompt_rewrite": true,
+    "no_upstream_source_changes": true,
+    "empty_capture_cannot_pass": true,
+    "stripped_candidate_mutation_detected": true,
+    "mutated_result_case_tests": {
+      "execution": "Direct invocation of the existing seven test functions; not a second pytest run.",
+      "passed": 5,
+      "expected_assertion_failures": 2,
+      "failed_tests": [
+        "test_native_config_reaches_actual_http_system_block",
+        "test_no_marker_added_to_dynamic_task"
+      ]
+    }
+  },
+  "metrics": {
+    "projected_tools_system_prefix_utf8_json_bytes_per_request": {
+      "baseline": 8759,
+      "candidate": 8759,
+      "fault": 8759,
+      "serialization": "json.dumps({tools: body.get(tools, []), system: recursively marker-stripped body.system}, ensure_ascii=False, separators=(comma,colon)).encode(utf-8); ordered keys tools then system; JSON framing and escaping included.",
+      "is_provider_serialization_or_tokens": false
+    },
+    "unique_projected_prefixes_per_mode": {
+      "baseline": 1,
+      "candidate": 1,
+      "fault": 1
+    },
+    "checkpoint_count_per_request": {
+      "baseline": 0,
+      "candidate": 1,
+      "fault": 0
+    },
+    "explicit_system_checkpoint_request_coverage_fraction": {
+      "baseline": 0.0,
+      "candidate": 1.0,
+      "fault": 0.0
+    },
+    "marker_covered_system_text_utf8_bytes_per_request": {
+      "baseline": 0,
+      "candidate": 8480,
+      "fault": 0,
+      "note": "Actual system text bytes only, no JSON framing. Accurate for the observed sole system block with marker on that block; not a generalized multi-block estimator."
+    },
+    "projected_prefix_sha256": "930eca86efcb3350169d2a8adf6cdb218a2ed48d0fb51d1412be98cd1b431bec",
+    "relative_percent_gain": null
+  },
+  "provider_measurements": {
+    "cache_read_tokens": null,
+    "cache_write_tokens": null,
+    "cache_hit_rate": null,
+    "cost_usd": null,
+    "latency_ms": null,
+    "unavailable_reason": "No external provider requests; all response usage was synthetic local fixture data.",
+    "paid_provider_calls": 0
+  },
+  "quality": {
+    "answer_quality_score": null,
+    "answer_quality_change": null,
+    "status": "unverified",
+    "evidence_scope": "Fixture and built-in tool lifecycle assertions only; no live model quality evaluation."
+  },
+  "commands": [
+    {
+      "command": "artifacts/public-repo-benchmarks/smolagents/venv/Scripts/python.exe -m pytest benchmarks/public-repos/cases/smolagents/test_case.py -q --junitxml artifacts/public-repo-benchmarks/smolagents/review/junit.xml",
+      "exit_code": 0,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "evidence": "artifacts/public-repo-benchmarks/smolagents/review/tests.log"
+    },
+    {
+      "command": "artifacts/public-repo-benchmarks/smolagents/venv/Scripts/python.exe benchmarks/public-repos/cases/smolagents/benchmark.py --output artifacts/public-repo-benchmarks/smolagents/review/run-1",
+      "exit_code": 0,
+      "invariants_passed": 8,
+      "invariants_failed": 0,
+      "evidence": "artifacts/public-repo-benchmarks/smolagents/review/run-1/results.json"
+    },
+    {
+      "command": "artifacts/public-repo-benchmarks/smolagents/venv/Scripts/python.exe artifacts/public-repo-benchmarks/smolagents/review/review_mutation.py",
+      "exit_code": 0,
+      "purpose": "Disable the candidate option without modifying source; candidate checkpoint invariant must fail.",
+      "evidence": "artifacts/public-repo-benchmarks/smolagents/review/mutation.json"
+    },
+    {
+      "command": "artifacts/public-repo-benchmarks/smolagents/venv/Scripts/python.exe artifacts/public-repo-benchmarks/smolagents/review/independent_checks.py",
+      "exit_code": 0,
+      "purpose": "Fresh loopback-only socket-guarded run; independent byte/native-system checks; directly invoke all seven case test functions against stripped-candidate results.",
+      "evidence": "artifacts/public-repo-benchmarks/smolagents/review/independent-checks.json"
+    },
+    {
+      "command": "git -C artifacts/public-repo-benchmarks/smolagents/repo rev-parse HEAD; git -C artifacts/public-repo-benchmarks/smolagents/repo status --porcelain",
+      "exit_code": 0,
+      "head": "474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2",
+      "porcelain_output": ""
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://github.com/huggingface/smolagents/blob/474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2/src/smolagents/models.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "evidence": "Pinned local file read and official GitHub source; Model._prepare_completion_kwargs preserves configured kwargs, REMOVE_PARAMETER removes them, LiteLLMModel.generate calls the installed completion client.",
+      "limitations": "Only this pinned source and installed dependency version were executed."
+    },
+    {
+      "url": "https://github.com/huggingface/smolagents/blob/474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2/src/smolagents/agents.py",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "evidence": "Pinned local source and independently regenerated native CodeAgent.system_prompt match each captured system text.",
+      "limitations": "Single-step CodeAgent with built-in final_answer only."
+    },
+    {
+      "url": "https://github.com/huggingface/smolagents/blob/474bb3314bb6b6e18d8a743f5f6582c06dd3b6e2/LICENSE",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "evidence": "Pinned local LICENSE identifies Apache License Version2.0.",
+      "limitations": null
+    },
+    {
+      "url": "https://docs.litellm.ai/docs/tutorials/prompt_caching",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "evidence": "Official auto-injection documentation; actual option propagation independently confirmed at HTTP boundary.",
+      "limitations": "Unversioned docs are context, installed1.111.1 behavior is the runtime evidence."
+    },
+    {
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "retrieved_at": "2026-11-29",
+      "confidence": "high",
+      "evidence": "Official explicit cache_control content-block documentation.",
+      "limitations": "No provider acceptance, token eligibility or cache operation tested."
+    }
+  ],
+  "limitations": [
+    "No upstream full suite rerun or repository-wide coverage claim in this review.",
+    "Only the Anthropic adapter route and one-step CodeAgent workload were tested.",
+    "No token minimum, provider cache acceptance, cached tokens, cache writes, cost savings, latency change or model answer-quality measurement.",
+    "Raw captures contain public upstream templates and synthetic tasks only, and remain under ignored artifacts; tracked review files include no raw prompts or authentication.",
+    "The harness reports system-text coverage accurately for its sole-block workload; a future multi-block workload would require block-boundary-aware accounting."
+  ],
+  "publication_check": {
+    "report_path": "benchmarks/public-repos/cases/smolagents/REPORT.md",
+    "results_path": "benchmarks/public-repos/cases/smolagents/results.json",
+    "reviewed_final_artifacts": true,
+    "all_core_wire_metrics_and_invariants_match_independent_capture": true,
+    "initial_broader_upstream_failure_and_error_disclosed": true,
+    "reported_coverage_scoped_to_case_not_upstream": true,
+    "coverage_and_upstream_commands_not_independently_rerun": true,
+    "author_artifact_sha256": {
+      "REPORT.md": "8ee247b483686f0808ad2df2b948044a655b27575671054d36ebf637eb34c01d",
+      "results.json": "273e1f5cec10e7c669abfca4bf7ff8dec30123640bdddf119b3b1d898553af13"
+    }
+  }
+}

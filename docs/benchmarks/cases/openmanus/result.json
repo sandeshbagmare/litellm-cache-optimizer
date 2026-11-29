@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "case_id": "openmanus",
+  "name": "OpenManus MCP tool-order stability",
+  "status": "offline_verified_provider_effect_unverified",
+  "repository": {
+    "url": "https://github.com/FoundationAgents/OpenManus",
+    "revision": "3309bf4e416fb1c74b008f3e86494439a31bad53",
+    "license": "MIT",
+    "license_notice": "upstream-LICENSE.txt",
+    "retrieved_on": "2026-11-29"
+  },
+  "optimization": {
+    "kind": "manual_source_candidate",
+    "path": "app/tool/tool_collection.py",
+    "function": "ToolCollection.to_params",
+    "changed_executable_lines": 1,
+    "description": "Sort tool presentation by function name; do not reorder the execution collection or dispatch map.",
+    "patch": "candidate.patch",
+    "idempotency": {
+      "first_apply_changed": true,
+      "second_apply_changed": false
+    },
+    "automatic_plugin_apply": false
+  },
+  "measurement": {
+    "kind": "offline_sdk_request_boundary",
+    "requests_per_variant": 12,
+    "provider_calls": 0,
+    "transport": "HTTPX MockTransport; real pinned OpenAI SDK serializes request bodies",
+    "executed_upstream_components": [
+      "MCPClients._initialize_and_list_tools",
+      "MCPClientTool",
+      "BaseTool.to_param",
+      "ToolCollection.to_params",
+      "LLM.ask_tool"
+    ],
+    "support_isolation": [
+      "configuration module stubbed; no user configuration read",
+      "logging modules stubbed",
+      "Bedrock initialization module stubbed",
+      "LLM initialized without client constructors or credential lookup",
+      "bookkeeping token-count functions return dummy values; never used as measured tokens",
+      "tool executor implementations not imported or called; literal public schemas read from their source AST"
+    ],
+    "projection_definition": "Compact UTF-8 JSON of captured tools array followed by the first system-message object. This is a benchmark-defined projection of SDK-captured request fields, not the provider internal token/cache layout.",
+    "workload": "Four exact public built-in tool schemas plus the two browser MCP schemas from the upstream FakeSession; alternate forward/reverse MCP discovery order across twelve calls, with a distinct final task per call.",
+    "baseline": {
+      "stage": "baseline",
+      "requests": 12,
+      "comparisons": 11,
+      "unique_static_prefix_projections": 2,
+      "adjacent_equal_static_prefix_projections": 0,
+      "adjacent_equal_static_prefix_projection_rate": 0.0,
+      "static_prefix_projection_bytes": [
+        4239
+      ],
+      "tool_schema_serialization_bytes": [
+        3787
+      ],
+      "mean_adjacent_common_tool_schema_prefix_bytes": 3566,
+      "schema_and_message_invariants_passed": 12,
+      "tests": {
+        "tests": 6,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "provider_cache_hit_rate": null,
+      "cached_tokens": null,
+      "cost_usd": null,
+      "provider_latency_ms": null,
+      "answer_quality": null,
+      "source_revision": "3309bf4e416fb1c74b008f3e86494439a31bad53",
+      "environment": {
+        "python": "3.12.16",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "packages": {
+          "openai": "1.66.3",
+          "httpx": "0.28.1",
+          "pydantic": "2.10.6",
+          "tiktoken": "0.9.0",
+          "tenacity": "9.0.0",
+          "mcp": "1.5.0",
+          "pytest": "8.3.5",
+          "pytest-asyncio": "0.25.3",
+          "coverage": "7.13.5"
+        }
+      }
+    },
+    "candidate": {
+      "stage": "candidate",
+      "requests": 12,
+      "comparisons": 11,
+      "unique_static_prefix_projections": 1,
+      "adjacent_equal_static_prefix_projections": 11,
+      "adjacent_equal_static_prefix_projection_rate": 1.0,
+      "static_prefix_projection_bytes": [
+        4239
+      ],
+      "tool_schema_serialization_bytes": [
+        3787
+      ],
+      "mean_adjacent_common_tool_schema_prefix_bytes": 3787,
+      "schema_and_message_invariants_passed": 12,
+      "tests": {
+        "tests": 6,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "provider_cache_hit_rate": null,
+      "cached_tokens": null,
+      "cost_usd": null,
+      "provider_latency_ms": null,
+      "answer_quality": null,
+      "source_revision": "3309bf4e416fb1c74b008f3e86494439a31bad53",
+      "environment": {
+        "python": "3.12.16",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "packages": {
+          "openai": "1.66.3",
+          "httpx": "0.28.1",
+          "pydantic": "2.10.6",
+          "tiktoken": "0.9.0",
+          "tenacity": "9.0.0",
+          "mcp": "1.5.0",
+          "pytest": "8.3.5",
+          "pytest-asyncio": "0.25.3",
+          "coverage": "7.13.5"
+        }
+      }
+    },
+    "improvement": {
+      "common_tool_schema_prefix_bytes": 221,
+      "common_tool_schema_prefix_relative_gain": 0.061974200785193494,
+      "unique_static_prefix_reduction": 1,
+      "equal_adjacent_prefix_pair_gain": 11
+    },
+    "invariants": "Every tool schema keyed by name is equal, every system/task message byte is equal, and non-tool SDK JSON fields are equal for paired calls. Tool order itself intentionally changes."
+  },
+  "tests": {
+    "baseline": {
+      "passed": 5,
+      "failed": 1,
+      "errors": 0,
+      "failure": "test_tool_prefix_stable_across_mcp_discovery_order"
+    },
+    "candidate": {
+      "passed": 6,
+      "failed": 0,
+      "errors": 0
+    },
+    "original_upstream_test_bodies_ast_slice": {
+      "passed": 2,
+      "failed": 0,
+      "scope": "Original FakeSession class and two MCP test function bodies; decorators stripped; full upstream import graph not executed."
+    },
+    "full_upstream_relevant_file": {
+      "status": "collection_blocked",
+      "errors": 1,
+      "reason": "Lean isolated environment lacks boto3, imported by the full app.agent graph. No claim that the complete upstream test file or suite passes."
+    },
+    "coverage": {
+      "changed_function_statements": 1,
+      "changed_function_statements_covered": 1,
+      "changed_function_percent": 100.0,
+      "whole_touched_file_statement_percent": 44.44444444444444,
+      "scope": "Coverage of the six focused candidate tests only; not whole-application coverage."
+    }
+  },
+  "plugin_audit": {
+    "command": "PYTHONPATH=src python -m cacheopt audit <pinned-clone> --output <ignored-artifact>/cacheopt-audit.json",
+    "files_scanned": 97,
+    "findings": 0,
+    "limitation": "The current product scanner did not identify this direct OpenAI SDK opportunity. Candidate was found and applied manually by an agent, not automatically by cacheopt."
+  },
+  "verification": {
+    "provider_cache_hit_rate": null,
+    "cached_tokens": null,
+    "uncached_tokens": null,
+    "effective_cost_change_usd": null,
+    "provider_latency_change_ms": null,
+    "answer_quality_change": null,
+    "optimization_verified": false,
+    "reason": "Exact local request stability is measured. Provider eligibility, cache hits, latency, cost, and model answer quality have not been measured."
+  },
+  "risks": [
+    "Sorting the model-visible tool order can alter model preferences even with identical tool schemas and dispatch behavior. Require paired task-quality evaluation before deployment.",
+    "A small public prompt/schema fixture may not meet a selected model cache minimum; no padding was added and no eligibility claim is made.",
+    "New, removed or changed tools intentionally change the prefix; sorting only addresses permutations of the same set.",
+    "No streaming, full agent loop, actual tool execution, AWS path, or multimodal end-to-end validation is claimed by this narrow case."
+  ],
+  "reproduction": {
+    "python": "3.12",
+    "dependencies": "requirements.txt",
+    "command": "python benchmarks/public-repos/cases/openmanus/reproduce.py --work-dir artifacts/public-repo-benchmarks/openmanus/user-reproduction",
+    "outputs": "Raw request bodies, JUnit, metrics, coverage and the candidate patch are saved under the requested new ignored work directory. The command requires a nonexistent work directory and never resets an existing checkout.",
+    "raw_capture_published": false
+  },
+  "sources": [
+    {
+      "id": "OM-01",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/tool_collection.py",
+      "retrieved_on": "2026-11-29",
+      "finding": "to_params preserves insertion order; tool_map dispatch is a separate lookup.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-02",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/mcp.py",
+      "retrieved_on": "2026-11-29",
+      "finding": "MCP discovery response order becomes the tools tuple; _initialize_and_list_tools creates MCPClientTool entries from reported schemas.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-03",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/agent/manus.py",
+      "retrieved_on": "2026-11-29",
+      "finding": "Manus adds MCP-discovered tools to its available collection.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-04",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/llm.py",
+      "retrieved_on": "2026-11-29",
+      "finding": "LLM.ask_tool sends formatted messages and tools through an OpenAI-compatible client. This is direct SDK code rather than a LiteLLM call.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-05",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/tests/tools/test_browser_use_mcp.py",
+      "retrieved_on": "2026-11-29",
+      "finding": "The upstream public FakeSession defines the two browser schemas used here. Two original upstream MCP test bodies are also executed by an isolated AST slice.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-06",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/requirements.txt",
+      "retrieved_on": "2026-11-29",
+      "finding": "The experiment pins the declared OpenAI, pydantic, tiktoken, tenacity, MCP, pytest and pytest-asyncio versions rather than using the host versions.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-07",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/LICENSE",
+      "retrieved_on": "2026-11-29",
+      "finding": "MIT license; original copyright notice retained in upstream-LICENSE.txt.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-INPUT-1",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/python_execute.py",
+      "retrieved_on": "2026-11-29",
+      "finding": "Read exact public runtime literal schema or system template without rewriting it; full request captures stay in ignored artifacts.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-INPUT-2",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/str_replace_editor.py",
+      "retrieved_on": "2026-11-29",
+      "finding": "Read exact public runtime literal schema or system template without rewriting it; full request captures stay in ignored artifacts.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-INPUT-3",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/ask_human.py",
+      "retrieved_on": "2026-11-29",
+      "finding": "Read exact public runtime literal schema or system template without rewriting it; full request captures stay in ignored artifacts.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-INPUT-4",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/tool/terminate.py",
+      "retrieved_on": "2026-11-29",
+      "finding": "Read exact public runtime literal schema or system template without rewriting it; full request captures stay in ignored artifacts.",
+      "confidence": "high"
+    },
+    {
+      "id": "OM-INPUT-5",
+      "url": "https://github.com/FoundationAgents/OpenManus/blob/3309bf4e416fb1c74b008f3e86494439a31bad53/app/prompt/manus.py",
+      "retrieved_on": "2026-11-29",
+      "finding": "Read exact public runtime literal schema or system template without rewriting it; full request captures stay in ignored artifacts.",
+      "confidence": "high"
+    }
+  ],
+  "artifact_integrity": {
+    "baseline-metrics.json": "301c9286b9bdda4ae0cb09691eee75c99dbc5a246699e587370280da370d9345",
+    "candidate-metrics.json": "174a182fbbd6b978abec6079f4787b0f34d9a4743cc406229cf0cb50fb065506",
+    "baseline-tests.xml": "a58c3dca20d10f7f484dbe6ce5c47e826fbdc9889521be4faaa47e7d380792d5",
+    "candidate-tests.xml": "a11a1ea20e93cdc8f2101c2679fc80a8f957139e7506e6b1fc5cc23ac1b916a0",
+    "coverage.json": "ae0f9e29e0ab5726594de8e4861a67badfdbb50063bc3859008c034523eb9621",
+    "upstream-slice.json": "45686f8feac649d648596c532ca3b1858232af242495a53235fe7204bbfe260a",
+    "cacheopt-audit.json": "7f8765fdb98897a873ccc715e3166beb32edbe183b36246e50bfda932cd5cdb7"
+  }
+}

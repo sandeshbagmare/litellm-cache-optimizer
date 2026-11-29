@@ -1,0 +1,30 @@
+{
+  "status": "pass_offline_scope_only",
+  "reviewed_at": "2026-11-29",
+  "reviewer": "/root/public_repo_benchmarks/mini_swe_scout/mini_independent_review",
+  "upstream_sha": "04d809ceab9df28f9adaed044884180159172930",
+  "independent_final_assertions_passed": 30,
+  "independent_pytest": {"passed": 3, "failed": 0, "warnings": 3},
+  "owner_upstream_log_observed": {"passed": 20, "failed": 0, "warnings": 4},
+  "original_fixture_exit_codes": {"baseline": 1, "candidate": 1},
+  "request_pairs": 3,
+  "full_wire_equality_after_removing_only_cache_control": 3,
+  "baseline_marker_counts": [0, 0, 0],
+  "candidate_marker_counts": [1, 1, 1],
+  "message_text_utf8_bytes_per_request": [2878, 2941, 3003],
+  "candidate_message_text_bytes_through_markers_total": 8822,
+  "real_provider_calls": 0,
+  "cache_eligibility": null,
+  "provider_cache_hits": null,
+  "cache_reads": null,
+  "cache_writes": null,
+  "cached_tokens": null,
+  "cost_savings_usd": null,
+  "provider_latency_improvement_ms": null,
+  "answer_quality_change": null,
+  "artifacts_sha256": {
+    "baseline.json": "b552d7e1c6554e75b8d50e2b934aade1d886a697038dbec3c26eabb5ee9d6b1f",
+    "candidate.json": "5338861a974ac48b457a93b8541027186384f1f8b3821aee6f7a35467b528f35",
+    "comparison.json": "e0c412e16dddb170a739092e96e4b789e639a35a7764dd5fa2910f22297f5c20"
+  }
+}
