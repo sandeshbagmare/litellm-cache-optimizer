@@ -1,0 +1,35 @@
+{
+  "recorded_at": "2026-11-29T09:04:21.747369+00:00",
+  "base_commit": "4c9023de02664f3aafc67e9819677a8208beb9b7",
+  "root_cause": "Research-note export used escaped source pre for the new user coverage report.",
+  "fix": "Only V01 uses the existing safe Markdown renderer. Historical archives and Markdown bytes remain unchanged.",
+  "regression": {
+    "before": {
+      "passed": 1,
+      "failed": 1
+    },
+    "after": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "command": "python -m pytest tests/test_generated.py -q -k \"coverage_page_renders or historical_research_pages\" -p no:cacheprovider"
+  },
+  "rendered_tables": 1,
+  "rendered_rows": 29,
+  "changed_generated_files": [
+    "docs/research/V01-user-verification-2026-11-29.html"
+  ],
+  "unchanged_generated_files": 169,
+  "changed_program_files_since_local_manifest": [
+    "maintainer/generate.py"
+  ],
+  "source_sha256": {
+    "maintainer/generate.py": "f7225a02b1ed9b7a8907e1de0f773e0a56de9d80cbd2b04ac200ed2d9249252d",
+    "tests/test_generated.py": "35dbf2c3e29e01cee148590ed52af124dba6b2b64b4b4de41ec88cac13a7672d",
+    "docs/research/V01-user-verification-2026-11-29.html": "cae4f94ed6cea21454b92bf370809ab700141f95118b55c0cfc81174ae6c1e14"
+  },
+  "verified_package_artifacts_unchanged": true,
+  "paid_provider_calls": 0,
+  "latest_full_hosted_ci": "Separate post-fix gate; initial commit both Python3.11/3.14 passed."
+}

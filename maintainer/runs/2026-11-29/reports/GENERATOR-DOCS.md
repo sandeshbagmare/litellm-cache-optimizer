@@ -154,3 +154,7 @@ Its two pre-regeneration failures are not represented as passing. The broad root
 not replayed. Corrected Azure facts and new limits will reach the package through that exact
 source copy, with the existing semantic and byte parity assertions retained. Provider and
 paid calls remain zero.
+
+## User coverage HTML rendering follow-up
+
+Live visual inspection found that the new V01 coverage report inherited the archival escaped-Markdown renderer. Root added a failing real-output table/link regression plus an archive-preservation control: 1 failed / 1 passed before the fix, 2 passed after. Only V01 now uses the existing safe Markdown renderer. Its source Markdown remains byte-for-byte unchanged, and all historical archival pages retain their prior rendering. Serialized generation/check covers 170 outputs; exactly one generated HTML file changed, with one table and 29 rows (header plus 28 techniques). The other 169 outputs and all three verified package archives are unchanged. Ruff and strict generator mypy passed. Full hosted CI and only the changed live page remain subsequent gates. No source research, benchmark, package build or install stage was replayed.

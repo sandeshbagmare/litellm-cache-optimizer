@@ -462,3 +462,27 @@ def test_registry_refresh_updates_the_cli_copy_and_detects_stale_data(
     assert checked["ok"] is False
     assert len(checked["errors"]) == 1 and cli_data in checked["errors"][0]
     assert packaged.read_bytes() == previous  # Read-only checks must not repair stale data.
+
+
+def test_coverage_page_renders_the_technique_table_and_source_links(source: Path) -> None:
+    files = generator().generated_files(source)
+    page = files["docs/research/V01-user-verification-2026-11-29.html"].decode("utf-8")
+    assert '<div class="table-scroll"><table>' in page
+    assert page.count("<tr>") == 29  # Header plus all 28 independently listed techniques.
+    for identifier in REQUIRED:
+        assert f"<td>{identifier}</td>" in page
+    assert 'href="https://github.com/sandeshbagmare/litellm-cache-optimizer"' in page
+    assert files["docs/research/V01-user-verification-2026-11-29.md"] == (
+        source / "knowledge/notes/V01-user-verification-2026-11-29.md"
+    ).read_text(encoding="utf-8").encode("utf-8")
+
+
+def test_historical_research_pages_keep_the_escaped_source_archive(source: Path) -> None:
+    note = source / "knowledge/notes/R00-archive-rendering-fixture.md"
+    note.write_text("# Archive fixture\n\n| Source |\n| --- |\n| unchanged |\n", encoding="utf-8")
+    page = generator().generated_files(source)[
+        "docs/research/R00-archive-rendering-fixture.html"
+    ].decode("utf-8")
+    assert "<pre>" in page
+    assert "| Source |" in page
+    assert "<table>" not in page

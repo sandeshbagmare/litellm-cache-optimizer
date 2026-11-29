@@ -1123,13 +1123,19 @@ def generated_files(root: Path) -> dict[str, bytes]:
                 "identifies the exported Markdown bytes. Owner-only notes are site research, "
                 "not installed end-user instructions.\n"]
     research_html: list[str] = ['<ul class="research-list">']
+    coverage_report = "V01-user-verification-2026-11-29"
     for note in notes:
         # Hash the canonical exported bytes, independent of checkout newline conversion.
         payload = note.read_text(encoding="utf-8").encode("utf-8")
         text = payload.decode("utf-8-sig")
         title = next((line.lstrip("# ") for line in text.splitlines() if line.startswith("# ")), note.stem)
         put(f"docs/research/{note.name}", payload)
-        put(f"docs/research/{note.stem}.html", _page(title, f"<h2>{html.escape(title)}</h2><pre>{html.escape(text)}</pre>", as_of=data["as_of"], prefix="../"))
+        note_body = (
+            _markdown(text) if note.stem == coverage_report
+            else f"<h2>{html.escape(title)}</h2><pre>{html.escape(text)}</pre>"
+        )
+        put(f"docs/research/{note.stem}.html",
+            _page(title, note_body, as_of=data["as_of"], prefix="../"))
         research.append(f"- [{title}](research/{note.name}) — SHA-256 {hashlib.sha256(payload).hexdigest()}")
         research_html.append(f'<li><a href="research/{note.stem}.html">{html.escape(title)}</a></li>')
     research_html.append("</ul>")
@@ -1141,7 +1147,6 @@ def generated_files(root: Path) -> dict[str, bytes]:
         raise ValueError("Maintainer refresh state must be an object")
     successful_refresh = state.get("last_successful_refresh")
     refresh_label = str(successful_refresh) if successful_refresh is not None else "not recorded (null)"
-    coverage_report = "V01-user-verification-2026-11-29"
     coverage_link = (
         f'<p><a href="research/{coverage_report}.html">'
         'All 28 techniques: coverage and verification (2026-11-29)</a></p>'
