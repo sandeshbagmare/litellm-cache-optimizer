@@ -1,0 +1,14 @@
+{
+  "name": "litellm-cache-optimizer-local",
+  "description": "Evidence-driven prompt-cache audit, review, observation and regression workflows",
+  "owner": {
+    "name": "litellm-cache-optimizer contributors"
+  },
+  "plugins": [
+    {
+      "name": "litellm-cache-optimizer",
+      "source": "./plugin",
+      "description": "Evidence-driven prompt-cache audit, review, observation and regression workflows"
+    }
+  ]
+}

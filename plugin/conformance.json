@@ -1,0 +1,2387 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-29",
+  "source": "knowledge/claims.json",
+  "definitions": [
+    {
+      "id": "cacheopt-audit",
+      "path": "plugin/skills/cacheopt-audit/SKILL.md",
+      "role": "skill",
+      "trigger": "Audit LiteLLM prompt construction and cache reuse without changing the target repository. Use for prompt/prefix caching, not browser, disk or arbitrary response-cache cleanup.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Record repository root, requested scope and existing test runner/configuration from files and representative neighboring tests. Do not import or execute target code.",
+        "Run `cacheopt audit ./target --output ./run/audit.json` with output outside target. Trace direct completion, Router, proxy and wrapper boundaries; distinguish symbolically known order from unresolved runtime values and hidden deployment aliases.",
+        "Trace ordered tools, roles, examples, retrieved material, history mutations, timestamps, retries and compaction. Classify global/tenant/session/per-call volatility and mark the exact source locations and unobservable segments.",
+        "Describe stable-first layering as a review proposal. Preserve instruction priority, selected evidence, tenant authorization and tool permissions. Never claim static analysis reconstructs arbitrary provider-bound bytes or proves a hit.",
+        "Attach applicable claim IDs, source assessment status, correctness risk and a concrete next capture/test to each finding. Leave all source, tests, baselines, dependencies, CI and coverage settings untouched."
+      ],
+      "outputs": [
+        "audit.json",
+        "verification.json",
+        "test-conventions.json"
+      ],
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "ANTHROPIC_ORDER",
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "QUALITY_INDEPENDENCE",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "APPEND_ONLY_CONTEXT",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_STATIC_PREFIX",
+        "T_VOLATILITY_LAYERS",
+        "T_APPEND_ONLY",
+        "T_SERIALIZATION",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "A timestamp precedes a shared policy in an existing unittest application. Locate its builder, mark the stable prefix symbolic, propose later same-priority placement for review, and require a paired behavior test. The audit writes only ./run artifacts; it reports cache delta and quality delta as unavailable without observations."
+      ],
+      "failure_fixes": [
+        "Unknown deployment alias: request explicit provider/API/model configuration instead of guessing from its spelling.",
+        "A changing dictionary appears stable after sorting a snapshot: capture actual declared bytes; canonical snapshots can mask drift."
+      ],
+      "verification_cases": [
+        "audit-readonly",
+        "unknown-wrapper",
+        "no-suite"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-audit"
+      ]
+    },
+    {
+      "id": "cacheopt-review",
+      "path": "plugin/skills/cacheopt-review/SKILL.md",
+      "role": "skill",
+      "trigger": "Create an evidence-linked accept/reject/question review for a prompt-cache audit; use before applying any proposed optimization.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Read the audit ID, source digests, finding dependencies, existing test conventions and unresolved source checks. Reverify old assessments when scope or rules changed.",
+        "Run `cacheopt review ./run/audit.json --verification ./run/verification.json --output ./run/review.html`; open the local HTML and examine location, risk, evidence and supported operation for each proposal.",
+        "Record accept, reject or question separately per exact proposal ID. Retain the question text; do not treat unanswered questions or advisory/manual-only findings as accepted machine edits. Export the decisions JSON and verify the audit ID.",
+        "Review guard-test changes with the same accepted scope as application changes. Require an explicit test invocation supplied from repository conventions; audit discovery never grants permission to run arbitrary repository commands.",
+        "Compare required evidence with assessment coverage. A changed source invalidates only dependent proposals: regenerate and re-review them. Keep missing live usage, quality, pricing and unknown native presence visible."
+      ],
+      "outputs": [
+        "review.html",
+        "decisions.json",
+        "verification.json"
+      ],
+      "claim_ids": [
+        "XAI_KEYS",
+        "FIREWORKS_ISOLATION",
+        "REGRESSION_HMAC",
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS",
+        "QUALITY_INDEPENDENCE",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "CALL_ARGUMENT_ORDER",
+        "ATOMIC_REPLACE_SCOPE",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_SAFE_TRANSFORMATION",
+        "T_BASELINES",
+        "T_TENANT_PRIVACY",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "For findings A/B/C, choose A accept, B reject and C question with 'Does this key cross tenant boundaries?'. Export all three choices without applying anything. If a claim supporting A changed, its old accepted patch must be regenerated and reviewed again."
+      ],
+      "failure_fixes": [
+        "Export belongs to another audit: stop and reopen the matching report.",
+        "Proposal is advisory: accepting discussion does not create a supported operation."
+      ],
+      "verification_cases": [
+        "review-roundtrip",
+        "source-changed",
+        "source-unreachable"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-review"
+      ]
+    },
+    {
+      "id": "cacheopt-apply",
+      "path": "plugin/skills/cacheopt-apply/SKILL.md",
+      "role": "skill",
+      "trigger": "Apply only explicitly accepted supported prompt-cache changes, preserving repository test conventions and exact rollback evidence.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Match decisions to audit ID, accepted proposal IDs and current source digests. Reject stale files, escaping paths, ambiguous callees and opaque unpacking. Reverify affected provider rules before using an old review.",
+        "Discover the existing runner/style, run its baseline command when authorized, and record command, exit code, failing test names and counts. Extend accepted guard assertions in that same style; preserve dependency/configuration/CI/coverage files. With no suite, propose a scoped standalone standard-library check and disclose the gap; do not install a framework.",
+        "Run `cacheopt apply ./target --audit ./run/audit.json --decisions ./run/decisions.json --verification ./run/verification.json --output ./run/results.json --html ./run/results.html`. Only the supported, rederived json_sort_keys operation is initially automatic. Prompt relocation, marker/key changes, paid warming and provider settings require separate reviewed work.",
+        "Inspect the exact changed-file manifest and journal. Confirm rejected/questioned findings did not change files, comments/encoding/newlines remain, focused tests and relevant existing suite pass, and a repeat apply is a no-op or explicit stale refusal. Compilation alone proves neither semantics nor provider success.",
+        "Check prefix, cache and application-quality gates independently. Record actual before/after evidence or not-run reasons. Exercise `cacheopt rollback ./target JOURNAL_PATH` on a disposable fixture; require original hashes and refuse to overwrite subsequent edits. Backups can contain source secrets: restrict access."
+      ],
+      "outputs": [
+        "results.json",
+        "results.html",
+        "change journal",
+        "test-results.json"
+      ],
+      "claim_ids": [
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS",
+        "QUALITY_INDEPENDENCE",
+        "QUALITY_PAIRED",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "CALL_ARGUMENT_ORDER",
+        "ATOMIC_REPLACE_SCOPE",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_SAFE_TRANSFORMATION",
+        "T_BASELINES",
+        "T_PREFIX_REGRESSION",
+        "T_QUALITY",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "Accept one resolvable json.dumps sort_keys proposal and its existing-style guard, reject timestamp pinning and leave key sharing questioned. Only accepted source/test scope may change. Compare original bytes after fixture rollback; a source hash mismatch or quality regression blocks verified-success reporting."
+      ],
+      "failure_fixes": [
+        "No framework/guard invocation: report the blocked test gap rather than adding pytest.",
+        "Rollback sees a later user edit: preserve it and report conflict, never force restore."
+      ],
+      "verification_cases": [
+        "apply-subset",
+        "prefix-quality",
+        "no-suite"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-apply"
+      ]
+    },
+    {
+      "id": "cacheopt-optimize",
+      "path": "plugin/skills/cacheopt-optimize/SKILL.md",
+      "role": "skill",
+      "trigger": "Coordinate audit, evidence review, accepted apply and separate cache/quality checks for a LiteLLM prompt-cache optimization request.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Start `cacheopt optimize ./target --output-dir ./run`; this performs read-only audit and emits review artifacts, not an unattended apply. Follow cacheopt-audit to establish scope and repository conventions.",
+        "Follow cacheopt-provider-caching and cacheopt-wrappers only for relevant routes. Read their current-source checklists before relying on their rules; union all direct/transitive claim IDs into the run's verification denominator.",
+        "Follow cacheopt-review to obtain explicit decisions tied to the audit. Follow cacheopt-apply only after those decisions and accepted guard-test scope exist.",
+        "Use cacheopt-observe for privacy-bounded observations, cacheopt-regression for exact declared boundaries and cacheopt-quality for independent behavior checks. Run cacheopt-measure to compare paired workloads with cold/warm/isolation policy.",
+        "Produce review and final results with a decision/change manifest, all source outcomes, baseline/candidate distinction, test command evidence, cache_delta, quality_delta and coverage or explicit unavailable/not-run reasons. Do not call an optimization verified unless both cache and quality were measured and pass."
+      ],
+      "outputs": [
+        "audit.json",
+        "review.html",
+        "decisions.json",
+        "results.html",
+        "verification.json"
+      ],
+      "claim_ids": [
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "QUALITY_INDEPENDENCE",
+        "QUALITY_PAIRED",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "CALL_ARGUMENT_ORDER",
+        "ATOMIC_REPLACE_SCOPE",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_RUNTIME_REFRESH",
+        "T_BASELINES",
+        "T_SAFE_TRANSFORMATION",
+        "T_QUALITY"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "An audit finds nondeterministic serialization plus a changing tool list. Review may accept the narrow supported serialization change and reject tool deletion. If there are no credentials, report passing deterministic guards but provider cache gain unverified; a synthetic benchmark remains labeled synthetic."
+      ],
+      "failure_fixes": [
+        "User requests one command: stop optimize at the generated review boundary; explicit decisions still govern apply.",
+        "New source fact mid-run: invalidate dependent proposals and repeat affected review, preserving unrelated decisions."
+      ],
+      "verification_cases": [
+        "audit-readonly",
+        "apply-subset",
+        "report-honesty"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-optimize"
+      ]
+    },
+    {
+      "id": "cacheopt-provider-caching",
+      "path": "plugin/skills/cacheopt-provider-caching/SKILL.md",
+      "role": "skill",
+      "trigger": "Resolve exact provider, API, model and deployment before advising on cache markers, retention, affinity keys or explicit cache objects.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Run `cacheopt detect ./target --output ./run/routes.json` and `cacheopt capabilities PROVIDER --model MODEL --endpoint ENDPOINT`. Unknown model/endpoint is a refusal to infer numeric eligibility from neighboring names.",
+        "Trace terminal deployment configuration and actual allowed parameters. Use the scoped source rows below and the complete claims reference; never translate OpenAI, Anthropic, Bedrock, Azure or Gemini marker dialects by shape similarity.",
+        "Read each selected technique's numbered procedure, example and failure modes. Count relevant markers and cumulative eligible input at the actual boundary without padding/rewording prompts automatically. Treat automatic versus explicit caching as a separate API/model applicability question.",
+        "For key changes distinguish routing/accounting from authorization/isolation. For explicit objects verify model/account/project/location/lifetime and cleanup. Do not make paid warming or change tenant sharing without accepted scope.",
+        "Review supported payload changes, inspect outgoing payloads in controlled transport tests, and measure cold establishment plus warm native usage. Include write/storage charges and dated tariffs; absent prices mean cost unavailable."
+      ],
+      "outputs": [
+        "routes.json",
+        "provider-plan.json",
+        "verification.json",
+        "payload-test evidence"
+      ],
+      "claim_ids": [
+        "OPENAI_MARKERS",
+        "OPENAI_MODES",
+        "OPENAI_KEY_SCOPE",
+        "OPENAI_USAGE",
+        "OPENAI_TTL",
+        "ANTHROPIC_MARKERS",
+        "ANTHROPIC_AUTOMATIC",
+        "ANTHROPIC_TTL_ORDER",
+        "GEMINI_GENERATE_CONTENT",
+        "GEMINI_RESOURCE_SCOPE",
+        "GEMINI_INTERACTIONS",
+        "BEDROCK_MARKER",
+        "BEDROCK_CUMULATIVE_MINIMUM",
+        "AZURE_USAGE",
+        "DEEPSEEK_CONTROLS",
+        "XAI_KEYS",
+        "MISTRAL_KEY",
+        "FIREWORKS_ISOLATION",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_EXPLICIT_BOUNDARIES",
+        "T_TTL_ECONOMICS",
+        "T_KEYS",
+        "T_OBJECT_CACHES",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "A wrapper accepts a marker but the deployment drops unknown kwargs. Keep the opportunity advisory, propose existing terminal configuration first, and verify a captured request before claiming support. Reuse intervals alone do not prove a retention or warming plan is economical."
+      ],
+      "failure_fixes": [
+        "Provider sources conflict: mark disputed/unverified and omit unsupported thresholds.",
+        "Expired explicit object or wrong model: verify scope and recreate only with approval; an object reference never substitutes for tenant authorization."
+      ],
+      "verification_cases": [
+        "unknown-wrapper",
+        "source-changed",
+        "source-unreachable"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-provider-caching"
+      ]
+    },
+    {
+      "id": "cacheopt-wrappers",
+      "path": "plugin/skills/cacheopt-wrappers/SKILL.md",
+      "role": "skill",
+      "trigger": "Inspect LiteLLM direct, Router, proxy and custom wrapper passthrough, append-only history and retry/fallback observation before proposing cache controls.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Inventory imports, wrapper signatures/allowlists, Router deployments and proxy settings without running application code. Record unresolved aliases and the installed LiteLLM version/enum only when actually available.",
+        "Run `cacheopt guide PROVIDER --mode callback` for configuration guidance. Prefer existing supported terminal configuration, then a narrow reviewed wrapper extension or adapter; do not monkey-patch global request functions.",
+        "In transport fixtures compare exact outgoing tools, roles, markers and keys against the selected native API contract. Accepted caller kwargs are insufficient if a wrapper strips, renames or ignores them.",
+        "Keep stable tool schemas and history order where behavior permits; review any callable-subset control and assert prohibited tools remain unavailable. Do not sacrifice permissions, context correctness or context limits for reuse.",
+        "Track attempts and resolved model/provider through retries/fallbacks. Preserve per-attempt billing evidence and avoid double counting final usage. Do not add automatic paid POST retries after uncertain completion or repeat external effects."
+      ],
+      "outputs": [
+        "routes.json",
+        "passthrough-tests",
+        "attempt-coverage.json"
+      ],
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "OPENAI_MARKERS",
+        "ANTHROPIC_MARKERS",
+        "AZURE_OPTIONS",
+        "LITELLM_INJECTION",
+        "LITELLM_RESPONSE_CACHE",
+        "LITELLM_CALLBACKS",
+        "REGRESSION_BOUNDARY",
+        "QUALITY_INDEPENDENCE",
+        "LITELLM_CALLBACK_EXCLUSIONS",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "APPEND_ONLY_CONTEXT",
+        "TOOL_STABILITY",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_WRAPPERS",
+        "T_STABLE_TOOLS",
+        "T_RETRIES_FALLBACKS",
+        "T_APPEND_ONLY",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "A Router call resolves through fallback to another provider. Record two attempts with their actual route and usage coverage; do not group them into a guaranteed shared cache or infer that the original marker reached either provider."
+      ],
+      "failure_fixes": [
+        "Tool order changes between turns: inspect construction and review before sorting; order may affect behavior.",
+        "Wrapper hides native usage: retain normalized evidence and label native presence unknown rather than asserting a native zero."
+      ],
+      "verification_cases": [
+        "unknown-wrapper",
+        "sensitive-trace"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-wrappers"
+      ]
+    },
+    {
+      "id": "cacheopt-observe",
+      "path": "plugin/skills/cacheopt-observe/SKILL.md",
+      "role": "skill",
+      "trigger": "Add privacy-bounded LiteLLM callback or trusted local-relay observation, normalize native usage and diagnose streaming/batch coverage and observer health.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Choose callback mode to preserve existing provider configuration; import `create_callback` from `cacheopt.integrations.litellm` only where LiteLLM is installed. Add its result to the application's existing callback list after review, preserving other callbacks and all opt-outs.",
+        "Create `Observer(Path('local.sqlite'), workspace_key)`; the key must remain private. Callbacks capture allowlisted numeric/structural metadata only. Flush/close at shutdown, inspect stats for drops/errors, and distinguish callback initialization failures from missing traffic. Follow the callback example below.",
+        "For supported loopback development, run `cacheopt gateway --upstream http://127.0.0.1:4000 --database ./run/usage.sqlite --key-file ./run/key.bin`. Set distinct `CACHEOPT_PROXY_TOKEN` and `CACHEOPT_UPSTREAM_TOKEN` privately in the relay environment; use the former as the client bearer credential. Point the client at the relay only with reviewed endpoint configuration. It normally forwards to an already configured local LiteLLM proxy; it is not a production gateway.",
+        "Label raw-wire, provider-SDK, LiteLLM-normalized or unknown provenance. Preserve absent/null/observed-zero distinctions and SDK fieldsets before dumping. Parse streamed usage independently of chunks and replace cumulative snapshots instead of summing them. Keep EOF/errors separate from usage completeness.",
+        "Ingest batch inference lines separately from submission/poll events and deduplicate repeated parts by explicit identity. Respect no-log/dynamic exclusions; unavailable traffic stays outside a known denominator.",
+        "Run `cacheopt dashboard ./run/usage.sqlite --output ./run/dashboard.html` or `cacheopt metrics ./run/usage.sqlite --output ./run/metrics.txt`. Inspect coverage/provenance before ratios; separate response-cache hits from provider read tokens and use bounded metric labels. Alert on actionable sustained symptoms and observation failures using operator-declared windows/thresholds."
+      ],
+      "outputs": [
+        "usage.sqlite",
+        "dashboard.html",
+        "metrics.txt",
+        "observation-coverage.json"
+      ],
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "OPENAI_USAGE",
+        "ANTHROPIC_USAGE",
+        "GEMINI_USAGE",
+        "BEDROCK_USAGE",
+        "DEEPSEEK_USAGE",
+        "XAI_USAGE",
+        "TOGETHER_USAGE",
+        "LITELLM_RESPONSE_CACHE",
+        "LITELLM_CALLBACKS",
+        "OBSERVATION_CUMULATIVE",
+        "TELEMETRY_EXCLUSIONS",
+        "TELEMETRY_FAILURES",
+        "QUALITY_PAIRED",
+        "SSE_FRAMING",
+        "NORMALIZED_COUNTER_PRESENCE",
+        "SDK_FIELD_PRESENCE",
+        "BATCH_USAGE_ENVELOPES",
+        "LITELLM_BATCH_LINES",
+        "LITELLM_CALLBACK_EXCLUSIONS",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "ACTIONABLE_ALERTS",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_USAGE_NORMALIZATION",
+        "T_CALLBACK_OBSERVER",
+        "T_STREAM_OBSERVATION",
+        "T_RESPONSE_SEPARATION",
+        "T_NATIVE_PRESENCE",
+        "T_BATCH_COVERAGE",
+        "T_ALERTS",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "Synthetic streamed cumulative output counts 2,5,5 yield final 5. If the stream ends without final usage, mark partial/unavailable; do not record zero. A locally served response-cache hit is a separate series and is excluded from provider-cache measurement. A full observer queue raises an observation-health signal."
+      ],
+      "failure_fixes": [
+        "No callback events: check initialization, supported method, opt-outs and flush/stats before inferring misses.",
+        "Normalized zero with absent native field: report normalized-only evidence.",
+        "Batch create returns success: ingest result lines; submission is not inference usage."
+      ],
+      "verification_cases": [
+        "sensitive-trace",
+        "stream-batch",
+        "report-honesty"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-observe"
+      ]
+    },
+    {
+      "id": "cacheopt-regression",
+      "path": "plugin/skills/cacheopt-regression/SKILL.md",
+      "role": "skill",
+      "trigger": "Add declared-boundary prefix regression checks in an existing suite, with scoped keyed fingerprints and separate candidate/approval operations.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Discover representative adjacent tests and the existing invocation. Declare whether the comparison is rendered UTF-8 bytes, outgoing body bytes or a structured representation, and identify the precise stable/dynamic boundary.",
+        "Create a private workspace key with `cacheopt keygen ./run/key.bin`. Generate a candidate using `cacheopt snapshot create ./run/prefix.bin --key-file ./run/key.bin --scope local --output ./run/candidate.json`. Keep key, prompts and sensitive traces out of reports/version control.",
+        "Review the candidate and sanitized rationale through existing repository review controls. Approve separately with `cacheopt snapshot approve ./run/candidate.json --output ./run/baseline.json --reason reviewed`. A reason/flag does not identify a human reviewer. Never auto-bless a baseline from apply or check.",
+        "Run `cacheopt snapshot check ./run/baseline.json ./run/prefix.bin --key-file ./run/key.bin --scope local`. Missing/mismatched baselines must fail. Extend existing assertions with one-space, Unicode, CRLF, tool-order and same/cross-session fixtures; excluded suffix variation should pass the declared prefix check.",
+        "Use explicit sanitized exceptions, including under `python -O`, rather than assert-only product gates. Preserve exact bytes; do not normalize snapshots to hide construction drift. Run relevant existing suite and independent quality and measured-cache checks before reporting optimization success."
+      ],
+      "outputs": [
+        "candidate.json",
+        "baseline.json",
+        "prefix-check.json",
+        "test-results.json"
+      ],
+      "claim_ids": [
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS",
+        "QUALITY_INDEPENDENCE",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_PREFIX_REGRESSION",
+        "T_BASELINES",
+        "T_SERIALIZATION",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "Declare `b'Policy: refund once.\\n'` stable and the latest question excluded. A trailing space inserted before the newline fails; changing the excluded question passes. Neither result proves provider residency. A missing baseline fails without creating one."
+      ],
+      "failure_fixes": [
+        "Fingerprint mismatches after moving environments: compare boundary/scope/key ID without revealing the key.",
+        "Canonical JSON matches while wire order changes: change the declared capture boundary, not the expected fingerprint."
+      ],
+      "verification_cases": [
+        "prefix-quality",
+        "baseline-approval",
+        "no-suite"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-regression"
+      ]
+    },
+    {
+      "id": "cacheopt-quality",
+      "path": "plugin/skills/cacheopt-quality/SKILL.md",
+      "role": "skill",
+      "trigger": "Check paired application behavior and tool effects separately from cache statistics before adopting prompt ordering, compaction or retrieved-evidence changes.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Freeze representative cases, corpus versions, initial task state, repeats and thresholds before making changes. Respect existing test runner/style; do not introduce a framework, CI or coverage policy into the target.",
+        "Prefer deterministic structured outcomes, grounding checks, authorized tools and side-effect counts to exact prose matching. Compare paired baseline/candidate cases and disclose missing pairs, graders, errors and unknown verdicts.",
+        "Treat context compaction and RAG ordering as reviewed experiments. Preserve selected evidence revisions, role priority, tool permissions and task-state invariants. Approximate trie residency is a hypothesis, not known provider state.",
+        "Run existing guards and `cacheopt regression quality ./run/quality-cases.json --max-quality-loss 0 --output ./run/quality-results.json` for records matching the evaluator API. Calibrate optional model judges; label them advisory when not validated against relevant human judgments.",
+        "Report prefix, quality and cache gates separately, including individual failed cases and measurement coverage. More cache reads cannot approve a quality loss; mocked deterministic outputs cannot establish real-provider quality."
+      ],
+      "outputs": [
+        "quality-cases.json",
+        "quality-results.json",
+        "paired-quality evidence"
+      ],
+      "claim_ids": [
+        "OPENAI_USAGE",
+        "LITELLM_CALLBACKS",
+        "REGRESSION_ASSERTIONS",
+        "QUALITY_INDEPENDENCE",
+        "QUALITY_PAIRED",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "BENCHMARK_CROSS_CONTAMINATION",
+        "RAG_TRIE_ORDERING",
+        "APPEND_ONLY_CONTEXT",
+        "TOOL_STABILITY",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_QUALITY",
+        "T_COMPACTION",
+        "T_RAG_ORDERING_REVIEW",
+        "T_STABLE_TOOLS",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "A refund tool must be called once, only for the authorized account. A candidate with higher synthetic cached usage but two refunds fails quality. For RAG, preserve the evidence set yet still test answer grounding because position changes can matter."
+      ],
+      "failure_fixes": [
+        "Missing judge or unmatched corpus/version: mark unevaluated/inconclusive.",
+        "Shorter compaction lowers hit rate: compare full future cost and retained task state instead of maximizing hit ratio."
+      ],
+      "verification_cases": [
+        "prefix-quality",
+        "quality-effects",
+        "benchmark-isolation"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-quality"
+      ]
+    },
+    {
+      "id": "cacheopt-measure",
+      "path": "plugin/skills/cacheopt-measure/SKILL.md",
+      "role": "skill",
+      "trigger": "Compare paired baseline/candidate prompt-cache observations with honest provenance, coverage, cold/warm accounting and benchmark isolation.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Record commit, workload/corpus digest, sampling unit, route/API/model/tier, request order, cold establishment, warm reads, failed attempts and optional dated prices. Keep live, recorded and synthetic runs separate.",
+        "Declare cache isolation before trials. Avoid simultaneous shared-prefix arms unless interference is measured; routing keys alone do not demonstrate isolation. Reset application state and disclose residual contamination.",
+        "Capture numeric usage with provider-specific disjoint/inclusive accounting. Report read/input fractions with explicit token denominators, request hit fractions with request denominators, coverage and unavailable native evidence. Do not extrapolate costs or latency from mock hit counts.",
+        "Run `cacheopt benchmark --output ./run/synthetic-benchmark.json` to exercise the deterministic offline fixture. It is 20 declared synthetic calls, not a provider experiment. A live harness is opt-in and may spend money: inspect `cacheopt benchmark --help`, verify supported model/budget settings and obtain explicit paid-call authorization before running it.",
+        "Run independent quality guards on matching cases. Publish exact method, safe numeric records, sample/error counts, unknown prices, before/after cache and quality deltas or explicit not-run reasons. Cold-write assumptions and recording provenance must travel with any claimed benefit."
+      ],
+      "outputs": [
+        "measurement-plan.json",
+        "numeric-observations.json",
+        "results.html"
+      ],
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "OPENAI_KEY_SCOPE",
+        "OPENAI_USAGE",
+        "OPENAI_TTL",
+        "ANTHROPIC_USAGE",
+        "ANTHROPIC_TTL_ORDER",
+        "GEMINI_GENERATE_CONTENT",
+        "GEMINI_USAGE",
+        "AZURE_USAGE",
+        "FIREWORKS_ISOLATION",
+        "LITELLM_RESPONSE_CACHE",
+        "QUALITY_PAIRED",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "BENCHMARK_CROSS_CONTAMINATION",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_MEASUREMENT",
+        "T_BENCHMARK_ISOLATION",
+        "T_TTL_ECONOMICS",
+        "T_RESPONSE_SEPARATION",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "Synthetic inclusive input=1000 and read=600 yields a 0.6 read-token fraction. Without tariffs or latency samples, dollar/latency savings are unavailable. The shipped 20-call fixture declares one cold and 19 warm calls: eligible reuse 95%, total-input hit fraction 76%; neither is a live-provider result."
+      ],
+      "failure_fixes": [
+        "Warm-only sample looks excellent: include cold establishment and paid failures.",
+        "Concurrent arms share context: redesign isolation or report contamination rather than attributing all returned cache usage to the optimization."
+      ],
+      "verification_cases": [
+        "report-honesty",
+        "benchmark-isolation"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-measure"
+      ]
+    },
+    {
+      "id": "claude:cacheopt-auditor",
+      "path": "plugin/agents/cacheopt-auditor.md",
+      "role": "auditor",
+      "trigger": "Audit LiteLLM prompt construction and cache reuse without changing the target repository. Use for prompt/prefix caching, not browser, disk or arbitrary response-cache cleanup.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Record repository root, requested scope and existing test runner/configuration from files and representative neighboring tests. Do not import or execute target code.",
+        "Run `cacheopt audit ./target --output ./run/audit.json` with output outside target. Trace direct completion, Router, proxy and wrapper boundaries; distinguish symbolically known order from unresolved runtime values and hidden deployment aliases.",
+        "Trace ordered tools, roles, examples, retrieved material, history mutations, timestamps, retries and compaction. Classify global/tenant/session/per-call volatility and mark the exact source locations and unobservable segments.",
+        "Describe stable-first layering as a review proposal. Preserve instruction priority, selected evidence, tenant authorization and tool permissions. Never claim static analysis reconstructs arbitrary provider-bound bytes or proves a hit.",
+        "Attach applicable claim IDs, source assessment status, correctness risk and a concrete next capture/test to each finding. Leave all source, tests, baselines, dependencies, CI and coverage settings untouched."
+      ],
+      "outputs": [
+        "audit.json",
+        "verification.json",
+        "test-conventions.json"
+      ],
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "ANTHROPIC_ORDER",
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "QUALITY_INDEPENDENCE",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "APPEND_ONLY_CONTEXT",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_STATIC_PREFIX",
+        "T_VOLATILITY_LAYERS",
+        "T_APPEND_ONLY",
+        "T_SERIALIZATION",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "A timestamp precedes a shared policy in an existing unittest application. Locate its builder, mark the stable prefix symbolic, propose later same-priority placement for review, and require a paired behavior test. The audit writes only ./run artifacts; it reports cache delta and quality delta as unavailable without observations."
+      ],
+      "failure_fixes": [
+        "Unknown deployment alias: request explicit provider/API/model configuration instead of guessing from its spelling.",
+        "A changing dictionary appears stable after sorting a snapshot: capture actual declared bytes; canonical snapshots can mask drift."
+      ],
+      "verification_cases": [
+        "audit-readonly",
+        "unknown-wrapper",
+        "no-suite"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-audit"
+      ],
+      "first_step": "verify-current-sources"
+    },
+    {
+      "id": "copilot:cacheopt-auditor",
+      "path": "plugin/com.github.copilot/agents/cacheopt-auditor.agent.md",
+      "role": "auditor",
+      "trigger": "Audit LiteLLM prompt construction and cache reuse without changing the target repository. Use for prompt/prefix caching, not browser, disk or arbitrary response-cache cleanup.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Record repository root, requested scope and existing test runner/configuration from files and representative neighboring tests. Do not import or execute target code.",
+        "Run `cacheopt audit ./target --output ./run/audit.json` with output outside target. Trace direct completion, Router, proxy and wrapper boundaries; distinguish symbolically known order from unresolved runtime values and hidden deployment aliases.",
+        "Trace ordered tools, roles, examples, retrieved material, history mutations, timestamps, retries and compaction. Classify global/tenant/session/per-call volatility and mark the exact source locations and unobservable segments.",
+        "Describe stable-first layering as a review proposal. Preserve instruction priority, selected evidence, tenant authorization and tool permissions. Never claim static analysis reconstructs arbitrary provider-bound bytes or proves a hit.",
+        "Attach applicable claim IDs, source assessment status, correctness risk and a concrete next capture/test to each finding. Leave all source, tests, baselines, dependencies, CI and coverage settings untouched."
+      ],
+      "outputs": [
+        "audit.json",
+        "verification.json",
+        "test-conventions.json"
+      ],
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "ANTHROPIC_ORDER",
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "QUALITY_INDEPENDENCE",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "APPEND_ONLY_CONTEXT",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_STATIC_PREFIX",
+        "T_VOLATILITY_LAYERS",
+        "T_APPEND_ONLY",
+        "T_SERIALIZATION",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "A timestamp precedes a shared policy in an existing unittest application. Locate its builder, mark the stable prefix symbolic, propose later same-priority placement for review, and require a paired behavior test. The audit writes only ./run artifacts; it reports cache delta and quality delta as unavailable without observations."
+      ],
+      "failure_fixes": [
+        "Unknown deployment alias: request explicit provider/API/model configuration instead of guessing from its spelling.",
+        "A changing dictionary appears stable after sorting a snapshot: capture actual declared bytes; canonical snapshots can mask drift."
+      ],
+      "verification_cases": [
+        "audit-readonly",
+        "unknown-wrapper",
+        "no-suite"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-audit"
+      ],
+      "first_step": "verify-current-sources"
+    },
+    {
+      "id": "claude:cacheopt-planner",
+      "path": "plugin/agents/cacheopt-planner.md",
+      "role": "planner",
+      "trigger": "Create an evidence-linked accept/reject/question review for a prompt-cache audit; use before applying any proposed optimization.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Read the audit ID, source digests, finding dependencies, existing test conventions and unresolved source checks. Reverify old assessments when scope or rules changed.",
+        "Run `cacheopt review ./run/audit.json --verification ./run/verification.json --output ./run/review.html`; open the local HTML and examine location, risk, evidence and supported operation for each proposal.",
+        "Record accept, reject or question separately per exact proposal ID. Retain the question text; do not treat unanswered questions or advisory/manual-only findings as accepted machine edits. Export the decisions JSON and verify the audit ID.",
+        "Review guard-test changes with the same accepted scope as application changes. Require an explicit test invocation supplied from repository conventions; audit discovery never grants permission to run arbitrary repository commands.",
+        "Compare required evidence with assessment coverage. A changed source invalidates only dependent proposals: regenerate and re-review them. Keep missing live usage, quality, pricing and unknown native presence visible."
+      ],
+      "outputs": [
+        "review.html",
+        "decisions.json",
+        "verification.json"
+      ],
+      "claim_ids": [
+        "XAI_KEYS",
+        "FIREWORKS_ISOLATION",
+        "REGRESSION_HMAC",
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS",
+        "QUALITY_INDEPENDENCE",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "CALL_ARGUMENT_ORDER",
+        "ATOMIC_REPLACE_SCOPE",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_SAFE_TRANSFORMATION",
+        "T_BASELINES",
+        "T_TENANT_PRIVACY",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "For findings A/B/C, choose A accept, B reject and C question with 'Does this key cross tenant boundaries?'. Export all three choices without applying anything. If a claim supporting A changed, its old accepted patch must be regenerated and reviewed again."
+      ],
+      "failure_fixes": [
+        "Export belongs to another audit: stop and reopen the matching report.",
+        "Proposal is advisory: accepting discussion does not create a supported operation."
+      ],
+      "verification_cases": [
+        "review-roundtrip",
+        "source-changed",
+        "source-unreachable"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-review"
+      ],
+      "first_step": "verify-current-sources"
+    },
+    {
+      "id": "copilot:cacheopt-planner",
+      "path": "plugin/com.github.copilot/agents/cacheopt-planner.agent.md",
+      "role": "planner",
+      "trigger": "Create an evidence-linked accept/reject/question review for a prompt-cache audit; use before applying any proposed optimization.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Read the audit ID, source digests, finding dependencies, existing test conventions and unresolved source checks. Reverify old assessments when scope or rules changed.",
+        "Run `cacheopt review ./run/audit.json --verification ./run/verification.json --output ./run/review.html`; open the local HTML and examine location, risk, evidence and supported operation for each proposal.",
+        "Record accept, reject or question separately per exact proposal ID. Retain the question text; do not treat unanswered questions or advisory/manual-only findings as accepted machine edits. Export the decisions JSON and verify the audit ID.",
+        "Review guard-test changes with the same accepted scope as application changes. Require an explicit test invocation supplied from repository conventions; audit discovery never grants permission to run arbitrary repository commands.",
+        "Compare required evidence with assessment coverage. A changed source invalidates only dependent proposals: regenerate and re-review them. Keep missing live usage, quality, pricing and unknown native presence visible."
+      ],
+      "outputs": [
+        "review.html",
+        "decisions.json",
+        "verification.json"
+      ],
+      "claim_ids": [
+        "XAI_KEYS",
+        "FIREWORKS_ISOLATION",
+        "REGRESSION_HMAC",
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS",
+        "QUALITY_INDEPENDENCE",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "CALL_ARGUMENT_ORDER",
+        "ATOMIC_REPLACE_SCOPE",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_SAFE_TRANSFORMATION",
+        "T_BASELINES",
+        "T_TENANT_PRIVACY",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "For findings A/B/C, choose A accept, B reject and C question with 'Does this key cross tenant boundaries?'. Export all three choices without applying anything. If a claim supporting A changed, its old accepted patch must be regenerated and reviewed again."
+      ],
+      "failure_fixes": [
+        "Export belongs to another audit: stop and reopen the matching report.",
+        "Proposal is advisory: accepting discussion does not create a supported operation."
+      ],
+      "verification_cases": [
+        "review-roundtrip",
+        "source-changed",
+        "source-unreachable"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-review"
+      ],
+      "first_step": "verify-current-sources"
+    },
+    {
+      "id": "claude:cacheopt-implementer",
+      "path": "plugin/agents/cacheopt-implementer.md",
+      "role": "implementer",
+      "trigger": "Apply only explicitly accepted supported prompt-cache changes, preserving repository test conventions and exact rollback evidence.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Match decisions to audit ID, accepted proposal IDs and current source digests. Reject stale files, escaping paths, ambiguous callees and opaque unpacking. Reverify affected provider rules before using an old review.",
+        "Discover the existing runner/style, run its baseline command when authorized, and record command, exit code, failing test names and counts. Extend accepted guard assertions in that same style; preserve dependency/configuration/CI/coverage files. With no suite, propose a scoped standalone standard-library check and disclose the gap; do not install a framework.",
+        "Run `cacheopt apply ./target --audit ./run/audit.json --decisions ./run/decisions.json --verification ./run/verification.json --output ./run/results.json --html ./run/results.html`. Only the supported, rederived json_sort_keys operation is initially automatic. Prompt relocation, marker/key changes, paid warming and provider settings require separate reviewed work.",
+        "Inspect the exact changed-file manifest and journal. Confirm rejected/questioned findings did not change files, comments/encoding/newlines remain, focused tests and relevant existing suite pass, and a repeat apply is a no-op or explicit stale refusal. Compilation alone proves neither semantics nor provider success.",
+        "Check prefix, cache and application-quality gates independently. Record actual before/after evidence or not-run reasons. Exercise `cacheopt rollback ./target JOURNAL_PATH` on a disposable fixture; require original hashes and refuse to overwrite subsequent edits. Backups can contain source secrets: restrict access."
+      ],
+      "outputs": [
+        "results.json",
+        "results.html",
+        "change journal",
+        "test-results.json"
+      ],
+      "claim_ids": [
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS",
+        "QUALITY_INDEPENDENCE",
+        "QUALITY_PAIRED",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "CALL_ARGUMENT_ORDER",
+        "ATOMIC_REPLACE_SCOPE",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_SAFE_TRANSFORMATION",
+        "T_BASELINES",
+        "T_PREFIX_REGRESSION",
+        "T_QUALITY",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "Accept one resolvable json.dumps sort_keys proposal and its existing-style guard, reject timestamp pinning and leave key sharing questioned. Only accepted source/test scope may change. Compare original bytes after fixture rollback; a source hash mismatch or quality regression blocks verified-success reporting."
+      ],
+      "failure_fixes": [
+        "No framework/guard invocation: report the blocked test gap rather than adding pytest.",
+        "Rollback sees a later user edit: preserve it and report conflict, never force restore."
+      ],
+      "verification_cases": [
+        "apply-subset",
+        "prefix-quality",
+        "no-suite"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-apply"
+      ],
+      "first_step": "verify-current-sources"
+    },
+    {
+      "id": "copilot:cacheopt-implementer",
+      "path": "plugin/com.github.copilot/agents/cacheopt-implementer.agent.md",
+      "role": "implementer",
+      "trigger": "Apply only explicitly accepted supported prompt-cache changes, preserving repository test conventions and exact rollback evidence.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Match decisions to audit ID, accepted proposal IDs and current source digests. Reject stale files, escaping paths, ambiguous callees and opaque unpacking. Reverify affected provider rules before using an old review.",
+        "Discover the existing runner/style, run its baseline command when authorized, and record command, exit code, failing test names and counts. Extend accepted guard assertions in that same style; preserve dependency/configuration/CI/coverage files. With no suite, propose a scoped standalone standard-library check and disclose the gap; do not install a framework.",
+        "Run `cacheopt apply ./target --audit ./run/audit.json --decisions ./run/decisions.json --verification ./run/verification.json --output ./run/results.json --html ./run/results.html`. Only the supported, rederived json_sort_keys operation is initially automatic. Prompt relocation, marker/key changes, paid warming and provider settings require separate reviewed work.",
+        "Inspect the exact changed-file manifest and journal. Confirm rejected/questioned findings did not change files, comments/encoding/newlines remain, focused tests and relevant existing suite pass, and a repeat apply is a no-op or explicit stale refusal. Compilation alone proves neither semantics nor provider success.",
+        "Check prefix, cache and application-quality gates independently. Record actual before/after evidence or not-run reasons. Exercise `cacheopt rollback ./target JOURNAL_PATH` on a disposable fixture; require original hashes and refuse to overwrite subsequent edits. Backups can contain source secrets: restrict access."
+      ],
+      "outputs": [
+        "results.json",
+        "results.html",
+        "change journal",
+        "test-results.json"
+      ],
+      "claim_ids": [
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS",
+        "QUALITY_INDEPENDENCE",
+        "QUALITY_PAIRED",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "CALL_ARGUMENT_ORDER",
+        "ATOMIC_REPLACE_SCOPE",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_SAFE_TRANSFORMATION",
+        "T_BASELINES",
+        "T_PREFIX_REGRESSION",
+        "T_QUALITY",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "Accept one resolvable json.dumps sort_keys proposal and its existing-style guard, reject timestamp pinning and leave key sharing questioned. Only accepted source/test scope may change. Compare original bytes after fixture rollback; a source hash mismatch or quality regression blocks verified-success reporting."
+      ],
+      "failure_fixes": [
+        "No framework/guard invocation: report the blocked test gap rather than adding pytest.",
+        "Rollback sees a later user edit: preserve it and report conflict, never force restore."
+      ],
+      "verification_cases": [
+        "apply-subset",
+        "prefix-quality",
+        "no-suite"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-apply"
+      ],
+      "first_step": "verify-current-sources"
+    },
+    {
+      "id": "claude:cacheopt-verifier",
+      "path": "plugin/agents/cacheopt-verifier.md",
+      "role": "verifier",
+      "trigger": "Add declared-boundary prefix regression checks in an existing suite, with scoped keyed fingerprints and separate candidate/approval operations.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Discover representative adjacent tests and the existing invocation. Declare whether the comparison is rendered UTF-8 bytes, outgoing body bytes or a structured representation, and identify the precise stable/dynamic boundary.",
+        "Create a private workspace key with `cacheopt keygen ./run/key.bin`. Generate a candidate using `cacheopt snapshot create ./run/prefix.bin --key-file ./run/key.bin --scope local --output ./run/candidate.json`. Keep key, prompts and sensitive traces out of reports/version control.",
+        "Review the candidate and sanitized rationale through existing repository review controls. Approve separately with `cacheopt snapshot approve ./run/candidate.json --output ./run/baseline.json --reason reviewed`. A reason/flag does not identify a human reviewer. Never auto-bless a baseline from apply or check.",
+        "Run `cacheopt snapshot check ./run/baseline.json ./run/prefix.bin --key-file ./run/key.bin --scope local`. Missing/mismatched baselines must fail. Extend existing assertions with one-space, Unicode, CRLF, tool-order and same/cross-session fixtures; excluded suffix variation should pass the declared prefix check.",
+        "Use explicit sanitized exceptions, including under `python -O`, rather than assert-only product gates. Preserve exact bytes; do not normalize snapshots to hide construction drift. Run relevant existing suite and independent quality and measured-cache checks before reporting optimization success."
+      ],
+      "outputs": [
+        "candidate.json",
+        "baseline.json",
+        "prefix-check.json",
+        "test-results.json"
+      ],
+      "claim_ids": [
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS",
+        "QUALITY_INDEPENDENCE",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_PREFIX_REGRESSION",
+        "T_BASELINES",
+        "T_SERIALIZATION",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "Declare `b'Policy: refund once.\\n'` stable and the latest question excluded. A trailing space inserted before the newline fails; changing the excluded question passes. Neither result proves provider residency. A missing baseline fails without creating one."
+      ],
+      "failure_fixes": [
+        "Fingerprint mismatches after moving environments: compare boundary/scope/key ID without revealing the key.",
+        "Canonical JSON matches while wire order changes: change the declared capture boundary, not the expected fingerprint."
+      ],
+      "verification_cases": [
+        "prefix-quality",
+        "baseline-approval",
+        "no-suite"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-regression"
+      ],
+      "first_step": "verify-current-sources"
+    },
+    {
+      "id": "copilot:cacheopt-verifier",
+      "path": "plugin/com.github.copilot/agents/cacheopt-verifier.agent.md",
+      "role": "verifier",
+      "trigger": "Add declared-boundary prefix regression checks in an existing suite, with scoped keyed fingerprints and separate candidate/approval operations.",
+      "inputs": [
+        "target scope",
+        "deployment/API/model",
+        "existing evidence"
+      ],
+      "steps": [
+        "verify-current-sources",
+        "Discover representative adjacent tests and the existing invocation. Declare whether the comparison is rendered UTF-8 bytes, outgoing body bytes or a structured representation, and identify the precise stable/dynamic boundary.",
+        "Create a private workspace key with `cacheopt keygen ./run/key.bin`. Generate a candidate using `cacheopt snapshot create ./run/prefix.bin --key-file ./run/key.bin --scope local --output ./run/candidate.json`. Keep key, prompts and sensitive traces out of reports/version control.",
+        "Review the candidate and sanitized rationale through existing repository review controls. Approve separately with `cacheopt snapshot approve ./run/candidate.json --output ./run/baseline.json --reason reviewed`. A reason/flag does not identify a human reviewer. Never auto-bless a baseline from apply or check.",
+        "Run `cacheopt snapshot check ./run/baseline.json ./run/prefix.bin --key-file ./run/key.bin --scope local`. Missing/mismatched baselines must fail. Extend existing assertions with one-space, Unicode, CRLF, tool-order and same/cross-session fixtures; excluded suffix variation should pass the declared prefix check.",
+        "Use explicit sanitized exceptions, including under `python -O`, rather than assert-only product gates. Preserve exact bytes; do not normalize snapshots to hide construction drift. Run relevant existing suite and independent quality and measured-cache checks before reporting optimization success."
+      ],
+      "outputs": [
+        "candidate.json",
+        "baseline.json",
+        "prefix-check.json",
+        "test-results.json"
+      ],
+      "claim_ids": [
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS",
+        "QUALITY_INDEPENDENCE",
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "AST_BYTE_COORDINATES",
+        "CONDITIONAL_REFRESH"
+      ],
+      "technique_ids": [
+        "T_PREFIX_REGRESSION",
+        "T_BASELINES",
+        "T_SERIALIZATION",
+        "T_RUNTIME_REFRESH"
+      ],
+      "safety_checks": [
+        "existing-conventions",
+        "evidence-honesty"
+      ],
+      "worked_examples": [
+        "Declare `b'Policy: refund once.\\n'` stable and the latest question excluded. A trailing space inserted before the newline fails; changing the excluded question passes. Neither result proves provider residency. A missing baseline fails without creating one."
+      ],
+      "failure_fixes": [
+        "Fingerprint mismatches after moving environments: compare boundary/scope/key ID without revealing the key.",
+        "Canonical JSON matches while wire order changes: change the declared capture boundary, not the expected fingerprint."
+      ],
+      "verification_cases": [
+        "prefix-quality",
+        "baseline-approval",
+        "no-suite"
+      ],
+      "docs": [
+        "docs/workflows.md#cacheopt-regression"
+      ],
+      "first_step": "verify-current-sources"
+    }
+  ],
+  "claims": {
+    "OPENAI_PREFIX": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-wrappers",
+        "cacheopt-observe",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#openai_prefix"
+      ]
+    },
+    "OPENAI_MARKERS": {
+      "skills": [
+        "cacheopt-provider-caching",
+        "cacheopt-wrappers"
+      ],
+      "docs": [
+        "docs/claims.md#openai_markers"
+      ]
+    },
+    "OPENAI_MODES": {
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/claims.md#openai_modes"
+      ]
+    },
+    "OPENAI_KEY_SCOPE": {
+      "skills": [
+        "cacheopt-provider-caching",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#openai_key_scope"
+      ]
+    },
+    "OPENAI_USAGE": {
+      "skills": [
+        "cacheopt-provider-caching",
+        "cacheopt-observe",
+        "cacheopt-quality",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#openai_usage"
+      ]
+    },
+    "OPENAI_TTL": {
+      "skills": [
+        "cacheopt-provider-caching",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#openai_ttl"
+      ]
+    },
+    "ANTHROPIC_MARKERS": {
+      "skills": [
+        "cacheopt-provider-caching",
+        "cacheopt-wrappers"
+      ],
+      "docs": [
+        "docs/claims.md#anthropic_markers"
+      ]
+    },
+    "ANTHROPIC_ORDER": {
+      "skills": [
+        "cacheopt-audit"
+      ],
+      "docs": [
+        "docs/claims.md#anthropic_order"
+      ]
+    },
+    "ANTHROPIC_AUTOMATIC": {
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/claims.md#anthropic_automatic"
+      ]
+    },
+    "ANTHROPIC_USAGE": {
+      "skills": [
+        "cacheopt-observe",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#anthropic_usage"
+      ]
+    },
+    "ANTHROPIC_TTL_ORDER": {
+      "skills": [
+        "cacheopt-provider-caching",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#anthropic_ttl_order"
+      ]
+    },
+    "GEMINI_GENERATE_CONTENT": {
+      "skills": [
+        "cacheopt-provider-caching",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#gemini_generate_content"
+      ]
+    },
+    "GEMINI_RESOURCE_SCOPE": {
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/claims.md#gemini_resource_scope"
+      ]
+    },
+    "GEMINI_USAGE": {
+      "skills": [
+        "cacheopt-observe",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#gemini_usage"
+      ]
+    },
+    "GEMINI_INTERACTIONS": {
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/claims.md#gemini_interactions"
+      ]
+    },
+    "BEDROCK_MARKER": {
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/claims.md#bedrock_marker"
+      ]
+    },
+    "BEDROCK_USAGE": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#bedrock_usage"
+      ]
+    },
+    "BEDROCK_CUMULATIVE_MINIMUM": {
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/claims.md#bedrock_cumulative_minimum"
+      ]
+    },
+    "AZURE_OPTIONS": {
+      "skills": [
+        "cacheopt-wrappers"
+      ],
+      "docs": [
+        "docs/claims.md#azure_options"
+      ]
+    },
+    "AZURE_USAGE": {
+      "skills": [
+        "cacheopt-provider-caching",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#azure_usage"
+      ]
+    },
+    "DEEPSEEK_CONTROLS": {
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/claims.md#deepseek_controls"
+      ]
+    },
+    "DEEPSEEK_USAGE": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#deepseek_usage"
+      ]
+    },
+    "XAI_KEYS": {
+      "skills": [
+        "cacheopt-review",
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/claims.md#xai_keys"
+      ]
+    },
+    "XAI_USAGE": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#xai_usage"
+      ]
+    },
+    "MISTRAL_KEY": {
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/claims.md#mistral_key"
+      ]
+    },
+    "FIREWORKS_ISOLATION": {
+      "skills": [
+        "cacheopt-review",
+        "cacheopt-provider-caching",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#fireworks_isolation"
+      ]
+    },
+    "TOGETHER_USAGE": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#together_usage"
+      ]
+    },
+    "LITELLM_INJECTION": {
+      "skills": [
+        "cacheopt-wrappers"
+      ],
+      "docs": [
+        "docs/claims.md#litellm_injection"
+      ]
+    },
+    "LITELLM_RESPONSE_CACHE": {
+      "skills": [
+        "cacheopt-wrappers",
+        "cacheopt-observe",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#litellm_response_cache"
+      ]
+    },
+    "LITELLM_CALLBACKS": {
+      "skills": [
+        "cacheopt-wrappers",
+        "cacheopt-observe",
+        "cacheopt-quality"
+      ],
+      "docs": [
+        "docs/claims.md#litellm_callbacks"
+      ]
+    },
+    "OBSERVATION_CUMULATIVE": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#observation_cumulative"
+      ]
+    },
+    "REGRESSION_BOUNDARY": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-apply",
+        "cacheopt-wrappers",
+        "cacheopt-regression"
+      ],
+      "docs": [
+        "docs/claims.md#regression_boundary"
+      ]
+    },
+    "REGRESSION_HMAC": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-regression"
+      ],
+      "docs": [
+        "docs/claims.md#regression_hmac"
+      ]
+    },
+    "REGRESSION_SNAPSHOTS": {
+      "skills": [
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-regression"
+      ],
+      "docs": [
+        "docs/claims.md#regression_snapshots"
+      ]
+    },
+    "REGRESSION_ASSERTIONS": {
+      "skills": [
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-regression",
+        "cacheopt-quality"
+      ],
+      "docs": [
+        "docs/claims.md#regression_assertions"
+      ]
+    },
+    "TELEMETRY_EXCLUSIONS": {
+      "skills": [
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-observe",
+        "cacheopt-regression"
+      ],
+      "docs": [
+        "docs/claims.md#telemetry_exclusions"
+      ]
+    },
+    "TELEMETRY_FAILURES": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#telemetry_failures"
+      ]
+    },
+    "QUALITY_INDEPENDENCE": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-wrappers",
+        "cacheopt-regression",
+        "cacheopt-quality"
+      ],
+      "docs": [
+        "docs/claims.md#quality_independence"
+      ]
+    },
+    "QUALITY_PAIRED": {
+      "skills": [
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-observe",
+        "cacheopt-quality",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#quality_paired"
+      ]
+    },
+    "SSE_FRAMING": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#sse_framing"
+      ]
+    },
+    "NORMALIZED_COUNTER_PRESENCE": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#normalized_counter_presence"
+      ]
+    },
+    "SDK_FIELD_PRESENCE": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#sdk_field_presence"
+      ]
+    },
+    "BATCH_USAGE_ENVELOPES": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#batch_usage_envelopes"
+      ]
+    },
+    "LITELLM_BATCH_LINES": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#litellm_batch_lines"
+      ]
+    },
+    "LITELLM_CALLBACK_EXCLUSIONS": {
+      "skills": [
+        "cacheopt-wrappers",
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#litellm_callback_exclusions"
+      ]
+    },
+    "SOURCE_ORIGIN_FRESHNESS": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-provider-caching",
+        "cacheopt-wrappers",
+        "cacheopt-observe",
+        "cacheopt-regression",
+        "cacheopt-quality",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#source_origin_freshness"
+      ]
+    },
+    "EVIDENCE_DEPENDENCY_COVERAGE": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-provider-caching",
+        "cacheopt-wrappers",
+        "cacheopt-observe",
+        "cacheopt-regression",
+        "cacheopt-quality",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#evidence_dependency_coverage"
+      ]
+    },
+    "EVIDENCE_ANCHORS": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-provider-caching",
+        "cacheopt-wrappers",
+        "cacheopt-observe",
+        "cacheopt-regression",
+        "cacheopt-quality",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#evidence_anchors"
+      ]
+    },
+    "EVIDENCE_SCHEMA_LIMIT": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-provider-caching",
+        "cacheopt-wrappers",
+        "cacheopt-observe",
+        "cacheopt-regression",
+        "cacheopt-quality",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#evidence_schema_limit"
+      ]
+    },
+    "BENCHMARK_CROSS_CONTAMINATION": {
+      "skills": [
+        "cacheopt-quality",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#benchmark_cross_contamination"
+      ]
+    },
+    "RAG_TRIE_ORDERING": {
+      "skills": [
+        "cacheopt-quality"
+      ],
+      "docs": [
+        "docs/claims.md#rag_trie_ordering"
+      ]
+    },
+    "AST_BYTE_COORDINATES": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-regression"
+      ],
+      "docs": [
+        "docs/claims.md#ast_byte_coordinates"
+      ]
+    },
+    "CALL_ARGUMENT_ORDER": {
+      "skills": [
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize"
+      ],
+      "docs": [
+        "docs/claims.md#call_argument_order"
+      ]
+    },
+    "ATOMIC_REPLACE_SCOPE": {
+      "skills": [
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize"
+      ],
+      "docs": [
+        "docs/claims.md#atomic_replace_scope"
+      ]
+    },
+    "APPEND_ONLY_CONTEXT": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-wrappers",
+        "cacheopt-quality"
+      ],
+      "docs": [
+        "docs/claims.md#append_only_context"
+      ]
+    },
+    "TOOL_STABILITY": {
+      "skills": [
+        "cacheopt-wrappers",
+        "cacheopt-quality"
+      ],
+      "docs": [
+        "docs/claims.md#tool_stability"
+      ]
+    },
+    "ACTIONABLE_ALERTS": {
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/claims.md#actionable_alerts"
+      ]
+    },
+    "CONDITIONAL_REFRESH": {
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-provider-caching",
+        "cacheopt-wrappers",
+        "cacheopt-observe",
+        "cacheopt-regression",
+        "cacheopt-quality",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/claims.md#conditional_refresh"
+      ]
+    }
+  },
+  "techniques": {
+    "T_STATIC_PREFIX": {
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "ANTHROPIC_ORDER",
+        "REGRESSION_BOUNDARY",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "skills": [
+        "cacheopt-audit"
+      ],
+      "docs": [
+        "docs/techniques.md#t_static_prefix"
+      ],
+      "verification_cases": [
+        "audit-readonly",
+        "no-suite",
+        "unknown-wrapper"
+      ]
+    },
+    "T_EXPLICIT_BOUNDARIES": {
+      "claim_ids": [
+        "OPENAI_MARKERS",
+        "OPENAI_MODES",
+        "ANTHROPIC_MARKERS",
+        "BEDROCK_MARKER",
+        "BEDROCK_CUMULATIVE_MINIMUM"
+      ],
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/techniques.md#t_explicit_boundaries"
+      ],
+      "verification_cases": [
+        "source-changed",
+        "source-unreachable",
+        "unknown-wrapper"
+      ]
+    },
+    "T_TTL_ECONOMICS": {
+      "claim_ids": [
+        "OPENAI_TTL",
+        "OPENAI_USAGE",
+        "ANTHROPIC_TTL_ORDER",
+        "GEMINI_GENERATE_CONTENT",
+        "AZURE_USAGE"
+      ],
+      "skills": [
+        "cacheopt-provider-caching",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/techniques.md#t_ttl_economics"
+      ],
+      "verification_cases": [
+        "benchmark-isolation",
+        "report-honesty",
+        "source-changed",
+        "source-unreachable",
+        "unknown-wrapper"
+      ]
+    },
+    "T_KEYS": {
+      "claim_ids": [
+        "OPENAI_KEY_SCOPE",
+        "XAI_KEYS",
+        "MISTRAL_KEY",
+        "FIREWORKS_ISOLATION",
+        "DEEPSEEK_CONTROLS"
+      ],
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/techniques.md#t_keys"
+      ],
+      "verification_cases": [
+        "source-changed",
+        "source-unreachable",
+        "unknown-wrapper"
+      ]
+    },
+    "T_OBJECT_CACHES": {
+      "claim_ids": [
+        "GEMINI_GENERATE_CONTENT",
+        "GEMINI_RESOURCE_SCOPE",
+        "GEMINI_INTERACTIONS"
+      ],
+      "skills": [
+        "cacheopt-provider-caching"
+      ],
+      "docs": [
+        "docs/techniques.md#t_object_caches"
+      ],
+      "verification_cases": [
+        "source-changed",
+        "source-unreachable",
+        "unknown-wrapper"
+      ]
+    },
+    "T_USAGE_NORMALIZATION": {
+      "claim_ids": [
+        "OPENAI_USAGE",
+        "ANTHROPIC_USAGE",
+        "GEMINI_USAGE",
+        "BEDROCK_USAGE",
+        "DEEPSEEK_USAGE",
+        "XAI_USAGE",
+        "TOGETHER_USAGE"
+      ],
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/techniques.md#t_usage_normalization"
+      ],
+      "verification_cases": [
+        "report-honesty",
+        "sensitive-trace",
+        "stream-batch"
+      ]
+    },
+    "T_CALLBACK_OBSERVER": {
+      "claim_ids": [
+        "LITELLM_CALLBACKS",
+        "TELEMETRY_EXCLUSIONS",
+        "TELEMETRY_FAILURES",
+        "OBSERVATION_CUMULATIVE"
+      ],
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/techniques.md#t_callback_observer"
+      ],
+      "verification_cases": [
+        "report-honesty",
+        "sensitive-trace",
+        "stream-batch"
+      ]
+    },
+    "T_STREAM_OBSERVATION": {
+      "claim_ids": [
+        "SSE_FRAMING",
+        "OBSERVATION_CUMULATIVE",
+        "LITELLM_CALLBACKS",
+        "TELEMETRY_FAILURES"
+      ],
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/techniques.md#t_stream_observation"
+      ],
+      "verification_cases": [
+        "report-honesty",
+        "sensitive-trace",
+        "stream-batch"
+      ]
+    },
+    "T_RESPONSE_SEPARATION": {
+      "claim_ids": [
+        "LITELLM_RESPONSE_CACHE",
+        "OPENAI_PREFIX"
+      ],
+      "skills": [
+        "cacheopt-observe",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/techniques.md#t_response_separation"
+      ],
+      "verification_cases": [
+        "benchmark-isolation",
+        "report-honesty",
+        "sensitive-trace",
+        "stream-batch"
+      ]
+    },
+    "T_PREFIX_REGRESSION": {
+      "claim_ids": [
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS"
+      ],
+      "skills": [
+        "cacheopt-apply",
+        "cacheopt-regression"
+      ],
+      "docs": [
+        "docs/techniques.md#t_prefix_regression"
+      ],
+      "verification_cases": [
+        "apply-subset",
+        "baseline-approval",
+        "no-suite",
+        "prefix-quality"
+      ]
+    },
+    "T_BASELINES": {
+      "claim_ids": [
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "skills": [
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-regression"
+      ],
+      "docs": [
+        "docs/techniques.md#t_baselines"
+      ],
+      "verification_cases": [
+        "apply-subset",
+        "audit-readonly",
+        "baseline-approval",
+        "no-suite",
+        "prefix-quality",
+        "report-honesty",
+        "review-roundtrip",
+        "source-changed",
+        "source-unreachable"
+      ]
+    },
+    "T_QUALITY": {
+      "claim_ids": [
+        "QUALITY_INDEPENDENCE",
+        "QUALITY_PAIRED",
+        "REGRESSION_ASSERTIONS"
+      ],
+      "skills": [
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-quality"
+      ],
+      "docs": [
+        "docs/techniques.md#t_quality"
+      ],
+      "verification_cases": [
+        "apply-subset",
+        "audit-readonly",
+        "benchmark-isolation",
+        "no-suite",
+        "prefix-quality",
+        "quality-effects",
+        "report-honesty"
+      ]
+    },
+    "T_MEASUREMENT": {
+      "claim_ids": [
+        "QUALITY_PAIRED",
+        "OPENAI_USAGE",
+        "ANTHROPIC_USAGE",
+        "GEMINI_USAGE",
+        "LITELLM_RESPONSE_CACHE"
+      ],
+      "skills": [
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/techniques.md#t_measurement"
+      ],
+      "verification_cases": [
+        "benchmark-isolation",
+        "report-honesty"
+      ]
+    },
+    "T_WRAPPERS": {
+      "claim_ids": [
+        "LITELLM_INJECTION",
+        "LITELLM_CALLBACKS",
+        "OPENAI_MARKERS",
+        "ANTHROPIC_MARKERS",
+        "AZURE_OPTIONS"
+      ],
+      "skills": [
+        "cacheopt-wrappers"
+      ],
+      "docs": [
+        "docs/techniques.md#t_wrappers"
+      ],
+      "verification_cases": [
+        "sensitive-trace",
+        "unknown-wrapper"
+      ]
+    },
+    "T_APPEND_ONLY": {
+      "claim_ids": [
+        "APPEND_ONLY_CONTEXT",
+        "REGRESSION_BOUNDARY",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-wrappers"
+      ],
+      "docs": [
+        "docs/techniques.md#t_append_only"
+      ],
+      "verification_cases": [
+        "audit-readonly",
+        "no-suite",
+        "sensitive-trace",
+        "unknown-wrapper"
+      ]
+    },
+    "T_VOLATILITY_LAYERS": {
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "ANTHROPIC_ORDER",
+        "APPEND_ONLY_CONTEXT",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "skills": [
+        "cacheopt-audit"
+      ],
+      "docs": [
+        "docs/techniques.md#t_volatility_layers"
+      ],
+      "verification_cases": [
+        "audit-readonly",
+        "no-suite",
+        "unknown-wrapper"
+      ]
+    },
+    "T_STABLE_TOOLS": {
+      "claim_ids": [
+        "TOOL_STABILITY",
+        "LITELLM_CALLBACKS",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "skills": [
+        "cacheopt-wrappers",
+        "cacheopt-quality"
+      ],
+      "docs": [
+        "docs/techniques.md#t_stable_tools"
+      ],
+      "verification_cases": [
+        "benchmark-isolation",
+        "prefix-quality",
+        "quality-effects",
+        "sensitive-trace",
+        "unknown-wrapper"
+      ]
+    },
+    "T_SERIALIZATION": {
+      "claim_ids": [
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "AST_BYTE_COORDINATES"
+      ],
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-regression"
+      ],
+      "docs": [
+        "docs/techniques.md#t_serialization"
+      ],
+      "verification_cases": [
+        "audit-readonly",
+        "baseline-approval",
+        "no-suite",
+        "prefix-quality",
+        "unknown-wrapper"
+      ]
+    },
+    "T_COMPACTION": {
+      "claim_ids": [
+        "APPEND_ONLY_CONTEXT",
+        "QUALITY_INDEPENDENCE",
+        "OPENAI_USAGE",
+        "BENCHMARK_CROSS_CONTAMINATION"
+      ],
+      "skills": [
+        "cacheopt-quality"
+      ],
+      "docs": [
+        "docs/techniques.md#t_compaction"
+      ],
+      "verification_cases": [
+        "benchmark-isolation",
+        "prefix-quality",
+        "quality-effects"
+      ]
+    },
+    "T_RETRIES_FALLBACKS": {
+      "claim_ids": [
+        "LITELLM_CALLBACKS",
+        "LITELLM_RESPONSE_CACHE",
+        "LITELLM_CALLBACK_EXCLUSIONS",
+        "OPENAI_PREFIX"
+      ],
+      "skills": [
+        "cacheopt-wrappers"
+      ],
+      "docs": [
+        "docs/techniques.md#t_retries_fallbacks"
+      ],
+      "verification_cases": [
+        "sensitive-trace",
+        "unknown-wrapper"
+      ]
+    },
+    "T_TENANT_PRIVACY": {
+      "claim_ids": [
+        "FIREWORKS_ISOLATION",
+        "XAI_KEYS",
+        "REGRESSION_HMAC",
+        "TELEMETRY_EXCLUSIONS"
+      ],
+      "skills": [
+        "cacheopt-review"
+      ],
+      "docs": [
+        "docs/techniques.md#t_tenant_privacy"
+      ],
+      "verification_cases": [
+        "review-roundtrip",
+        "source-changed",
+        "source-unreachable"
+      ]
+    },
+    "T_ALERTS": {
+      "claim_ids": [
+        "ACTIONABLE_ALERTS",
+        "TELEMETRY_FAILURES",
+        "QUALITY_PAIRED",
+        "NORMALIZED_COUNTER_PRESENCE"
+      ],
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/techniques.md#t_alerts"
+      ],
+      "verification_cases": [
+        "report-honesty",
+        "sensitive-trace",
+        "stream-batch"
+      ]
+    },
+    "T_RUNTIME_REFRESH": {
+      "claim_ids": [
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "CONDITIONAL_REFRESH"
+      ],
+      "skills": [
+        "cacheopt-audit",
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize",
+        "cacheopt-provider-caching",
+        "cacheopt-wrappers",
+        "cacheopt-observe",
+        "cacheopt-regression",
+        "cacheopt-quality",
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/techniques.md#t_runtime_refresh"
+      ],
+      "verification_cases": [
+        "apply-subset",
+        "audit-readonly",
+        "baseline-approval",
+        "benchmark-isolation",
+        "no-suite",
+        "prefix-quality",
+        "quality-effects",
+        "report-honesty",
+        "review-roundtrip",
+        "sensitive-trace",
+        "source-changed",
+        "source-unreachable",
+        "stream-batch",
+        "unknown-wrapper"
+      ]
+    },
+    "T_NATIVE_PRESENCE": {
+      "claim_ids": [
+        "NORMALIZED_COUNTER_PRESENCE",
+        "SDK_FIELD_PRESENCE",
+        "ANTHROPIC_USAGE",
+        "BEDROCK_USAGE"
+      ],
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/techniques.md#t_native_presence"
+      ],
+      "verification_cases": [
+        "report-honesty",
+        "sensitive-trace",
+        "stream-batch"
+      ]
+    },
+    "T_BATCH_COVERAGE": {
+      "claim_ids": [
+        "BATCH_USAGE_ENVELOPES",
+        "LITELLM_BATCH_LINES",
+        "LITELLM_CALLBACK_EXCLUSIONS"
+      ],
+      "skills": [
+        "cacheopt-observe"
+      ],
+      "docs": [
+        "docs/techniques.md#t_batch_coverage"
+      ],
+      "verification_cases": [
+        "report-honesty",
+        "sensitive-trace",
+        "stream-batch"
+      ]
+    },
+    "T_BENCHMARK_ISOLATION": {
+      "claim_ids": [
+        "BENCHMARK_CROSS_CONTAMINATION",
+        "QUALITY_PAIRED",
+        "OPENAI_KEY_SCOPE",
+        "FIREWORKS_ISOLATION"
+      ],
+      "skills": [
+        "cacheopt-measure"
+      ],
+      "docs": [
+        "docs/techniques.md#t_benchmark_isolation"
+      ],
+      "verification_cases": [
+        "benchmark-isolation",
+        "report-honesty"
+      ]
+    },
+    "T_RAG_ORDERING_REVIEW": {
+      "claim_ids": [
+        "RAG_TRIE_ORDERING",
+        "BENCHMARK_CROSS_CONTAMINATION",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "skills": [
+        "cacheopt-quality"
+      ],
+      "docs": [
+        "docs/techniques.md#t_rag_ordering_review"
+      ],
+      "verification_cases": [
+        "benchmark-isolation",
+        "prefix-quality",
+        "quality-effects"
+      ]
+    },
+    "T_SAFE_TRANSFORMATION": {
+      "claim_ids": [
+        "AST_BYTE_COORDINATES",
+        "CALL_ARGUMENT_ORDER",
+        "ATOMIC_REPLACE_SCOPE",
+        "REGRESSION_ASSERTIONS"
+      ],
+      "skills": [
+        "cacheopt-review",
+        "cacheopt-apply",
+        "cacheopt-optimize"
+      ],
+      "docs": [
+        "docs/techniques.md#t_safe_transformation"
+      ],
+      "verification_cases": [
+        "apply-subset",
+        "audit-readonly",
+        "no-suite",
+        "prefix-quality",
+        "report-honesty",
+        "review-roundtrip",
+        "source-changed",
+        "source-unreachable"
+      ]
+    }
+  }
+}

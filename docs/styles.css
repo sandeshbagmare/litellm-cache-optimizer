@@ -1,0 +1,19 @@
+:root{color-scheme:light;--ink:#172b35;--muted:#52636b;--line:#dbe4e8;--accent:#096b70}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fafcfc;color:var(--ink);
+font:17px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--accent);overflow-wrap:anywhere;
+text-underline-offset:.18em}a:hover{color:#04474b}a:focus-visible,summary:focus-visible{outline:3px solid #d58c31;
+outline-offset:4px}header,main,footer{max-width:1120px;margin:auto;padding:1.5rem 2rem}header{border-bottom:1px solid var(--line)}
+.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}h1{font-size:clamp(2rem,5vw,3.3rem);
+line-height:1.13;max-width:23ch;margin:.7rem 0 1rem}h2{font-size:1.6rem;margin:2.5rem 0 1rem}h3{font-size:1.15rem}
+nav{display:flex;gap:.6rem 1.3rem;flex-wrap:wrap;margin:1.3rem 0 .3rem}.intro{max-width:70ch;color:var(--muted)}
+section{scroll-margin-top:1rem}p,li{max-width:85ch}details{background:white;border:1px solid var(--line);border-radius:7px;
+margin:.8rem 0;padding:1rem 1.25rem}summary{cursor:pointer;font-weight:650;color:var(--accent)}details>div{padding-top:.6rem}
+pre{background:#eef3f5;padding:1rem;border-radius:4px;overflow:auto;font-size:.85rem;line-height:1.5;white-space:pre-wrap;
+overflow-wrap:anywhere}code{font-size:.86em;background:#eef3f5;padding:.1rem .23rem;border-radius:3px}pre code{padding:0}
+.table-scroll{overflow-x:auto;max-width:100%;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:620px}
+th,td{border:1px solid var(--line);padding:.6rem;vertical-align:top;text-align:left}th{background:#f0f5f6}
+td{overflow-wrap:anywhere}footer{border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.research-list{columns:2;column-gap:2rem}.research-list li{break-inside:avoid;margin:.3rem 0}.skip{position:absolute;left:-9999px}
+.skip:focus{left:1rem;top:1rem;background:white;padding:1rem} @media(max-width:650px){header,main,footer{padding:1.2rem}
+body{font-size:16px}details{padding:.8rem}.research-list{columns:1}nav{gap:.4rem 1rem}table{min-width:560px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

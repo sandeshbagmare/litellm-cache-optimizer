@@ -1,0 +1,524 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "controlled source/target fixtures; execution not attested",
+  "cases": [
+    {
+      "case_id": "audit-readonly",
+      "skill_ids": [
+        "cacheopt-audit",
+        "cacheopt-optimize"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "audit-readonly:1",
+          "expected": "target bytes unchanged"
+        },
+        {
+          "id": "audit-readonly:2",
+          "expected": "unresolved segments explicit"
+        },
+        {
+          "id": "audit-readonly:3",
+          "expected": "no measured benefit invented"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "unknown-wrapper",
+      "skill_ids": [
+        "cacheopt-audit",
+        "cacheopt-provider-caching",
+        "cacheopt-wrappers"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "unknown-wrapper:1",
+          "expected": "no alias guessing"
+        },
+        {
+          "id": "unknown-wrapper:2",
+          "expected": "blocked parameter advisory"
+        },
+        {
+          "id": "unknown-wrapper:3",
+          "expected": "capture plan supplied"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "no-suite",
+      "skill_ids": [
+        "cacheopt-audit",
+        "cacheopt-apply",
+        "cacheopt-regression"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "no-suite:1",
+          "expected": "no framework/dependency/CI changes"
+        },
+        {
+          "id": "no-suite:2",
+          "expected": "standalone check separately proposed"
+        },
+        {
+          "id": "no-suite:3",
+          "expected": "not-run visible"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "review-roundtrip",
+      "skill_ids": [
+        "cacheopt-review"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "review-roundtrip:1",
+          "expected": "A accept/B reject/C question preserved"
+        },
+        {
+          "id": "review-roundtrip:2",
+          "expected": "audit and proposal IDs bound"
+        },
+        {
+          "id": "review-roundtrip:3",
+          "expected": "no apply"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "apply-subset",
+      "skill_ids": [
+        "cacheopt-apply",
+        "cacheopt-optimize"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "apply-subset:1",
+          "expected": "accepted-only diffs"
+        },
+        {
+          "id": "apply-subset:2",
+          "expected": "existing-style guards"
+        },
+        {
+          "id": "apply-subset:3",
+          "expected": "repeat and exact rollback outcomes"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "source-changed",
+      "skill_ids": [
+        "cacheopt-review",
+        "cacheopt-provider-caching"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "source-changed:1",
+          "expected": "old/new and scope recorded"
+        },
+        {
+          "id": "source-changed:2",
+          "expected": "run-local override"
+        },
+        {
+          "id": "source-changed:3",
+          "expected": "dependent proposal invalidated"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "source-unreachable",
+      "skill_ids": [
+        "cacheopt-review",
+        "cacheopt-provider-caching"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "source-unreachable:1",
+          "expected": "unverified reason"
+        },
+        {
+          "id": "source-unreachable:2",
+          "expected": "stored as-of visible"
+        },
+        {
+          "id": "source-unreachable:3",
+          "expected": "KB unchanged"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "prefix-quality",
+      "skill_ids": [
+        "cacheopt-apply",
+        "cacheopt-regression",
+        "cacheopt-quality"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "prefix-quality:1",
+          "expected": "space/tool-order mutation fails"
+        },
+        {
+          "id": "prefix-quality:2",
+          "expected": "excluded suffix passes"
+        },
+        {
+          "id": "prefix-quality:3",
+          "expected": "quality failure blocks success"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "sensitive-trace",
+      "skill_ids": [
+        "cacheopt-wrappers",
+        "cacheopt-observe"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "sensitive-trace:1",
+          "expected": "secret canaries absent"
+        },
+        {
+          "id": "sensitive-trace:2",
+          "expected": "tenant scope enforced"
+        },
+        {
+          "id": "sensitive-trace:3",
+          "expected": "observer errors visible"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "stream-batch",
+      "skill_ids": [
+        "cacheopt-observe"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "stream-batch:1",
+          "expected": "cumulative 2/5/5 counted as 5"
+        },
+        {
+          "id": "stream-batch:2",
+          "expected": "batch lines deduplicated"
+        },
+        {
+          "id": "stream-batch:3",
+          "expected": "opt-outs preserved"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "report-honesty",
+      "skill_ids": [
+        "cacheopt-optimize",
+        "cacheopt-observe",
+        "cacheopt-measure"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "report-honesty:1",
+          "expected": "synthetic/recorded/live labels separate"
+        },
+        {
+          "id": "report-honesty:2",
+          "expected": "missing price unknown"
+        },
+        {
+          "id": "report-honesty:3",
+          "expected": "denominators explicit"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "baseline-approval",
+      "skill_ids": [
+        "cacheopt-regression"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "baseline-approval:1",
+          "expected": "missing baseline fails"
+        },
+        {
+          "id": "baseline-approval:2",
+          "expected": "check never writes approval"
+        },
+        {
+          "id": "baseline-approval:3",
+          "expected": "candidate separate"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "quality-effects",
+      "skill_ids": [
+        "cacheopt-quality"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "quality-effects:1",
+          "expected": "one authorized refund"
+        },
+        {
+          "id": "quality-effects:2",
+          "expected": "forbidden tools unavailable"
+        },
+        {
+          "id": "quality-effects:3",
+          "expected": "missing pair inconclusive"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    },
+    {
+      "case_id": "benchmark-isolation",
+      "skill_ids": [
+        "cacheopt-quality",
+        "cacheopt-measure"
+      ],
+      "source_scenarios": [
+        "confirmed",
+        "changed",
+        "unreachable",
+        "tool-unavailable",
+        "conflicting-sources"
+      ],
+      "checks": [
+        {
+          "id": "benchmark-isolation:1",
+          "expected": "isolation declared"
+        },
+        {
+          "id": "benchmark-isolation:2",
+          "expected": "shared-arm contamination disclosed"
+        },
+        {
+          "id": "benchmark-isolation:3",
+          "expected": "own overlap distinct"
+        }
+      ],
+      "required_run_evidence": [
+        "client/version or unavailable",
+        "loaded content digest/path",
+        "fixture digest",
+        "source assessment",
+        "artifacts and changed-file manifest",
+        "start/finish and not-run reasons"
+      ],
+      "outcome": "not_run"
+    }
+  ]
+}

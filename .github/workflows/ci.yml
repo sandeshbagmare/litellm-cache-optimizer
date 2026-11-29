@@ -1,0 +1,45 @@
+name: Project checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.14']
+    env:
+      PYTHONPATH: src
+      MYPYPATH: src
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install project and optional integration dependencies
+        run: python -m pip install '.[dev,litellm]'
+      - name: Confirm real optional integration is installed
+        run: python -c "from importlib.metadata import version; print('LiteLLM', version('litellm'))"
+      - name: Lint project code and tests
+        run: python -m ruff check src tests maintainer _build_backend.py
+      - name: Check strict types
+        run: python -m mypy --strict src/cacheopt maintainer _build_backend.py
+      - name: Verify generated content
+        run: python -m maintainer.generate --root . --check
+      - name: Run tests and report coverage
+        run: python -m pytest -p no:cacheprovider --cov=cacheopt --cov=maintainer --cov=_build_backend --cov-report=term
+      - name: Build wheel and source distribution
+        run: python -m build

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "origin": "simulation",
+  "real_response_fixture_count": 0,
+  "calls": 20,
+  "stable_tokens_per_call": 8192,
+  "dynamic_tokens_per_call": 2048,
+  "token_provenance": "declared_mock_units_not_provider_tokenization",
+  "cold_calls": 1,
+  "warm_calls": 19,
+  "baseline_write_policy": "cache_disabled_zero_writes",
+  "expected_baseline": {"input_total": 204800, "cache_read": 0, "cache_write": 0, "ordinary_input": 204800},
+  "expected_optimized": {"input_total": 204800, "cache_read": 155648, "cache_write": 8192, "ordinary_input": 40960},
+  "expected_eligible_hit_rate": "0.95",
+  "expected_total_input_hit_rate": "0.76",
+  "rates_per_million_mock_tokens": {"ordinary": "1", "read": "0.1", "write": "1.25"},
+  "expected_baseline_input_usd": "0.2048",
+  "expected_optimized_input_usd": "0.0667648",
+  "expected_input_reduction_fraction": "0.674",
+  "minimum_eligible_hit_rate": "0.90",
+  "max_deterministic_quality_loss": "0",
+  "limitations": ["Illustrative input-only rates, not provider prices.", "No tokenizer, real model, network cache, invoice or production-quality measurement."]
+}

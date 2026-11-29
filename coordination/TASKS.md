@@ -46,3 +46,24 @@ F09 | Fresh final independent sweep final_refresh | /root/final_refresh | in pro
 F10 | Fresh final independent sweep final_dash | /root/final_dash | in progress | wave2+sweeps | knowledge/notes/F10-*.md
 F11 | Fresh final independent sweep final_evidence | /root/final_evidence | in progress | wave2+sweeps | knowledge/notes/F11-*.md
 F12 | Fresh final independent sweep final_acceptance | /root/final_acceptance | in progress | wave2+sweeps | knowledge/notes/F12-*.md
+
+## Build task supersession
+Old B13-B17 placeholder labels superseded by IMPLEMENTATION_PLAN.md identifiers below. All R/S/F research rows are reviewed complete; F03/F07/F11 refinements integrated.
+
+B02 | sourced capabilities | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B02.md
+B03 | read-only static scanner | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B03.md
+B04 | accepted-only AST transformations and rollback | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B04.md
+B05 | offline HTML review/results plus per-run claim verification | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B05.md
+B06 | extensible usage normalization registry | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B06.md
+B07 | bounded SQLite observer and real optional LiteLLM callback | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B07.md
+B08 | local HTML dashboard and Prometheus exporter | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B08.md
+B09 | trusted local transparent streaming HTTP relay | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B09.md
+B10 | exact declared-prefix and paired quality regression helpers | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B10.md
+B11 | source/config routing and integration detection | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B11.md
+B12 | one-command reproducible synthetic benchmark and opt-in live harness | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B12.md
+B13 | generated end-user plugin, docs site, role adapters and conformance | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B13.md
+B14 | maintainer-only twelve-agent refresh, staleness workflow and issue creation | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B14.md
+B15 | standard-library in-tree PEP517 backend | lead-assigned owner | in progress | gate57f1e46 | coordination/reports/B15.md
+
+## Final implementation gate
+Historical tables above are superseded by IMPLEMENTATION_PLAN.md IDs. Research R/S/F reviews complete; B01-B15 implementation and independent scope reviews complete. Root local gate722passed0failed6skipped; see VALIDATION.md/json. Public push, remoteCI and Pages are pending root publication.

@@ -3,9 +3,15 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .mypy_cache/
+.mypy_cache_current/
 .ruff_cache/
 dist/
 build/
 *.egg-info/
 .env
 .cacheopt/
+
+.test-tmp/
+artifacts/
+.coverage
+coverage.xml

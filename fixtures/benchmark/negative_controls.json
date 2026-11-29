@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "origin": "simulation",
+  "real_response_fixture_count": 0,
+  "controls": [
+    {"case_id": 1, "fault": "missing_instruction", "operation": "remove audit_tag instruction", "expected_quality_passed": false},
+    {"case_id": 1, "fault": "missing_tool", "operation": "remove create_ticket schema", "expected_quality_passed": false},
+    {"case_id": 1, "fault": "reordered_tools", "operation": "reverse ordered tool schemas", "expected_quality_passed": false}
+  ],
+  "cache_assumption": "Keep favorable simulated cache counters; failed quality must still reject the result."
+}

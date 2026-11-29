@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-29T06:27:07.434252+00:00",
+  "phase": "local_verified_publication_pending",
+  "python": "3.14.8",
+  "litellm": "1.111.1",
+  "tests": {
+    "tests": 728,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 6,
+    "passed": 722
+  },
+  "statement_coverage_percent": 92.59448416751788,
+  "covered_statements": 3626,
+  "total_statements": 3916,
+  "checks": [
+    {
+      "command": "python -m ruff check .",
+      "exit_code": 0,
+      "elapsed_seconds": 0.15129609999985405
+    },
+    {
+      "command": "python -m mypy --no-incremental --cache-dir=.mypy_cache_current src/cacheopt maintainer _build_backend.py",
+      "exit_code": 0,
+      "elapsed_seconds": 55.50651429999971
+    },
+    {
+      "command": "python -m maintainer.generate --root . --check",
+      "exit_code": 0,
+      "elapsed_seconds": 0.7623450999999477
+    },
+    {
+      "command": "python -m pytest -q -p no:cacheprovider --cov=cacheopt --cov-report=json:artifacts/coverage.json --junitxml=artifacts/tests.xml -rs",
+      "exit_code": 0,
+      "elapsed_seconds": 61.13067390000015
+    },
+    {
+      "command": "python -m build --outdir dist",
+      "exit_code": 0,
+      "elapsed_seconds": 1.8700534000004154
+    }
+  ],
+  "artifact_install_checks": {
+    "status": "pass",
+    "checks": [
+      {
+        "installation": "wheel",
+        "step": 0,
+        "exit_code": 0
+      },
+      {
+        "installation": "wheel",
+        "step": 1,
+        "exit_code": 0
+      },
+      {
+        "installation": "wheel",
+        "step": 2,
+        "exit_code": 0
+      },
+      {
+        "installation": "wheel",
+        "step": 3,
+        "exit_code": 0
+      },
+      {
+        "installation": "wheel",
+        "step": 4,
+        "exit_code": 0
+      },
+      {
+        "installation": "sdist",
+        "step": 0,
+        "exit_code": 0
+      },
+      {
+        "installation": "sdist",
+        "step": 1,
+        "exit_code": 0
+      },
+      {
+        "installation": "sdist",
+        "step": 2,
+        "exit_code": 0
+      },
+      {
+        "installation": "sdist",
+        "step": 3,
+        "exit_code": 0
+      },
+      {
+        "installation": "sdist",
+        "step": 4,
+        "exit_code": 0
+      }
+    ],
+    "wheel_sha256": "52d71897c0b0bca0e1ee1890308501dd337596afa882c26b0ec15d70fbd4a5d7",
+    "sdist_sha256": "8c648622abac80cd65bdd61a86c8b3995dc33f99adea45e408cc2d4853c2e544"
+  },
+  "generated_files": 167,
+  "claims": 58,
+  "techniques": 28,
+  "skills": 10,
+  "role_adapters": 8,
+  "source_manifest": {
+    "_build_backend.py": "3eae3d1420c51e512dca4c712a13de08f2ea1e9d156080a8bb53f6b671f86489",
+    "maintainer/__init__.py": "e96cba3f398aa02eb720f0b1b43eeba7e26ba8af8f954d5bbd3f1b1601732eab",
+    "maintainer/generate.py": "75ac93c9b032b21e7fca7de2be0d5f3647aa4d22d0d2990d1ef2e1f197a4788d",
+    "maintainer/issues.py": "680538c22673de65303e6cc3a78092ec7876dbc53e5765c44822cb5d25d42890",
+    "maintainer/refresh.py": "418d001c6b8f4ca50347088d76433a6488ff1f927a90d18a73355a4e322a372e",
+    "maintainer/staleness.py": "82a3fe5f03ffbb49bf086087399d281f9205f3dfc1c2f2a004b1a8d636cb311c",
+    "pyproject.toml": "3f8618bc6cbbf629323d09f2b8783e50b4472e0c735af1e6dcb5dad7e48978b5",
+    "src/cacheopt/__init__.py": "10a17bb2ecd3e72cf410e3bbdd43fb914a9959198510079e047650090a77a198",
+    "src/cacheopt/__main__.py": "8b04eb2e46fd48503056c7ebd796beed8f0e7be477fc6cf510f2ac0fda6d297a",
+    "src/cacheopt/benchmark.py": "550399386b1432586e05b4671299661a5c201d2a2c31f55469dbff8598a67841",
+    "src/cacheopt/capabilities.py": "b58526de66f47b81e5098fa12aeef039c51dc9a0091cf1954e22d052780a651c",
+    "src/cacheopt/cli.py": "4e977f0651d349de57bb2df6df594ccdbefa100e94f9b3e800428fc2452704db",
+    "src/cacheopt/common.py": "29e536523de2961a46e2c318b0142ba1a0a0ee185cc28ba5698c9ead4d5ee0a9",
+    "src/cacheopt/dashboard.py": "5b6220ca80bbfa7f4ea2cc8f247d2ed16be9e795b6cd70a55d1b18f4e609d2f7",
+    "src/cacheopt/data/knowledge.json": "1e1b118d5fe319488e8de77a7011abb663aed7e064eabc94447f92b81e67dce7",
+    "src/cacheopt/evidence.py": "67465cd61d4381661425e47d767939c98e0f98019c1a07b386941f7a5e394880",
+    "src/cacheopt/gateway.py": "c23eb0929021d8654039558577a9239c1fce05616edd8d51ce515e0f3b786358",
+    "src/cacheopt/integrations/litellm.py": "f0b2c1bc4a6b69746d8d2d1d0ffb8e68c8f7aa49b280d0e81af18941a209d8fe",
+    "src/cacheopt/observer.py": "a6f0ffaaebf775bdab93c47620983b6327ad55317aeacef1910efc6999790dde",
+    "src/cacheopt/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/cacheopt/regression.py": "38c7d25f9c734bca2861d316c574a7bcf159bfe9f76495d574dfab24f8686cf4",
+    "src/cacheopt/reports.py": "5ed33e419d4e9a4949573daf72f5503ecbef6a26cfa7e6b23472682fc49555f2",
+    "src/cacheopt/routing.py": "d013eb41193772b2b03f5005cea54507c12e6f527795cd25d560f3cdc6ee073a",
+    "src/cacheopt/scanner.py": "a682561d2885f205dd4a599ad6ee796faefd575a584ede1fdf6580b5ee246e6a",
+    "src/cacheopt/transform.py": "85aaed8d2f98d6b72c667068be2650f72190a0c5b8949dc8eed431a51d5f69e4",
+    "src/cacheopt/usage.py": "0f5a8cb5a39d809999823d81469d95697d00791cd8f35df0697a792e1175920c"
+  },
+  "source_manifest_sha256": "262a8c70d7ab8858fe038be7979cd4378157fdd220a0dc9f27a7dfcb41271c14",
+  "host_validation": {
+    "claude_plugin_strict": "pass",
+    "claude_local_marketplace_strict": "pass",
+    "copilot_plugin_and_10_skills": "discovered",
+    "codex_loading": "unverified"
+  },
+  "live_provider_calls": 0,
+  "live_cache_delta": null,
+  "live_quality_delta": null,
+  "live_cost_delta": null,
+  "notes": [
+    "Six skips: one paid-provider opt-in and five Windows symlink privilege checks; junction rejection tested.",
+    "Sixteen upstream Pydantic ReadOnly warnings remain unsuppressed.",
+    "Native production provider/endpoint matrix and model-judge calibration remain unverified.",
+    "Benchmark results are deterministic synthetic measurements, not provider savings.",
+    "Prometheus-client0.26.0 parsed16metricfamilies27samples."
+  ],
+  "source_manifest_basis": "Git-index blob bytes normalized by .gitattributes; local gate tested working tree."
+}

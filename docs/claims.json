@@ -1,0 +1,1829 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-29",
+  "last_successful_refresh": null,
+  "claims": [
+    {
+      "id": "OPENAI_PREFIX",
+      "provider": "openai",
+      "scope": "rendered prefix; eligible model/API",
+      "assertion": "Reuse requires the rendered prefix to match at an eligible lookup boundary.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "locator": "What is the prompt cache? / How prefix matching works",
+          "check": "rendered prefix"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Lookup-window counts conflict across primary sources and are excluded."
+      ]
+    },
+    {
+      "id": "OPENAI_MARKERS",
+      "provider": "openai",
+      "scope": "GPT-5.6+ native Responses input_text schema",
+      "assertion": "prompt_cache_breakpoint accepts mode explicit and optional TTL inherited from request options.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_input_text_param.py",
+          "locator": "PromptCacheBreakpoint / ResponseInputTextParam",
+          "check": "prompt_cache_breakpoint"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "This schema does not establish LiteLLM forwarding."
+      ]
+    },
+    {
+      "id": "OPENAI_MODES",
+      "provider": "openai",
+      "scope": "GPT-5.6+ native Responses",
+      "assertion": "prompt_cache_options.mode selects implicit or explicit. Explicit mode without markers does not use prompt caching; requests write at most four breakpoints.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+          "locator": "PromptCacheOptions.mode",
+          "check": "explicit"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "No numerical lookup-window policy is asserted."
+      ]
+    },
+    {
+      "id": "OPENAI_KEY_SCOPE",
+      "provider": "openai",
+      "scope": "earlier models versus GPT-5.6+",
+      "assertion": "Stable prompt_cache_key values aid routing before GPT-5.6; on GPT-5.6+ they are optional for separate accounting, not required for cache optimization.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "locator": "Prompt cache keys / Separate cache accounting",
+          "check": "prompt_cache_key"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Do not generalize to unknown compatible endpoints."
+      ]
+    },
+    {
+      "id": "OPENAI_USAGE",
+      "provider": "openai",
+      "scope": "native Responses usage",
+      "assertion": "input_tokens_details exposes cached_tokens, cache_write_tokens and optional TTL write details; input_tokens includes the read/write categories.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_usage.py",
+          "locator": "InputTokensDetails / ResponseUsage",
+          "check": "cache_write_tokens"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+          "locator": "Usage cost example",
+          "check": "ordinary input"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Missing write counters can make full costing unavailable."
+      ]
+    },
+    {
+      "id": "OPENAI_TTL",
+      "provider": "openai",
+      "scope": "native Responses versus Chat request options",
+      "assertion": "Responses request TTL supports 30m and 12h; current Chat request-level options support only 30m.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+          "locator": "PromptCacheOptions.ttl",
+          "check": "12h"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py",
+          "locator": "PromptCacheOptions.ttl",
+          "check": "30m"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Chat block schema also lists 12h; override support remains unresolved."
+      ]
+    },
+    {
+      "id": "ANTHROPIC_MARKERS",
+      "provider": "anthropic",
+      "scope": "native Claude content schema",
+      "assertion": "cache_control requires type ephemeral and optionally accepts ttl 5m or 1h on supported blocks.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_control_ephemeral_param.py",
+          "locator": "CacheControlEphemeralParam",
+          "check": "ephemeral"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/text_block_param.py",
+          "locator": "TextBlockParam.cache_control",
+          "check": "cache_control"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Validate exact model, platform and block eligibility."
+      ]
+    },
+    {
+      "id": "ANTHROPIC_ORDER",
+      "provider": "anthropic",
+      "scope": "native Claude prefix hierarchy",
+      "assertion": "The cached prefix covers tools, then system, then messages through the selected endpoint.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "locator": "How prompt caching works",
+          "check": "tools"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Moving content across roles or turns can change behavior."
+      ]
+    },
+    {
+      "id": "ANTHROPIC_AUTOMATIC",
+      "provider": "anthropic",
+      "scope": "native Claude request schema",
+      "assertion": "Top-level cache_control automatically marks the last eligible block, separately from explicit content markers.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/message_create_params.py",
+          "locator": "MessageCreateParamsBase.cache_control",
+          "check": "cache_control"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Include tools, system, messages and automatic controls in marker counts."
+      ]
+    },
+    {
+      "id": "ANTHROPIC_USAGE",
+      "provider": "anthropic",
+      "scope": "native Claude usage; not normalized LiteLLM",
+      "assertion": "Native input_tokens is ordinary input; cache_read_input_tokens and cache_creation_input_tokens are disjoint cache buckets. Creation details split five-minute and one-hour writes.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/usage.py",
+          "locator": "Usage cache fields",
+          "check": "cache_read_input_tokens"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_creation.py",
+          "locator": "CacheCreation",
+          "check": "ephemeral_1h_input_tokens"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "locator": "Tracking performance",
+          "check": "cache_creation_input_tokens"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Do not add these again to already-inclusive LiteLLM prompt_tokens."
+      ]
+    },
+    {
+      "id": "ANTHROPIC_TTL_ORDER",
+      "provider": "anthropic",
+      "scope": "native Claude mixed-TTL prefix",
+      "assertion": "Longer-lived breakpoints precede shorter-lived ones; cache reads refresh lifetime under the documented model-specific rules.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+          "locator": "Mixing TTLs / cache lifetime",
+          "check": "ttl"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Do not assume one price multiplier across models."
+      ]
+    },
+    {
+      "id": "GEMINI_GENERATE_CONTENT",
+      "provider": "google",
+      "scope": "Developer GenerateContent explicit caches",
+      "assertion": "Applicable models support cache creation and cached_content references; the documented default TTL is one hour and storage duration affects cost.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/caching?generate-content=true",
+          "locator": "Explicit caching / Python examples",
+          "check": "cached_content"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Retrieved guide excludes Gemini 4 explicit objects."
+      ]
+    },
+    {
+      "id": "GEMINI_RESOURCE_SCOPE",
+      "provider": "google",
+      "scope": "Developer cachedContents API",
+      "assertion": "CachedContent is model-bound; model, contents, tools and systemInstruction are immutable while expiration can be updated.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/api-reference/caching",
+          "locator": "CachedContent resource",
+          "check": "systemInstruction"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Cache references must also respect application authorization."
+      ]
+    },
+    {
+      "id": "GEMINI_USAGE",
+      "provider": "google",
+      "scope": "native GenerateContent usageMetadata",
+      "assertion": "promptTokenCount includes cached content; cachedContentTokenCount is the cached part. Candidates, thoughts and tool-use prompt counts are separate fields.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/api-reference/generate-content",
+          "locator": "UsageMetadata",
+          "check": "cachedContentTokenCount"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Interactions uses a different usage schema."
+      ]
+    },
+    {
+      "id": "GEMINI_INTERACTIONS",
+      "provider": "google",
+      "scope": "Developer Interactions",
+      "assertion": "Interactions supports implicit caching and usage.total_cached_tokens; explicit cache objects are not supported by this API.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://aistudio.google.com/docs/caching",
+          "locator": "Implicit caching / usage",
+          "check": "total_cached_tokens"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Exact-model minima differ across APIs and deployments."
+      ]
+    },
+    {
+      "id": "BEDROCK_MARKER",
+      "provider": "bedrock",
+      "scope": "Converse CachePointBlock",
+      "assertion": "cachePoint requires type default; optional ttl schema values are 5m and 1h, but each model may support only its default TTL.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CachePointBlock.html",
+          "locator": "CachePointBlock",
+          "check": "default"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "locator": "TTL support",
+          "check": "ttl"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Invoke and Responses have different marker dialects."
+      ]
+    },
+    {
+      "id": "BEDROCK_USAGE",
+      "provider": "bedrock",
+      "scope": "native Converse, excluding native Responses",
+      "assertion": "Effective Converse input is inputTokens plus cacheReadInputTokens plus cacheWriteInputTokens; cacheDetails can describe TTL-specific writes.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "locator": "Usage and billing",
+          "check": "cacheReadInputTokens"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_TokenUsage.html",
+          "locator": "TokenUsage",
+          "check": "cacheDetails"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Native Responses input_tokens is inclusive."
+      ]
+    },
+    {
+      "id": "BEDROCK_CUMULATIVE_MINIMUM",
+      "provider": "bedrock",
+      "scope": "explicit checkpoint eligibility",
+      "assertion": "Minimums apply to cumulative preceding prompt content, not the gap after a prior checkpoint. Below-minimum requests may execute without caching.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+          "locator": "Minimum checkpoint size",
+          "check": "minimum"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Threshold values require exact model/API evidence."
+      ]
+    },
+    {
+      "id": "AZURE_OPTIONS",
+      "provider": "azure",
+      "scope": "supported model/deployment combinations",
+      "assertion": "New-model Chat supports implicit/explicit cache options with 30m TTL; Responses also exposes 12h. Older deployments can reject the new controls.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion",
+          "locator": "prompt_cache_options",
+          "check": "30m"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response",
+          "locator": "prompt_cache_options",
+          "check": "12h"
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+          "locator": "Supported models/deployments",
+          "check": "GPT-5.6"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Lookup-window descriptions conflict and are excluded."
+      ]
+    },
+    {
+      "id": "AZURE_USAGE",
+      "provider": "azure",
+      "scope": "new-model Chat usage",
+      "assertion": "New models may report cache_write_tokens alongside prompt_tokens_details.cached_tokens; write charges must be considered separately from reads.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+          "locator": "Usage monitoring",
+          "check": "cache_write_tokens"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Use actual deployment and tier prices."
+      ]
+    },
+    {
+      "id": "DEEPSEEK_CONTROLS",
+      "provider": "deepseek",
+      "scope": "native Responses compatibility",
+      "assertion": "DeepSeek Responses ignores unsupported prompt_cache_key and prompt_cache_retention controls.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api-docs.deepseek.com/guides/responses_api/",
+          "locator": "Unsupported parameters",
+          "check": "prompt_cache_retention"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "An ignored option must not be reported as successful optimization."
+      ]
+    },
+    {
+      "id": "DEEPSEEK_USAGE",
+      "provider": "deepseek",
+      "scope": "native Chat versus Responses",
+      "assertion": "Chat reports prompt_cache_hit_tokens and prompt_cache_miss_tokens; Responses uses input_tokens_details.cached_tokens.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://api-docs.deepseek.com/guides/kv_cache/",
+          "locator": "Checking hits",
+          "check": "prompt_cache_hit_tokens"
+        },
+        {
+          "url": "https://api-docs.deepseek.com/guides/responses_api/",
+          "locator": "Usage",
+          "check": "cached_tokens"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "No current numeric cache minimum is established here."
+      ]
+    },
+    {
+      "id": "XAI_KEYS",
+      "provider": "xai",
+      "scope": "native Chat/Responses affinity",
+      "assertion": "prompt_cache_key or x-grok-conv-id provides affinity, with body-key precedence; changing affinity does not reliably force a miss.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/maximizing-cache-hits",
+          "locator": "Affinity precedence",
+          "check": "x-grok-conv-id"
+        },
+        {
+          "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/best-practices",
+          "locator": "FAQ",
+          "check": "prompt_cache_key"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Affinity is not authorization; adapter forwarding remains version-dependent."
+      ]
+    },
+    {
+      "id": "XAI_USAGE",
+      "provider": "xai",
+      "scope": "native endpoint usage",
+      "assertion": "Chat uses prompt_tokens_details.cached_tokens; Responses uses input_tokens_details.cached_tokens.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/usage-and-pricing",
+          "locator": "Usage by endpoint",
+          "check": "cached_tokens"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "gRPC has another usage schema."
+      ]
+    },
+    {
+      "id": "MISTRAL_KEY",
+      "provider": "mistral",
+      "scope": "documented cache key and usage",
+      "assertion": "Stable prompt_cache_key plus stable prefixes improve reuse likelihood; prompt_tokens_details.cached_tokens reports cached input.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+          "locator": "Keys / usage",
+          "check": "prompt_cache_key"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Granularity examples conflict; no arithmetic threshold is asserted.",
+        "Exclude sensitive data from keys."
+      ]
+    },
+    {
+      "id": "FIREWORKS_ISOLATION",
+      "provider": "fireworks",
+      "scope": "routing versus isolation",
+      "assertion": "Routing affinity and cache isolation are separate. Isolation uses x-prompt-cache-isolation-key or prompt_cache_isolation_key.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.fireworks.ai/guides/prompt-caching",
+          "locator": "Cache isolation",
+          "check": "prompt_cache_isolation_key"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Do not use affinity as tenant access control."
+      ]
+    },
+    {
+      "id": "TOGETHER_USAGE",
+      "provider": "together",
+      "scope": "model-specific response shape",
+      "assertion": "Cached counts can be prompt_tokens_details.cached_tokens or top-level cached_tokens depending on model.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.together.ai/docs/inference/chat/prompt-caching.md",
+          "locator": "Monitoring usage",
+          "check": "cached_tokens"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Resolve schema before handling absent fields."
+      ]
+    },
+    {
+      "id": "LITELLM_INJECTION",
+      "provider": "litellm",
+      "scope": "SDK/proxy configuration",
+      "assertion": "cache_control_injection_points is documented in SDK calls and deployment litellm_params with message role/index targets.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.litellm.ai/docs/tutorials/prompt_caching",
+          "locator": "Injection points",
+          "check": "cache_control_injection_points"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Verify provider capability and final transmitted payload."
+      ]
+    },
+    {
+      "id": "LITELLM_RESPONSE_CACHE",
+      "provider": "litellm",
+      "scope": "local/proxy response cache",
+      "assertion": "Response caching returns stored responses instead of calling the provider; it is distinct from provider prefix reuse.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.litellm.ai/docs/proxy/caching",
+          "locator": "Caching overview",
+          "check": "cache"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Local hits cannot prove provider prefix-cache improvement."
+      ]
+    },
+    {
+      "id": "LITELLM_CALLBACKS",
+      "provider": "litellm",
+      "scope": "CustomLogger integration",
+      "assertion": "CustomLogger instances register in litellm.callbacks. Request hooks differ from per-deployment-attempt hooks; documented proxy-only hooks are not SDK hooks.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.litellm.ai/docs/observability/custom_callback",
+          "locator": "SDK and deployment hooks",
+          "check": "CustomLogger"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/integrations/custom_logger.py",
+          "locator": "CustomLogger methods",
+          "check": "async_post_call_success_deployment_hook"
+        }
+      ],
+      "limitations": [
+        "Moving upstream source; verify the installed dependency and final payload.",
+        "Actual sync/async/stream dispatch requires a pinned-dependency integration test."
+      ]
+    },
+    {
+      "id": "OBSERVATION_CUMULATIVE",
+      "provider": "anthropic",
+      "scope": "native Claude streaming usage",
+      "assertion": "message_delta usage counters are cumulative snapshots and must not be summed as independent requests.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+          "locator": "Streaming event types",
+          "check": "message_delta"
+        }
+      ],
+      "limitations": [
+        "Documentary evidence, not an observed live-provider experiment.",
+        "Keep usage completeness separate from answer completion."
+      ]
+    },
+    {
+      "id": "REGRESSION_BOUNDARY",
+      "provider": "generic",
+      "scope": "canonical JSON versus original bytes",
+      "assertion": "RFC 8785 canonicalizes a JSON representation; this is not evidence of equality of original serialized HTTP bytes.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+          "locator": "JSON Canonicalization Scheme",
+          "check": "serialization"
+        }
+      ],
+      "limitations": [
+        "Capture-boundary policy is a design inference; provider-token equality remains unobserved."
+      ]
+    },
+    {
+      "id": "REGRESSION_HMAC",
+      "provider": "generic",
+      "scope": "HMAC API and construction",
+      "assertion": "HMAC is a keyed message digest. update calls concatenate data; compare_digest avoids content-short-circuit verification.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.python.org/3.14/library/hmac.html",
+          "locator": "HMAC.update / compare_digest",
+          "check": "compare_digest"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc2104.html",
+          "locator": "HMAC construction",
+          "check": "HMAC"
+        }
+      ],
+      "limitations": [
+        "Framing and scope are project choices; HMAC is not encryption or authorization."
+      ]
+    },
+    {
+      "id": "REGRESSION_SNAPSHOTS",
+      "provider": "generic",
+      "scope": "documented Syrupy behavior",
+      "assertion": "Missing snapshots fail by default; updates require explicit snapshot-update behavior.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://github.com/syrupy-project/syrupy",
+          "locator": "Snapshot updates",
+          "check": "snapshot-update"
+        }
+      ],
+      "limitations": [
+        "Baseline governance is project policy; acknowledgement flags cannot authenticate humans."
+      ]
+    },
+    {
+      "id": "REGRESSION_ASSERTIONS",
+      "provider": "python",
+      "scope": "assert statement semantics",
+      "assertion": "Python optimization may omit assert statements; required public guards must not rely only on assert.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement",
+          "locator": "The assert statement",
+          "check": "optimization"
+        }
+      ],
+      "limitations": [
+        "Explicit exceptions are the derived implementation recommendation."
+      ]
+    },
+    {
+      "id": "TELEMETRY_EXCLUSIONS",
+      "provider": "generic",
+      "scope": "OWASP logging guidance",
+      "assertion": "Logging guidance excludes or masks tokens, session IDs, sensitive personal data and keys, and sanitizes event data.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+          "locator": "Data to exclude / event collection",
+          "check": "Data to exclude"
+        }
+      ],
+      "limitations": [
+        "Allowlisted numeric telemetry is a design safeguard, not proof arbitrary objects are harmless."
+      ]
+    },
+    {
+      "id": "TELEMETRY_FAILURES",
+      "provider": "generic",
+      "scope": "OpenTelemetry runtime principles",
+      "assertion": "Telemetry runtime failures should not become unhandled application exceptions; initialization may fail fast and self-diagnostics should expose failures.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://opentelemetry.io/docs/specs/otel/error-handling/",
+          "locator": "Runtime principles / self-diagnostics",
+          "check": "Runtime"
+        }
+      ],
+      "limitations": [
+        "Reference guidance does not establish this package as OTel compliant."
+      ]
+    },
+    {
+      "id": "QUALITY_INDEPENDENCE",
+      "provider": "generic",
+      "scope": "agent evaluation methodology",
+      "assertion": "Code-based outcome checks, model graders and human graders evaluate different evidence; model graders require calibration and can be nondeterministic.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+          "locator": "Design graders thoughtfully",
+          "check": "graders"
+        }
+      ],
+      "limitations": [
+        "A cache metric or AST equivalence cannot prove preserved application quality."
+      ]
+    },
+    {
+      "id": "QUALITY_PAIRED",
+      "provider": "generic",
+      "scope": "paired measurement",
+      "assertion": "Paired before/after analysis compares corresponding objects; paired resampling preserves corresponding indices.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm",
+          "locator": "Paired observations",
+          "check": "paired"
+        },
+        {
+          "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+          "locator": "paired parameter",
+          "check": "paired"
+        }
+      ],
+      "limitations": [
+        "Define sampling units; correlated turns are not automatically independent trials."
+      ]
+    },
+    {
+      "id": "SSE_FRAMING",
+      "provider": "generic",
+      "scope": "Server-Sent Events",
+      "assertion": "SSE is UTF-8 with blank-line event dispatch; data fields join with newlines. Transport chunks are not event boundaries.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+          "locator": "Parsing an event stream",
+          "check": "data"
+        }
+      ],
+      "limitations": [
+        "Provider DONE sentinels and usage semantics require provider-specific evidence."
+      ]
+    },
+    {
+      "id": "NORMALIZED_COUNTER_PRESENCE",
+      "provider": "litellm",
+      "scope": "Anthropic/Converse usage normalization observed in upstream source",
+      "assertion": "Provider transformations can supply normalized zero cache counters when native fields were absent or null. Presence in normalized output alone does not prove native reported zero.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/anthropic/chat/transformation.py",
+          "locator": "AnthropicConfig.calculate_usage",
+          "check": "cache_read_input_tokens"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/bedrock/chat/converse_transformation.py",
+          "locator": "_usage_count / transform_usage",
+          "check": "cacheReadInputTokens"
+        }
+      ],
+      "limitations": [
+        "Inspected mutable upstream source, not proof of installed-version or live-provider behavior.",
+        "Report the observation surface and normalized-only/native-presence-unknown state."
+      ]
+    },
+    {
+      "id": "SDK_FIELD_PRESENCE",
+      "provider": "openai",
+      "scope": "OpenAI Python optional SDK fields",
+      "assertion": "Missing and explicit JSON-null fields can both have Python None values; model_fields_set distinguishes explicitly set instance fields. Serializers with different unset/null policies can collapse this distinction.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing",
+          "locator": "How to tell whether None means null or missing",
+          "check": "model_fields_set"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/_models.py",
+          "locator": "BaseModel.to_dict / model_dump",
+          "check": "exclude_unset"
+        }
+      ],
+      "limitations": [
+        "Inspected mutable upstream source, not proof of installed-version or live-provider behavior.",
+        "Reconstructed instance presence is not authenticated wire provenance; preserve nested presence."
+      ]
+    },
+    {
+      "id": "BATCH_USAGE_ENVELOPES",
+      "provider": "generic",
+      "scope": "native OpenAI and Anthropic batch results",
+      "assertion": "OpenAI batch successes place response data under response.body and identify lines by custom_id. Anthropic successes use result.message.usage; errored/canceled/expired outcomes are documented as unbilled.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/batch",
+          "locator": "Retrieving results",
+          "check": "custom_id"
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+          "locator": "Batch result types / billing",
+          "check": "succeeded"
+        }
+      ],
+      "limitations": [
+        "No universal free-error rule follows; distinguish batch wall time from per-call latency."
+      ]
+    },
+    {
+      "id": "LITELLM_BATCH_LINES",
+      "provider": "litellm",
+      "scope": "opt-in managed-batch callback declaration",
+      "assertion": "CustomLogger declares async_log_batch_line_items for completed batch parts when batch_line_item_callbacks is enabled; submission or polling hooks do not by themselves establish per-line usage.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/integrations/custom_logger.py",
+          "locator": "async_log_batch_line_items",
+          "check": "batch_line_item_callbacks"
+        },
+        {
+          "url": "https://docs.litellm.ai/release_notes/v1.108.0/v1-108-0",
+          "locator": "Batches and files / PR 41691",
+          "check": "41691"
+        }
+      ],
+      "limitations": [
+        "Inspected mutable upstream source, not proof of installed-version or live-provider behavior.",
+        "Actual registration, dispatch, payload identity and deduplication need integration tests."
+      ]
+    },
+    {
+      "id": "LITELLM_CALLBACK_EXCLUSIONS",
+      "provider": "litellm",
+      "scope": "current Logging.should_run_callback source",
+      "assertion": "Callback selection can exclude ordinary custom loggers for no-log requests and honor dynamically disabled callbacks.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/litellm_core_utils/litellm_logging.py",
+          "locator": "Logging.should_run_callback",
+          "check": "no-log"
+        }
+      ],
+      "limitations": [
+        "Inspected mutable upstream source, not proof of installed-version or live-provider behavior.",
+        "A callback cannot count requests for which it is never invoked; preserve opt-out policy."
+      ]
+    },
+    {
+      "id": "SOURCE_ORIGIN_FRESHNESS",
+      "provider": "generic",
+      "scope": "HTTP cache semantics",
+      "assertion": "Age estimates time since generation or origin validation; absence of Age does not prove contact with origin. Request cache directives are advisory.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9111.html#section-5.1",
+          "locator": "Age",
+          "check": "Age"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.1",
+          "locator": "Request cache directives",
+          "check": "request"
+        }
+      ],
+      "limitations": [
+        "checked_at now does not prove source content was origin-fresh now."
+      ]
+    },
+    {
+      "id": "EVIDENCE_DEPENDENCY_COVERAGE",
+      "provider": "generic",
+      "scope": "project verification/report policy derived from provenance standards",
+      "assertion": "Determine applicable claims through referenced techniques, usage formulas, prices and recipes; assign every applicable claim a final confirmed/changed/unverified outcome, including unattempted facts.",
+      "as_of": "2026-11-29",
+      "confidence": "flagged",
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/prov-dm/#term-Derivation",
+          "locator": "Derivation and used entities",
+          "check": "Derivation"
+        },
+        {
+          "url": "https://agentskills.io/specification#optional-directories",
+          "locator": "Optional directories / progressive disclosure",
+          "check": "references"
+        }
+      ],
+      "limitations": [
+        "This dependency-closure algorithm is project policy, not prescribed by either cited standard.",
+        "Structural completeness does not certify factual truth."
+      ]
+    },
+    {
+      "id": "EVIDENCE_ANCHORS",
+      "provider": "generic",
+      "scope": "Web Annotation evidence selectors",
+      "assertion": "Exact text with surrounding context can disambiguate evidence anchors; position-only selectors are brittle under content changes and source time/version matters.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://www.w3.org/TR/annotation-model/#text-quote-selector",
+          "locator": "Text Quote Selector",
+          "check": "TextQuoteSelector"
+        },
+        {
+          "url": "https://www.w3.org/TR/annotation-model/#time-state",
+          "locator": "Time State",
+          "check": "TimeState"
+        }
+      ],
+      "limitations": [
+        "An anchor match is evidence location, not an automatic semantic assessment."
+      ]
+    },
+    {
+      "id": "EVIDENCE_SCHEMA_LIMIT",
+      "provider": "generic",
+      "scope": "JSON Schema 2020-12 semantics",
+      "assertion": "Format annotation and assertion are separate; URI/date syntax validation does not verify URL existence or the truth of the linked assertion.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://json-schema.org/draft/2020-12/json-schema-validation#section-7.2.1",
+          "locator": "Format-Annotation and Format-Assertion",
+          "check": "format"
+        }
+      ],
+      "limitations": [
+        "The chosen validator must explicitly validate the required date and URI policy."
+      ]
+    },
+    {
+      "id": "BENCHMARK_CROSS_CONTAMINATION",
+      "provider": "generic",
+      "scope": "reported prompt-cache experimental methodology",
+      "assertion": "Concurrent experimental conditions sharing prompt prefixes can warm one another; the cited study distinguishes own-run reuse accounting from cross-condition cache effects.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2611.22238v1",
+          "locator": "Own-cache accounting / Concurrent conditions share caches",
+          "check": "Concurrent"
+        }
+      ],
+      "limitations": [
+        "Paper methodology was inspected, not reproduced here.",
+        "Routing hints are not proof of isolated residency; counterfactual overlap is not returned usage."
+      ]
+    },
+    {
+      "id": "RAG_TRIE_ORDERING",
+      "provider": "generic",
+      "scope": "CacheWeaver reported prompt-layer method",
+      "assertion": "CacheWeaver retains recent document sequences in a trie and orders retrieved evidence along an approximated reusable path before appending remaining documents in rank order.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2606.19667v1",
+          "locator": "Sections 3.2-3.4 / Answer-Quality Invariance Checks / Limitations",
+          "check": "CacheWeaver"
+        }
+      ],
+      "limitations": [
+        "Research candidate only, not a verified product speedup or semantic-invariance guarantee.",
+        "Position effects, reranker meaning, approximate residency and low temporal locality require review."
+      ]
+    },
+    {
+      "id": "AST_BYTE_COORDINATES",
+      "provider": "python",
+      "scope": "Python AST/tokenize source positions",
+      "assertion": "AST columns are UTF-8 byte offsets while tokenize positions count Unicode code points; unparse/untokenize do not guarantee original formatting preservation.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.python.org/3.14/library/ast.html",
+          "locator": "AST column offsets / unparse",
+          "check": "col_offset"
+        },
+        {
+          "url": "https://docs.python.org/3.14/library/tokenize.html",
+          "locator": "Token positions / untokenize",
+          "check": "untokenize"
+        }
+      ],
+      "limitations": [
+        "Use detected source encoding and explicit coordinate conversion or refuse unsupported encodings."
+      ]
+    },
+    {
+      "id": "CALL_ARGUMENT_ORDER",
+      "provider": "python",
+      "scope": "Python call expressions",
+      "assertion": "Arguments evaluate before a call; unpacked mappings can supply keywords and duplicate filled keywords raise TypeError.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.python.org/3.14/reference/expressions.html#calls",
+          "locator": "Calls",
+          "check": "keyword"
+        }
+      ],
+      "limitations": [
+        "Conservative transformer policy rejects opaque unpacking and unresolved/shadowed callees."
+      ]
+    },
+    {
+      "id": "ATOMIC_REPLACE_SCOPE",
+      "provider": "python",
+      "scope": "os.replace filesystem operation",
+      "assertion": "os.replace can fail across filesystems; documented atomic rename behavior describes an individual filesystem operation, not a multi-file transaction.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.python.org/3.14/library/os.html#os.replace",
+          "locator": "os.replace",
+          "check": "atomic"
+        }
+      ],
+      "limitations": [
+        "Preflight, backups and per-file restoration need tests; do not promise race-proof multi-file rollback."
+      ]
+    },
+    {
+      "id": "APPEND_ONLY_CONTEXT",
+      "provider": "openai",
+      "scope": "documented multi-turn prefix preservation",
+      "assertion": "Appending new messages and tool results preserves earlier context; editing earlier history can reduce reuse and newer models may discard following reasoning items.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
+          "locator": "What is a prefix change / integration updates",
+          "check": "prefix"
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/reasoning",
+          "locator": "Keeping reasoning items in context",
+          "check": "original order"
+        }
+      ],
+      "limitations": [
+        "Exact model/API compatibility applies; application quality still needs independent checks."
+      ]
+    },
+    {
+      "id": "TOOL_STABILITY",
+      "provider": "openai",
+      "scope": "supported native tool selection",
+      "assertion": "Stable tool definitions can be retained while tool_choice none disables calls or allowed_tools restricts a subset, instead of deleting definitions between requests.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/function-calling",
+          "locator": "Tool choice / allowed_tools",
+          "check": "allowed_tools"
+        }
+      ],
+      "limitations": [
+        "Do not change the actual permitted tool set without explicit review and permission tests."
+      ]
+    },
+    {
+      "id": "ACTIONABLE_ALERTS",
+      "provider": "generic",
+      "scope": "Prometheus operational guidance",
+      "assertion": "Alerting guidance favors actionable user-visible symptoms, tolerance of brief fluctuations and monitoring the monitoring system itself.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://prometheus.io/docs/practices/alerting/",
+          "locator": "Alerting / metamonitoring",
+          "check": "symptoms"
+        }
+      ],
+      "limitations": [
+        "Thresholds, minimum sample counts and alert actions are operator policy, not universal provider values."
+      ]
+    },
+    {
+      "id": "CONDITIONAL_REFRESH",
+      "provider": "generic",
+      "scope": "HTTP/GitHub conditional request behavior",
+      "assertion": "ETag or Last-Modified conditional requests can return 304 for an unchanged representation; this does not perform semantic reassessment of provider claims.",
+      "as_of": "2026-11-29",
+      "confidence": "high",
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#use-conditional-requests",
+          "locator": "Use conditional requests",
+          "check": "304"
+        },
+        {
+          "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+          "locator": "Validation",
+          "check": "validation"
+        }
+      ],
+      "limitations": [
+        "Digest/304 checks never advance last_successful_refresh by themselves."
+      ]
+    }
+  ],
+  "techniques": [
+    {
+      "id": "T_STATIC_PREFIX",
+      "title": "Preserve a stable prefix",
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "ANTHROPIC_ORDER",
+        "REGRESSION_BOUNDARY",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "procedure": [
+        "Identify exact model/API/deployment and the application capture boundary.",
+        "Inspect ordered tools, roles, examples, context and history without importing target code.",
+        "Classify source findings as hypotheses and obtain explicit runtime evidence where needed.",
+        "Review any volatile-content relocation for semantics and evaluate quality.",
+        "Preserve exact prefix bytes in a declared baseline."
+      ],
+      "example": "Shared policy -> session material -> latest question is a review proposal, not proof of semantic equivalence.",
+      "failure_modes": [
+        "Moving roles can change priority.",
+        "Caller kwargs do not establish wire bytes."
+      ]
+    },
+    {
+      "id": "T_EXPLICIT_BOUNDARIES",
+      "title": "Place supported cache endpoints",
+      "claim_ids": [
+        "OPENAI_MARKERS",
+        "OPENAI_MODES",
+        "ANTHROPIC_MARKERS",
+        "BEDROCK_MARKER",
+        "BEDROCK_CUMULATIVE_MINIMUM"
+      ],
+      "procedure": [
+        "Resolve marker dialect and model/API eligibility.",
+        "Count tool, root and content markers.",
+        "Measure cumulative prefix length with an appropriate tokenizer.",
+        "Propose a stable-content endpoint without automatic padding or wording reduction.",
+        "After acceptance, inspect actual payload and cold/warm usage."
+      ],
+      "example": "Responses input_text uses prompt_cache_breakpoint={mode: explicit}; Claude uses cache_control={type: ephemeral}.",
+      "failure_modes": [
+        "Shapes are not interchangeable.",
+        "Below-floor prefixes may miss.",
+        "Explicit mode without markers does not cache."
+      ]
+    },
+    {
+      "id": "T_TTL_ECONOMICS",
+      "title": "Cost retention and warming",
+      "claim_ids": [
+        "OPENAI_TTL",
+        "OPENAI_USAGE",
+        "ANTHROPIC_TTL_ORDER",
+        "GEMINI_GENERATE_CONTENT",
+        "AZURE_USAGE"
+      ],
+      "procedure": [
+        "Check the exact API lifetime options.",
+        "Estimate reuse intervals and include cold writes, creation and storage.",
+        "Order mixed TTLs according to provider rules.",
+        "Offer warming as a separately billed experiment.",
+        "Compare full cost with dated prices and disclose missing rates."
+      ],
+      "example": "Responses 12h writes are a different cost category from 30m; Chat request-level support is only 30m.",
+      "failure_modes": [
+        "More cached reads can still cost more.",
+        "TTL does not guarantee lower latency."
+      ]
+    },
+    {
+      "id": "T_KEYS",
+      "title": "Use provider-specific stable keys",
+      "claim_ids": [
+        "OPENAI_KEY_SCOPE",
+        "XAI_KEYS",
+        "MISTRAL_KEY",
+        "FIREWORKS_ISOLATION",
+        "DEEPSEEK_CONTROLS"
+      ],
+      "procedure": [
+        "Classify keys as routing, accounting, isolation or unsupported.",
+        "Choose stable permitted-reuse groups without sensitive identifiers.",
+        "Use deterministic sharding only where provider evidence and workload support it.",
+        "Keep local fingerprints separate from provider keys.",
+        "Verify payload and observed cache counts."
+      ],
+      "example": "Flag a fresh random UUID per request for review; do not replace it before reviewing tenant scope.",
+      "failure_modes": [
+        "Affinity is not authorization.",
+        "Ignored options cannot produce verified improvement."
+      ]
+    },
+    {
+      "id": "T_OBJECT_CACHES",
+      "title": "Manage scoped explicit objects",
+      "claim_ids": [
+        "GEMINI_GENERATE_CONTENT",
+        "GEMINI_RESOURCE_SCOPE",
+        "GEMINI_INTERACTIONS"
+      ],
+      "procedure": [
+        "Separate implicit-only APIs from explicit-object support.",
+        "Bind references to creation model and authorized account/project/location.",
+        "Preserve immutable content; create a new object for changes.",
+        "Account expiry updates, cleanup and storage.",
+        "Verify converted request order and usage."
+      ],
+      "example": "GenerateContent may reference cached_content=cache.name; Interactions cannot inherit that plan.",
+      "failure_modes": [
+        "Expired or mismatched models fail.",
+        "Cache IDs do not replace user permissions."
+      ]
+    },
+    {
+      "id": "T_USAGE_NORMALIZATION",
+      "title": "Normalize by native usage schema",
+      "claim_ids": [
+        "OPENAI_USAGE",
+        "ANTHROPIC_USAGE",
+        "GEMINI_USAGE",
+        "BEDROCK_USAGE",
+        "DEEPSEEK_USAGE",
+        "XAI_USAGE",
+        "TOGETHER_USAGE"
+      ],
+      "procedure": [
+        "Record provider/API and native versus LiteLLM-normalized basis.",
+        "Validate nonnegative integer fields without coercing missing values to zero.",
+        "Retain read/write/TTL partitions and provider totals.",
+        "Subtract only from documented inclusive totals; add disjoint buckets exactly once.",
+        "Mark impossible or unsupported accounting unavailable."
+      ],
+      "example": "Synthetic native Claude ordinary=50/read=100/write=20 gives effective input=170; inclusive Responses 170/read=100/write=20 gives ordinary=50.",
+      "failure_modes": [
+        "Double counting inclusive totals.",
+        "Missing usage is not a miss.",
+        "Thoughts/tool fees may require separate prices."
+      ]
+    },
+    {
+      "id": "T_CALLBACK_OBSERVER",
+      "title": "Observe calls and attempts safely",
+      "claim_ids": [
+        "LITELLM_CALLBACKS",
+        "TELEMETRY_EXCLUSIONS",
+        "TELEMETRY_FAILURES",
+        "OBSERVATION_CUMULATIVE"
+      ],
+      "procedure": [
+        "Verify installed callback signatures.",
+        "Append an observer while preserving current callbacks.",
+        "Track final numeric usage and logical request versus deployment attempts separately.",
+        "Allowlist metadata; never serialize arbitrary kwargs or responses.",
+        "Expose drops/parser/sink failures and preserve application behavior.",
+        "Exercise actual sync/async/stream/retry/fallback fixture paths."
+      ],
+      "example": "One logical request with two fallback attempts has one outcome and two potentially billed attempts.",
+      "failure_modes": [
+        "Direct hook invocation does not prove dispatch.",
+        "Final snapshots plus deltas can double-count.",
+        "Hidden telemetry drops bias reports."
+      ]
+    },
+    {
+      "id": "T_STREAM_OBSERVATION",
+      "title": "Preserve streams and count once",
+      "claim_ids": [
+        "SSE_FRAMING",
+        "OBSERVATION_CUMULATIVE",
+        "LITELLM_CALLBACKS",
+        "TELEMETRY_FAILURES"
+      ],
+      "procedure": [
+        "Parse bounded UTF-8 events independently of network chunks.",
+        "Extract only recognized numeric usage.",
+        "Replace cumulative snapshots rather than summing.",
+        "Keep EOF/errors and usage completeness distinct.",
+        "Report partial coverage without altering forwarded content."
+      ],
+      "example": "Synthetic cumulative outputs 2,5,5 produce final 5, not 12.",
+      "failure_modes": [
+        "finish_reason may precede usage.",
+        "Malformed EOF is not a zero-token success."
+      ]
+    },
+    {
+      "id": "T_RESPONSE_SEPARATION",
+      "title": "Separate response and prefix caches",
+      "claim_ids": [
+        "LITELLM_RESPONSE_CACHE",
+        "OPENAI_PREFIX"
+      ],
+      "procedure": [
+        "Label locally served responses independently.",
+        "Disclose their count and exclude them from provider-cache measurement.",
+        "Keep semantic reuse outside transparent prefix changes.",
+        "Control response caching during provider benchmarks."
+      ],
+      "example": "A Redis-served response is a response-cache hit, not provider cached_tokens.",
+      "failure_modes": [
+        "Local latency is not provider speedup.",
+        "Semantic reuse can change correctness."
+      ]
+    },
+    {
+      "id": "T_PREFIX_REGRESSION",
+      "title": "Check exact declared prefix",
+      "claim_ids": [
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "REGRESSION_ASSERTIONS",
+        "TELEMETRY_EXCLUSIONS"
+      ],
+      "procedure": [
+        "Declare rendered bytes, outgoing body or structured comparison.",
+        "Bind fingerprints to version/boundary/scope/key ID.",
+        "Use secret HMAC and unambiguous framing without exporting the key.",
+        "Preserve whitespace, Unicode and order.",
+        "Raise explicit sanitized failures under Python optimization.",
+        "Test one-space, line-ending and tool-order mutations."
+      ],
+      "example": "A trailing-space change inside the synthetic stable boundary fails; an excluded dynamic suffix can vary.",
+      "failure_modes": [
+        "Canonical JSON is not exact HTTP bytes.",
+        "Fingerprint equality does not guarantee provider residency."
+      ]
+    },
+    {
+      "id": "T_BASELINES",
+      "title": "Separate checking from approval",
+      "claim_ids": [
+        "REGRESSION_SNAPSHOTS",
+        "REGRESSION_ASSERTIONS",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "procedure": [
+        "Adopt existing repository test/review conventions.",
+        "Fail read-only checks for missing or mismatched baselines.",
+        "Generate separate candidates and sanitized summaries.",
+        "Prevent normal apply/check from blessing changed expectations.",
+        "Use actual repository review controls; do not claim a flag identifies humans."
+      ],
+      "example": "A missing baseline fails instead of creating a passing expectation.",
+      "failure_modes": [
+        "Automatic updates hide regressions.",
+        "Better cache counts cannot approve worse quality."
+      ]
+    },
+    {
+      "id": "T_QUALITY",
+      "title": "Evaluate application quality separately",
+      "claim_ids": [
+        "QUALITY_INDEPENDENCE",
+        "QUALITY_PAIRED",
+        "REGRESSION_ASSERTIONS"
+      ],
+      "procedure": [
+        "Freeze representative cases and thresholds before changes.",
+        "Check tool permissions, structured outcomes and side effects deterministically where possible.",
+        "Pair cases by corpus, initial state and repeat.",
+        "Calibrate optional judges and preserve unknown verdicts.",
+        "Report quality, prefix and cache gates separately."
+      ],
+      "example": "A refund-once fixture must still perform one authorized refund even if cached usage improves.",
+      "failure_modes": [
+        "Exact text can reject valid answers.",
+        "Mock outputs do not prove live quality.",
+        "Missing graders are unevaluated."
+      ]
+    },
+    {
+      "id": "T_MEASUREMENT",
+      "title": "Measure reproducibly and label evidence",
+      "claim_ids": [
+        "QUALITY_PAIRED",
+        "OPENAI_USAGE",
+        "ANTHROPIC_USAGE",
+        "GEMINI_USAGE",
+        "LITELLM_RESPONSE_CACHE"
+      ],
+      "procedure": [
+        "Declare workload, sampling unit, API/model/tier and dated prices.",
+        "Keep cold establishment and warm reads, including paid failed attempts.",
+        "Pair conditions and disclose order/errors/missing observations.",
+        "Compute source-specific buckets and show coverage.",
+        "Label simulations, recordings and live calls separately.",
+        "Publish safe numeric records and exact method; leave unsupported savings unavailable."
+      ],
+      "example": "Synthetic inclusive input=1000/read=600 gives read-token fraction 0.6, not proof of money or latency savings.",
+      "failure_modes": [
+        "Selective warm-only samples distort comparisons.",
+        "Correlated turns are not independent trials."
+      ]
+    },
+    {
+      "id": "T_WRAPPERS",
+      "title": "Verify wrapper passthrough",
+      "claim_ids": [
+        "LITELLM_INJECTION",
+        "LITELLM_CALLBACKS",
+        "OPENAI_MARKERS",
+        "ANTHROPIC_MARKERS",
+        "AZURE_OPTIONS"
+      ],
+      "procedure": [
+        "Trace direct/Router/proxy/wrapper paths and resolved deployment identity.",
+        "Inspect signatures and allowlists without running target application code.",
+        "Prefer existing terminal deployment configuration.",
+        "Capture actual outgoing payloads in transport tests.",
+        "Only then propose a supported minimal adapter or extension."
+      ],
+      "example": "Accepting cache_control_injection_points at a caller is not proof the provider receives a supported marker.",
+      "failure_modes": [
+        "API-shape compatibility is not cache compatibility.",
+        "Wrappers can strip or ignore controls."
+      ]
+    },
+    {
+      "id": "T_APPEND_ONLY",
+      "title": "Preserve append-only history",
+      "claim_ids": [
+        "APPEND_ONLY_CONTEXT",
+        "REGRESSION_BOUNDARY",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "procedure": [
+        "Locate every mutation, truncation, summarization and retry reconstruction of history.",
+        "Capture ordered context at a declared safe boundary.",
+        "Prefer appending new turns over editing already-sent turns where behavior permits.",
+        "Review changes to preserve reasoning/tool history and validate quality.",
+        "Assert exact prefix and permitted effects in existing tests."
+      ],
+      "example": "A new tool result is appended; the earlier result is not shortened after it has already been sent.",
+      "failure_modes": [
+        "Rewriting old turns can reset reuse and reasoning.",
+        "Append-only policy cannot override context limits or application correctness."
+      ]
+    },
+    {
+      "id": "T_VOLATILITY_LAYERS",
+      "title": "Order volatility layers with review",
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "ANTHROPIC_ORDER",
+        "APPEND_ONLY_CONTEXT",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "procedure": [
+        "Identify global, tenant, session and per-call material with actual change observations.",
+        "Keep scope and role priority explicit.",
+        "Propose stable-first layering without rewriting instruction wording.",
+        "Treat relocation as review-required and evaluate representative outcomes."
+      ],
+      "example": "A shared policy stays stable while a current timestamp is proposed as later same-priority content.",
+      "failure_modes": [
+        "Role changes can alter meaning.",
+        "Semi-static user information cannot be shared outside its trust domain."
+      ]
+    },
+    {
+      "id": "T_STABLE_TOOLS",
+      "title": "Keep stable tools while controlling callable subsets",
+      "claim_ids": [
+        "TOOL_STABILITY",
+        "LITELLM_CALLBACKS",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "procedure": [
+        "Capture tool names, order, schemas and permissions at the provider-bound boundary.",
+        "Flag reorderings and per-turn deletions.",
+        "Where supported, propose fixed definitions with none/allowed_tools controls.",
+        "Test that prohibited tools remain unavailable and serialized prefix stays stable."
+      ],
+      "example": "Retain weather/search definitions while allowing only weather for one turn.",
+      "failure_modes": [
+        "Stable definitions do not authorize tool use.",
+        "Other providers can have different tool-choice cache effects."
+      ]
+    },
+    {
+      "id": "T_SERIALIZATION",
+      "title": "Stabilize construction without masking drift",
+      "claim_ids": [
+        "REGRESSION_BOUNDARY",
+        "REGRESSION_HMAC",
+        "AST_BYTE_COORDINATES"
+      ],
+      "procedure": [
+        "Locate nondeterministic mapping/list construction, whitespace and encoding changes.",
+        "Distinguish a proposed deterministic builder from exact-byte measurement.",
+        "Do not automatically sort tool/example/RAG lists because order may matter.",
+        "Review canonical serialization at construction and snapshot actual declared bytes separately."
+      ],
+      "example": "A deterministic schema builder may be reviewed; the regression fingerprint still captures actual bytes without sorting them.",
+      "failure_modes": [
+        "Canonical snapshots can hide real wire changes.",
+        "AST byte columns are not character indices."
+      ]
+    },
+    {
+      "id": "T_COMPACTION",
+      "title": "Evaluate compaction as a cache and quality tradeoff",
+      "claim_ids": [
+        "APPEND_ONLY_CONTEXT",
+        "QUALITY_INDEPENDENCE",
+        "OPENAI_USAGE",
+        "BENCHMARK_CROSS_CONTAMINATION"
+      ],
+      "procedure": [
+        "Record current context size, future reuse and actual read/write/output prices.",
+        "Measure total future cost after the changed prefix, not hit ratio alone.",
+        "Preserve stable instructions where supported and evaluate retained task state.",
+        "Review the proposed summary and run paired quality/cache trials."
+      ],
+      "example": "A shorter summary can reduce total input while temporarily lowering cache hits; report both effects.",
+      "failure_modes": [
+        "Prefix invalidation may dominate early savings.",
+        "Shorter text does not prove preserved evidence or reasoning."
+      ]
+    },
+    {
+      "id": "T_RETRIES_FALLBACKS",
+      "title": "Keep retries and fallbacks observable",
+      "claim_ids": [
+        "LITELLM_CALLBACKS",
+        "LITELLM_RESPONSE_CACHE",
+        "LITELLM_CALLBACK_EXCLUSIONS",
+        "OPENAI_PREFIX"
+      ],
+      "procedure": [
+        "Trace logical requests through retries, fallbacks, provider/model changes and wrappers.",
+        "Preserve reusable content and stable request construction when permitted.",
+        "Record each attempt and avoid charging request-level final usage twice.",
+        "Do not add automatic paid POST retries after uncertain completion.",
+        "Expose excluded/unobserved traffic separately."
+      ],
+      "example": "One final successful answer can include multiple billable attempts and different cache domains.",
+      "failure_modes": [
+        "Retries may duplicate external effects.",
+        "Different models/providers do not share one guaranteed cache."
+      ]
+    },
+    {
+      "id": "T_TENANT_PRIVACY",
+      "title": "Respect reuse and observation trust domains",
+      "claim_ids": [
+        "FIREWORKS_ISOLATION",
+        "XAI_KEYS",
+        "REGRESSION_HMAC",
+        "TELEMETRY_EXCLUSIONS"
+      ],
+      "procedure": [
+        "Define tenant authorization separately from provider affinity/accounting keys.",
+        "Allow sharing only for intentionally shared material.",
+        "Use scoped keyed local fingerprints and keep secrets private.",
+        "Isolate reports and prevent cross-tenant probing through exposed hit metadata.",
+        "Review resource names, logs, browser report controls and metric labels."
+      ],
+      "example": "Two tenants may share a public policy while private retrieved documents remain authorization-scoped.",
+      "failure_modes": [
+        "Affinity is not isolation.",
+        "Pseudonyms preserve correlation and are not anonymous."
+      ]
+    },
+    {
+      "id": "T_ALERTS",
+      "title": "Alert on actionable regressions and observer health",
+      "claim_ids": [
+        "ACTIONABLE_ALERTS",
+        "TELEMETRY_FAILURES",
+        "QUALITY_PAIRED",
+        "NORMALIZED_COUNTER_PRESENCE"
+      ],
+      "procedure": [
+        "Show usage provenance and observer coverage before ratios.",
+        "Use operator-declared sample/window/threshold policy.",
+        "Alert on sustained cost, latency, correctness or observation failures with evidence.",
+        "Keep a cache miss as diagnostic unless an actionable symptom is established."
+      ],
+      "example": "A sink failure triggers an observation-health warning rather than reporting perfect cache performance from missing traffic.",
+      "failure_modes": [
+        "Small or selective samples cause noise.",
+        "A normalized zero may not be native observed zero."
+      ]
+    },
+    {
+      "id": "T_RUNTIME_REFRESH",
+      "title": "Reverify all applicable facts at runtime",
+      "claim_ids": [
+        "SOURCE_ORIGIN_FRESHNESS",
+        "EVIDENCE_DEPENDENCY_COVERAGE",
+        "EVIDENCE_ANCHORS",
+        "EVIDENCE_SCHEMA_LIMIT",
+        "CONDITIONAL_REFRESH"
+      ],
+      "procedure": [
+        "Resolve direct and transitive applicable claim IDs before assessment.",
+        "Record retrieval method, assessment time, source date/revision/digest and freshness when known.",
+        "Locate exact API/model evidence and semantically assess it; valid URLs/check strings alone cannot confirm.",
+        "Give every applicable claim an outcome, including not-attempted and unreachable.",
+        "Use stored facts only with visible unverified/stale warnings; update successful refresh only after the required assessment closes."
+      ],
+      "example": "A 304 or matching digest records representation status while last_successful_refresh remains unchanged until semantic review is complete.",
+      "failure_modes": [
+        "Search snapshots are not origin validation.",
+        "Dependency omissions can make a partial check appear complete."
+      ]
+    },
+    {
+      "id": "T_NATIVE_PRESENCE",
+      "title": "Preserve native and normalized evidence boundaries",
+      "claim_ids": [
+        "NORMALIZED_COUNTER_PRESENCE",
+        "SDK_FIELD_PRESENCE",
+        "ANTHROPIC_USAGE",
+        "BEDROCK_USAGE"
+      ],
+      "procedure": [
+        "Label raw-wire, provider-SDK, LiteLLM-normalized or unknown surface.",
+        "For known SDKs use tested nested field-presence metadata.",
+        "Preserve absent/null/observed-zero independently.",
+        "If a wrapper erased presence, keep numeric normalized evidence but mark native presence unknown.",
+        "Test mappings, SDK objects, normalized defaults and conflicting aliases."
+      ],
+      "example": "An omitted native cache field becoming normalized zero is normalized-only evidence, not a measured native miss.",
+      "failure_modes": [
+        "getattr None collapses absent/null.",
+        "model_dump/exclude_none can erase distinctions."
+      ]
+    },
+    {
+      "id": "T_BATCH_COVERAGE",
+      "title": "Collect batch lines without overriding opt-outs",
+      "claim_ids": [
+        "BATCH_USAGE_ENVELOPES",
+        "LITELLM_BATCH_LINES",
+        "LITELLM_CALLBACK_EXCLUSIONS"
+      ],
+      "procedure": [
+        "Separate submission/polling events from inference-line outcomes.",
+        "Enable a tested per-line observation surface when supported.",
+        "Join by explicit line identity and deduplicate repeated parts.",
+        "Preserve no-log/dynamic exclusions and state the unknown traffic denominator.",
+        "Keep unsuccessful batch billing rules scoped to the documented provider outcome."
+      ],
+      "example": "A repeated output-part delivery does not bill its line twice; a status-poll success is not an inference result.",
+      "failure_modes": [
+        "Absent line usage is unavailable.",
+        "Observer exclusions cannot be repaired by silently bypassing privacy settings."
+      ]
+    },
+    {
+      "id": "T_BENCHMARK_ISOLATION",
+      "title": "Prevent cross-arm cache contamination",
+      "claim_ids": [
+        "BENCHMARK_CROSS_CONTAMINATION",
+        "QUALITY_PAIRED",
+        "OPENAI_KEY_SCOPE",
+        "FIREWORKS_ISOLATION"
+      ],
+      "procedure": [
+        "Declare cache establishment and isolation before running conditions.",
+        "Do not concurrently run shared-prefix arms unless interference is measured.",
+        "Use only source-supported isolation controls or separate cold/warm periods.",
+        "Reset task state and disclose residual interference.",
+        "Keep own-overlap counterfactual estimates distinct from returned usage."
+      ],
+      "example": "Sequential documented cold/warm cohorts can be preferable to simultaneous arms sharing a prefix.",
+      "failure_modes": [
+        "Routing keys alone do not prove isolation.",
+        "Arm interference can masquerade as optimization."
+      ]
+    },
+    {
+      "id": "T_RAG_ORDERING_REVIEW",
+      "title": "Review cache-aware retrieved-evidence ordering",
+      "claim_ids": [
+        "RAG_TRIE_ORDERING",
+        "BENCHMARK_CROSS_CONTAMINATION",
+        "QUALITY_INDEPENDENCE"
+      ],
+      "procedure": [
+        "Confirm document identities, revisions and allowed trust scope.",
+        "Treat trie/recency residency as approximate, not provider state.",
+        "Propose an ordering candidate that preserves the selected evidence set.",
+        "Require explicit review for position/reranker changes.",
+        "Run representative paired grounded-quality and latency tests before adoption."
+      ],
+      "example": "CacheWeaver-style ordering is advisory until the application validates position effects and actual reuse.",
+      "failure_modes": [
+        "Unchanged evidence sets can produce different answers.",
+        "Low adjacent reuse leaves little benefit."
+      ]
+    },
+    {
+      "id": "T_SAFE_TRANSFORMATION",
+      "title": "Constrain accepted syntax-aware changes",
+      "claim_ids": [
+        "AST_BYTE_COORDINATES",
+        "CALL_ARGUMENT_ORDER",
+        "ATOMIC_REPLACE_SCOPE",
+        "REGRESSION_ASSERTIONS"
+      ],
+      "procedure": [
+        "Bind accepted proposal IDs to exact source digests and a narrow edit schema.",
+        "Reject opaque unpacking, duplicate keywords, unresolved callees and unsafe paths.",
+        "Translate UTF-8 AST columns correctly and preserve untouched bytes/comments/encoding.",
+        "Parse and compile staged files without claiming semantic or provider success.",
+        "Preflight files, journal per-file installation and verify actual restoration hashes.",
+        "Distinguish already-applied no-op from stale-source refusal."
+      ],
+      "example": "One accepted literal parameter insertion is staged beside its target; a failed second replace reports per-file rollback outcomes.",
+      "failure_modes": [
+        "Compile success is not runtime cache success.",
+        "Atomic per-file replacement is not a transaction."
+      ]
+    }
+  ]
+}

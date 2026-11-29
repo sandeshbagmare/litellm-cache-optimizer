@@ -1,0 +1,44 @@
+[build-system]
+requires = []
+build-backend = "_build_backend"
+backend-path = ["."]
+
+[project]
+name = "litellm-cache-optimizer"
+version = "0.1.0"
+description = "Evidence-driven LiteLLM prompt-cache auditing, observation and regression testing"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{name = "litellm-cache-optimizer contributors"}]
+dependencies = []
+
+[project.optional-dependencies]
+litellm = ["litellm"]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "build"]
+
+[project.scripts]
+cacheopt = "cacheopt.cli:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["live: deliberately enabled real-provider calls", "litellm: real installed-LiteLLM compatibility"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+# Historical AST experiments contain deliberately unresolved target bindings.
+extend-exclude = ["research"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src/cacheopt"]
+
+[[tool.mypy.overrides]]
+module = ["litellm.*"]
+ignore_missing_imports = true

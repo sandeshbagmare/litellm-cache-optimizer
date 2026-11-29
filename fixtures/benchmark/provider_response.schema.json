@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Project capture envelope schema only. This is not a provider response capture; real captures count is zero.",
+  "title": "Future independently collected provider response envelope",
+  "type": "object",
+  "required": ["origin", "provider", "model", "endpoint", "captured_at", "usage_format", "response"],
+  "properties": {
+    "origin": {"const": "recorded_provider"},
+    "provider": {"type": "string", "minLength": 1},
+    "model": {"type": "string", "minLength": 1},
+    "endpoint": {"type": "string", "minLength": 1},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "usage_format": {"type": "string", "minLength": 1},
+    "response": {"type": "object"}
+  }
+}

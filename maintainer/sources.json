@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-11-29",
+  "allowed_hosts": [
+    "agentskills.io",
+    "aistudio.google.com",
+    "api-docs.deepseek.com",
+    "arxiv.org",
+    "cheatsheetseries.owasp.org",
+    "developers.openai.com",
+    "docs.aws.amazon.com",
+    "docs.fireworks.ai",
+    "docs.github.com",
+    "docs.litellm.ai",
+    "docs.mistral.ai",
+    "docs.python.org",
+    "docs.scipy.org",
+    "docs.together.ai",
+    "docs.x.ai",
+    "github.com",
+    "html.spec.whatwg.org",
+    "json-schema.org",
+    "learn.microsoft.com",
+    "opentelemetry.io",
+    "platform.claude.com",
+    "prometheus.io",
+    "raw.githubusercontent.com",
+    "www.anthropic.com",
+    "www.itl.nist.gov",
+    "www.rfc-editor.org",
+    "www.w3.org"
+  ],
+  "sources": [
+    {
+      "id": "source-c86beef864f4",
+      "url": "https://developers.openai.com/api/docs/guides/prompt-caching",
+      "claim_ids": [
+        "OPENAI_PREFIX",
+        "OPENAI_KEY_SCOPE",
+        "OPENAI_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-bb2f50573361",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_input_text_param.py",
+      "claim_ids": [
+        "OPENAI_MARKERS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-dc3725f2c09d",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_create_params.py",
+      "claim_ids": [
+        "OPENAI_MODES",
+        "OPENAI_TTL"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-6b7e9c045845",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/responses/response_usage.py",
+      "claim_ids": [
+        "OPENAI_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-0a68fd66f3e2",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/types/chat/completion_create_params.py",
+      "claim_ids": [
+        "OPENAI_TTL"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-fda0a79b73f9",
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_control_ephemeral_param.py",
+      "claim_ids": [
+        "ANTHROPIC_MARKERS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-ac8e471341c1",
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/text_block_param.py",
+      "claim_ids": [
+        "ANTHROPIC_MARKERS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-9a3bbc4f637b",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "claim_ids": [
+        "ANTHROPIC_ORDER",
+        "ANTHROPIC_USAGE",
+        "ANTHROPIC_TTL_ORDER"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-9743bef70d46",
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/message_create_params.py",
+      "claim_ids": [
+        "ANTHROPIC_AUTOMATIC"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-bef5c4732240",
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/usage.py",
+      "claim_ids": [
+        "ANTHROPIC_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-30ed34ec8074",
+      "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/main/src/anthropic/types/cache_creation.py",
+      "claim_ids": [
+        "ANTHROPIC_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-76221bdc913c",
+      "url": "https://aistudio.google.com/docs/caching?generate-content=true",
+      "claim_ids": [
+        "GEMINI_GENERATE_CONTENT"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-4270dd5468be",
+      "url": "https://aistudio.google.com/api-reference/caching",
+      "claim_ids": [
+        "GEMINI_RESOURCE_SCOPE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-fa8ff5f50b8f",
+      "url": "https://aistudio.google.com/api-reference/generate-content",
+      "claim_ids": [
+        "GEMINI_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-414e6cafd94f",
+      "url": "https://aistudio.google.com/docs/caching",
+      "claim_ids": [
+        "GEMINI_INTERACTIONS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-3126e657ace0",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_CachePointBlock.html",
+      "claim_ids": [
+        "BEDROCK_MARKER"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-51dba37ebcda",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html",
+      "claim_ids": [
+        "BEDROCK_MARKER",
+        "BEDROCK_USAGE",
+        "BEDROCK_CUMULATIVE_MINIMUM"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-bd8135648cdb",
+      "url": "https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_TokenUsage.html",
+      "claim_ids": [
+        "BEDROCK_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-9f41ee2f9f51",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/chat-create-chat-completion",
+      "claim_ids": [
+        "AZURE_OPTIONS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-3a171a359ae7",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/rest/create-response",
+      "claim_ids": [
+        "AZURE_OPTIONS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-452b01de327b",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/prompt-caching",
+      "claim_ids": [
+        "AZURE_OPTIONS",
+        "AZURE_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-c52016d8cc14",
+      "url": "https://api-docs.deepseek.com/guides/responses_api/",
+      "claim_ids": [
+        "DEEPSEEK_CONTROLS",
+        "DEEPSEEK_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-00cab6db0b6b",
+      "url": "https://api-docs.deepseek.com/guides/kv_cache/",
+      "claim_ids": [
+        "DEEPSEEK_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-d5f14fa2d8ff",
+      "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/maximizing-cache-hits",
+      "claim_ids": [
+        "XAI_KEYS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-72911aef547a",
+      "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/best-practices",
+      "claim_ids": [
+        "XAI_KEYS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-e56927861559",
+      "url": "https://docs.x.ai/developers/advanced-api-usage/prompt-caching/usage-and-pricing",
+      "claim_ids": [
+        "XAI_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-56dc7a01f190",
+      "url": "https://docs.mistral.ai/inference/conversations/advanced/prompt-caching",
+      "claim_ids": [
+        "MISTRAL_KEY"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-85d41bd6d89e",
+      "url": "https://docs.fireworks.ai/guides/prompt-caching",
+      "claim_ids": [
+        "FIREWORKS_ISOLATION"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-a74b37a82ccb",
+      "url": "https://docs.together.ai/docs/inference/chat/prompt-caching.md",
+      "claim_ids": [
+        "TOGETHER_USAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-790f615ef5f9",
+      "url": "https://docs.litellm.ai/docs/tutorials/prompt_caching",
+      "claim_ids": [
+        "LITELLM_INJECTION"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-dc2e58ef1583",
+      "url": "https://docs.litellm.ai/docs/proxy/caching",
+      "claim_ids": [
+        "LITELLM_RESPONSE_CACHE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-41829ed142ad",
+      "url": "https://docs.litellm.ai/docs/observability/custom_callback",
+      "claim_ids": [
+        "LITELLM_CALLBACKS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-f11495bff932",
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/integrations/custom_logger.py",
+      "claim_ids": [
+        "LITELLM_CALLBACKS",
+        "LITELLM_BATCH_LINES"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-0712ffc466da",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/streaming",
+      "claim_ids": [
+        "OBSERVATION_CUMULATIVE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-953dba0851e1",
+      "url": "https://www.rfc-editor.org/rfc/rfc8785.html",
+      "claim_ids": [
+        "REGRESSION_BOUNDARY"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-8d06e350b1d7",
+      "url": "https://docs.python.org/3.14/library/hmac.html",
+      "claim_ids": [
+        "REGRESSION_HMAC"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-e2801d56d11b",
+      "url": "https://www.rfc-editor.org/rfc/rfc2104.html",
+      "claim_ids": [
+        "REGRESSION_HMAC"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-08d9930cb80a",
+      "url": "https://github.com/syrupy-project/syrupy",
+      "claim_ids": [
+        "REGRESSION_SNAPSHOTS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-36862e4c5f88",
+      "url": "https://docs.python.org/3.14/reference/simple_stmts.html#the-assert-statement",
+      "claim_ids": [
+        "REGRESSION_ASSERTIONS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-d8891c6ccda3",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "claim_ids": [
+        "TELEMETRY_EXCLUSIONS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-c2e91519a4c5",
+      "url": "https://opentelemetry.io/docs/specs/otel/error-handling/",
+      "claim_ids": [
+        "TELEMETRY_FAILURES"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-12b54ccec592",
+      "url": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents",
+      "claim_ids": [
+        "QUALITY_INDEPENDENCE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-6b6eea74ea74",
+      "url": "https://www.itl.nist.gov/div898/handbook/prc/section3/prc311.htm",
+      "claim_ids": [
+        "QUALITY_PAIRED"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-5164a379c52d",
+      "url": "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.bootstrap.html",
+      "claim_ids": [
+        "QUALITY_PAIRED"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-f47a21cc6a1c",
+      "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html",
+      "claim_ids": [
+        "SSE_FRAMING"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-a680b6e09679",
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/anthropic/chat/transformation.py",
+      "claim_ids": [
+        "NORMALIZED_COUNTER_PRESENCE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-437d3eb0abda",
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/llms/bedrock/chat/converse_transformation.py",
+      "claim_ids": [
+        "NORMALIZED_COUNTER_PRESENCE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-21c4c2043a22",
+      "url": "https://github.com/openai/openai-python#how-to-tell-whether-none-means-null-or-missing",
+      "claim_ids": [
+        "SDK_FIELD_PRESENCE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-0f0773f4c1ee",
+      "url": "https://raw.githubusercontent.com/openai/openai-python/main/src/openai/_models.py",
+      "claim_ids": [
+        "SDK_FIELD_PRESENCE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-54da17a685ad",
+      "url": "https://developers.openai.com/api/docs/guides/batch",
+      "claim_ids": [
+        "BATCH_USAGE_ENVELOPES"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-dbcb362197db",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "claim_ids": [
+        "BATCH_USAGE_ENVELOPES"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-4ec56071c8a2",
+      "url": "https://docs.litellm.ai/release_notes/v1.108.0/v1-108-0",
+      "claim_ids": [
+        "LITELLM_BATCH_LINES"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-6cfae70258ea",
+      "url": "https://raw.githubusercontent.com/BerriAI/litellm/main/litellm/litellm_core_utils/litellm_logging.py",
+      "claim_ids": [
+        "LITELLM_CALLBACK_EXCLUSIONS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-5e77fafcf443",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html#section-5.1",
+      "claim_ids": [
+        "SOURCE_ORIGIN_FRESHNESS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-b200c97863b4",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html#section-5.2.1",
+      "claim_ids": [
+        "SOURCE_ORIGIN_FRESHNESS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-393327818714",
+      "url": "https://www.w3.org/TR/prov-dm/#term-Derivation",
+      "claim_ids": [
+        "EVIDENCE_DEPENDENCY_COVERAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-0194e602dd19",
+      "url": "https://agentskills.io/specification#optional-directories",
+      "claim_ids": [
+        "EVIDENCE_DEPENDENCY_COVERAGE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-15b08367601b",
+      "url": "https://www.w3.org/TR/annotation-model/#text-quote-selector",
+      "claim_ids": [
+        "EVIDENCE_ANCHORS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-e4ef3ee01d5e",
+      "url": "https://www.w3.org/TR/annotation-model/#time-state",
+      "claim_ids": [
+        "EVIDENCE_ANCHORS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-b4a785d47100",
+      "url": "https://json-schema.org/draft/2020-12/json-schema-validation#section-7.2.1",
+      "claim_ids": [
+        "EVIDENCE_SCHEMA_LIMIT"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-0c281b826744",
+      "url": "https://arxiv.org/html/2611.22238v1",
+      "claim_ids": [
+        "BENCHMARK_CROSS_CONTAMINATION"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-101988d0cfcc",
+      "url": "https://arxiv.org/html/2606.19667v1",
+      "claim_ids": [
+        "RAG_TRIE_ORDERING"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-3acc5f700c91",
+      "url": "https://docs.python.org/3.14/library/ast.html",
+      "claim_ids": [
+        "AST_BYTE_COORDINATES"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-3e825b2e7054",
+      "url": "https://docs.python.org/3.14/library/tokenize.html",
+      "claim_ids": [
+        "AST_BYTE_COORDINATES"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-264cc5c15d14",
+      "url": "https://docs.python.org/3.14/reference/expressions.html#calls",
+      "claim_ids": [
+        "CALL_ARGUMENT_ORDER"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-1317183ac682",
+      "url": "https://docs.python.org/3.14/library/os.html#os.replace",
+      "claim_ids": [
+        "ATOMIC_REPLACE_SCOPE"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-d053981e1840",
+      "url": "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged",
+      "claim_ids": [
+        "APPEND_ONLY_CONTEXT"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-ec400e9e55dc",
+      "url": "https://developers.openai.com/api/docs/guides/reasoning",
+      "claim_ids": [
+        "APPEND_ONLY_CONTEXT"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-90f2bf11e4fb",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "claim_ids": [
+        "TOOL_STABILITY"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-5cd1aaa13981",
+      "url": "https://prometheus.io/docs/practices/alerting/",
+      "claim_ids": [
+        "ACTIONABLE_ALERTS"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-cacbfa3c3b30",
+      "url": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#use-conditional-requests",
+      "claim_ids": [
+        "CONDITIONAL_REFRESH"
+      ],
+      "baseline": null
+    },
+    {
+      "id": "source-c66735d7cd8b",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html",
+      "claim_ids": [
+        "CONDITIONAL_REFRESH"
+      ],
+      "baseline": null
+    }
+  ]
+}

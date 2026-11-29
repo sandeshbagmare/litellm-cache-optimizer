@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "litellm-cache-optimizer",
+  "version": "0.1.0",
+  "description": "Evidence-driven prompt-cache audit, review, observation and regression workflows"
+}
