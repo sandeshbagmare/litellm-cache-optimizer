@@ -1,3 +1,24 @@
 # Knowledge base index
 
-Research notes live in knowledge/notes; each must contain primary URLs, retrieval date, confidence, techniques, pitfalls and open leads.
+- [R01-anthropic](../knowledge/notes/R01-anthropic.md) ? research note, sourced confidence in note; pending synthesis.
+- [R02-openai](../knowledge/notes/R02-openai.md) ? research note, sourced confidence in note; pending synthesis.
+- [R02V-openai-lookup](../knowledge/notes/R02V-openai-lookup.md) ? research note, sourced confidence in note; pending synthesis.
+- [R03-google](../knowledge/notes/R03-google.md) ? research note, sourced confidence in note; pending synthesis.
+- [R04-cloud](../knowledge/notes/R04-cloud.md) ? research note, sourced confidence in note; pending synthesis.
+- [R04b-cloud-sdk](../knowledge/notes/R04b-cloud-sdk.md) ? research note, sourced confidence in note; pending synthesis.
+- [R05-other-providers](../knowledge/notes/R05-other-providers.md) ? research note, sourced confidence in note; pending synthesis.
+- [R05-qwen](../knowledge/notes/R05-qwen.md) ? research note, sourced confidence in note; pending synthesis.
+- [R06-litellm](../knowledge/notes/R06-litellm.md) ? research note, sourced confidence in note; pending synthesis.
+- [R06a-usage-check](../knowledge/notes/R06a-usage-check.md) ? research note, sourced confidence in note; pending synthesis.
+- [R07-packaging](../knowledge/notes/R07-packaging.md) ? research note, sourced confidence in note; pending synthesis.
+- [R08-measurement](../knowledge/notes/R08-measurement.md) ? research note, sourced confidence in note; pending synthesis.
+- [R09-oss-agents](../knowledge/notes/R09-oss-agents.md) ? research note, sourced confidence in note; pending synthesis.
+- [R09a-cline](../knowledge/notes/R09a-cline.md) ? research note, sourced confidence in note; pending synthesis.
+- [R10-papers](../knowledge/notes/R10-papers.md) ? research note, sourced confidence in note; pending synthesis.
+- [R10b-sglang-source](../knowledge/notes/R10b-sglang-source.md) ? research note, sourced confidence in note; pending synthesis.
+- [R11-adversarial](../knowledge/notes/R11-adversarial.md) ? research note, sourced confidence in note; pending synthesis.
+- [R12-architecture](../knowledge/notes/R12-architecture.md) ? research note, sourced confidence in note; pending synthesis.
+- [R12a-incremental](../knowledge/notes/R12a-incremental.md) ? research note, sourced confidence in note; pending synthesis.
+- [R13-runtime-verification](../knowledge/notes/R13-runtime-verification.md) ? research note, sourced confidence in note; pending synthesis.
+- [R14-maintainer](../knowledge/notes/R14-maintainer.md) ? research note, sourced confidence in note; pending synthesis.
+- [R14a-http-evidence](../knowledge/notes/R14a-http-evidence.md) ? research note, sourced confidence in note; pending synthesis.

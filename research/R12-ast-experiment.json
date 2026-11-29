@@ -1,0 +1,12 @@
+{
+  "kind": "local language experiment; no provider calls",
+  "python": "3.14.8",
+  "checks": {
+    "ast_offsets_are_utf8_bytes": true,
+    "unparse_discards_comments": true,
+    "same_source_call_different_runtime_prompts": true,
+    "json_default_depends_on_insertion_order": true,
+    "json_sort_keys_equal_for_string_keys": true
+  },
+  "limitations": "Controlled synthetic examples only. Does not establish provider cache behavior or prove any arbitrary transform safe."
+}

@@ -1,0 +1,31 @@
+{
+  "kind": "offline arithmetic experiment; NOT provider measurement",
+  "date": "2026-11-29",
+  "assertions_passed": 7,
+  "fixture_design": {
+    "calls": 20,
+    "cacheable_prefix_tokens": 8192,
+    "dynamic_suffix_tokens": 2048,
+    "baseline_input_tokens": 204800,
+    "optimized_read_tokens": 155648,
+    "optimized_write_tokens": 8192,
+    "optimized_ordinary_tokens": 40960,
+    "total_input_hit_fraction": 0.76,
+    "cacheable_hit_fraction": 0.95,
+    "illustrative_rates": {
+      "ordinary": 1,
+      "read": 0.1,
+      "write": 1.25
+    },
+    "optimized_weighted_tokens": "66764.80",
+    "illustrative_input_cost_reduction": "0.674"
+  },
+  "openai_mixed_ttl_example_usd": "0.01515",
+  "native_and_litellm_total_input_tokens": 100050,
+  "limitations": [
+    "No provider calls",
+    "No real provider cost measured",
+    "No latency improvement measured",
+    "Token sizes and rates are fixture parameters, not a provider guarantee"
+  ]
+}

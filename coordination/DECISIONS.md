@@ -2,3 +2,12 @@
 
 ## 2026-11-29 Bootstrap
 The user authorizes public repository and Pages publication. Use a new standalone directory in Documents: creating a directory directly below the home root failed, while Documents succeeded. Existing CLI GitHub authentication check failed with forbidden socket access; node fetch also failed. Check GCM, installed credentials and browser before concluding remote is unavailable. Never save tokens. Architecture remains undecided until research. Lead serializes coordination edits (agents return structured task updates in individual outputs) because all agents share one working directory. This preserves all contributions and avoids shared-file races.
+
+## 2026-11-29 Addendum 1 accepted
+Do not restart. Shipped skills/agents must re-open precise claim sources before provider advice, prefer live facts, record discrepancies, label stored fallback unverified if unreachable. Each results report lists verification outcomes; tests enforce links and steps. Maintainer monthly research refresh and its >=12-agent instructions are separate in maintainer/, excluded from installed plugin and Python distribution. GitHub Actions performs monthly source staleness check and issue creation; a changed page is not proof a claim changed. Last successful refresh remains never until verified full refresh actually succeeds.
+
+## Remote blockers observed
+GCM subprocess returned exit 128 and no credential. GH_TOKEN/GITHUB_TOKEN absent. CLI and node fetch HTTPS blocked by socket/network policy. CUA service reported native pipe missing. Do not request credentials or claim repository/Pages exist. Continue local repository, prepare complete publication workflow and retry available paths later.
+
+## 2026-11-29 Addendum 2 (latest duplicate authoritative)
+Add observability gateway+callback, registry usage normalization, local dashboard, exact scoped integration detection and verification, prefix/quality regression snapshots and existing-convention test guards. Latest addendum relaxes coverage: report/enforce coverage only where target already does; no new CI/framework in target repositories. Deterministic synthetic fixtures never labeled real recordings. Unknown usage remains null/unavailable and metrics never fail a model request. Hashes may reveal low entropy; choose keyed privacy-safe fingerprints. All optimization reports require measured cache and quality delta or unverified. No claim of every-provider exact integration without sources; fail closed and report unsupported modes.
