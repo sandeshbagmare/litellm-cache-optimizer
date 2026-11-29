@@ -20,7 +20,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import unquote, urlsplit
 
-from .seo import auxiliary_files, head_markup
+from .seo import REPOSITORY_URL, auxiliary_files, head_markup
 from .site import SCRIPT, STYLE
 from .site import render_page as _page
 
@@ -72,7 +72,10 @@ PROCEDURES = (
         (
             "Record repository root, requested scope and existing test runner/configuration from "
             "files and representative neighboring tests. Do not import or execute target code.",
-            "Run `cacheopt audit ./target --output ./run/audit.json` with output outside target. "
+            "Have an authorized runner execute `cacheopt audit ./target --output ./run/audit.json` "
+            "with output outside target. If this role lacks execution tools, hand off the exact "
+            "command and paths; report not_run until the actual artifacts return. Never infer "
+            "execution from a proposed command. "
             "Trace direct completion, Router, proxy and wrapper boundaries; distinguish symbolically "
             "known order from unresolved runtime values and hidden deployment aliases.",
             "Trace ordered tools, roles, examples, retrieved material, history mutations, "
@@ -318,6 +321,13 @@ PROCEDURES = (
             "Discover representative adjacent tests and the existing invocation. Declare "
             "whether the comparison is rendered UTF-8 bytes, outgoing body bytes or a "
             "structured representation, and identify the precise stable/dynamic boundary.",
+            "For adjacent-request diagnostics, optionally run `cacheopt prefix analyze "
+            "./run/requests.json --minimum-stable-token-share 0.75` over caller-declared "
+            "ordered segments. Each record requires a segments array with name, structural "
+            "path and value; token_count is optional caller-supplied data. Reports redact "
+            "values and allowlist labels. Missing counts make the threshold inconclusive "
+            "(exit 2), below-threshold results exit 1 and passing results exit 0. Projection "
+            "bytes and declared token share are not wire bytes, provider eligibility or hits.",
             "Create a private workspace key with `cacheopt keygen ./run/key.bin`. Generate "
             "a candidate using `cacheopt snapshot create ./run/prefix.bin --key-file "
             "./run/key.bin --scope local --output ./run/candidate.json`. Keep key, prompts "
@@ -971,6 +981,79 @@ def _details(title: str, body: str, *, content_id: str | None = None) -> str:
     return f"<details><summary>{html.escape(title)}</summary><div{identifier}>{content}</div></details>"
 
 
+def _reviewed_deep_dives(root: Path) -> list[tuple[str, str]]:
+    """A review attests to a specific source snapshot, never provider behavior."""
+    directory = root / "knowledge/deep-dive"
+    manifest = directory / "manifest.json"
+    if not manifest.exists():
+        return []
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    if (not isinstance(data, dict) or type(data.get("schema_version")) is not int
+            or data["schema_version"] != 1 or not isinstance(data.get("notes"), list)):
+        raise ValueError("Invalid deep-dive review manifest")
+    notes: list[tuple[str, str]] = []
+    seen: set[str] = set()
+    for row in data["notes"]:
+        if not isinstance(row, dict):
+            raise ValueError("Invalid deep-dive review entry")
+        slug = row.get("slug")
+        reviewer = row.get("reviewer")
+        if (not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug)
+                or slug == "index" or slug in seen
+                or not isinstance(reviewer, str) or not reviewer.strip()
+                or not isinstance(row.get("reviewed_at"), str)):
+            raise ValueError("Invalid deep-dive review metadata")
+        date.fromisoformat(row["reviewed_at"])
+        text = (directory / f"{slug}.md").read_text(encoding="utf-8")
+        if hashlib.sha256(text.encode()).hexdigest() != row.get("sha256"):
+            raise ValueError(f"Deep-dive review digest mismatch: {slug}")
+        if not text.startswith("# "):
+            raise ValueError(f"Deep-dive review needs a title: {slug}")
+        seen.add(slug)
+        notes.append((slug, text))
+    return notes
+
+
+def _deep_dive_html(text: str) -> str:
+    body = _markdown(text).replace('<table>', '<table class="deep-dive-table">')
+
+    def resolve(match: re.Match[str]) -> str:
+        target = html.unescape(match.group(1))
+        if "\\" in target:
+            raise ValueError("Unsafe local source link")
+        parts = urlsplit(target)
+        if parts.netloc and not parts.scheme:
+            raise ValueError("Unsafe local source link")
+        if parts.scheme or not parts.path:
+            return match.group(0)
+        local_path = unquote(parts.path)
+        if local_path.startswith("/") or "%" in local_path:
+            raise ValueError("Unsafe local source link")
+        path = posixpath.normpath(posixpath.join("knowledge/deep-dive", local_path))
+        if path == ".." or path.startswith("../"):
+            raise ValueError("Escaping local source link")
+        public_roots = {
+            "src", "tests", "fixtures", "benchmarks", "coordination", "maintainer",
+            "knowledge", "plugin", "docs", "upstream", ".claude-plugin",
+        }
+        if path.split("/", 1)[0] not in public_roots and path not in {
+            "README.md", "LICENSE", "AGENTS.md", "DESIGN.md", "PRODUCT.md",
+            "VALIDATION.md", "VALIDATION.json", "pyproject.toml",
+        }:
+            raise ValueError("Nonpublic local source link")
+        if path.startswith("knowledge/deep-dive/") and path.endswith(".md"):
+            destination = path.removeprefix("knowledge/deep-dive/")[:-3] + ".html"
+        elif path.startswith("knowledge/notes/") and path.endswith(".md"):
+            destination = "../research/" + path.removeprefix("knowledge/notes/")[:-3] + ".html"
+        else:
+            destination = f"{REPOSITORY_URL}/blob/main/{path}"
+        if parts.fragment:
+            destination += "#" + parts.fragment
+        return f'href="{html.escape(destination, quote=True)}"'
+
+    return re.sub(r'href="([^"]+)"', resolve, body)
+
+
 _BENCHMARK_IDS = ("smolagents", "aider", "openmanus", "agno", "mini-swe-agent")
 
 
@@ -1179,6 +1262,37 @@ def generated_files(root: Path) -> dict[str, bytes]:
         research.append(f"- [{title}](research/{note.name}) — SHA-256 {hashlib.sha256(payload).hexdigest()}")
         research_html.append(f'<li><a href="research/{note.stem}.html">{html.escape(title)}</a></li>')
     research_html.append("</ul>")
+    deep_dives = _reviewed_deep_dives(root)
+    if deep_dives:
+        entries = []
+        for slug, text in deep_dives:
+            title = text.partition("\n")[0]
+            title = title.removeprefix("# ")
+            body = ('<p><a href="index.html">Agent prompt caching deep dive</a></p>\n'
+                    + _deep_dive_html(text)
+                    + f'<p>Reviewed source snapshot: <a href="{REPOSITORY_URL}/blob/main/'
+                    f'knowledge/deep-dive/{slug}.md">source Markdown</a>. SHA-256 '
+                    f'<code>{hashlib.sha256(text.encode()).hexdigest()}</code>. '
+                    'Source review does not establish provider measurements.</p>')
+            page_path = f"deep-dive/{slug}.html"
+            put(f"docs/{page_path}", _page(
+                title, body, as_of=data["as_of"], prefix="../", has_benchmarks=has_benchmarks,
+                seo_head=head_markup(title, body, page_path=page_path),
+            ))
+            seo_pages.append(page_path)
+            entries.append(f'<li><a href="{slug}.html">{html.escape(title)}</a></li>')
+        title = "Agent prompt caching deep dive"
+        body = ('<h2 id="agent-prompt-caching-deep-dive">Agent prompt caching deep dive</h2>'
+                '<h3 id="scope">Evidence and scope</h3><p>Source reviews, '
+                'comparison notes and controlled local experiments. Provider cache hits, '
+                'realized cost, latency and answer quality remain unmeasured unless a note '
+                'explicitly supplies that evidence. Source-available and archived projects '
+                'are identified in the selection matrix.</p><ul>' + "".join(entries) + '</ul>')
+        put("docs/deep-dive/index.html", _page(
+            title, body, as_of=data["as_of"], prefix="../", has_benchmarks=has_benchmarks,
+            seo_head=head_markup(title, body, page_path="deep-dive/index.html"),
+        ))
+        seo_pages.append("deep-dive/index.html")
     put("docs/research.md", "\n".join(research) + "\n")
     put("docs/styles.css", STYLE.strip() + "\n")
     put("docs/site.js", SCRIPT.strip() + "\n")
@@ -1202,6 +1316,8 @@ def generated_files(root: Path) -> dict[str, bytes]:
             '<p>This creates audit/review artifacts and stops for decisions. No credentials are '
             'required for static analysis. No provider benefit is inferred from the audit.</p>',
             coverage_link,
+            ('<p><a href="deep-dive/index.html">Agent prompt caching: source reviews, '
+             'comparison and adoption guide</a></p>' if deep_dives else ""),
             _details("Installation and host identity checks", INSTALLATION + "\n" + MARKETPLACE),
             _details("Runnable source-assessment examples", _verification_reference(data)), '</section>',
             '<section id="workflows"><h2>Workflows</h2><p>Each focused guide starts with a '

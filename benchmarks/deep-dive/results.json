@@ -1,0 +1,2556 @@
+{
+  "created_at": "2026-11-29T20:38:45.763748+00:00",
+  "python_version": "3.14.8",
+  "checkout_commit": "fd00a1d0500556b4c7492574ac27f737997f2d76",
+  "source_sha256": {
+    "src/cacheopt/benchmark.py": "550399386b1432586e05b4671299661a5c201d2a2c31f55469dbff8598a67841",
+    "src/cacheopt/prefix.py": "047f3bace572228e23a45d616271519d7fc5d7148527894aa5eb3e7f91124075",
+    "fixtures/benchmark/protocol.json": "52a322542da11521d5824eae8a42326f421220786ce124fb68eae4d28e1cd58a",
+    "fixtures/benchmark/negative_controls.json": "5860d57114013716ed620ee676a7dcb5173bc5881b89cae3875c438307dc3e23"
+  },
+  "deterministic_payload_sha256": "b18a7933277eb0ba90fbaf096c0b5aa719eb9bde158517094d0862c2c872e31b",
+  "assertions_passed": 358,
+  "payload": {
+    "schema_version": 1,
+    "origin": "simulation",
+    "experiment": "DD17-v1",
+    "assumptions": {
+      "requests_per_arm": 20,
+      "prefix_units": 8192,
+      "dynamic_units": 2048,
+      "segment_units": {
+        "roles": 128,
+        "instructions": 4096,
+        "tools": 3968,
+        "task": 2048
+      },
+      "rates_per_million_mock_units": {
+        "ordinary": "1",
+        "read": "0.1",
+        "write": "1.25"
+      },
+      "cache_capacity": "unbounded",
+      "expiry": "none",
+      "write_readiness": "immediate",
+      "retries": 0
+    },
+    "counts": {
+      "factorial_arms": 8,
+      "factorial_pairs": 160,
+      "factorial_paired_interpreter_evaluations": 320,
+      "reference_pairs": 20,
+      "degraded_controls": 3,
+      "real_provider_calls": 0,
+      "real_response_fixtures": 0
+    },
+    "arms": [
+      {
+        "cache_policy": "off",
+        "prefix_order": "dynamic_first",
+        "partitions": 1,
+        "requests": 20,
+        "usage": {
+          "input_total": 204800,
+          "ordinary_input": 204800,
+          "cache_read": 0,
+          "cache_write": 0
+        },
+        "read_events": 0,
+        "write_events": 0,
+        "read_share_of_declared_prefix_units": 0.0,
+        "read_share_of_total_input_units": 0.0,
+        "adjacent_declared_stable_share": 0.0,
+        "quality": {
+          "pairs": 20,
+          "baseline_passed": 20,
+          "candidate_passed": 20
+        },
+        "illustrative_input_usd": "0.2048",
+        "illustrative_input_reduction": "0",
+        "records": [
+          {
+            "case_id": 0,
+            "pair_id": "fixture-00-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "b01b12c3f31540c404a06fbb08b7e61cda41e7e8cafbfaf25ce0b1a950c062e8",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 1,
+            "pair_id": "fixture-01-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "37a7672a36c0bb1b68e5121272c03d06b93b3dbdc6fad865f1f01fcbc4dd3d97",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 2,
+            "pair_id": "fixture-02-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "d03a1b572a01848959050fc5291d4828af1510abd00f1f70841fca97d0103f74",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 3,
+            "pair_id": "fixture-03-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "b4c9ac7526c9de8b63e29c14d3837e1130d1586d75a75fe764d810a352efd763",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 4,
+            "pair_id": "fixture-04-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "f0fe71054f91d90ff08c8069f17b26ba0f294f9775f39f923149937976289dbe",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 5,
+            "pair_id": "fixture-05-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "65664a242deb816c71418a3402b3f2e3349144f22ea9b3610b3bc908add7e5e6",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 6,
+            "pair_id": "fixture-06-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "892d708b91131c48d293bf9898ba6f6b04516275bb665884d035891750790589",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 7,
+            "pair_id": "fixture-07-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "28ca4feab8735a19f33ab40d6f5c6dc9ea15e09342b0cc8c7d01e08c4f785163",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 8,
+            "pair_id": "fixture-08-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "d963132988df2678585080924d9d49d98299a71fc01adf7e241f41a4325b0660",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 9,
+            "pair_id": "fixture-09-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "cae3e6975e81e2adfa81a4c28ae640a1af66b159691d7bf70baf6602f3d12895",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 10,
+            "pair_id": "fixture-10-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "741c71a73bfa71d3e62225871e2f01839bd2fb88edb4d9528b55381aa780d108",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 11,
+            "pair_id": "fixture-11-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "8335d41bf144c43087e2378ab6ac3a5381495512d8af9132d7392b9cb5dcd01d",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 12,
+            "pair_id": "fixture-12-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "983524b650bd98afb78452aedfc253941cf5e43fd5aaf2911bc61734f4b4c6bf",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 13,
+            "pair_id": "fixture-13-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "0690161404c0f7fa65d422fdc3b2d994d77b5b9a7c01ee56010a61bf0faa91a4",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 14,
+            "pair_id": "fixture-14-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "31a4d394188b38227dc8b740133c2c6b0a07ba7bb48a4842fcf36172b641a1e7",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 15,
+            "pair_id": "fixture-15-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "552fd99e427a09877ba4e15f18d61f9fbb17fe2399a47b488dfe1ecec479068d",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 16,
+            "pair_id": "fixture-16-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "255eeecf27a3e44b0e3951e48cec7b6bb7b0f1058f1fa861a6f124b3165b253a",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 17,
+            "pair_id": "fixture-17-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "7c053b721e50e075e133578b531ff58a136d21eb186095b916f4ce9cef8fb583",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 18,
+            "pair_id": "fixture-18-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "94b9d5495ed24347b4880260236f049f4efd33ad255faf12994587ac15f7c37b",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 19,
+            "pair_id": "fixture-19-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "e7e40b0b2e5a69ae03a81701c5b03b466df65341985e98e463f15b76acceb8a3",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          }
+        ]
+      },
+      {
+        "cache_policy": "off",
+        "prefix_order": "dynamic_first",
+        "partitions": 2,
+        "requests": 20,
+        "usage": {
+          "input_total": 204800,
+          "ordinary_input": 204800,
+          "cache_read": 0,
+          "cache_write": 0
+        },
+        "read_events": 0,
+        "write_events": 0,
+        "read_share_of_declared_prefix_units": 0.0,
+        "read_share_of_total_input_units": 0.0,
+        "adjacent_declared_stable_share": 0.0,
+        "quality": {
+          "pairs": 20,
+          "baseline_passed": 20,
+          "candidate_passed": 20
+        },
+        "illustrative_input_usd": "0.2048",
+        "illustrative_input_reduction": "0",
+        "records": [
+          {
+            "case_id": 0,
+            "pair_id": "fixture-00-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "b01b12c3f31540c404a06fbb08b7e61cda41e7e8cafbfaf25ce0b1a950c062e8",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 1,
+            "pair_id": "fixture-01-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "37a7672a36c0bb1b68e5121272c03d06b93b3dbdc6fad865f1f01fcbc4dd3d97",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 2,
+            "pair_id": "fixture-02-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "d03a1b572a01848959050fc5291d4828af1510abd00f1f70841fca97d0103f74",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 3,
+            "pair_id": "fixture-03-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "b4c9ac7526c9de8b63e29c14d3837e1130d1586d75a75fe764d810a352efd763",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 4,
+            "pair_id": "fixture-04-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "f0fe71054f91d90ff08c8069f17b26ba0f294f9775f39f923149937976289dbe",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 5,
+            "pair_id": "fixture-05-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "65664a242deb816c71418a3402b3f2e3349144f22ea9b3610b3bc908add7e5e6",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 6,
+            "pair_id": "fixture-06-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "892d708b91131c48d293bf9898ba6f6b04516275bb665884d035891750790589",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 7,
+            "pair_id": "fixture-07-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "28ca4feab8735a19f33ab40d6f5c6dc9ea15e09342b0cc8c7d01e08c4f785163",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 8,
+            "pair_id": "fixture-08-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "d963132988df2678585080924d9d49d98299a71fc01adf7e241f41a4325b0660",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 9,
+            "pair_id": "fixture-09-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "cae3e6975e81e2adfa81a4c28ae640a1af66b159691d7bf70baf6602f3d12895",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 10,
+            "pair_id": "fixture-10-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "741c71a73bfa71d3e62225871e2f01839bd2fb88edb4d9528b55381aa780d108",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 11,
+            "pair_id": "fixture-11-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "8335d41bf144c43087e2378ab6ac3a5381495512d8af9132d7392b9cb5dcd01d",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 12,
+            "pair_id": "fixture-12-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "983524b650bd98afb78452aedfc253941cf5e43fd5aaf2911bc61734f4b4c6bf",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 13,
+            "pair_id": "fixture-13-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "0690161404c0f7fa65d422fdc3b2d994d77b5b9a7c01ee56010a61bf0faa91a4",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 14,
+            "pair_id": "fixture-14-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "31a4d394188b38227dc8b740133c2c6b0a07ba7bb48a4842fcf36172b641a1e7",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 15,
+            "pair_id": "fixture-15-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "552fd99e427a09877ba4e15f18d61f9fbb17fe2399a47b488dfe1ecec479068d",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 16,
+            "pair_id": "fixture-16-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "255eeecf27a3e44b0e3951e48cec7b6bb7b0f1058f1fa861a6f124b3165b253a",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 17,
+            "pair_id": "fixture-17-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "7c053b721e50e075e133578b531ff58a136d21eb186095b916f4ce9cef8fb583",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 18,
+            "pair_id": "fixture-18-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "94b9d5495ed24347b4880260236f049f4efd33ad255faf12994587ac15f7c37b",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 19,
+            "pair_id": "fixture-19-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "e7e40b0b2e5a69ae03a81701c5b03b466df65341985e98e463f15b76acceb8a3",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          }
+        ]
+      },
+      {
+        "cache_policy": "off",
+        "prefix_order": "stable_first",
+        "partitions": 1,
+        "requests": 20,
+        "usage": {
+          "input_total": 204800,
+          "ordinary_input": 204800,
+          "cache_read": 0,
+          "cache_write": 0
+        },
+        "read_events": 0,
+        "write_events": 0,
+        "read_share_of_declared_prefix_units": 0.0,
+        "read_share_of_total_input_units": 0.0,
+        "adjacent_declared_stable_share": 0.8,
+        "quality": {
+          "pairs": 20,
+          "baseline_passed": 20,
+          "candidate_passed": 20
+        },
+        "illustrative_input_usd": "0.2048",
+        "illustrative_input_reduction": "0",
+        "records": [
+          {
+            "case_id": 0,
+            "pair_id": "fixture-00-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 1,
+            "pair_id": "fixture-01-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 2,
+            "pair_id": "fixture-02-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 3,
+            "pair_id": "fixture-03-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 4,
+            "pair_id": "fixture-04-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 5,
+            "pair_id": "fixture-05-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 6,
+            "pair_id": "fixture-06-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 7,
+            "pair_id": "fixture-07-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 8,
+            "pair_id": "fixture-08-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 9,
+            "pair_id": "fixture-09-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 10,
+            "pair_id": "fixture-10-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 11,
+            "pair_id": "fixture-11-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 12,
+            "pair_id": "fixture-12-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 13,
+            "pair_id": "fixture-13-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 14,
+            "pair_id": "fixture-14-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 15,
+            "pair_id": "fixture-15-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 16,
+            "pair_id": "fixture-16-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 17,
+            "pair_id": "fixture-17-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 18,
+            "pair_id": "fixture-18-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 19,
+            "pair_id": "fixture-19-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          }
+        ]
+      },
+      {
+        "cache_policy": "off",
+        "prefix_order": "stable_first",
+        "partitions": 2,
+        "requests": 20,
+        "usage": {
+          "input_total": 204800,
+          "ordinary_input": 204800,
+          "cache_read": 0,
+          "cache_write": 0
+        },
+        "read_events": 0,
+        "write_events": 0,
+        "read_share_of_declared_prefix_units": 0.0,
+        "read_share_of_total_input_units": 0.0,
+        "adjacent_declared_stable_share": 0.8,
+        "quality": {
+          "pairs": 20,
+          "baseline_passed": 20,
+          "candidate_passed": 20
+        },
+        "illustrative_input_usd": "0.2048",
+        "illustrative_input_reduction": "0",
+        "records": [
+          {
+            "case_id": 0,
+            "pair_id": "fixture-00-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 1,
+            "pair_id": "fixture-01-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 2,
+            "pair_id": "fixture-02-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 3,
+            "pair_id": "fixture-03-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 4,
+            "pair_id": "fixture-04-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 5,
+            "pair_id": "fixture-05-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 6,
+            "pair_id": "fixture-06-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 7,
+            "pair_id": "fixture-07-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 8,
+            "pair_id": "fixture-08-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 9,
+            "pair_id": "fixture-09-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 10,
+            "pair_id": "fixture-10-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 11,
+            "pair_id": "fixture-11-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 12,
+            "pair_id": "fixture-12-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 13,
+            "pair_id": "fixture-13-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 14,
+            "pair_id": "fixture-14-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 15,
+            "pair_id": "fixture-15-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 16,
+            "pair_id": "fixture-16-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 17,
+            "pair_id": "fixture-17-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 18,
+            "pair_id": "fixture-18-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 19,
+            "pair_id": "fixture-19-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 10240,
+              "cache_read": 0,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          }
+        ]
+      },
+      {
+        "cache_policy": "on",
+        "prefix_order": "dynamic_first",
+        "partitions": 1,
+        "requests": 20,
+        "usage": {
+          "input_total": 204800,
+          "ordinary_input": 40960,
+          "cache_read": 0,
+          "cache_write": 163840
+        },
+        "read_events": 0,
+        "write_events": 20,
+        "read_share_of_declared_prefix_units": 0.0,
+        "read_share_of_total_input_units": 0.0,
+        "adjacent_declared_stable_share": 0.0,
+        "quality": {
+          "pairs": 20,
+          "baseline_passed": 20,
+          "candidate_passed": 20
+        },
+        "illustrative_input_usd": "0.24576",
+        "illustrative_input_reduction": "-0.2",
+        "records": [
+          {
+            "case_id": 0,
+            "pair_id": "fixture-00-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "b01b12c3f31540c404a06fbb08b7e61cda41e7e8cafbfaf25ce0b1a950c062e8",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 1,
+            "pair_id": "fixture-01-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "37a7672a36c0bb1b68e5121272c03d06b93b3dbdc6fad865f1f01fcbc4dd3d97",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 2,
+            "pair_id": "fixture-02-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "d03a1b572a01848959050fc5291d4828af1510abd00f1f70841fca97d0103f74",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 3,
+            "pair_id": "fixture-03-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "b4c9ac7526c9de8b63e29c14d3837e1130d1586d75a75fe764d810a352efd763",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 4,
+            "pair_id": "fixture-04-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "f0fe71054f91d90ff08c8069f17b26ba0f294f9775f39f923149937976289dbe",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 5,
+            "pair_id": "fixture-05-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "65664a242deb816c71418a3402b3f2e3349144f22ea9b3610b3bc908add7e5e6",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 6,
+            "pair_id": "fixture-06-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "892d708b91131c48d293bf9898ba6f6b04516275bb665884d035891750790589",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 7,
+            "pair_id": "fixture-07-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "28ca4feab8735a19f33ab40d6f5c6dc9ea15e09342b0cc8c7d01e08c4f785163",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 8,
+            "pair_id": "fixture-08-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "d963132988df2678585080924d9d49d98299a71fc01adf7e241f41a4325b0660",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 9,
+            "pair_id": "fixture-09-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "cae3e6975e81e2adfa81a4c28ae640a1af66b159691d7bf70baf6602f3d12895",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 10,
+            "pair_id": "fixture-10-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "741c71a73bfa71d3e62225871e2f01839bd2fb88edb4d9528b55381aa780d108",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 11,
+            "pair_id": "fixture-11-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "8335d41bf144c43087e2378ab6ac3a5381495512d8af9132d7392b9cb5dcd01d",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 12,
+            "pair_id": "fixture-12-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "983524b650bd98afb78452aedfc253941cf5e43fd5aaf2911bc61734f4b4c6bf",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 13,
+            "pair_id": "fixture-13-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "0690161404c0f7fa65d422fdc3b2d994d77b5b9a7c01ee56010a61bf0faa91a4",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 14,
+            "pair_id": "fixture-14-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "31a4d394188b38227dc8b740133c2c6b0a07ba7bb48a4842fcf36172b641a1e7",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 15,
+            "pair_id": "fixture-15-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "552fd99e427a09877ba4e15f18d61f9fbb17fe2399a47b488dfe1ecec479068d",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 16,
+            "pair_id": "fixture-16-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "255eeecf27a3e44b0e3951e48cec7b6bb7b0f1058f1fa861a6f124b3165b253a",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 17,
+            "pair_id": "fixture-17-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "7c053b721e50e075e133578b531ff58a136d21eb186095b916f4ce9cef8fb583",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 18,
+            "pair_id": "fixture-18-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "94b9d5495ed24347b4880260236f049f4efd33ad255faf12994587ac15f7c37b",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 19,
+            "pair_id": "fixture-19-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "e7e40b0b2e5a69ae03a81701c5b03b466df65341985e98e463f15b76acceb8a3",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          }
+        ]
+      },
+      {
+        "cache_policy": "on",
+        "prefix_order": "dynamic_first",
+        "partitions": 2,
+        "requests": 20,
+        "usage": {
+          "input_total": 204800,
+          "ordinary_input": 40960,
+          "cache_read": 0,
+          "cache_write": 163840
+        },
+        "read_events": 0,
+        "write_events": 20,
+        "read_share_of_declared_prefix_units": 0.0,
+        "read_share_of_total_input_units": 0.0,
+        "adjacent_declared_stable_share": 0.0,
+        "quality": {
+          "pairs": 20,
+          "baseline_passed": 20,
+          "candidate_passed": 20
+        },
+        "illustrative_input_usd": "0.24576",
+        "illustrative_input_reduction": "-0.2",
+        "records": [
+          {
+            "case_id": 0,
+            "pair_id": "fixture-00-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "b01b12c3f31540c404a06fbb08b7e61cda41e7e8cafbfaf25ce0b1a950c062e8",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 1,
+            "pair_id": "fixture-01-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "37a7672a36c0bb1b68e5121272c03d06b93b3dbdc6fad865f1f01fcbc4dd3d97",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 2,
+            "pair_id": "fixture-02-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "d03a1b572a01848959050fc5291d4828af1510abd00f1f70841fca97d0103f74",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 3,
+            "pair_id": "fixture-03-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "b4c9ac7526c9de8b63e29c14d3837e1130d1586d75a75fe764d810a352efd763",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 4,
+            "pair_id": "fixture-04-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "f0fe71054f91d90ff08c8069f17b26ba0f294f9775f39f923149937976289dbe",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 5,
+            "pair_id": "fixture-05-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "65664a242deb816c71418a3402b3f2e3349144f22ea9b3610b3bc908add7e5e6",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 6,
+            "pair_id": "fixture-06-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "892d708b91131c48d293bf9898ba6f6b04516275bb665884d035891750790589",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 7,
+            "pair_id": "fixture-07-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "28ca4feab8735a19f33ab40d6f5c6dc9ea15e09342b0cc8c7d01e08c4f785163",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 8,
+            "pair_id": "fixture-08-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "d963132988df2678585080924d9d49d98299a71fc01adf7e241f41a4325b0660",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 9,
+            "pair_id": "fixture-09-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "cae3e6975e81e2adfa81a4c28ae640a1af66b159691d7bf70baf6602f3d12895",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 10,
+            "pair_id": "fixture-10-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "741c71a73bfa71d3e62225871e2f01839bd2fb88edb4d9528b55381aa780d108",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 11,
+            "pair_id": "fixture-11-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "8335d41bf144c43087e2378ab6ac3a5381495512d8af9132d7392b9cb5dcd01d",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 12,
+            "pair_id": "fixture-12-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "983524b650bd98afb78452aedfc253941cf5e43fd5aaf2911bc61734f4b4c6bf",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 13,
+            "pair_id": "fixture-13-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "0690161404c0f7fa65d422fdc3b2d994d77b5b9a7c01ee56010a61bf0faa91a4",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 14,
+            "pair_id": "fixture-14-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "31a4d394188b38227dc8b740133c2c6b0a07ba7bb48a4842fcf36172b641a1e7",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 15,
+            "pair_id": "fixture-15-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "552fd99e427a09877ba4e15f18d61f9fbb17fe2399a47b488dfe1ecec479068d",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 16,
+            "pair_id": "fixture-16-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "255eeecf27a3e44b0e3951e48cec7b6bb7b0f1058f1fa861a6f124b3165b253a",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 17,
+            "pair_id": "fixture-17-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "7c053b721e50e075e133578b531ff58a136d21eb186095b916f4ce9cef8fb583",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 18,
+            "pair_id": "fixture-18-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "94b9d5495ed24347b4880260236f049f4efd33ad255faf12994587ac15f7c37b",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 19,
+            "pair_id": "fixture-19-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "e7e40b0b2e5a69ae03a81701c5b03b466df65341985e98e463f15b76acceb8a3",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          }
+        ]
+      },
+      {
+        "cache_policy": "on",
+        "prefix_order": "stable_first",
+        "partitions": 1,
+        "requests": 20,
+        "usage": {
+          "input_total": 204800,
+          "ordinary_input": 40960,
+          "cache_read": 155648,
+          "cache_write": 8192
+        },
+        "read_events": 19,
+        "write_events": 1,
+        "read_share_of_declared_prefix_units": 0.95,
+        "read_share_of_total_input_units": 0.76,
+        "adjacent_declared_stable_share": 0.8,
+        "quality": {
+          "pairs": 20,
+          "baseline_passed": 20,
+          "candidate_passed": 20
+        },
+        "illustrative_input_usd": "0.0667648",
+        "illustrative_input_reduction": "0.674",
+        "records": [
+          {
+            "case_id": 0,
+            "pair_id": "fixture-00-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 1,
+            "pair_id": "fixture-01-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 2,
+            "pair_id": "fixture-02-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 3,
+            "pair_id": "fixture-03-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 4,
+            "pair_id": "fixture-04-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 5,
+            "pair_id": "fixture-05-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 6,
+            "pair_id": "fixture-06-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 7,
+            "pair_id": "fixture-07-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 8,
+            "pair_id": "fixture-08-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 9,
+            "pair_id": "fixture-09-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 10,
+            "pair_id": "fixture-10-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 11,
+            "pair_id": "fixture-11-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 12,
+            "pair_id": "fixture-12-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 13,
+            "pair_id": "fixture-13-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 14,
+            "pair_id": "fixture-14-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 15,
+            "pair_id": "fixture-15-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 16,
+            "pair_id": "fixture-16-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 17,
+            "pair_id": "fixture-17-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 18,
+            "pair_id": "fixture-18-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 19,
+            "pair_id": "fixture-19-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          }
+        ]
+      },
+      {
+        "cache_policy": "on",
+        "prefix_order": "stable_first",
+        "partitions": 2,
+        "requests": 20,
+        "usage": {
+          "input_total": 204800,
+          "ordinary_input": 40960,
+          "cache_read": 147456,
+          "cache_write": 16384
+        },
+        "read_events": 18,
+        "write_events": 2,
+        "read_share_of_declared_prefix_units": 0.9,
+        "read_share_of_total_input_units": 0.72,
+        "adjacent_declared_stable_share": 0.8,
+        "quality": {
+          "pairs": 20,
+          "baseline_passed": 20,
+          "candidate_passed": 20
+        },
+        "illustrative_input_usd": "0.0761856",
+        "illustrative_input_reduction": "0.628",
+        "records": [
+          {
+            "case_id": 0,
+            "pair_id": "fixture-00-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 1,
+            "pair_id": "fixture-01-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 0,
+              "cache_write": 8192
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 2,
+            "pair_id": "fixture-02-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 3,
+            "pair_id": "fixture-03-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 4,
+            "pair_id": "fixture-04-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 5,
+            "pair_id": "fixture-05-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 6,
+            "pair_id": "fixture-06-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 7,
+            "pair_id": "fixture-07-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 8,
+            "pair_id": "fixture-08-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 9,
+            "pair_id": "fixture-09-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 10,
+            "pair_id": "fixture-10-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 11,
+            "pair_id": "fixture-11-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 12,
+            "pair_id": "fixture-12-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 13,
+            "pair_id": "fixture-13-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 14,
+            "pair_id": "fixture-14-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 15,
+            "pair_id": "fixture-15-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 16,
+            "pair_id": "fixture-16-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 17,
+            "pair_id": "fixture-17-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 18,
+            "pair_id": "fixture-18-state-0",
+            "partition": 0,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          },
+          {
+            "case_id": 19,
+            "pair_id": "fixture-19-state-0",
+            "partition": 1,
+            "mock_prefix_sha256": "98adb930cf72622cf67229fcbcacafed40a270a76d0612192664050ac63ff187",
+            "usage": {
+              "input_total": 10240,
+              "ordinary_input": 2048,
+              "cache_read": 8192,
+              "cache_write": 0
+            },
+            "baseline_quality_passed": true,
+            "candidate_quality_passed": true
+          }
+        ]
+      }
+    ],
+    "negative_controls": [
+      {
+        "fault": "missing_instruction",
+        "quality_passed": false,
+        "cache_threshold_passed": true,
+        "accepted": false,
+        "eligible_hit_rate": 0.95,
+        "minimum_hit_rate": 0.9,
+        "checks": {
+          "roles": true,
+          "instructions": false,
+          "tools": true,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": false
+        },
+        "cache_evidence": "same favorable simulated counters; no live measurement"
+      },
+      {
+        "fault": "missing_tool",
+        "quality_passed": false,
+        "cache_threshold_passed": true,
+        "accepted": false,
+        "eligible_hit_rate": 0.95,
+        "minimum_hit_rate": 0.9,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": false,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": false
+        },
+        "cache_evidence": "same favorable simulated counters; no live measurement"
+      },
+      {
+        "fault": "reordered_tools",
+        "quality_passed": false,
+        "cache_threshold_passed": true,
+        "accepted": false,
+        "eligible_hit_rate": 0.95,
+        "minimum_hit_rate": 0.9,
+        "checks": {
+          "roles": true,
+          "instructions": true,
+          "tools": false,
+          "task": true,
+          "declared_mock_tokens": true,
+          "output_and_tool_arguments": true
+        },
+        "cache_evidence": "same favorable simulated counters; no live measurement"
+      }
+    ],
+    "unavailable": {
+      "provider_input_cost_usd": null,
+      "output_cost_usd": null,
+      "provider_latency_ms": null,
+      "production_answer_quality": null
+    }
+  }
+}

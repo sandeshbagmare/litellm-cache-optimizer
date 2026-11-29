@@ -12,7 +12,17 @@ from contextlib import closing
 from pathlib import Path
 from typing import Any
 
-from . import benchmark, capabilities, dashboard, evidence, regression, routing, scanner, transform
+from . import (
+    benchmark,
+    capabilities,
+    dashboard,
+    evidence,
+    prefix,
+    regression,
+    routing,
+    scanner,
+    transform,
+)
 from .common import read_json, utc_now, write_json
 from .observer import Observer
 from .reports import results_html, review_html
@@ -296,6 +306,10 @@ def _dispatch(args: argparse.Namespace) -> int:
     elif command == "normalize":
         result = normalize_usage(read_json(args.input), args.provider, args.usage_format,
                                  args.provenance)
+    elif command == "prefix":
+        result = prefix.analyze_requests(
+            _rows(read_json(args.input), "records"), args.minimum_stable_token_share
+        )
     elif command == "keygen":
         result = _keygen(args.path)
     elif command == "benchmark":
@@ -323,6 +337,8 @@ def _dispatch(args: argparse.Namespace) -> int:
         return 0 if result["complete"] else 2
     if command == "benchmark":
         return 0 if result.get("passed", result.get("status") == "completed") else 1
+    if command == "prefix":
+        return int(result["exit_code"])
     if command == "rollback":
         return 0 if result["status"] == "rolled_back" else 1
     return int(result.get("exit_code", 0))
@@ -378,6 +394,13 @@ def _parser() -> argparse.ArgumentParser:
     normalize.add_argument("--usage-format", default="auto")
     normalize.add_argument("--provenance", default="unknown")
     _output(normalize)
+    prefix_command = commands.add_parser("prefix", help="Analyze declared request-prefix stability.")
+    prefix_subcommands = prefix_command.add_subparsers(dest="prefix_command", required=True)
+    analyze = prefix_subcommands.add_parser("analyze")
+    analyze.add_argument("input", type=Path, help="JSON array, or object containing a records array.")
+    analyze.add_argument("--minimum-stable-token-share", type=float,
+                         help="Fail CI when any adjacent pair falls below this caller-counted share.")
+    _output(analyze)
     observe = commands.add_parser("observe")
     observe.add_argument("input", type=Path)
     observe.add_argument("--database", required=True, type=Path)

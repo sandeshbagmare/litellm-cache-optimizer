@@ -1,0 +1,53 @@
+{
+  "checked_at": "2026-11-29T21:11:27.644720+00:00",
+  "basis": "coordination/reviews/DD21-permalinks.json",
+  "digest_encoding": "UTF-8 text with universal newlines normalized to LF; not raw CRLF working-file bytes",
+  "method": "Bounded anchor corrections from independently downloaded physical line counts. No downloads or experiment reruns.",
+  "repairs": [
+    {
+      "note": "knowledge\\deep-dive\\cline.md",
+      "old_sha256": "a67409daffd88f05ad69c52f2002bd60b45105db7f7d2ba795c6a3589b83d721",
+      "new_sha256": "b03d1e7db77e1b9a0361994c0f574c4787c3ff9437cd2686a666a6cb1707b590",
+      "replacements": [
+        [
+          "`system/index.ts`, lines 1\u201310",
+          "`system/index.ts`, lines 1\u20139"
+        ],
+        [
+          "/system/index.ts#L1-L10",
+          "/system/index.ts#L1-L9"
+        ]
+      ]
+    },
+    {
+      "note": "knowledge\\deep-dive\\opencode.md",
+      "old_sha256": "4ff00924cc6aa8c5b4c900fd06af92afb4e20743afd5592cfa090b8c5d81f95c",
+      "new_sha256": "792993fa6f9f0f6a88e4d4c213c0e2903994ab41dd922de54161545e29322598",
+      "replacements": [
+        [
+          "/cache-policy.ts#L204-L253",
+          "/cache-policy.ts#L204-L249"
+        ],
+        [
+          "/cache-policy.ts#L232-L253",
+          "/cache-policy.ts#L232-L249"
+        ]
+      ]
+    },
+    {
+      "note": "knowledge\\deep-dive\\invalidation.md",
+      "old_sha256": "68e51f11511e623d07e60a27f22364ed7624497b3d39ecc2f311186449ab4d58",
+      "new_sha256": "4b6460c7d9eacacc58ae0c2e53670f7e77c78e1b89bb3f638809dad791728b9f",
+      "replacements": [
+        [
+          "/caching/gemini.ts#L3-L48",
+          "/caching/gemini.ts#L3-L47"
+        ],
+        [
+          "/core/base/common.ts#L75-L90",
+          "/core/base/common.ts#L75-L88"
+        ]
+      ]
+    }
+  ]
+}

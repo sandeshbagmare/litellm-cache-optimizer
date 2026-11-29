@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DD17: reproducible mock… | LiteLLM Cache Optimizer</title>
+<link rel="canonical" href="https://sandeshbagmare.github.io/litellm-cache-optimizer/deep-dive/head-to-head.html">
+<link rel="describedby" href="https://sandeshbagmare.github.io/litellm-cache-optimizer/llms.txt" type="text/plain">
+<meta name="description" content="Agent prompt caching deep dive">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DD17: reproducible mock… | LiteLLM Cache Optimizer">
+<meta name="twitter:description" content="Agent prompt caching deep dive">
+<meta name="twitter:image" content="https://sandeshbagmare.github.io/litellm-cache-optimizer/assets/social-card.png">
+<meta name="twitter:image:alt" content="LiteLLM Cache Optimizer. Optimize reuse. Preserve behavior. Evidence-driven prompt caching.">
+<meta property="og:title" content="DD17: reproducible mock… | LiteLLM Cache Optimizer">
+<meta property="og:description" content="Agent prompt caching deep dive">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sandeshbagmare.github.io/litellm-cache-optimizer/deep-dive/head-to-head.html">
+<meta property="og:site_name" content="LiteLLM Cache Optimizer">
+<meta property="og:image" content="https://sandeshbagmare.github.io/litellm-cache-optimizer/assets/social-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LiteLLM Cache Optimizer. Optimize reuse. Preserve behavior. Evidence-driven prompt caching.">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://sandeshbagmare.github.io/litellm-cache-optimizer/#website","url":"https://sandeshbagmare.github.io/litellm-cache-optimizer/","name":"LiteLLM Cache Optimizer","description":"A local audit, review and observation workflow with scoped source evidence, reversible changes and independent quality checks."},{"@type":"SoftwareSourceCode","@id":"https://github.com/sandeshbagmare/litellm-cache-optimizer#source","name":"LiteLLM Cache Optimizer","codeRepository":"https://github.com/sandeshbagmare/litellm-cache-optimizer","programmingLanguage":"Python","license":"https://github.com/sandeshbagmare/litellm-cache-optimizer/blob/main/LICENSE"},{"@type":"WebPage","@id":"https://sandeshbagmare.github.io/litellm-cache-optimizer/deep-dive/head-to-head.html#webpage","url":"https://sandeshbagmare.github.io/litellm-cache-optimizer/deep-dive/head-to-head.html","name":"DD17: reproducible mock\u2026 | LiteLLM Cache Optimizer","description":"Agent prompt caching deep dive","isPartOf":{"@id":"https://sandeshbagmare.github.io/litellm-cache-optimizer/#website"},"about":{"@id":"https://github.com/sandeshbagmare/litellm-cache-optimizer#source"},"breadcrumb":{"@id":"https://sandeshbagmare.github.io/litellm-cache-optimizer/deep-dive/head-to-head.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://sandeshbagmare.github.io/litellm-cache-optimizer/deep-dive/head-to-head.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Overview","item":"https://sandeshbagmare.github.io/litellm-cache-optimizer/"},{"@type":"ListItem","position":2,"name":"DD17: reproducible mock head-to-head and economics","item":"https://sandeshbagmare.github.io/litellm-cache-optimizer/deep-dive/head-to-head.html"}]}]}</script><link rel="stylesheet" href="../styles.css"><script src="../site.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a><div class="docs-topbar" data-docs-chrome><div class="docs-topbar-inner"><button id="docs-menu-toggle" type="button" aria-label="Toggle navigation" aria-controls="docs-navigation" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="docs-brand" href="../index.html">LiteLLM Cache Optimizer</a><a class="docs-repository" href="https://github.com/sandeshbagmare/litellm-cache-optimizer">GitHub</a></div></div><button class="docs-backdrop" id="docs-backdrop" type="button" aria-label="Close navigation" tabindex="-1" data-docs-chrome></button><div class="docs-shell"><header class="docs-intro"><div class="docs-context">Evidence-driven prompt caching</div><h1>Optimize reuse. Preserve behavior.</h1><p class="intro">A local audit, review and observation workflow with scoped source evidence, reversible changes and independent quality checks.</p><nav id="docs-navigation" class="docs-sidebar" aria-label="Main navigation" data-page-kind="research"><div class="primary-links"><a href="../index.html">Overview</a><a href="../index.html#workflows">Workflows</a><a href="../index.html#techniques">Techniques</a><a href="../index.html#claims">Claims</a><a href="../index.html#research" aria-current="location">Research</a><a href="../benchmarks/index.html" data-docs-chrome>Benchmarks</a></div></nav></header><aside id="docs-toc" class="docs-toc" aria-label="On this page" data-docs-chrome><details open><summary>On this page</summary><ol><li class="toc-level-2"><a href="#dd17-reproducible-mock-head-to-head-and-economics">DD17: reproducible mock head-to-head and economics</a></li><li class="toc-level-3"><a href="#what-this-comparison-answers">What this comparison answers</a></li><li class="toc-level-3"><a href="#frozen-protocol-and-controls">Frozen protocol and controls</a></li><li class="toc-level-3"><a href="#reproduce-from-the-repository-root">Reproduce from the repository root</a></li><li class="toc-level-3"><a href="#executed-results">Executed results</a></li><li class="toc-level-3"><a href="#economics-assumptions-and-break-even">Economics: assumptions and break-even</a></li><li class="toc-level-3"><a href="#next-experiments-and-acceptance-boundaries">Next experiments and acceptance boundaries</a></li><li class="toc-level-3"><a href="#evidence-and-provenance-register">Evidence and provenance register</a></li></ol></details></aside><main id="main"><p><a href="index.html">Agent prompt caching deep dive</a></p>
+<h2 id="dd17-reproducible-mock-head-to-head-and-economics">DD17: reproducible mock head-to-head and economics</h2>
+<p>Status: completed offline experiment; provider performance unmeasured. Inspected and executed <strong>2026-11-30</strong>. No paid provider calls, provider credentials, account inspection, dependency installation, product-code changes, or upstream agent benchmarks are part of this experiment.</p>
+<h3 id="what-this-comparison-answers">What this comparison answers</h3>
+<p>This is a head-to-head of <strong>declared cache strategies inside a synthetic model</strong>, not a ranking of Cline, Codex, OpenCode, Aider, or providers. It tests whether the accounting and quality gates respond correctly when cache enablement, placement of changing material, and cache partitions change independently. Confidence is high for the locally reproduced deterministic counts; external validity for provider behavior, prices, tokenization, or answer quality is unestablished.</p>
+<p>The existing reference benchmark remains useful but answers a narrower question. <code>src/cacheopt/benchmark.py:run_benchmark</code> pairs twenty deterministic order tasks, forces caching off in the baseline, and enables it in the optimized arm. Its <code>_usage</code> receives a digest of only roles/instructions/tools and does not inspect <code>segment_order</code>. Therefore the reference alone cannot attribute its gain to prefix reordering, routing, TTL, or an actual cache-control parameter. Its interpreter does not call an LLM. The separately opted-in live probe is not invoked here.</p>
+<p>The DD17 reproduction below leaves those implementations intact, reuses their public fixture/interpreter/quality APIs, and adds an explicitly synthetic prefix/partition model only in this document. <code>src/cacheopt/prefix.py:analyze_requests</code> independently checks the declared adjacent-segment prefix. The JSON evidence contains counts and digests rather than request contents.</p>
+<h3 id="frozen-protocol-and-controls">Frozen protocol and controls</h3>
+<p>Every arm evaluates the same twenty scheduled tasks, IDs 0–19, in order, with the same initial empty task state, roles, complete ordered instructions, complete ordered tool schemas, task inputs, and independently expected fixture outcomes. Each candidate is paired with a fresh ordinary-only fixture evaluation for that task. Cache state is new for every arm; no arm can warm another. No output/response cache is present: every candidate executes the interpreter even on a simulated prefix hit.</p>
+<div class="table-scroll"><table class="deep-dive-table">
+<tr><th>Factor</th><th>Levels</th><th>Exact meaning in this mock</th></tr>
+<tr><td>Cache policy</td><td><code>off</code>, <code>on</code></td><td>Off performs no reads or writes. On admits a fixed first 8,192-unit prefix and immediately makes a successful cold write available. This models enablement, not a provider&#x27;s marker/TTL/admission API.</td></tr>
+<tr><td>Prefix order</td><td><code>dynamic_first</code>, <code>stable_first</code></td><td>The supplied <code>segment_order</code> determines the order of the declared segment projection. Changing task data either precedes or follows the stable roles/instructions/tools material. No actual role priority, tool order, or instruction text is changed.</td></tr>
+<tr><td>Routing</td><td><code>one_partition</code>, <code>two_partitions</code></td><td>Route index is 0, or <code>case_id % 2</code>. Each partition owns an independent key set. Both use the same interpreter, rates, and task semantics; this is partition fragmentation, not a LiteLLM Router/deployment test.</td></tr>
+</table></div>
+<p>The 10,240 input units per request are <strong>declared mock units</strong>: roles 128, instructions 4,096, tools 3,968, task 2,048. The first three sum to 8,192. The units are not obtained by tokenizing the text. A cache key hashes the names, retained unit spans, and complete values of segments intersecting the first 8,192 declared units. Partial segments are opaque identity spans, not tokenized substrings. This simplification suffices for this corpus because stable values do not change and the first dynamic segment changes on every task; it does not model reuse within a segment.</p>
+<p>Consequently, stable-first has one cache key per used partition; dynamic-first has twenty distinct cache keys. Each enabled cold event writes 8,192 units, each enabled warm event reads 8,192, and the remaining 2,048 are ordinary input. A disabled event bills all 10,240 as ordinary input. No expiration, eviction, capacity limit, concurrent write race, write delay, prefix growth, retry, failed attempt, fallback, tool-round history, or provider minimum/granularity is simulated. Route membership is declared, never discovered from a provider.</p>
+<p>Quality is an independent hard gate: all ordered fixture invariants and expected output/tool arguments must pass. The existing three degraded controls remove an instruction, remove a required tool, or reorder tools; each must be rejected even while receiving favorable simulated cache counters. In particular, reordered tools can preserve the interpreter&#x27;s output but still fail the ordered-schema check. The evaluator deliberately does not treat the abstract <code>segment_order</code> list as an application semantic invariant; successful equality here cannot establish that rearranging real prompts is safe.</p>
+<p>The script installs a Python audit hook that rejects socket operations, imports no optional provider package, and calls neither the live probe nor a network tool. Its only explicit result-file write is the named JSON artifact; ordinary Python import bytecode caching can also occur. This is a guard on this reproduction&#x27;s Python process, not an operating-system sandbox or a general guarantee about arbitrary subprocesses.</p>
+<h3 id="reproduce-from-the-repository-root">Reproduce from the repository root</h3>
+<p>The fenced block is the complete additional harness; no new installed command or product module is required. PowerShell invocation using the existing local virtual environment:</p>
+<pre><code>@&#x27;
+from pathlib import Path
+note = Path(&quot;knowledge/deep-dive/head-to-head.md&quot;).read_text(encoding=&quot;utf-8&quot;)
+code = note.split(&quot;&lt;!-- DD17-REPRODUCTION --&gt;\n```python\n&quot;, 1)[1].split(&quot;\n```&quot;, 1)[0]
+exec(compile(code, &quot;DD17-documentation-harness&quot;, &quot;exec&quot;))
+&#x27;@ | .\.venv\Scripts\python.exe -S -</code></pre>
+<p>&lt;!-- DD17-REPRODUCTION --&gt;</p>
+<pre><code>import hashlib
+import itertools
+import json
+import platform
+import subprocess
+import sys
+from datetime import datetime, timezone
+from decimal import Decimal
+from pathlib import Path
+
+ROOT = Path.cwd()
+assert (ROOT / &quot;src/cacheopt/benchmark.py&quot;).is_file(), &quot;Run from the repository root.&quot;
+
+def deny_network(event, arguments):
+    if event.startswith(&quot;socket.&quot;):
+        raise RuntimeError(&quot;DD17 reproduction forbids Python socket operations.&quot;)
+
+sys.addaudithook(deny_network)
+sys.path.insert(0, str(ROOT / &quot;src&quot;))
+from cacheopt.benchmark import (
+    evaluate_mock_quality, mock_completion, mock_request, run_benchmark,
+)
+from cacheopt.prefix import analyze_requests
+
+N, P, D = 20, 8192, 2048
+UNITS = {&quot;roles&quot;: 128, &quot;instructions&quot;: 4096, &quot;tools&quot;: 3968, &quot;task&quot;: D}
+LABELS = {&quot;roles&quot;: &quot;system&quot;, &quot;instructions&quot;: &quot;instructions&quot;,
+          &quot;tools&quot;: &quot;tools&quot;, &quot;task&quot;: &quot;current_turn&quot;}
+RATES = {&quot;ordinary&quot;: Decimal(&quot;1&quot;), &quot;read&quot;: Decimal(&quot;0.1&quot;), &quot;write&quot;: Decimal(&quot;1.25&quot;)}
+checks = []
+
+def check(condition, label):
+    if not condition:
+        raise AssertionError(label)
+    checks.append(label)
+
+def encoded(value):
+    return json.dumps(value, ensure_ascii=True, separators=(&quot;,&quot;, &quot;:&quot;),
+                      allow_nan=False).encode(&quot;utf-8&quot;)
+
+def fingerprint(request):
+    remaining, spans = P, []
+    for name in request[&quot;segment_order&quot;]:
+        taken = min(UNITS[name], remaining)
+        if taken:
+            spans.append([name, taken, request[name]])
+        remaining -= taken
+        if remaining == 0:
+            break
+    check(remaining == 0, &quot;fixed mock prefix fully represented&quot;)
+    return hashlib.sha256(encoded(spans)).hexdigest()
+
+reference = run_benchmark()
+golden = json.loads((ROOT / &quot;fixtures/benchmark/protocol.json&quot;).read_text(encoding=&quot;utf-8&quot;))
+for condition in (&quot;baseline&quot;, &quot;optimized&quot;):
+    for bucket, expected in golden[f&quot;expected_{condition}&quot;].items():
+        check(reference[&quot;cache&quot;][condition][bucket] == expected, &quot;reference golden bucket&quot;)
+    check(reference[&quot;cost&quot;][f&quot;{condition}_input_usd&quot;] ==
+          golden[f&quot;expected_{condition}_input_usd&quot;], &quot;reference golden input cost&quot;)
+check(reference[&quot;counts&quot;][&quot;real_provider_calls&quot;] == 0, &quot;reference made no provider calls&quot;)
+check(all(not row[&quot;accepted&quot;] for row in reference[&quot;negative_controls&quot;]),
+      &quot;all degraded controls rejected&quot;)
+
+arms = []
+for enabled, stable_first, partitions in itertools.product((False, True), (False, True), (1, 2)):
+    stores = [set() for _ in range(partitions)]
+    totals = {name: 0 for name in (&quot;input_total&quot;, &quot;ordinary_input&quot;, &quot;cache_read&quot;, &quot;cache_write&quot;)}
+    records, captures = [], []
+    baseline_passed = candidate_passed = read_events = write_events = 0
+    for case_id in range(N):
+        baseline = mock_request(case_id, optimized=False)
+        candidate = mock_request(case_id, optimized=stable_first)
+        baseline_ok = evaluate_mock_quality(baseline, mock_completion(baseline))[&quot;passed&quot;]
+        candidate_ok = evaluate_mock_quality(candidate, mock_completion(candidate))[&quot;passed&quot;]
+        baseline_passed += baseline_ok
+        candidate_passed += candidate_ok
+        route = case_id % partitions
+        key = fingerprint(candidate)
+        hit = enabled and key in stores[route]
+        read, write = (P if hit else 0), (P if enabled and not hit else 0)
+        if enabled:
+            stores[route].add(key)
+        ordinary = P + D - read - write
+        usage = {&quot;input_total&quot;: P + D, &quot;ordinary_input&quot;: ordinary,
+                 &quot;cache_read&quot;: read, &quot;cache_write&quot;: write}
+        check(sum(usage[name] for name in (&quot;ordinary_input&quot;, &quot;cache_read&quot;, &quot;cache_write&quot;))
+              == usage[&quot;input_total&quot;], &quot;disjoint buckets conserve input units&quot;)
+        for name in totals:
+            totals[name] += usage[name]
+        read_events += hit
+        write_events += write &gt; 0
+        records.append({&quot;case_id&quot;: case_id, &quot;pair_id&quot;: f&quot;fixture-{case_id:02d}-state-0&quot;,
+                        &quot;partition&quot;: route, &quot;mock_prefix_sha256&quot;: key, &quot;usage&quot;: usage,
+                        &quot;baseline_quality_passed&quot;: baseline_ok,
+                        &quot;candidate_quality_passed&quot;: candidate_ok})
+        captures.append({&quot;segments&quot;: [
+            {&quot;name&quot;: LABELS[name], &quot;path&quot;: &quot;/&quot; + LABELS[name],
+             &quot;value&quot;: candidate[name], &quot;token_count&quot;: UNITS[name]}
+            for name in candidate[&quot;segment_order&quot;]]})
+    prefix_report = analyze_requests(captures)
+    shares = [row[&quot;cacheable_token_share&quot;] for row in prefix_report[&quot;comparisons&quot;]]
+    check(set(shares) == ({0.8} if stable_first else {0.0}), &quot;declared prefix shares&quot;)
+    check(baseline_passed == candidate_passed == N, &quot;all paired fixture outcomes pass&quot;)
+    expected_writes = (partitions if stable_first else N) if enabled else 0
+    expected_reads = N - expected_writes if enabled else 0
+    check((write_events, read_events) == (expected_writes, expected_reads),
+          &quot;factorial schedule has exact cold and warm event counts&quot;)
+    cost = sum(Decimal(totals[bucket]) * RATES[rate] for bucket, rate in (
+        (&quot;ordinary_input&quot;, &quot;ordinary&quot;), (&quot;cache_read&quot;, &quot;read&quot;), (&quot;cache_write&quot;, &quot;write&quot;)
+    )) / Decimal(1_000_000)
+    baseline_cost = Decimal(N * (P + D)) * RATES[&quot;ordinary&quot;] / Decimal(1_000_000)
+    arms.append({&quot;cache_policy&quot;: &quot;on&quot; if enabled else &quot;off&quot;,
+                 &quot;prefix_order&quot;: &quot;stable_first&quot; if stable_first else &quot;dynamic_first&quot;,
+                 &quot;partitions&quot;: partitions, &quot;requests&quot;: N, &quot;usage&quot;: totals,
+                 &quot;read_events&quot;: read_events, &quot;write_events&quot;: write_events,
+                 &quot;read_share_of_declared_prefix_units&quot;: totals[&quot;cache_read&quot;] / (N * P),
+                 &quot;read_share_of_total_input_units&quot;: totals[&quot;cache_read&quot;] / totals[&quot;input_total&quot;],
+                 &quot;adjacent_declared_stable_share&quot;: shares[0],
+                 &quot;quality&quot;: {&quot;pairs&quot;: N, &quot;baseline_passed&quot;: baseline_passed,
+                             &quot;candidate_passed&quot;: candidate_passed},
+                 &quot;illustrative_input_usd&quot;: str(cost),
+                 &quot;illustrative_input_reduction&quot;: str(1 - cost / baseline_cost),
+                 &quot;records&quot;: records})
+
+expected_costs = [&quot;0.2048&quot;] * 4 + [&quot;0.24576&quot;, &quot;0.24576&quot;, &quot;0.0667648&quot;, &quot;0.0761856&quot;]
+check([Decimal(arm[&quot;illustrative_input_usd&quot;]) for arm in arms] ==
+      list(map(Decimal, expected_costs)), &quot;all eight expected Decimal costs&quot;)
+check(len(arms) == 8 and sum(arm[&quot;quality&quot;][&quot;pairs&quot;] for arm in arms) == 160,
+      &quot;eight arms and 160 complete factorial pairs&quot;)
+payload = {&quot;schema_version&quot;: 1, &quot;origin&quot;: &quot;simulation&quot;, &quot;experiment&quot;: &quot;DD17-v1&quot;,
+           &quot;assumptions&quot;: {&quot;requests_per_arm&quot;: N, &quot;prefix_units&quot;: P, &quot;dynamic_units&quot;: D,
+                           &quot;segment_units&quot;: UNITS, &quot;rates_per_million_mock_units&quot;:
+                           {name: str(rate) for name, rate in RATES.items()},
+                           &quot;cache_capacity&quot;: &quot;unbounded&quot;, &quot;expiry&quot;: &quot;none&quot;,
+                           &quot;write_readiness&quot;: &quot;immediate&quot;, &quot;retries&quot;: 0},
+           &quot;counts&quot;: {&quot;factorial_arms&quot;: 8, &quot;factorial_pairs&quot;: 160,
+                      &quot;factorial_paired_interpreter_evaluations&quot;: 320,
+                      &quot;reference_pairs&quot;: 20, &quot;degraded_controls&quot;: 3,
+                      &quot;real_provider_calls&quot;: 0, &quot;real_response_fixtures&quot;: 0},
+           &quot;arms&quot;: arms, &quot;negative_controls&quot;: reference[&quot;negative_controls&quot;],
+           &quot;unavailable&quot;: {&quot;provider_input_cost_usd&quot;: None, &quot;output_cost_usd&quot;: None,
+                           &quot;provider_latency_ms&quot;: None, &quot;production_answer_quality&quot;: None}}
+source_files = (&quot;src/cacheopt/benchmark.py&quot;, &quot;src/cacheopt/prefix.py&quot;,
+                &quot;fixtures/benchmark/protocol.json&quot;, &quot;fixtures/benchmark/negative_controls.json&quot;)
+result = {&quot;created_at&quot;: datetime.now(timezone.utc).isoformat(),
+          &quot;python_version&quot;: platform.python_version(),
+          &quot;checkout_commit&quot;: subprocess.run([&quot;git&quot;, &quot;rev-parse&quot;, &quot;HEAD&quot;], cwd=ROOT,
+                                            check=True, capture_output=True, text=True).stdout.strip(),
+          &quot;source_sha256&quot;: {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest()
+                            for name in source_files},
+          &quot;deterministic_payload_sha256&quot;: hashlib.sha256(encoded(payload)).hexdigest(),
+          &quot;assertions_passed&quot;: len(checks), &quot;payload&quot;: payload}
+output = ROOT / &quot;artifacts/deep-dive/dd17-head-to-head.json&quot;
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(json.dumps(result, indent=2, allow_nan=False) + &quot;\n&quot;, encoding=&quot;utf-8&quot;)
+print(json.dumps({name: result[name] for name in
+                  (&quot;python_version&quot;, &quot;deterministic_payload_sha256&quot;, &quot;assertions_passed&quot;)}))
+print(output.relative_to(ROOT).as_posix())</code></pre>
+<p>Run the existing independent fixture checks without the live/installed-LiteLLM cases:</p>
+<pre><code>.\.venv\Scripts\python.exe -m pytest -q tests/test_benchmark.py tests/test_prefix.py tests/test_routing.py -m &quot;not live and not litellm&quot;</code></pre>
+<p>The optional <code>litellm</code> marker exercises installed-package wiring against a loopback fake upstream. It is excluded here to keep the comparison standard-library-only and is not evidence of provider cache behavior. The <code>live</code> case is excluded explicitly. The eight-arm harness is a document reproduction with assertions, not a new pytest module or installed public API.</p>
+<h3 id="executed-results">Executed results</h3>
+<p>Every row is twenty requests and 204,800 total mock input units. Writes/reads are event counts as well as disjoint unit buckets. Zero reads under policy off are assigned by that policy, not inferred from omitted usage. All 160 factorial pairs passed their fixture invariants; every candidate still executed its current task.</p>
+<div class="table-scroll"><table class="deep-dive-table">
+<tr><th>Cache</th><th>Order</th><th>Partitions</th><th>Write / read events</th><th>Write units</th><th>Read units</th><th>Ordinary units</th><th>Read / declared prefix units</th><th>Read / all input</th><th>Illustrative input USD</th><th>Reduction vs off</th></tr>
+<tr><td>off</td><td>dynamic first</td><td>1</td><td>0 / 0</td><td>0</td><td>0</td><td>204,800</td><td>0%</td><td>0%</td><td>0.2048</td><td>0%</td></tr>
+<tr><td>off</td><td>dynamic first</td><td>2</td><td>0 / 0</td><td>0</td><td>0</td><td>204,800</td><td>0%</td><td>0%</td><td>0.2048</td><td>0%</td></tr>
+<tr><td>off</td><td>stable first</td><td>1</td><td>0 / 0</td><td>0</td><td>0</td><td>204,800</td><td>0%</td><td>0%</td><td>0.2048</td><td>0%</td></tr>
+<tr><td>off</td><td>stable first</td><td>2</td><td>0 / 0</td><td>0</td><td>0</td><td>204,800</td><td>0%</td><td>0%</td><td>0.2048</td><td>0%</td></tr>
+<tr><td>on</td><td>dynamic first</td><td>1</td><td>20 / 0</td><td>163,840</td><td>0</td><td>40,960</td><td>0%</td><td>0%</td><td>0.24576</td><td>-20%</td></tr>
+<tr><td>on</td><td>dynamic first</td><td>2</td><td>20 / 0</td><td>163,840</td><td>0</td><td>40,960</td><td>0%</td><td>0%</td><td>0.24576</td><td>-20%</td></tr>
+<tr><td>on</td><td>stable first</td><td>1</td><td>1 / 19</td><td>8,192</td><td>155,648</td><td>40,960</td><td>95%</td><td>76%</td><td>0.0667648</td><td>67.4%</td></tr>
+<tr><td>on</td><td>stable first</td><td>2</td><td>2 / 18</td><td>16,384</td><td>147,456</td><td>40,960</td><td>90%</td><td>72%</td><td>0.0761856</td><td>62.8%</td></tr>
+</table></div>
+<p>The adjacent declared stable share is 80% for all nineteen stable-first transitions and 0% for all nineteen dynamic-first transitions, regardless of cache enablement or route schedule. That is a prefix-analysis result, not a provider cache-hit rate. In enabled stable-first arms, warm-only read share of the fixed prefix is 100%; the table includes every cold write. Dynamic-first never has a repeated admitted prefix, so its warm-only ratio is unavailable rather than a claim of 100% after removing all requests.</p>
+<p>This model has three deliberately visible consequences: enablement alone can increase illustrative cost by 20%; a stable prefix has no cache effect when policy is off; and splitting identical stable content across two private partitions adds one write and loses one read. That final change adds 0.0094208 illustrative USD, reducing savings by 4.6 percentage points. It is not evidence that real routing necessarily fragments a provider cache or that session affinity guarantees reuse.</p>
+<p>The reference&#x27;s independent degraded controls all retain its 95% simulated prefix-read share, but <strong>0/3 are accepted</strong>. Removing the instruction or required tool also changes the deterministic outcome; reversing tools leaves the fixture outcome unchanged but fails ordered request-schema equality. Cache metrics and output-only equality cannot override that failure.</p>
+<h4 id="run-evidence">Run evidence</h4>
+<ul>
+<li>JSON output: the reproduction writes <code>artifacts/deep-dive/dd17-head-to-head.json</code>; the byte-identical <a href="https://github.com/sandeshbagmare/litellm-cache-optimizer/blob/main/benchmarks/deep-dive/results.json">published evidence</a> is retained in the tracked benchmark tree. The deterministic payload excludes time, Python version, checkout identity and source hashes so it can be compared across repeat runs.</li>
+<li>Executed twice with Python 3.14.8; <strong>358 assertions passed on each run</strong> and both produced deterministic payload SHA-256 <code>b18a7933277eb0ba90fbaf096c0b5aa719eb9bde158517094d0862c2c872e31b</code>. The second execution was at <code>2026-11-29T20:38:45.763748+00:00</code> (2026-11-30 in the local Asia/Calcutta timezone). The JSON was read back, its payload digest recomputed, and every recorded source hash matched the current file bytes.</li>
+<li>The source-file hashes pin <code>benchmark.py</code>, <code>prefix.py</code> and both protocol/control fixture files; the recorded checkout <code>fd00a1d0500556b4c7492574ac27f737997f2d76</code> alone is insufficient while the parent task&#x27;s working tree contains ongoing changes.</li>
+<li>Existing focused offline tests: 88 passed, 2 deselected, on Python 3.14.8; exit 0. One pytest-cache permission warning occurred while writing <code>.pytest_cache/v/cache/nodeids</code>. No test failure was suppressed.</li>
+<li>No provider latency, first-token timing, throughput, production quality score, invoice, real cache read/write, real response capture, or measured provider savings exists for this run. Those fields remain null. Local interpreter timing from the reference is not reported as inference latency.</li>
+</ul>
+<h3 id="economics-assumptions-and-break-even">Economics: assumptions and break-even</h3>
+<p>All currency amounts above are illustrative <strong>input-only arithmetic</strong>, not a price snapshot. The fixture rates are ordinary <code>u = 1</code>, read <code>r = 0.1</code>, write <code>w = 1.25</code> USD per million mock units. Outputs, reasoning output, tools, storage, service tiers, residency, long-context pricing, failed/retried attempts and explicit warming traffic are not priced; their absence from the fixture is not evidence of a real zero charge. No output-cost assumption is needed to compute the displayed input line item; comparing total bills would require those missing components.</p>
+<p>For <code>N</code> requests, fixed prefix <code>P</code>, suffix <code>D</code>, and <code>K</code> cold admission events, the declared enabled policy has:</p>
+<pre><code>ordinary = N D
+write    = K P
+read     = (N - K) P
+off input cost = N(P + D) u / 1,000,000
+on input cost  = [N D u + K P w + (N - K) P r] / 1,000,000
+input saving   = P [N(u - r) - K(w - r)] / 1,000,000</code></pre>
+<p>With the same positive suffix cost in both arms and <code>u &gt; r</code>, enabled caching is strictly cheaper only when <code>N/K &gt; (w-r)/(u-r)</code>, approximately <strong>1.2778 requests per cold admission</strong> under these rates. An evenly reused cache key therefore needs at least two uses. Equivalently, the warm-read event fraction must exceed <code>(w-u)/(w-r)</code>, approximately <strong>21.74%</strong>. These are algebraic break-even conditions for this mock tariff, not operating advice or universal provider thresholds. Exact equality is break-even, not a saving.</p>
+<p>The two-route stable-first condition has <code>K=2</code>, not one. Dynamic-first has <code>K=N</code>: each unique prefix pays a write premium without earning a read discount. Expiration, eviction or a write-readiness race could increase the number of cold events in a future model, but none was measured here. Additional storage, warming and retry costs would need their own explicit terms before a real break-even conclusion.</p>
+<h3 id="next-experiments-and-acceptance-boundaries">Next experiments and acceptance boundaries</h3>
+<p>The existing fixtures provide a regression starting point, not enough evidence to rank real agents. A future request-boundary extension should pin each upstream agent/version and serializer, use a task-appropriate synthetic corpus, and separately test stable/volatile metadata placement, tool-list changes, JSON serialization, multi-turn tool results, history growth/compaction and a wrapper stripping a marker. First demonstrate that the candidate preserves roles, instructions, permissions and intended task outcomes; do not move user text into privileged messages for cache stability. Keep the resulting wire-byte/prefix/marker assertions distinct from provider performance claims.</p>
+<p>TTL, concurrency and routing studies need additional declared dimensions rather than deductions from this table: a fake monotonic clock around expiry, capacity/eviction state, delayed write visibility, concurrent cold submissions, retries/fallback attempt records, and affinity versus shared/private storage. Reproduce the same base schedule and report every cold event, failure and unknown. These are proposed extensions; they were not executed by DD17.</p>
+<p>A paid-provider head-to-head would be a separate authorized experiment. It would require pinned model/deployment/endpoint and SDK/LiteLLM versions, a current verified price/capability snapshot, observed native usage with provenance and completeness, response caching disabled or separately tagged, isolated or otherwise documented cold/warm conditions, paired application-specific quality trials, and a bounded explicit call/spend policy. Randomized paired blocks, repetitions across independent sessions and uncertainty belong to that stochastic experiment; this exact deterministic arithmetic has no meaningful provider confidence interval or latency p95. The reference live probe by itself is neither such a quality evaluation nor an enforced dollar cap.</p>
+<h3 id="evidence-and-provenance-register">Evidence and provenance register</h3>
+<p>All evidence here is <strong>local primary repository evidence inspected 2026-11-30</strong>, or explicitly declared experiment policy/arithmetic. No new external factual claim, provider documentation claim, price, or hosted-service guarantee is introduced; therefore no external refresh is implied.</p>
+<div class="table-scroll"><table class="deep-dive-table">
+<tr><th>Evidence</th><th>Support</th><th>Confidence and limit</th></tr>
+<tr><td><code>src/cacheopt/benchmark.py</code>, <code>examples/benchmark_mock_llm.py</code></td><td>Fixed reference accounting; interpreter; ordered invariant and outcome checks; separate opt-in live path.</td><td>High for inspected local implementation; it is not a provider emulator. Source hash in artifact.</td></tr>
+<tr><td><code>fixtures/benchmark/protocol.json</code>, <code>negative_controls.json</code>, <code>provider_response.schema.json</code>, fixture README</td><td>Golden counts/rates; three negative controls; schema-only future capture envelope.</td><td>High for fixture contract; genuine provider capture count remains zero.</td></tr>
+<tr><td><code>tests/test_benchmark.py</code></td><td>Bucket conservation, exact Decimal results, repeatability, no optional-provider import on offline path, paid-path guard cases.</td><td>Fresh focused run above; synthetic and guard tests do not validate live behavior.</td></tr>
+<tr><td><code>src/cacheopt/prefix.py</code>, <code>tests/test_prefix.py</code></td><td>Adjacent caller-declared projection and unit-share analysis; raw values excluded from report.</td><td>High for checked local behavior; not wire bytes/tokenizer/cache eligibility.</td></tr>
+<tr><td><code>src/cacheopt/routing.py</code>, <code>tests/test_routing.py</code></td><td>Source/config inventory is distinguished from observation; synthetic provenance cannot become live route evidence.</td><td>Fresh focused tests; DD17 does not exercise a real router or final provider transport.</td></tr>
+<tr><td>This harness and <code>artifacts/deep-dive/dd17-head-to-head.json</code></td><td>Eight independent mock conditions; per-task disjoint buckets/partitions/quality; deterministic digest and assertions.</td><td>High for reproduced model and arithmetic only. No product-code/test change.</td></tr>
+<tr><td><code>knowledge/notes/R08-measurement.md</code>, <code>R19-regression.md</code>, <code>R20-quality.md</code>; <code>benchmarks/public-repos/REPORT.md</code></td><td>Existing measurement/quality policy and offline request-boundary precedent.</td><td>Context only; prior research claims are not fresh external verification or new DD17 provider results.</td></tr>
+</table></div><p>Reviewed source snapshot: <a href="https://github.com/sandeshbagmare/litellm-cache-optimizer/blob/main/knowledge/deep-dive/head-to-head.md">source Markdown</a>. SHA-256 <code>b33267015ff0009fbd7ee2d674e2b8cba5037e5f8f94ef13b27f2e7d37506cce</code>. Source review does not establish provider measurements.</p></main><footer class="docs-footer">Stored knowledge as-of 2026-11-29. Reverify applicable primary sources for each run. Synthetic evidence is not a provider measurement.</footer></div></body></html>

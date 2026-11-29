@@ -25,6 +25,7 @@
 <pre><code>cacheopt optimize ./target --output-dir ./run</code></pre>
 <p>This creates audit/review artifacts and stops for decisions. No credentials are required for static analysis. No provider benefit is inferred from the audit.</p>
 <p><a href="research/V01-user-verification-2026-11-29.html">All 28 techniques: coverage and verification (2026-11-29)</a></p>
+<p><a href="deep-dive/index.html">Agent prompt caching: source reviews, comparison and adoption guide</a></p>
 <details><summary>Installation and host identity checks</summary><div><h3 id="installation-and-host-identity-checks-installation-and-host-validation">Installation and host validation</h3>
 <p>The Python CLI and instruction subtree are separate deliverables. Install the Python project in an explicitly selected environment; optional LiteLLM is only needed for that integration. The plugin is self-contained: copy/distribute the entire <code>plugin/</code> subtree, including references. Never install only a SKILL.md and discard its local references.</p>
 <h4 id="installation-and-host-identity-checks-sourced-host-layouts">Sourced host layouts</h4>
@@ -141,7 +142,7 @@ cacheopt review ./run/audit.json --verification ./run/verification.json --output
 <h4 id="cacheopt-audit-audit-prompt-cache-opportunities-procedure">Procedure</h4>
 <ol>
 <li>Record repository root, requested scope and existing test runner/configuration from files and representative neighboring tests. Do not import or execute target code.</li>
-<li>Run <code>cacheopt audit ./target --output ./run/audit.json</code> with output outside target. Trace direct completion, Router, proxy and wrapper boundaries; distinguish symbolically known order from unresolved runtime values and hidden deployment aliases.</li>
+<li>Have an authorized runner execute <code>cacheopt audit ./target --output ./run/audit.json</code> with output outside target. If this role lacks execution tools, hand off the exact command and paths; report not_run until the actual artifacts return. Never infer execution from a proposed command. Trace direct completion, Router, proxy and wrapper boundaries; distinguish symbolically known order from unresolved runtime values and hidden deployment aliases.</li>
 <li>Trace ordered tools, roles, examples, retrieved material, history mutations, timestamps, retries and compaction. Classify global/tenant/session/per-call volatility and mark the exact source locations and unobservable segments.</li>
 <li>Describe stable-first layering as a review proposal. Preserve instruction priority, selected evidence, tenant authorization and tool permissions. Never claim static analysis reconstructs arbitrary provider-bound bytes or proves a hit.</li>
 <li>Attach applicable claim IDs, source assessment status, correctness risk and a concrete next capture/test to each finding. Leave all source, tests, baselines, dependencies, CI and coverage settings untouched.</li>
@@ -704,6 +705,7 @@ observer.close()</code></pre>
 <h4 id="cacheopt-regression-guard-exact-prefixes-and-approved-baselines-procedure">Procedure</h4>
 <ol>
 <li>Discover representative adjacent tests and the existing invocation. Declare whether the comparison is rendered UTF-8 bytes, outgoing body bytes or a structured representation, and identify the precise stable/dynamic boundary.</li>
+<li>For adjacent-request diagnostics, optionally run <code>cacheopt prefix analyze ./run/requests.json --minimum-stable-token-share 0.75</code> over caller-declared ordered segments. Each record requires a segments array with name, structural path and value; token_count is optional caller-supplied data. Reports redact values and allowlist labels. Missing counts make the threshold inconclusive (exit 2), below-threshold results exit 1 and passing results exit 0. Projection bytes and declared token share are not wire bytes, provider eligibility or hits.</li>
 <li>Create a private workspace key with <code>cacheopt keygen ./run/key.bin</code>. Generate a candidate using <code>cacheopt snapshot create ./run/prefix.bin --key-file ./run/key.bin --scope local --output ./run/candidate.json</code>. Keep key, prompts and sensitive traces out of reports/version control.</li>
 <li>Review the candidate and sanitized rationale through existing repository review controls. Approve separately with <code>cacheopt snapshot approve ./run/candidate.json --output ./run/baseline.json --reason reviewed</code>. A reason/flag does not identify a human reviewer. Never auto-bless a baseline from apply or check.</li>
 <li>Run <code>cacheopt snapshot check ./run/baseline.json ./run/prefix.bin --key-file ./run/key.bin --scope local</code>. Missing/mismatched baselines must fail. Extend existing assertions with one-space, Unicode, CRLF, tool-order and same/cross-session fixtures; excluded suffix variation should pass the declared prefix check.</li>

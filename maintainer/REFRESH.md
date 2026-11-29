@@ -37,6 +37,18 @@ adversarial verification. Follow new leads and citations, recording why any are
 dismissed. Separate fresh verification is required for changed or high-impact
 cache semantics, key/routing behavior, and generated skill usability.
 
+The coding-agent and adversarial areas also own the [deep-dive source
+index](../knowledge/deep-dive/repository-selection.md), its
+`knowledge/deep-dive/manifest.json` review snapshots, and the
+[follow-up checklist](../knowledge/deep-dive/maintainer-follow-up.md). Recheck
+repository identity, analyzed commit, license and archive status; trace changed
+prompt builders through final provider adapters and marker budgets. Keep
+catalog, response, transport and provider-prefix caches separate. Hash equality
+detects unchanged bytes; it does not renew semantic verification. Changed notes
+need an independent review and new manifest hash before generation can publish
+them. Re-run the documented mock experiment only when its protocol, fixtures or
+source dependencies change, and retain provider metrics as unmeasured.
+
 ## Evidence and coverage
 
 Enumerate every canonical claim and referenced claim dependency before checking.

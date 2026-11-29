@@ -273,7 +273,7 @@ def test_ready_report_preserves_all_old_articles_and_mirrors_exact_source_bytes(
                 old_article = re.search(rb'<main\b[^>]*>(.*?)</main>', previous, re.S)
                 new_article = re.search(rb'<main\b[^>]*>(.*?)</main>', files[path], re.S)
                 assert old_article and new_article and old_article.group(1) == new_article.group(1)
-                prefix = "../" if path.startswith("docs/research/") else ""
+                prefix = "../" if path.startswith(("docs/research/", "docs/deep-dive/")) else ""
                 link = (f'<a href="{prefix}benchmarks/index.html" data-docs-chrome>Benchmarks</a>'
                         .encode())
                 assert files[path].replace(link, b"") == previous

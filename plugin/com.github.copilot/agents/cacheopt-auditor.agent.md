@@ -70,7 +70,7 @@ unverified rows show reason and fallback date. Escape source text and exclude se
 ## Procedure
 
 1. Record repository root, requested scope and existing test runner/configuration from files and representative neighboring tests. Do not import or execute target code.
-2. Run `cacheopt audit ./target --output ./run/audit.json` with output outside target. Trace direct completion, Router, proxy and wrapper boundaries; distinguish symbolically known order from unresolved runtime values and hidden deployment aliases.
+2. Have an authorized runner execute `cacheopt audit ./target --output ./run/audit.json` with output outside target. If this role lacks execution tools, hand off the exact command and paths; report not_run until the actual artifacts return. Never infer execution from a proposed command. Trace direct completion, Router, proxy and wrapper boundaries; distinguish symbolically known order from unresolved runtime values and hidden deployment aliases.
 3. Trace ordered tools, roles, examples, retrieved material, history mutations, timestamps, retries and compaction. Classify global/tenant/session/per-call volatility and mark the exact source locations and unobservable segments.
 4. Describe stable-first layering as a review proposal. Preserve instruction priority, selected evidence, tenant authorization and tool permissions. Never claim static analysis reconstructs arbitrary provider-bound bytes or proves a hit.
 5. Attach applicable claim IDs, source assessment status, correctness risk and a concrete next capture/test to each finding. Leave all source, tests, baselines, dependencies, CI and coverage settings untouched.

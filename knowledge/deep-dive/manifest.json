@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "scope": "Reviewed source snapshots and controlled local evidence, not provider measurement or exhaustive independent source confirmation. See coordination/reviews/DD21-source-audit.md for coverage and limitations. Review dates use UTC.",
+  "notes": [
+    {
+      "slug": "cross-cutting",
+      "sha256": "104219b22d5b1dd73ce031b3f946418316e4c31644cd8011db812d20838f2eea",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "repository-selection",
+      "sha256": "e1d098e61242f1bd3d848a5c849b822d62fed41c95401f0d51a5a8e3773efb2e",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "cline",
+      "sha256": "b03d1e7db77e1b9a0361994c0f574c4787c3ff9437cd2686a666a6cb1707b590",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "codex-cli",
+      "sha256": "c41cfe46b917cdc7acbf38458cd8aa8ee674a32239523c2f5579d560b5617099",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "opencode",
+      "sha256": "792993fa6f9f0f6a88e4d4c213c0e2903994ab41dd922de54161545e29322598",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "aider",
+      "sha256": "95af2d47c5f5d0bf23d6c71b40d16f47d4cefc5853a706829e031a3ebbf968b8",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "continue",
+      "sha256": "ddbd036e3e4675a96059e90d78a123db621f27de1c45f39b8349ace6cfa2cdde",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "roo-code",
+      "sha256": "67913d9939c9d5511b71a4e7f5b17c911363a8cd68759961ad59772bf6def65b",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "kilo",
+      "sha256": "ef46d9016e4a7c47898aaf776f265fdaaa3d32237390e04bdc1357c0648bcaf3",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "goose",
+      "sha256": "4a8e7e6d54a4a618b4ff8053b67535fe4afa8db5b8aacf6324fbd94ac9ade925",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "openhands",
+      "sha256": "d0a94e3acb0f47b2ed6c027178feb8b6eb95d4c891f047338895d1bf0687a09a",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "gemini-cli",
+      "sha256": "611f142672ae3a0ce1ad12db4134973e108ffce153f597b416aabddc1620e9c1",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "crush",
+      "sha256": "54b314a4e8d0d66c1e3342f171e069eb5edd80c73b99a9550bb1f43a84e19726",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "litellm",
+      "sha256": "49208fec35cb35a3bd32a83db4391dbc4240aa4b6b5aeba82917b11d3fd613b8",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "frameworks",
+      "sha256": "a7b72848a53bbb11a707bb61d8440a2a910bc84ad48f62a6b7478d5b7998397d",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "invalidation",
+      "sha256": "4b6460c7d9eacacc58ae0c2e53670f7e77c78e1b89bb3f638809dad791728b9f",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "head-to-head",
+      "sha256": "b33267015ff0009fbd7ee2d674e2b8cba5037e5f8f94ef13b27f2e7d37506cce",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "serving",
+      "sha256": "448babc33c8f04ca64e87f7e9dbb393e8df253cc83f7d7837490e295fa2ae6d3",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "safety-observability",
+      "sha256": "42357d882213d5f69793741b9651cf35e64b41215e6cb44301cd339ba31d98e0",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "skills-ecosystem",
+      "sha256": "29197031a42e1fb138206e75e43c3134659fae2bae2b3b2f44da96397bd766d3",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "maintainer-follow-up",
+      "sha256": "28811b03c86f18df0a755d5b14635838e06379e313d9c29a493ddf52d661af75",
+      "reviewer": "/root lead review; scoped independent coverage recorded in coordination/reviews/DD21-source-audit.md",
+      "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "audit",
+      "sha256": "95319de2d05abef4b165e571f66ed3c3f99bcb6c5f01425004781a57994aaebc",
+      "reviewer": "/root/source_saturation_audit (consolidated report consistency); independent DD21/DD22 review scopes linked in report",
+      "reviewed_at": "2026-11-29"
+    }
+  ]
+}

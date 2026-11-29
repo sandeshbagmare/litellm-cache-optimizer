@@ -24,3 +24,13 @@ Selection criteria for the repository wave: (1) public source under a recognized
 Evidence boundary: source/history findings can be published with commit permalinks; request captures will use local mocks/recording proxies with redacted inputs; provider cache hits, cost, latency, and quality remain unmeasured unless credentials and controlled official endpoints are available. Simulations are labeled simulations. Every adopted rule must carry source URLs, retrieval date, analyzed commit, and a runtime re-verification step.
 
 Rejected alternatives: selecting repositories by popularity alone (would miss real cache implementation evidence), copying large upstream code excerpts (license and maintenance risk), and claiming completeness from a single saturation wave (the task requires reverse-source and red-team checks).
+
+## 2026-11-29 DD11 claim
+Gemini CLI deep dive is claimed by /root/repo_gemini_cli. The analysis will pin a public commit, inspect source/tests/history and issues, and keep provider cache behavior distinct from implicit server-side prefix caching or explicit cachedContent APIs. Findings require primary-source permalinks and retrieval dates.
+
+## 2026-11-30 DD15 implementation
+Implement a dependency-free, content-redacting analyzer over caller-declared ordered request segments. Report exact common segment prefix and UTF-8 projection byte measures only as application-level diagnostics; compute token share only from caller-supplied tokenizer counts. A CLI threshold enables CI gating, with unknown counts reported as inconclusive. No provider hit, eligibility, cost or latency inference.
+
+
+## 2026-11-30 DD19 research note
+Keep provider prefix/KV caching separate from response caching in measurement and security review. Treat cache affinity, telemetry identifiers, and cache salts as non-authorization signals; evaluate them within actual trust boundaries. Diagnostics and evaluators must use controlled, disclosed evidence and keep unknown cost, quality, and cache outcomes null. See knowledge/deep-dive/safety-observability.md for source links and scope limits.

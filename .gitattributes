@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Preserve the DD17 publication receipt exactly, including original line endings.
+benchmarks/deep-dive/results.json -text whitespace=cr-at-eol

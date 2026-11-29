@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "scope": "Local deep-dive publication checks; overlapping suites are not additive unique tests. This is an execution receipt, not provider or host-runtime evidence.",
+  "generation_before_audit_page": {"files": 209, "errors": 0},
+  "lint": {"command": "python -m ruff check .", "exit_code": 0},
+  "typing": {"command": "python -m mypy --strict src/cacheopt maintainer _build_backend.py", "exit_code": 0, "source_files": 26},
+  "broad_pytest": {
+    "command": "python -m pytest -p no:cacheprovider -q -m 'not live'",
+    "exit_code": 1,
+    "passed": 809,
+    "failed": 1,
+    "skipped": 5,
+    "deselected": 1,
+    "failed_test": "tests/test_site.py::test_ready_report_preserves_all_old_articles_and_mirrors_exact_source_bytes",
+    "cause": "Assertion stripped nested benchmark navigation only for docs/research, excluding the new docs/deep-dive routes; main article bytes matched.",
+    "raw_log_location": "Ignored artifacts/deep-dive/final-gate/unit-continued.log"
+  },
+  "focused_recovery": {
+    "command": "python -m pytest -q -p no:cacheprovider tests/test_site.py tests/test_deep_dive_docs.py tests/test_generated.py",
+    "exit_code": 0,
+    "passed": 68,
+    "failed": 0,
+    "skipped": 1,
+    "errors": 0,
+    "seconds": 66.16,
+    "receipt_source": "Manually transcribed from the confirmed client exec result: session 97832, final chunk 2d5c89. Its stdout was not separately retained in a file. No test was rerun to create this receipt.",
+    "preparation_limit": "The earlier anchor-edit command aborted before writes due to Windows stdin encoding. Pytest still executed against the corrected navigation assertion and scoped table class. Anchor edits and generation parity succeeded separately afterward."
+  },
+  "build": {
+    "exit_code": 0,
+    "wheel_sha256": "7891e3fa9dfc4d3ddc2be0c5e64f35cce2a29d6f0fbb25f2c375a1abe7210666",
+    "sdist_sha256": "6e6a163c66fbf412a67ec8bd2dd794c1044bb1ef1978ec094f7a8e8ef1d642f7",
+    "members_each": 25,
+    "private_owner_paths": 0
+  },
+  "isolated_wheel_smoke": {
+    "offline_install": true,
+    "isolated_site_packages_import": true,
+    "cli_exit_code": 0,
+    "status": "pass",
+    "canary_leaks": 0,
+    "fixture_unchanged": true,
+    "provider_calls": 0
+  },
+  "retained_invocation_error": "First typing command referred to nonexistent maintainer_build.py; it was corrected to _build_backend.py. Generation and lint were not rerun merely to erase that failure.",
+  "live_provider_results": null,
+  "successful_full_monthly_refresh": false
+}

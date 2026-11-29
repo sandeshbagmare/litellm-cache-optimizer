@@ -1,0 +1,7 @@
+{
+  "baseline_html": 64,
+  "changed_main": [
+    "docs/index.html"
+  ],
+  "reason": "Authorized additive deep-dive discovery link on homepage; other baseline main articles byte-identical."
+}

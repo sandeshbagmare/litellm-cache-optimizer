@@ -88,27 +88,27 @@ SEO01 | GitHub Pages technical/content/schema/AI-search audit | /root | complete
 
 ## Deep dive program: open-source agent prompt caching (2026-11-29)
 
-DD00 | Program bootstrap, source inventory, and coordination | /root | in progress | Existing research and published site remain authoritative baseline | coordination/DEEP-DIVE-PLAN.md
-DD01 | Evidence-based repository selection and activity/licence matrix | /root/repo_selection | in progress | DD00 | knowledge/deep-dive/repository-selection.md
-DD02 | Cline source/history/tests deep dive | /root/repo_cline | in progress | DD00 | knowledge/deep-dive/cline.md
-DD03 | Codex CLI source/history/tests deep dive | /root/repo_codex_cli | in progress | DD00 | knowledge/deep-dive/codex-cli.md
-DD04 | OpenCode source/history/tests deep dive | /root/repo_opencode | in progress | DD00 | knowledge/deep-dive/opencode.md
-DD05 | Aider source/history/tests deep dive | /root/repo_aider | in progress | DD00 | knowledge/deep-dive/aider.md
-DD06 | Continue source/history/tests deep dive | /root/repo_continue | in progress | DD00 | knowledge/deep-dive/continue.md
-DD07 | Roo Code source/history/tests deep dive | /root/repo_roo | in progress | DD00 | knowledge/deep-dive/roo-code.md
-DD08 | Kilo Code source/history/tests deep dive | /root/repo_kilo | in progress | DD00 | knowledge/deep-dive/kilo.md
-DD09 | Goose source/history/tests deep dive | /root/repo_goose | queued | DD00 | knowledge/deep-dive/goose.md
-DD10 | OpenHands source/history/tests deep dive | /root/repo_openhands | queued | DD00 | knowledge/deep-dive/openhands.md
-DD11 | Gemini CLI source/history/tests deep dive | /root/repo_gemini_cli | queued | DD00 | knowledge/deep-dive/gemini-cli.md
-DD12 | Crush source/history/tests deep dive | /root/repo_crush | queued | DD00 | knowledge/deep-dive/crush.md
-DD13 | LiteLLM source/history/tests deep dive | /root/repo_litellm | queued | DD00 | knowledge/deep-dive/litellm.md
-DD14 | OpenAI Agents/LangChain/LlamaIndex framework comparison | /root/frameworks | queued | DD00 | knowledge/deep-dive/frameworks.md
-DD15 | Prefix stability analyzer and CI command | /root/prefix_analyzer | queued | DD00 | src/cacheopt/prefix.py, tests/test_prefix.py
-DD16 | Cache invalidation map and provider matrix | /root/invalidation | queued | DD00 | knowledge/deep-dive/invalidation.md
-DD17 | Head-to-head mock-provider benchmark and economics | /root/benchmark_expansion | queued | DD00 | knowledge/deep-dive/head-to-head.md
-DD18 | Parallelism, routing, gateways, MCP, self-hosted serving | /root/serving | queued | DD00 | knowledge/deep-dive/serving.md
-DD19 | Security, privacy, quality, observability, diagnostics | /root/safety_observability | queued | DD00 | knowledge/deep-dive/safety-observability.md
-DD20 | Skills/plugins ecosystem inventory and review | /root/skills_ecosystem | queued | DD00 | knowledge/deep-dive/skills-ecosystem.md
-DD21 | Saturation/reverse-source audit and newcomer sufficiency | /root/audit | queued | DD00 | knowledge/deep-dive/audit.md
-DD22 | Cross-cutting docs, matrix, catalogue, adoption plan | /root/cross_docs | queued | DD01-DD21 | knowledge/deep-dive/cross-cutting.md
-DD23 | Upstream draft issues and monthly maintainer refresh integration | /root/upstream | queued | DD01-DD21 | upstream/, maintainer/
+DD00 | Program bootstrap, source inventory, and coordination | /root | complete (bounded scope) | Existing research and published site remain authoritative baseline | coordination/DEEP-DIVE-PLAN.md
+DD01 | Evidence-based repository selection and activity/licence matrix | /root/repository_matrix | complete (bounded scope) | DD00 | knowledge/deep-dive/repository-selection.md
+DD02 | Cline source/history/tests deep dive | /root/repo_cline | complete (bounded scope) | DD00 | knowledge/deep-dive/cline.md
+DD03 | Codex CLI source/history/tests deep dive | /root/repo_codex_cli | complete (bounded scope) | DD00 | knowledge/deep-dive/codex-cli.md
+DD04 | OpenCode source/history/tests deep dive | /root/repo_opencode | complete (bounded scope) | DD00 | knowledge/deep-dive/opencode.md
+DD05 | Aider source/history/tests deep dive | /root/repo_aider | complete (bounded scope) | DD00 | knowledge/deep-dive/aider.md
+DD06 | Continue source/history/tests deep dive | /root/repo_continue | complete (bounded scope) | DD00 | knowledge/deep-dive/continue.md
+DD07 | Roo Code source/history/tests deep dive | /root/repo_roo | complete (bounded scope) | DD00 | knowledge/deep-dive/roo-code.md
+DD08 | Kilo Code source/history/tests deep dive | /root/repo_kilo | complete (bounded scope) | DD00 | knowledge/deep-dive/kilo.md
+DD09 | Goose source/history/tests deep dive | /root/goose_review | complete (bounded scope) | DD00 | knowledge/deep-dive/goose.md
+DD10 | OpenHands source/history/tests deep dive | /root/openhands_review/openhands_source_review | complete (bounded scope) | DD00 | knowledge/deep-dive/openhands.md
+DD11 | Gemini CLI source/history/tests deep dive | /root/repo_gemini_cli | complete (bounded scope) | DD00 | knowledge/deep-dive/gemini-cli.md
+DD12 | Crush source/history/tests deep dive | /root/repo_crush | complete (bounded scope) | DD00 | knowledge/deep-dive/crush.md
+DD13 | LiteLLM source/history/tests deep dive | /root/continue_litellm_notes | complete (bounded scope) | DD00 | knowledge/deep-dive/litellm.md
+DD14 | OpenAI Agents/LangChain/LlamaIndex framework comparison | /root/frameworks_local_fallback | complete (bounded scope) | DD00 | knowledge/deep-dive/frameworks.md
+DD15 | Prefix stability analyzer and CI command | /root | complete (bounded scope) | DD00 | src/cacheopt/prefix.py, tests/test_prefix.py
+DD16 | Cache invalidation map and provider matrix | /root/invalidation_research/provider_docs | complete (bounded scope) | DD00 | knowledge/deep-dive/invalidation.md
+DD17 | Head-to-head mock-provider benchmark and economics | /root/head_to_head_benchmark | complete (bounded scope) | DD00 | knowledge/deep-dive/head-to-head.md
+DD18 | Parallelism, routing, gateways, MCP, self-hosted serving | /root/serving_research | complete (bounded scope) | DD00 | knowledge/deep-dive/serving.md
+DD19 | Security, privacy, quality, observability, diagnostics | /root/safety_research | complete (bounded scope) | DD00 | knowledge/deep-dive/safety-observability.md
+DD20 | Skills/plugins ecosystem inventory and review | /root/ecosystem_inventory | complete (bounded scope) | DD00 | knowledge/deep-dive/skills-ecosystem.md
+DD21 | Saturation/reverse-source audit and newcomer sufficiency | /root/source_saturation_audit | complete (bounded scope) | DD00 | knowledge/deep-dive/audit.md
+DD22 | Cross-cutting docs, matrix, catalogue, adoption plan | /root | publication in progress | DD01-DD21 | knowledge/deep-dive/cross-cutting.md
+DD23 | Upstream draft issues and monthly maintainer refresh integration | /root/upstream_refresh_drafts | complete (bounded scope) | DD01-DD21 | upstream/, maintainer/

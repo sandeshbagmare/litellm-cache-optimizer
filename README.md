@@ -248,6 +248,27 @@ Approval records acknowledgement, not authenticated human identity. Prefix
 checks compare supplied bytes; JSON structure is only drift diagnostics. A
 normalized serialization is not proof of exact HTTP bytes or provider tokens.
 
+For adjacent-request diagnostics, declare the ordered segments you want to
+compare in `requests.json` (a JSON array, or an object with a `records` array).
+Each record has a nonempty `segments` array; every segment requires `name`, an
+absolute structural `path`, and a JSON `value`. Supply at least two records.
+An optional `token_count` is an exact nonnegative integer supplied by your
+application's tokenizer for that segment.
+
+```sh
+cacheopt prefix analyze requests.json
+cacheopt prefix analyze requests.json --minimum-stable-token-share 0.75
+```
+
+The report contains projection-byte counts and allowlisted divergence labels,
+not segment values. Token shares require the relevant caller-supplied counts;
+missing counts and zero-token prompts make a threshold check inconclusive
+(exit 2). A known share below the threshold exits 1; a passing check exits 0.
+These diagnostics do not establish provider tokenization, eligibility, cache
+hits, savings, or latency. See the [source review and controlled experiment
+index](knowledge/deep-dive/repository-selection.md) for implementation evidence
+and the [mock comparison](knowledge/deep-dive/head-to-head.md) for its limits.
+
 Quality checks accept paired application outputs and explicit expected results.
 For example, save this as `quality-cases.json`:
 

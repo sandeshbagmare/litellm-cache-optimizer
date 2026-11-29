@@ -66,6 +66,7 @@ pre code { display: block; inline-size: max-content; min-inline-size: 100%; padd
 table { inline-size: 100%; min-inline-size: 620px; border-collapse: collapse; font-size: 14px; line-height: 1.6; font-variant-numeric: tabular-nums; }
 th, td { padding: 12px 14px; border-block-end: 1px solid var(--line); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 th { background: var(--surface-soft); font-weight: 600; }
+.deep-dive-table th, .deep-dive-table td { min-inline-size: 8rem; overflow-wrap: normal; }
 tr:last-child td { border-block-end: 0; }
 .research-list { columns: 1; padding-inline-start: 20px; }
 .research-list li { break-inside: avoid; margin-block: 10px; }
