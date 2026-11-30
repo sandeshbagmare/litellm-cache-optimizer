@@ -1,0 +1,98 @@
+{
+  "created_at": "2026-11-30T03:02:57.059019+00:00",
+  "origin": "real_local_inference",
+  "setup_change": "Fresh process; cache_ram_mib64?0; all other server/model/fixture settings unchanged",
+  "counterexample_retained": "attempt-1-final.json",
+  "valid": true,
+  "records": [
+    {
+      "repetition": 1,
+      "condition": "prime_a",
+      "prompt_sha256": "c1e97ff8e533cce89c984903d566c00f1c0dfa2387dd836459093b0f09a857c0",
+      "status": "success",
+      "content_sha256": "9dddde7e9531b9f9375090d34d68df60e318871bea5f3129962ab4fee8d33033",
+      "answer_correct": true,
+      "first_content_ms": 1333.6379,
+      "wall_ms": 1389.232,
+      "native_timings": {
+        "cache_n": 0,
+        "prompt_n": 1026,
+        "prompt_ms": 1279.218,
+        "predicted_n": 6,
+        "predicted_ms": 55.411
+      },
+      "input_tokens": 1026,
+      "stop_type": "eos",
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "repetition": 1,
+      "condition": "changed_b",
+      "prompt_sha256": "23a1fc0cd9f13d94a0069667415beff983a0f41476e01ecaf1be13b8f615d80f",
+      "status": "success",
+      "content_sha256": "9dddde7e9531b9f9375090d34d68df60e318871bea5f3129962ab4fee8d33033",
+      "answer_correct": true,
+      "first_content_ms": 859.1088,
+      "wall_ms": 914.0931,
+      "native_timings": {
+        "cache_n": 4,
+        "prompt_n": 1022,
+        "prompt_ms": 820.761,
+        "predicted_n": 6,
+        "predicted_ms": 54.604
+      },
+      "input_tokens": 1026,
+      "stop_type": "eos",
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "repetition": 2,
+      "condition": "prime_a",
+      "prompt_sha256": "c1e97ff8e533cce89c984903d566c00f1c0dfa2387dd836459093b0f09a857c0",
+      "status": "success",
+      "content_sha256": "9dddde7e9531b9f9375090d34d68df60e318871bea5f3129962ab4fee8d33033",
+      "answer_correct": true,
+      "first_content_ms": 822.1598,
+      "wall_ms": 877.2419,
+      "native_timings": {
+        "cache_n": 0,
+        "prompt_n": 1026,
+        "prompt_ms": 809.037,
+        "predicted_n": 6,
+        "predicted_ms": 55.234
+      },
+      "input_tokens": 1026,
+      "stop_type": "eos",
+      "truncated": false,
+      "warnings": []
+    },
+    {
+      "repetition": 2,
+      "condition": "changed_b",
+      "prompt_sha256": "23a1fc0cd9f13d94a0069667415beff983a0f41476e01ecaf1be13b8f615d80f",
+      "status": "success",
+      "content_sha256": "9dddde7e9531b9f9375090d34d68df60e318871bea5f3129962ab4fee8d33033",
+      "answer_correct": true,
+      "first_content_ms": 862.3485,
+      "wall_ms": 917.8471,
+      "native_timings": {
+        "cache_n": 4,
+        "prompt_n": 1022,
+        "prompt_ms": 824.506,
+        "predicted_n": 6,
+        "predicted_ms": 55.317
+      },
+      "input_tokens": 1026,
+      "stop_type": "eos",
+      "truncated": false,
+      "warnings": []
+    }
+  ],
+  "public_export": {
+    "raw_capture_sha256": "d786eacdfd1a9d91d4dac14fa52d04c3ba88b9a92ff01d87083507e08b2559ef",
+    "exported_at": "2026-11-30T03:17:13.160498+00:00",
+    "transformation": "Omit synthetic prompt catalogue text; preserve every request record, metric, output hash, control and quality outcome."
+  }
+}

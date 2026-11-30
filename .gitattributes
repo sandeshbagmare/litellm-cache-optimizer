@@ -2,3 +2,8 @@
 
 # Preserve the DD17 publication receipt exactly, including original line endings.
 benchmarks/deep-dive/results.json -text whitespace=cr-at-eol
+
+benchmarks/local-inference/results.json -text whitespace=cr-at-eol
+benchmarks/local-inference/pilot-results.json -text whitespace=cr-at-eol
+benchmarks/local-inference/rejected-ram-cache-results.json -text whitespace=cr-at-eol
+benchmarks/local-inference/state-isolation-results.json -text whitespace=cr-at-eol

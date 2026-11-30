@@ -5,6 +5,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -279,3 +280,61 @@ def test_ready_report_preserves_all_old_articles_and_mirrors_exact_source_bytes(
                 assert files[path].replace(link, b"") == previous
             else:
                 assert files[path] == previous
+
+
+def test_mobile_menu_keeps_focus_transitions_inside_the_navigation_open() -> None:
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node is required to execute the documentation menu regression")
+    script = r"""
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+(async () => {
+  const handlers = {};
+  const attributes = { 'aria-expanded': 'false' };
+  const inside = {};
+  let opened = false;
+  const button = {
+    addEventListener: (name, callback) => { handlers['button:' + name] = callback; },
+    getAttribute: name => attributes[name],
+    setAttribute: (name, value) => { attributes[name] = value; },
+    focus: () => {},
+  };
+  const navigation = {
+    addEventListener: (name, callback) => { handlers['nav:' + name] = callback; },
+    querySelector: () => ({ focus: () => {} }),
+    contains: target => target === inside,
+    dataset: { pageKind: 'research' },
+  };
+  const backdrop = { addEventListener: () => {} };
+  const document = {
+    getElementById: id => ({ 'docs-menu-toggle': button, 'docs-navigation': navigation,
+                            'docs-backdrop': backdrop })[id],
+    querySelector: () => null, querySelectorAll: () => [], addEventListener: () => {},
+    documentElement: { classList: { add: () => {} } },
+    body: { classList: { toggle: (name, value) => { opened = value; } } },
+    activeElement: {},
+  };
+  vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), { document, queueMicrotask,
+    window: { matchMedia: query => ({ matches: query.startsWith('(max-width'),
+                                     addEventListener: () => {} }), addEventListener: () => {} } });
+  handlers['button:click']();
+  assert.equal(opened, true);
+  // Browser focusout precedes activeElement settling on the next sidebar link.
+  handlers['nav:focusout']({ relatedTarget: inside });
+  await Promise.resolve();
+  assert.equal(opened, true, 'Moving to another sidebar link must not hide the click target');
+  handlers['nav:focusout']({ relatedTarget: button });
+  await Promise.resolve();
+  assert.equal(opened, true, 'The menu toggle retains control while the menu is open');
+  handlers['nav:focusout']({ relatedTarget: {} });
+  await Promise.resolve();
+  assert.equal(opened, false, 'Moving focus outside the menu closes it');
+})().catch(error => { console.error(error); process.exitCode = 1; });
+"""
+    result = subprocess.run(
+        [node, "-e", script, str(ROOT / "maintainer/site.js")],
+        capture_output=True, text=True, check=False,
+    )
+    assert result.returncode == 0, result.stderr

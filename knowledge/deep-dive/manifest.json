@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Reviewed source snapshots and controlled local evidence, not provider measurement or exhaustive independent source confirmation. See coordination/reviews/DD21-source-audit.md for coverage and limitations. Review dates use UTC.",
+  "scope": "Reviewed source snapshots, offline experiments, and explicitly scoped real local inference; not hosted-provider measurements or exhaustive independent source confirmation. Existing source-note coverage remains bounded by coordination/reviews/DD21-source-audit.md; local inference boundaries are reviewed in MEAS01-protocol.md and MEAS07-page.md. Review dates use UTC.",
   "notes": [
     {
       "slug": "cross-cutting",
@@ -133,6 +133,12 @@
       "sha256": "487143a9936dfa743ec58a99dfee9c195950783d25d2edd5f304c8dbaf4e84f0",
       "reviewer": "/root/source_saturation_audit (local consistency and publication-facts addenda, observations bound to87d11f9)",
       "reviewed_at": "2026-11-29"
+    },
+    {
+      "slug": "real-local-inference",
+      "sha256": "e846c7902c8a6229bedf04ac31e06482d46d3b343eea7a4ec163f73aec653240",
+      "reviewer": "/root/local_inference_recon; protocol/results and page reviews in coordination/reviews/MEAS01-protocol.md and MEAS07-page.md",
+      "reviewed_at": "2026-11-30"
     }
   ]
 }

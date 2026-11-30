@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 from pathlib import Path
 
@@ -85,3 +86,48 @@ def test_review_actor_requires_a_nonblank_name(source: Path, reviewer: object) -
     path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="review metadata"):
         generated_files(source)
+
+
+def test_shared_navigation_exposes_reviewed_notes_on_every_page(source: Path) -> None:
+    files = generated_files(source)
+    for path, payload in files.items():
+        if not path.endswith(".html"):
+            continue
+        page = payload.decode()
+        navigation = re.search(r'<nav id="docs-navigation".*?</nav>', page, re.S)
+        assert navigation, path
+        prefix = "" if path == "docs/index.html" else "../"
+        assert f'href="{prefix}deep-dive/index.html"' in navigation.group(), path
+        assert "Agent &amp; IDE caching" in navigation.group(), path
+        for slug in ("first", "second"):
+            assert f'href="{prefix}deep-dive/{slug}.html"' in navigation.group(), path
+    for path in ("docs/deep-dive/index.html", "docs/deep-dive/first.html"):
+        page = files[path].decode()
+        assert 'data-page-kind="deep-dive"' in page
+        assert ('href="../deep-dive/index.html" data-docs-chrome '
+                'aria-current="location"') in page
+
+
+def test_published_tool_reviews_are_directly_reachable_from_the_sidebar() -> None:
+    files = generated_files(ROOT)
+    tools = ("opencode", "cline", "codex-cli", "continue", "roo-code", "kilo",
+             "aider", "goose", "gemini-cli", "crush", "openhands")
+    for path in ("docs/index.html", "docs/deep-dive/opencode.html",
+                 "docs/benchmarks/index.html"):
+        page = files[path].decode()
+        navigation = re.search(r'<nav id="docs-navigation".*?</nav>', page, re.S)
+        assert navigation, path
+        prefix = "" if path == "docs/index.html" else "../"
+        for slug in tools:
+            assert f'href="{prefix}deep-dive/{slug}.html"' in navigation.group(), (path, slug)
+
+
+def test_deep_dive_index_groups_tool_reviews_apart_from_supporting_guides() -> None:
+    page = generated_files(ROOT)["docs/deep-dive/index.html"].decode()
+    start = page.index('<h3 id="coding-agents-and-ides">')
+    end = page.index('<h3 id="comparisons-and-guides">')
+    tools = page[start:end]
+    assert "Coding agents &amp; IDEs" in tools
+    for slug in ("opencode", "cline", "codex-cli", "continue", "roo-code", "kilo"):
+        assert f'href="{slug}.html"' in tools
+    assert 'href="cross-cutting.html"' in page[end:]

@@ -1055,6 +1055,10 @@ def _deep_dive_html(text: str) -> str:
 
 
 _BENCHMARK_IDS = ("smolagents", "aider", "openmanus", "agno", "mini-swe-agent")
+_AGENT_REVIEW_SLUGS = frozenset({
+    "cline", "codex-cli", "opencode", "aider", "continue", "roo-code", "kilo",
+    "goose", "openhands", "gemini-cli", "crush",
+})
 
 
 def _benchmark_report(root: Path) -> tuple[str, str, bytes, bytes, dict[str, bytes]] | None:
@@ -1122,6 +1126,11 @@ def generated_files(root: Path) -> dict[str, bytes]:
     data = _knowledge(root)
     benchmark = _benchmark_report(root)
     has_benchmarks = benchmark is not None
+    deep_dives = _reviewed_deep_dives(root)
+    deep_dive_links = tuple(
+        (f"deep-dive/{slug}.html", text.partition("\n")[0].removeprefix("# "))
+        for slug, text in deep_dives
+    )
     files: dict[str, bytes] = {}
 
     def put(path: str, value: str | bytes) -> None:
@@ -1257,14 +1266,15 @@ def generated_files(root: Path) -> dict[str, bytes]:
         put(f"docs/research/{note.stem}.html",
             _page(title, note_body, as_of=data["as_of"], prefix="../",
                       has_benchmarks=has_benchmarks,
+                      deep_dive_links=deep_dive_links,
                       seo_head=head_markup(title, note_body, page_path=f"research/{note.stem}.html")))
         seo_pages.append(f"research/{note.stem}.html")
         research.append(f"- [{title}](research/{note.name}) — SHA-256 {hashlib.sha256(payload).hexdigest()}")
         research_html.append(f'<li><a href="research/{note.stem}.html">{html.escape(title)}</a></li>')
     research_html.append("</ul>")
-    deep_dives = _reviewed_deep_dives(root)
     if deep_dives:
-        entries = []
+        agent_entries: list[str] = []
+        guide_entries: list[str] = []
         for slug, text in deep_dives:
             title = text.partition("\n")[0]
             title = title.removeprefix("# ")
@@ -1277,9 +1287,11 @@ def generated_files(root: Path) -> dict[str, bytes]:
             page_path = f"deep-dive/{slug}.html"
             put(f"docs/{page_path}", _page(
                 title, body, as_of=data["as_of"], prefix="../", has_benchmarks=has_benchmarks,
+                deep_dive_links=deep_dive_links, page_kind="deep-dive",
                 seo_head=head_markup(title, body, page_path=page_path),
             ))
             seo_pages.append(page_path)
+            entries = agent_entries if slug in _AGENT_REVIEW_SLUGS else guide_entries
             entries.append(f'<li><a href="{slug}.html">{html.escape(title)}</a></li>')
         title = "Agent prompt caching deep dive"
         body = ('<h2 id="agent-prompt-caching-deep-dive">Agent prompt caching deep dive</h2>'
@@ -1287,9 +1299,16 @@ def generated_files(root: Path) -> dict[str, bytes]:
                 'comparison notes and controlled local experiments. Provider cache hits, '
                 'realized cost, latency and answer quality remain unmeasured unless a note '
                 'explicitly supplies that evidence. Source-available and archived projects '
-                'are identified in the selection matrix.</p><ul>' + "".join(entries) + '</ul>')
+                'are identified in the selection matrix.</p>')
+        if agent_entries:
+            body += ('<h3 id="coding-agents-and-ides">Coding agents &amp; IDEs</h3><ul>'
+                     + "".join(agent_entries) + '</ul>')
+        if guide_entries:
+            body += ('<h3 id="comparisons-and-guides">Comparisons, techniques and guides</h3><ul>'
+                     + "".join(guide_entries) + '</ul>')
         put("docs/deep-dive/index.html", _page(
             title, body, as_of=data["as_of"], prefix="../", has_benchmarks=has_benchmarks,
+            deep_dive_links=deep_dive_links, page_kind="deep-dive",
             seo_head=head_markup(title, body, page_path="deep-dive/index.html"),
         ))
         seo_pages.append("deep-dive/index.html")
@@ -1340,6 +1359,7 @@ def generated_files(root: Path) -> dict[str, bytes]:
                  "\n".join(research_html), "</section>"])
     site_html = _page("Guide", "\n".join(site), as_of=data["as_of"],
                       has_benchmarks=has_benchmarks,
+                      deep_dive_links=deep_dive_links,
                       seo_head=head_markup("Guide", "\n".join(site), page_path="index.html"))
     # Technique headings retain the detail namespace/title IDs; claims expose body IDs.
     targets = {
@@ -1359,6 +1379,7 @@ def generated_files(root: Path) -> dict[str, bytes]:
         put("docs/benchmarks/index.html", _page(
             title, _markdown(remainder, heading_offset=0), as_of=data["as_of"], prefix="../",
                 has_benchmarks=True, page_kind="benchmarks",
+                deep_dive_links=deep_dive_links,
                 seo_head=head_markup(title, _markdown(remainder, heading_offset=0),
                                      page_path="benchmarks/index.html"),
         ))

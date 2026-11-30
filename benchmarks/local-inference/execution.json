@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-11-30T03:15:55.930815+00:00",
+  "origin": "real_local_inference",
+  "protocol_frozen_at": "2026-11-30T03:07:10.874842+00:00",
+  "executed_runner_sha256": "4c674b9ee73bf80fa558a02f9f57bdcda7e997a2cdead03930904d6f5d9ea35e",
+  "backend": {
+    "build_tag": "b12774",
+    "release_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b12774",
+    "asset_name": "llama-b12774-bin-win-vulkan-x64.zip",
+    "asset_sha256": "d29a16265d26ef7598209caaf1a544cbfa6abe2858c24b0ce4ae6bff87a76f22",
+    "executables": [
+      "runtime\\b12774\\ggml-rpc-server.exe",
+      "runtime\\b12774\\llama-batched-bench.exe",
+      "runtime\\b12774\\llama-bench.exe",
+      "runtime\\b12774\\llama-cli.exe",
+      "runtime\\b12774\\llama-completion.exe",
+      "runtime\\b12774\\llama-connect.exe",
+      "runtime\\b12774\\llama-fit-params.exe",
+      "runtime\\b12774\\llama-gemma3-cli.exe",
+      "runtime\\b12774\\llama-gguf-split.exe",
+      "runtime\\b12774\\llama-imatrix.exe",
+      "runtime\\b12774\\llama-llava-cli.exe",
+      "runtime\\b12774\\llama-minicpmv-cli.exe",
+      "runtime\\b12774\\llama-mtmd-cli.exe",
+      "runtime\\b12774\\llama-mtmd-debug.exe",
+      "runtime\\b12774\\llama-perplexity.exe",
+      "runtime\\b12774\\llama-quantize.exe",
+      "runtime\\b12774\\llama-qwen2vl-cli.exe",
+      "runtime\\b12774\\llama-results.exe",
+      "runtime\\b12774\\llama-server.exe",
+      "runtime\\b12774\\llama-tokenize.exe",
+      "runtime\\b12774\\llama-tts.exe",
+      "runtime\\b12774\\llama.exe"
+    ],
+    "source_commit": "171527522610996f5f0acf12334e185156ca8f44",
+    "build_version": "1.1.0-dev (build12774)",
+    "requested_device": "Vulkan0",
+    "server_options": {
+      "host": "127.0.0.1",
+      "port": 18081,
+      "gpu_layers": 99,
+      "ctx_size": 2048,
+      "parallel": 1,
+      "batch_size": 128,
+      "ubatch_size": 128,
+      "threads": 4,
+      "threads_batch": 4,
+      "cache_ram_mib": 0,
+      "cache_reuse": 0
+    }
+  },
+  "model": {
+    "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+    "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+    "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "license": "apache-2.0"
+  },
+  "hardware": {
+    "os": "Windows",
+    "python": "3.14.8",
+    "cpu": "Intel Core i5-10300H",
+    "physical_cores": 4,
+    "logical_processors": 8,
+    "gpu": "NVIDIA GeForce GTX 1650",
+    "physical_vram_mib": 4096,
+    "nvidia_driver": "516.40",
+    "process_gpu_dedicated_bytes": 452718592,
+    "process_gpu_shared_bytes": 174772224,
+    "resource_snapshot_scope": "Owned server process, after completed measurement; not continuous energy telemetry",
+    "os_visible_ram_gib": 7.84
+  },
+  "setup_correction": {
+    "reason": "Prior RAM snapshots invalidated the repeated changed-prefix control",
+    "change": "cache_ram_mib 64 to 0 in a fresh process; other flags/model/fixture/harness unchanged",
+    "retained_first_attempt": "attempt-1-final.json",
+    "focused_state_check": "state-isolation-check.json",
+    "repeated_changed_prefix_cache_n": [
+      4,
+      4
+    ],
+    "prior_http_completion_count": 50
+  },
+  "receipts": {
+    "results.json": {
+      "sha256": "3bad81d74c9aecc755663298d4a1a7651f36a92fb1db5f5f89f86e1b50fd0b53",
+      "raw_capture_sha256": "5025d25c51a38fa0d325d6a7157c4d987ddacc98c8f7ff337ad2dc5e797b2cb4",
+      "completion_requests": 37
+    },
+    "pilot-results.json": {
+      "sha256": "74cc7a65aea0848b6903734cbfc4defc98a4b9ea442c3383f90205187a5caa3b",
+      "raw_capture_sha256": "089a2e1eb5817dc6c18886fa880d66155fb51698142b1d636e6699fef3ecc020",
+      "completion_requests": 9
+    },
+    "rejected-ram-cache-results.json": {
+      "sha256": "02e964dad8ce4121bcaa7db572ddf797c6f857e1070fd4322c14248c9820085a",
+      "raw_capture_sha256": "2ae4e6c91e3162fba6f219b9b1df01823db09d8d03731c2596a67241c717d1c1",
+      "completion_requests": 37
+    },
+    "state-isolation-results.json": {
+      "sha256": "3b62f408958dcb0e5c62485957da2b85d4c31757b1d3dbd9ccdde2d184952334",
+      "raw_capture_sha256": "d786eacdfd1a9d91d4dac14fa52d04c3ba88b9a92ff01d87083507e08b2559ef",
+      "completion_requests": 4
+    }
+  },
+  "all_retained_completion_requests": 87,
+  "accepted_method_primary_requests": 16,
+  "fixture": {
+    "sha256": "47e98f71af8f712e3eba4223a500736d720e0e736d86ddcc62811140fb2ae4ff",
+    "catalogue_rows": 64,
+    "defined_case_count": 8,
+    "selected_case_count": 8,
+    "case_ids": [
+      "lookup-01",
+      "lookup-02",
+      "lookup-03",
+      "lookup-04",
+      "lookup-05",
+      "lookup-06",
+      "lookup-07",
+      "lookup-08"
+    ],
+    "publication_scope": "Public synthetic fixture is reproducible with build_fixture(); prompt text omitted from export."
+  },
+  "acceptance": {
+    "experimental_controls": "pass",
+    "quality": "fail",
+    "production_adoption_approved": false
+  },
+  "provider_inference_requests": 0,
+  "provider_billed_charges_usd": null,
+  "electricity_cost_usd": null,
+  "source_notes": [
+    "Timing reductions apply only to primary warm requests; primers, warmup and controls are retained but excluded from those medians.",
+    "Pre-run source documents can acquire later review addenda; only executed runner SHA-256 is the reproducibility code binding.",
+    "The first37-request attempt failed its negative control and is not the accepted measurement.",
+    "All8paired prompts and raw answer hashes match;4/8answers are correct in each arm."
+  ],
+  "public_export_scope": "Prompt text omitted; all measured request records and outcomes identical to raw local captures; both raw/public digests retained."
+}

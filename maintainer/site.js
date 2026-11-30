@@ -21,9 +21,9 @@
   navigation.addEventListener("click", event => {
     if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
   });
-  navigation.addEventListener("focusout", () => queueMicrotask(() => {
-    if (mobile.matches && !navigation.contains(document.activeElement) && document.activeElement !== button) setOpen(false);
-  }));
+  navigation.addEventListener("focusout", event => {
+    if (mobile.matches && !navigation.contains(event.relatedTarget) && event.relatedTarget !== button) setOpen(false);
+  });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") setOpen(false, true);
   });

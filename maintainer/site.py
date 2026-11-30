@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+from collections.abc import Sequence
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
@@ -91,8 +92,19 @@ def _fragment(target: str) -> str:
     return "#" + quote(target, safe="-._~")
 
 
-def _navigation_extra(outline: _Outline) -> str:
+def _navigation_extra(
+    outline: _Outline, *, deep_dive_links: Sequence[tuple[str, str]] = (),
+    prefix: str = "", open_reviews: bool = False,
+) -> str:
     groups: list[str] = []
+    if deep_dive_links:
+        items = "".join(
+            f'<li><a href="{html.escape(prefix + target, quote=True)}">{html.escape(label)}</a></li>'
+            for target, label in deep_dive_links
+        )
+        opened = " open" if open_reviews else ""
+        groups.append(f'<details{opened}><summary>Agent &amp; IDE reviews</summary><ul>'
+                      + items + '</ul></details>')
     for section in ("workflows", "techniques", "claims"):
         cards = [card for card in outline.cards if card.section == section]
         if not cards:
@@ -110,7 +122,8 @@ def _navigation_extra(outline: _Outline) -> str:
 def render_page(
     title: str, body: str, *, as_of: str, prefix: str = "",
     has_benchmarks: bool = False,
-    page_kind: Literal["index", "research", "benchmarks"] | None = None,
+    deep_dive_links: Sequence[tuple[str, str]] = (),
+    page_kind: Literal["index", "research", "benchmarks", "deep-dive"] | None = None,
     seo_head: str | None = None,
 ) -> str:
     kind = page_kind or ("research" if prefix else "index")
@@ -127,7 +140,8 @@ def render_page(
     toc = ('<aside id="docs-toc" class="docs-toc" aria-label="On this page" data-docs-chrome>'
            '<details open><summary>On this page</summary><ol>' + "".join(contents)
            + '</ol></details></aside>')
-    current = {"index": "Overview", "research": "Research", "benchmarks": "Benchmarks"}[kind]
+    current = {"index": "Overview", "research": "Research", "benchmarks": "Benchmarks",
+               "deep-dive": "Agent & IDE caching"}[kind]
     primary = "".join(
         f'<a href="{html.escape(prefix + target, quote=True)}"'
         + (' aria-current="location"' if label == current else "")
@@ -136,6 +150,11 @@ def render_page(
                               ("Techniques", "index.html#techniques"), ("Claims", "index.html#claims"),
                               ("Research", "index.html#research"))
     )
+    if deep_dive_links:
+        primary += (f'<a href="{html.escape(prefix + "deep-dive/index.html", quote=True)}" '
+                    'data-docs-chrome'
+                    + (' aria-current="location"' if kind == "deep-dive" else "")
+                    + '>Agent &amp; IDE caching</a>')
     if has_benchmarks:
         primary += (f'<a href="{html.escape(prefix + "benchmarks/index.html", quote=True)}" '
                     'data-docs-chrome'
@@ -169,7 +188,9 @@ def render_page(
             f'<h1>{html.escape(headline)}</h1>{intro}'
             '<nav id="docs-navigation" class="docs-sidebar" aria-label="Main navigation" '
             f'data-page-kind="{kind}">'
-            f'<div class="primary-links">{primary}</div>{_navigation_extra(outline)}</nav></header>'
+            f'<div class="primary-links">{primary}</div>'
+            f'{_navigation_extra(outline, deep_dive_links=deep_dive_links, prefix=prefix, open_reviews=kind == "deep-dive")}'
+            '</nav></header>'
             f'{toc}<main id="main">{body}</main><footer class="docs-footer">'
             f'Stored knowledge as-of {html.escape(as_of)}. '
             'Reverify applicable primary sources for each run. Synthetic evidence is not a '

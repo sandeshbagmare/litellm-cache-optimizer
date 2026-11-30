@@ -1,0 +1,5 @@
+# Local inference capability preflight
+
+The read-only preflight worker observed an Intel Core i5-10300H (4 physical cores, 8 logical processors), 7.84 GiB of Windows-visible RAM, 0.71 GiB available at that sampling point, and an NVIDIA GTX 1650 with 4,096 MiB VRAM and driver 516.40. Free disk space was 167.78 GiB. No ready model/backend was found in the checked PATH, installation, or cache locations. Standard loopback endpoints timed out; this did not prove no process was listening. Credential stores and account files were not inspected.
+
+Root subsequently downloaded the official pinned portable llama.cpp runtime and Qwen GGUF model, verified publisher digests, and retained 87 actual completion requests across the pilot, rejected attempt, focused isolation check, and corrected 37-request experiment. Owned-process Windows GPU counters after measurement recorded 452,718,592 dedicated GPU bytes. The owned model server was stopped. No global inference installation, driver update, hosted-provider call, or IDE-credential reuse was required. Public execution metadata and independent reviews record the boundaries.

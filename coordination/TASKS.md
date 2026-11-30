@@ -114,3 +114,22 @@ DD22 | Cross-cutting docs, matrix, catalogue, adoption plan | /root | complete (
 DD23 | Upstream draft issues and monthly maintainer refresh integration | /root/upstream_refresh_drafts | complete (bounded scope) | DD01-DD21 | upstream/, maintainer/
 
 Deep-dive publication closure: remote commit `87d11f9` confirmed. Project checks `46312259872` passed on Python 3.11 and 3.14; Pages `46312259876` succeeded. Anonymous GETs verified exact bytes for 28 changed served files, closed two source 404s and retrieved all eight targeted rate-limit retries with HTTP 200. DD00-DD23 are complete within their stated source, draft, diagnostic and publication boundaries. This editorial closure retains those receipts. No completed research or experiment was restarted; provider and native-host limitations remain explicit, and full monthly-refresh success stays null.
+
+## Real inference measurement and IDE-page visibility follow-up
+
+MEAS01 | Measure genuine local cold/warm cache behavior and answer quality | /root | complete: bounded local study | 87 retained requests; corrected method valid, quality fails | benchmarks/local-inference/
+MEAS02 | Inspect local runtime, model and hardware capability | /root/local_inference_recon | complete | Read-only preflight; portable setup subsequently validated | coordination/reports/MEAS-recon.md
+MEAS03 | Review a real-model measurement design | /root/measurement_harness_review | complete | Native timing/counter boundaries and quality requirements | coordination/reviews/MEAS01-protocol.md
+IDE01 | Make OpenCode and other agent/IDE caching reviews visible | /root/ide_page_visibility | complete (bounded local scope) | Source generator and focused navigation tests; preserve article contents | maintainer/generate.py
+
+MEAS04 | Implement minimal native streaming measurement harness | /root/measurement_harness_review | complete | 20 parser/transport/summary tests; executed runner SHA bound | benchmarks/local-inference/run.py
+
+MEAS05 | Independently review protocol and actual results | /root/local_inference_recon | complete | Corrected controls, paired hashes, arithmetic and failed quality verified | coordination/reviews/MEAS01-protocol.md
+IDE02 | Independent navigation and mobile fix review | /root/source_saturation_audit | complete (bounded local scope) | Scoped source diff and recorded browser outcomes | coordination/reviews/IDE02-review.md
+
+MEAS06 | Bind public measurement exports to original captures | /root/measurement_harness_review | complete | Three static tests reconstruct all four raw capture hashes | tests/test_local_inference.py
+
+MEAS07 | Review measured-results page and publication boundaries | /root/local_inference_recon | complete | Reviewed note digest e846c790; numerical and scope corrections closed | coordination/reviews/MEAS07-page.md
+MEAS08 | Verify and publish the combined release | /root | local gates complete; hosted verification follows commit | 837 passed, 6 skipped; build/lint/type/parity passed | artifacts/real-inference/publication.json
+
+MEAS09 | Inspect new results page and deployed navigation | /root/ide_page_visibility | local QA complete; deployed check follows commit | Only new page and changed deployment checked | coordination/reviews/MEAS09-site.md

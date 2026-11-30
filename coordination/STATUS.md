@@ -28,3 +28,15 @@ DD00-DD21/DD23 local source/draft/diagnostic scope complete; DD22 remote publica
 ## Deep-dive remote publication closure
 
 Commit `87d11f9` published normally. Full CI `46312259872` passed on Python 3.11 and 3.14; Pages `46312259876` succeeded. All 28 changed served files match their committed bytes. The two source 404s and eight rate-limit targets now return HTTP 200. The public mock JSON retains SHA-256 `2478f4bdd4393fb5198ad0dc7faa0cdc1aca194af352c152aac90b22561c1f64`; a scoped `.gitattributes` exception preserves its original line endings. The staged privacy scan found and removed absolute local paths from the changed-guidance receipt, with explicit public redaction labels. Twenty-two reviewed notes and their index produce 23 deep-dive HTML pages; generation contains 210 outputs. Prior source and experiment stages were preserved. Provider and native-host performance claims were not added.
+
+## Current user follow-up
+
+User requests actual cache/latency/quality measurements and reports that OpenCode and other IDE caching pages are not visible. Root owns a real local-model measurement spike; a dedicated worker owns navigation. Known inference environment variables were checked for presence only: no standard provider keys or CACHEOPT live model/budget opt-ins are configured. No app authentication stores or account files were read. The existing two-call live probe is not a controlled cache benchmark. Hardware/local-model reconnaissance is in progress; prior studies and receipts remain intact.
+
+## Real local measurement and navigation: release checks
+
+Local release snapshot, November 30, 2026 UTC: 837 tests passed, 6 skipped; coverage 91%. Ruff, strict mypy (27 source files), 211 generated-output parity, wheel/sdist build, and desktop/mobile QA passed. Independent reviews approved the navigation repair and results page.
+
+The corrected 37-request experiment is method-valid with 99.04% warm native prefix reuse. Median response time was 891.16 to 122.46 ms; first-content time was 837.34 to 63.61 ms. Quality FAILED: 4/8 correct in each arm. No production adoption is approved. All 87 completion records, the rejected RAM-cache attempt, and slower pilot remain available; public exports omit prompt text and reconstruct exact original capture digests. Hosted-provider billing and production-task quality remain unmeasured.
+
+Agent & IDE caching is exposed globally, with a narrow mobile focus fix. The new measured-results page is reviewed and rendered. Hosted CI and deployment verification follow the resulting commit; this pre-push source snapshot does not assert those outcomes. Final publication evidence is recorded against that commit in GitHub Actions and the local ignored artifacts/real-inference/publication.json receipt. No measurement or source-curation stage is being repeated.
